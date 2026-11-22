@@ -299,4 +299,34 @@ class ReportGeneratorTest {
     assertThat(m31.get("ci95")).hasSize(2);
     assertThat(m31.get("extra").get("recall").asText()).isEqualTo("0.500 (1 of 2)");
   }
+
+  @Test
+  void shouldNameTheRunFolderFromTheRunDateWhenGiven_M29_to_M31() {
+    var today = java.time.LocalDate.of(2026, 11, 22);
+    assertThat(ReportGenerator.runFolder("2026-11-17", "p10a", today)).isEqualTo("2026-11-17-p10a");
+    assertThat(ReportGenerator.runFolder("", "p10a", today)).isEqualTo("2026-11-22-p10a");
+    assertThatThrownBy(() -> ReportGenerator.runFolder("17-11-2026", "p10a", today))
+        .isInstanceOf(java.time.format.DateTimeParseException.class);
+    assertThatThrownBy(() -> ReportGenerator.runFolder("2026-11-17", "../x", today))
+        .isInstanceOf(IllegalArgumentException.class);
+  }
+
+  @Test
+  void shouldPointTheReportAtTheGivenRunFolderNotAtTheGenerationDate() throws IOException {
+    ReportGenerator.writeRun(report(allNotRun(), 0), dir, "2026-11-17-p10a");
+
+    JsonNode json = new ObjectMapper().readTree(dir.resolve("report.json").toFile());
+    assertThat(json.get("config").get("runDir").asText()).isEqualTo("runs/2026-11-17-p10a");
+    assertThat(dir.resolve("runs/2026-11-17-p10a/report.json")).exists();
+    assertThat(dir.resolve("runs/2026-11-17-p10a/config.json")).exists();
+    // generatedAt of the test config is 2026-11-17, so use a different folder to prove the point.
+    ReportGenerator.writeRun(report(allNotRun(), 0), dir, "2026-11-20-other");
+    assertThat(
+            new ObjectMapper()
+                .readTree(dir.resolve("report.json").toFile())
+                .get("config")
+                .get("runDir")
+                .asText())
+        .isEqualTo("runs/2026-11-20-other");
+  }
 }

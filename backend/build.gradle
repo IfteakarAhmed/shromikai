@@ -366,7 +366,8 @@ tasks.register('evalRetrieval', Test) { Test t ->
 // ---------------------------------------------------------------------------------------------
 // Contract evaluation (P10, FR-80, evaluation.md §5): ./gradlew evaluate -Pstep=... -PrunId=...
 // Steps: local (PII redaction with the local model, adversarial set; no cloud call), citations,
-// contracts (-Pcontracts=a,b -Psystems=shromikai,baseline), report. A step that may call a cloud
+// contracts (-Pcontracts=a,b -Psystems=shromikai,baseline), report. -PrunDate=YYYY-MM-DD names the
+// run folder of an earlier day (default: today, UTC), for example to regenerate a report offline. A step that may call a cloud
 // model needs -PliveOk=eval; LiveSpendLedger and the eval cap (US$1.45) hold on top. Writes only
 // under eval/reports/, eval/citations/adversarial.jsonl, eval/labels/export/ and the separate eval
 // recordings in src/test/resources/fixtures/llm-eval/ (record-missing only).
@@ -379,7 +380,7 @@ tasks.register('evaluate', Test) { Test t ->
     filter { includeTestsMatching 'bd.shromikai.eval.EvaluateRunnerIT' }
     systemProperty 'shromikai.test.blockExternalHosts', 'false'
     systemProperty 'shromikai.live', project.findProperty('liveOk') ?: ''
-    ['step', 'runId', 'contracts', 'systems', 'stepCapUsd'].each { name ->
+    ['step', 'runId', 'runDate', 'contracts', 'systems', 'stepCapUsd'].each { name ->
         systemProperty "shromikai.eval.${name}", project.findProperty(name) ?: ''
     }
     outputs.upToDateWhen { false }

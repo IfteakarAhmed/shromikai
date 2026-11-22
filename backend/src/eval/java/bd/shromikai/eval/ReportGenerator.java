@@ -31,13 +31,17 @@ public final class ReportGenerator {
 
   /** Writes both files into {@code dir}. */
   public static void write(EvalReport report, Path dir) {
+    write(report, dir, runFolder(report.config()));
+  }
+
+  private static void write(EvalReport report, Path dir, String runFolder) {
     validate(report);
     try {
       Files.createDirectories(dir);
       Files.writeString(dir.resolve("report.md"), markdown(report), StandardCharsets.UTF_8);
       Files.writeString(
           dir.resolve("report.json"),
-          JSON.writeValueAsString(json(report)) + "\n",
+          JSON.writeValueAsString(json(report, runFolder)) + "\n",
           StandardCharsets.UTF_8);
     } catch (IOException e) {
       throw new UncheckedIOException(e);
@@ -46,9 +50,17 @@ public final class ReportGenerator {
 
   /** Writes the latest report and keeps a copy of it, with its configuration, under runs/. */
   public static void writeRun(EvalReport report, Path reportsDir) {
-    write(report, reportsDir);
-    Path run = reportsDir.resolve("runs").resolve(runFolder(report.config()));
-    write(report, run);
+    writeRun(report, reportsDir, runFolder(report.config()));
+  }
+
+  /**
+   * As above, for results kept in a named folder under runs/ (for example a report regenerated
+   * later from the recorded results of an earlier run date); the report's {@code runDir} names it.
+   */
+  public static void writeRun(EvalReport report, Path reportsDir, String runFolder) {
+    write(report, reportsDir, runFolder);
+    Path run = reportsDir.resolve("runs").resolve(runFolder);
+    write(report, run, runFolder);
     try {
       Files.writeString(
           run.resolve("config.json"),
@@ -57,6 +69,19 @@ public final class ReportGenerator {
     } catch (IOException e) {
       throw new UncheckedIOException(e);
     }
+  }
+
+  /**
+   * The folder name of a run: {@code runDate} (ISO date) when given, else {@code today}, then the
+   * run ID. Lets the {@code report} step read the recorded results of an earlier date.
+   */
+  public static String runFolder(String runDate, String runId, java.time.LocalDate today) {
+    if (!runId.matches("[A-Za-z0-9][A-Za-z0-9_-]*")) {
+      throw new IllegalArgumentException("Invalid run ID: " + runId);
+    }
+    java.time.LocalDate date =
+        runDate == null || runDate.isBlank() ? today : java.time.LocalDate.parse(runDate);
+    return date + "-" + runId;
   }
 
   public static String runFolder(EvalReport.Config config) {
@@ -162,6 +187,10 @@ public final class ReportGenerator {
   // ------------------------------------------------------------------ JSON
 
   static ObjectNode json(EvalReport report) {
+    return json(report, runFolder(report.config()));
+  }
+
+  static ObjectNode json(EvalReport report, String runFolder) {
     ObjectNode root = JSON.createObjectNode();
     EvalReport.Config c = report.config();
     ObjectNode provenance = root.putObject("provenance");
@@ -170,7 +199,7 @@ public final class ReportGenerator {
     provenance.put("corpusRelease", c.corpusRelease());
     provenance.put("generatedBy", "./gradlew evaluate (bd.shromikai.eval); never edited by hand");
     ObjectNode config = JSON.valueToTree(c);
-    config.put("runDir", "runs/" + runFolder(c));
+    config.put("runDir", "runs/" + runFolder);
     root.set("config", config);
     ArrayNode headline = root.putArray("headline");
     for (String id : HEADLINE) {

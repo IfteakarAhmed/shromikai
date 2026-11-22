@@ -81,6 +81,7 @@ class EvaluateRunnerIT {
 
   private static final String STEP = System.getProperty("shromikai.eval.step", "");
   private static final String RUN_ID = System.getProperty("shromikai.eval.runId", "");
+  private static final String RUN_DATE = System.getProperty("shromikai.eval.runDate", "");
   private static final Path REPO = Path.of("..");
   private static final Path REPORTS = REPO.resolve("eval/reports");
   private static final Path LABELS = REPO.resolve("eval/labels");
@@ -123,7 +124,15 @@ class EvaluateRunnerIT {
   }
 
   private static Path runDir() {
-    return REPORTS.resolve("runs").resolve(LocalDate.now(java.time.ZoneOffset.UTC) + "-" + RUN_ID);
+    return REPORTS.resolve("runs").resolve(runFolder());
+  }
+
+  /**
+   * The run folder: today's UTC date, or {@code -PrunDate} to reuse the recorded results of an
+   * earlier day.
+   */
+  private static String runFolder() {
+    return ReportGenerator.runFolder(RUN_DATE, RUN_ID, LocalDate.now(java.time.ZoneOffset.UTC));
   }
 
   private static List<String> list(String property, String fallback) {
@@ -572,12 +581,7 @@ class EvaluateRunnerIT {
         ReportAssembler.assemble(
             new ReportAssembler.Inputs(
                 results, config, labels, retrieval, limitations, knownFailures, List.of()));
-    ReportGenerator.writeRun(report, REPORTS);
-    Path runCopy = REPORTS.resolve("runs").resolve(ReportGenerator.runFolder(config));
-    if (!runCopy.equals(runDir().normalize())
-        && !runCopy.normalize().equals(runDir().normalize())) {
-      note("report run folder " + runCopy + " differs from results folder " + runDir());
-    }
+    ReportGenerator.writeRun(report, REPORTS, runFolder());
     note("report written: " + REPORTS.resolve("report.md"));
   }
 
