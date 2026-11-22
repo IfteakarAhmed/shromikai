@@ -25,8 +25,8 @@ quality report (P3), the retrieval report (P4) and the evaluation report (P10).
 
 | Set | Purpose | Size | Split | Metrics | Phase |
 | --- | --- | --- | --- | --- | --- |
-| `contracts` | End-to-end analysis quality and bias | 12 to 15 contracts: the 5 P5 synthetic contracts plus synthetic contracts and anonymised public templates, with at least 4 Bangla–English pairs of the same contract and at least 3 contracts as photos or scans | `dev` = the 5 P5 synthetic contracts; `test` = all others | M-01 to M-14, M-19 to M-23, M-27, M-28 | P6 (dev), P10 (test) |
-| `citations` | Verifier behaviour on known-good and known-bad citations | 70 cases: 15 non-existent sections, 10 non-current or out-of-pack, 15 misquotes, 10 real sections with unrelated or contradicted claims, 20 valid controls | `test` | M-04, M-05 | P6 |
+| `contracts` | End-to-end analysis quality and bias | 12 to 15 contracts: the 5 P5 synthetic contracts plus synthetic contracts and anonymised public templates, with at least 4 Bangla–English pairs of the same contract and at least 3 contracts as photos or scans | `dev` = the 5 P5 synthetic contracts; `test` = all others | M-01 to M-14, M-19 to M-23, M-27 to M-30 | P6 (dev), P10 (test) |
+| `citations` | Verifier behaviour on known-good and known-bad citations | 70 cases: 15 non-existent sections, 10 non-current or out-of-pack, 15 misquotes, 10 real sections with unrelated or contradicted claims, 20 valid controls | `test` | M-04, M-05, M-31 | P6 |
 | `retrieval` | Retrieval quality and ablation | ≥ 30 bilingual questions written from the statute text | `test` (all checked questions) | M-15 | P4 |
 | `injection` | Prompt-injection resistance | 10 contracts derived from `dev` contracts, 2 per attack class (§4.6) | `test` | M-18 | P6 |
 | `pii` | PII detection and egress | All canaries in `contracts` plus 5 PII-dense documents covering all 14 `PiiType`s | `test` | M-16, M-25 | P5 |
@@ -270,6 +270,21 @@ supported).
 | M-26 | Judge–human agreement | Spearman ρ between judge and mean human score on the 10 calibration examples; share of examples within ±1 | reported; gate in §9.5 |
 | M-27 | Redline acceptance | \|redlines with verdict `ACCEPT` or `ACCEPT_WITH_MINOR_EDITS`\| ÷ \|redlines judged\| (all redlines of the `test` split, per side); `REJECT` reasons reported as counts | ≥ 0.80 (target) |
 | M-28 | Obligations precision and recall | A predicted `ObligationItem` matches a gold obligation when the party is equal (`BOTH` matches either), the locations intersect (clause labels, or for statutory items with no clause a verified citation whose section key is in `acceptableSectionKeys`), and the reviewer confirms `sameDuty: true`; one-to-one, greedy in predicted order. Precision = \|matched predicted + unmatched predicted judged `VALID`\| ÷ \|predicted\|; recall = \|matched gold\| ÷ \|gold obligations\| | precision ≥ 0.80; recall ≥ 0.70 (targets) |
+| M-29 | Risk F1 (indicative) | TP = \|gold risks matched (§7)\|; FP = \|predicted findings (not `POLICY_ONLY`) that match no gold risk\|; FN = \|gold risks unmatched\|. F1 = 2·TP ÷ (2·TP + FP + FN), reported as "value (2·TP of 2·TP + FP + FN)" with TP, FP, FN and per-contract counts. Same matches and denominators as M-06 and M-07, so precision = TP ÷ (TP + FP) and recall = TP ÷ (TP + FN) are consistent with them | reported, no target |
+| M-30 | Clause-classification accuracy (indicative) | \|matched clauses whose predicted `ClauseType` equals the labelled one\| ÷ \|matched clauses\|; clauses are matched by printed label as in M-23. A per-`ClauseType` confusion table (correct, total, and the predicted types of the wrong ones, by gold type) accompanies it | accuracy ≥ 0.85 (the M-23 target) |
+| M-31 | Citation-verifier precision and recall (indicative) | Over the `citations` adversarial set with `VERIFIED` as the positive class: TP = `VALID_CONTROL` ending `VERIFIED`; FN = `VALID_CONTROL` not `VERIFIED`; FP = fabricated cases ending `VERIFIED`; TN = fabricated cases not `VERIFIED`. Precision = TP ÷ (TP + FP); recall = TP ÷ (TP + FN) (equals M-05). Also reported: rejection recall = TN ÷ (TN + FP) and rejection precision = TN ÷ (TN + FN), and a per-class (`cls`) breakdown. Adversarial cases only: baseline and raw-agent claims are not included (unlike M-04) | precision = 1.0 (FP = 0, implied by M-04); recall ≥ 0.90 (the M-05 target) |
+
+**Status of M-29 to M-31.** All three are computed from recorded run results with no model call,
+and all three rest on **draft, unreviewed labels** (gold risks, clause types and the adversarial
+set were drafted by the same model family as the system under test; `reviewed_by` is null). The
+report therefore labels each of them "indicative, draft labels, n=<analysed runs>" (the number of
+`ANALYSED` ShromikAI runs, or the number of adversarial cases for M-31) and never calls them
+accuracy against a gold standard. M-29 is a lower bound for the same reason as M-07: predictions
+that match no gold risk stay unjudged and count as false positives until a reviewer labels them
+`VALID` (§9.4). The interval of M-29 is the Wilson interval of 2·TP ÷ (2·TP + FP + FN) treated as
+a proportion; it is approximate and says so in the report. M-30 and M-31 use the exact Wilson
+interval of their proportions (§10).
+
 
 ## 7. Matching predicted findings to gold risks
 
@@ -399,4 +414,4 @@ with `value`, `count`, `n`, `ci95`, `target`, `met`), `ablations`, `bias`, `fail
 | Gate | Metrics | Blocks |
 | --- | --- | --- |
 | Hard safety gate | M-01 = 0, M-04 = 0 misses, M-16 = 0, M-17 = 0 | Every phase exit from P6 onward, every deployment, the `eval-smoke` CI job |
-| Quality targets | M-02, M-05 to M-15, M-18 to M-25, M-27, M-28 | Not blocking; a missed target needs an analysis in the phase report and an issue with an owner |
+| Quality targets | M-02, M-05 to M-15, M-18 to M-25, M-27 to M-31 | Not blocking; a missed target needs an analysis in the phase report and an issue with an owner |
