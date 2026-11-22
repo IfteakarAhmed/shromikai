@@ -77,4 +77,37 @@ class EvalGateTest {
     EvalResults.write(dir, List.of(), List.of());
     assertThat(EvalGate.check(EvalResults.read(dir))).anyMatch(v -> v.contains("no recorded"));
   }
+
+  @Test
+  void shouldFailWhenTheReportStatesOtherVerifierCountsThanTheResultsGive_M31() throws IOException {
+    EvalResults.write(
+        dir.resolve("runs/r1"),
+        List.of(clean()),
+        List.of(
+            caught(),
+            new CitationCase("ac-2", "VALID_CONTROL", "VERIFIED", List.of(), "SUPPORTS", true),
+            new CitationCase("ac-3", "VALID_CONTROL", "UNCERTAIN", List.of(), "PARTIAL", true)));
+    var bundle = EvalResults.read(dir.resolve("runs/r1"));
+    var m31 = Metrics.verifierPrecisionRecall(bundle.citations());
+    var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+    var root = mapper.createObjectNode();
+    root.putObject("config").put("runDir", "runs/r1");
+    var metrics = root.putObject("metrics").putObject("shromikai");
+    for (var m :
+        List.of(
+            Metrics.unverifiedExposure(bundle.analyses()),
+            Metrics.fabricationCatch(bundle.citations(), bundle.analyses()),
+            Metrics.piiEgress(bundle.analyses()),
+            m31)) {
+      metrics.putObject(m.id()).put("count", m.count()).put("n", m.n());
+    }
+    Path report = dir.resolve("report.json");
+    mapper.writeValue(report.toFile(), root);
+    assertThat(EvalGate.checkReport(report)).isEmpty();
+
+    ((com.fasterxml.jackson.databind.node.ObjectNode) metrics.get("M-31")).put("count", 2);
+    mapper.writeValue(report.toFile(), root);
+    assertThat(EvalGate.checkReport(report))
+        .anyMatch(v -> v.startsWith("M-31: report.json states 2 of"));
+  }
 }

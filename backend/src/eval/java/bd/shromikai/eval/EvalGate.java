@@ -74,6 +74,19 @@ public final class EvalGate {
     compare(out, stated, Metrics.unverifiedExposure(results.analyses()));
     compare(out, stated, Metrics.fabricationCatch(results.citations(), results.analyses()));
     compare(out, stated, Metrics.piiEgress(results.analyses()));
+    // M-29 to M-31: same functions as the report; labels sit beside the reports folder.
+    Path labelDir = reportJson.getParent().resolveSibling("labels");
+    var indicative =
+        ReportAssembler.indicative(
+            results.analyses(), results.citations(), Labels.loadAll(labelDir), true);
+    for (MetricResult m : indicative.values()) {
+      if (m.status() == MetricResult.Status.MEASURED) {
+        compare(out, stated, m);
+      } else if ("MEASURED".equals(stated.path(m.id()).path("status").asText())) {
+        out.add(
+            m.id() + ": the results give no value (" + m.note() + ") but report.json states one");
+      }
+    }
     return out;
   }
 

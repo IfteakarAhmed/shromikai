@@ -200,6 +200,12 @@ public final class ReportAssembler {
         MetricResult.notAvailable(
             "M-28",
             "needs the legal reviewer's obligation verdict files and gold obligations; none exist yet"));
+    m.putAll(
+        indicative(
+            all,
+            in.results().citations(),
+            in.labels(),
+            in.config().reviewedAdversarial() < in.config().adversarialCases()));
 
     Map<String, Map<String, MetricResult>> bySystem = new LinkedHashMap<>();
     bySystem.put("shromikai", m);
@@ -281,6 +287,60 @@ public final class ReportAssembler {
             "mrrAt10", best.path("mrrAt10").asDouble(),
             "corpusRelease", report.path("corpusRelease").asText(),
             "gitSha", report.path("gitSha").asText()));
+  }
+
+  /**
+   * M-29 (risk F1), M-30 (clause-classification accuracy) and M-31 (verifier precision and recall),
+   * recomputed from recorded results only. {@code EvalGate} uses the same method to check the
+   * counts of a committed report.
+   *
+   * @param all the latest analysis of every contract, system and side
+   */
+  static Map<String, MetricResult> indicative(
+      List<AnalysisCase> all,
+      List<EvalResults.CitationCase> citations,
+      List<LabelFile> labels,
+      boolean adversarialDraft) {
+    Map<String, MetricResult> out = new LinkedHashMap<>();
+    List<AnalysisCase> ours = of(all, "shromikai");
+    boolean draft = labels.stream().noneMatch(LabelFile::reviewed);
+    Map<String, List<GoldRisk>> gold = new LinkedHashMap<>();
+    labels.forEach(l -> gold.put(l.contractId(), l.risks()));
+    out.put(
+        "M-29",
+        gold.isEmpty() || ours.isEmpty()
+            ? MetricResult.notAvailable("M-29", "no label files for the analysed contracts")
+            : RiskMetrics.of(ours, gold, draft).f1());
+    Map<String, LabelFile> byContract = new LinkedHashMap<>();
+    labels.forEach(l -> byContract.put(l.contractId(), l));
+    Metrics.TypeConfusion confusion = new Metrics.TypeConfusion();
+    Set<String> seen = new LinkedHashSet<>();
+    for (AnalysisCase a : all) {
+      LabelFile l = byContract.get(a.contractId());
+      if (l == null || a.clauses().isEmpty() || !seen.add(a.contractId())) {
+        continue;
+      }
+      confusion.add(
+          a.clauses().stream()
+              .filter(c -> c.label() != null && !c.label().isBlank())
+              .map(c -> new Metrics.ClauseView(c.label(), c.type()))
+              .toList(),
+          l.clauses().stream()
+              .filter(c -> c.label() != null)
+              .map(c -> new Metrics.ClauseView(c.label(), c.clauseType()))
+              .toList());
+    }
+    out.put(
+        "M-30",
+        seen.isEmpty()
+            ? MetricResult.notAvailable("M-30", "no labelled contract was segmented in this run")
+            : confusion.result(seen.size(), draft));
+    out.put(
+        "M-31",
+        citations.isEmpty()
+            ? MetricResult.notRun("M-31", "no adversarial citation was verified in this run")
+            : Metrics.verifierPrecisionRecall(citations, adversarialDraft));
+    return out;
   }
 
   private static MetricResult segmentation(List<AnalysisCase> all, List<LabelFile> labels) {
@@ -435,6 +495,8 @@ public final class ReportAssembler {
         "The adversarial claims (valid, contradicted, unrelated) were drafted by Claude from the section text and are unreviewed; the nonexistent, non-current and misquote cases are generated mechanically from the corpus.");
     out.add(
         "M-04 mixes independent evidence (the adversarial set) with a consistency check (baseline and raw-agent citations that fail the same existence and quote checks that define them as fabricated); the breakdown is in the M-04 details.");
+    out.add(
+        "M-29, M-30 and M-31 are indicative: they are computed from recorded results on draft, unreviewed labels and a handful of runs (M-31: the adversarial set), so they are not accuracy against a gold standard. M-29 is a lower bound like M-07 (unjudged predictions count as false positives); its interval is approximate.");
     out.add(
         "Retrieval (M-15) uses draft questions written from the statute text by the team; none is checked yet.");
     out.add(

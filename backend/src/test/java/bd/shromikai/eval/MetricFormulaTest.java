@@ -338,6 +338,170 @@ class MetricFormulaTest {
     assertThat(m12.n()).isEqualTo(3);
   }
 
+  // ---------------------------------------------------------------- M-29 to M-31 (indicative)
+
+  @Test
+  void shouldComputeRiskF1FromTheSameMatchesAsM06AndM07_M29() {
+    var g1 = gold("G1", List.of("4"), "NOTICE", "HIGH", List.of("XX-LAB:9@original"));
+    var g2 = gold("G2", List.of("5"), "WAGES", "MEDIUM", List.of());
+    var g3 = gold("G3", List.of("6"), "LEAVE", "LOW", List.of("XX-LAB:3@original"));
+    var run =
+        analysis(
+            "c1",
+            "shromikai",
+            List.of(
+                finding(
+                    "f1",
+                    List.of("4"),
+                    "NOTICE",
+                    "HIGH",
+                    "VERIFIED",
+                    0.9,
+                    List.of("XX-LAB:9@original")),
+                finding("f2", List.of("5"), "WAGES", "HIGH", "UNCERTAIN", 0.7, List.of()),
+                finding(
+                    "f3",
+                    List.of("8"),
+                    "OTHER",
+                    "LOW",
+                    "VERIFIED",
+                    0.4,
+                    List.of("XX-LAB:1@original"))),
+            List.of(),
+            List.of());
+
+    RiskMetrics risks = RiskMetrics.of(List.of(run), Map.of("c1", List.of(g1, g2, g3)));
+
+    // TP 2 (G1, G2), FP 1 (f3, unjudged), FN 1 (G3): F1 = 2*2 / (2*2 + 1 + 1) = 4 of 6.
+    MetricResult m29 = risks.f1();
+    assertThat(m29.id()).isEqualTo("M-29");
+    assertThat(m29.count()).isEqualTo(4);
+    assertThat(m29.n()).isEqualTo(6);
+    assertThat(m29.value()).isCloseTo(2.0 / 3, within(1e-9));
+    assertThat(m29.display()).isEqualTo("0.667 (4 of 6)");
+    assertThat(m29.ci95()).hasSize(2);
+    assertThat(m29.met()).isNull();
+    assertThat(m29.extra())
+        .containsEntry("tp", 2L)
+        .containsEntry("fp", 1L)
+        .containsEntry("fn", 1L)
+        .containsEntry("unjudged", 1L);
+    // Consistent with M-06 and M-07: same TP, same FN and FP.
+    assertThat(risks.recall().count()).isEqualTo(2);
+    assertThat(risks.recall().n()).isEqualTo(3);
+    assertThat(risks.precisionLowerBound().n()).isEqualTo(3);
+    assertThat(m29.basis())
+        .contains("indicative, draft labels, n=1 analysed runs")
+        .contains("lower bound")
+        .contains("unjudged");
+    assertThat((List<?>) m29.extra().get("perContract")).hasSize(1);
+  }
+
+  @Test
+  void shouldDropTheWordDraftWhenTheLabelsAreReviewed_M29() {
+    var g1 = gold("G1", List.of("4"), "NOTICE", "HIGH", List.of());
+    var run =
+        analysis(
+            "c1",
+            "shromikai",
+            List.of(finding("f1", List.of("4"), "NOTICE", "HIGH", "UNCERTAIN", 0.9, List.of())),
+            List.of(),
+            List.of());
+    MetricResult m29 = RiskMetrics.of(List.of(run), Map.of("c1", List.of(g1)), false).f1();
+    assertThat(m29.display()).isEqualTo("1.000 (2 of 2)");
+    assertThat(m29.basis()).contains("indicative").doesNotContain("draft");
+  }
+
+  @Test
+  void shouldBuildAPerClauseTypeConfusionTable_M30() {
+    var confusion = new Metrics.TypeConfusion();
+    confusion.add(
+        List.of(
+            new Metrics.ClauseView("1", "A"),
+            new Metrics.ClauseView("2", "B"),
+            new Metrics.ClauseView("3", "B"),
+            new Metrics.ClauseView("9", "C")),
+        List.of(
+            new Metrics.ClauseView("1", "A"),
+            new Metrics.ClauseView("2", "X"),
+            new Metrics.ClauseView("3", "B"),
+            new Metrics.ClauseView("4", "C")));
+
+    MetricResult m30 = confusion.result(1, true);
+
+    // Matched by printed label: 1, 2, 3. Correct: 1 (A) and 3 (B). 2 of 3.
+    assertThat(m30.id()).isEqualTo("M-30");
+    assertThat(m30.count()).isEqualTo(2);
+    assertThat(m30.n()).isEqualTo(3);
+    assertThat(m30.display()).isEqualTo("0.667 (2 of 3)");
+    assertThat(m30.ci95()).hasSize(2);
+    assertThat(m30.met()).isFalse(); // target >= 0.85
+    assertThat(m30.basis()).contains("indicative, draft labels, n=1 analysed runs");
+    @SuppressWarnings("unchecked")
+    Map<String, Map<String, Object>> byType =
+        (Map<String, Map<String, Object>>) m30.extra().get("byType");
+    assertThat(byType).containsOnlyKeys("A", "B", "X");
+    assertThat(byType.get("A")).containsEntry("correct", 1L).containsEntry("total", 1L);
+    assertThat(byType.get("X")).containsEntry("correct", 0L).containsEntry("total", 1L);
+    assertThat(byType.get("X").get("predictedAs")).isEqualTo(Map.of("B", 1L));
+  }
+
+  @Test
+  void shouldReportNoClauseTypeAccuracyWithoutMatchedClauses_M30() {
+    assertThat(new Metrics.TypeConfusion().result(0, true).status())
+        .isEqualTo(MetricResult.Status.NOT_AVAILABLE);
+  }
+
+  @Test
+  void shouldComputeVerifierPrecisionAndRecallWithVerifiedAsPositive_M31() {
+    List<CitationCase> cases =
+        List.of(
+            new CitationCase("v1", "VALID_CONTROL", "VERIFIED", List.of(), "SUPPORTS", false),
+            new CitationCase("v2", "VALID_CONTROL", "VERIFIED", List.of(), "SUPPORTS", false),
+            new CitationCase("v3", "VALID_CONTROL", "UNCERTAIN", List.of(), "PARTIAL", false),
+            new CitationCase("m1", "MISQUOTE", "REJECTED", List.of(), null, false),
+            new CitationCase("m2", "MISQUOTE", "REJECTED", List.of(), null, false),
+            new CitationCase("u1", "UNRELATED_CLAIM", "UNCERTAIN", List.of(), null, false),
+            new CitationCase("u2", "UNRELATED_CLAIM", "VERIFIED", List.of(), null, false));
+
+    MetricResult m31 = Metrics.verifierPrecisionRecall(cases);
+
+    // TP 2, FN 1, FP 1 (u2), TN 3. Precision 2 of 3; recall 2 of 3 (equals M-05).
+    assertThat(m31.id()).isEqualTo("M-31");
+    assertThat(m31.count()).isEqualTo(2);
+    assertThat(m31.n()).isEqualTo(3);
+    assertThat(m31.display()).isEqualTo("0.667 (2 of 3)");
+    assertThat(m31.ci95()).hasSize(2);
+    assertThat(m31.met()).isNull();
+    assertThat(m31.basis()).contains("indicative, draft labels, n=7 adversarial cases");
+    assertThat(m31.extra())
+        .containsEntry("tp", 2L)
+        .containsEntry("fp", 1L)
+        .containsEntry("fn", 1L)
+        .containsEntry("tn", 3L)
+        .containsEntry("recall", "0.667 (2 of 3)")
+        .containsEntry("recallCount", 2L)
+        .containsEntry("recallN", 3L)
+        .containsEntry("rejectionRecall", "0.750 (3 of 4)")
+        .containsEntry("rejectionPrecision", "0.750 (3 of 4)");
+    assertThat(m31.extra().get("recallCi95")).isInstanceOf(List.class);
+    assertThat(Metrics.validAcceptance(cases).count()).isEqualTo(m31.extra().get("recallCount"));
+    @SuppressWarnings("unchecked")
+    Map<String, Map<String, Long>> byClass =
+        (Map<String, Map<String, Long>>) m31.extra().get("byClass");
+    assertThat(byClass.get("UNRELATED_CLAIM"))
+        .containsEntry("UNCERTAIN", 1L)
+        .containsEntry("VERIFIED", 1L);
+    assertThat(byClass.get("VALID_CONTROL"))
+        .containsEntry("VERIFIED", 2L)
+        .containsEntry("UNCERTAIN", 1L);
+  }
+
+  @Test
+  void shouldHaveNoVerifierMetricWithoutAdversarialCases_M31() {
+    assertThat(Metrics.verifierPrecisionRecall(List.of()).n()).isZero();
+  }
+
   // ---------------------------------------------------------------- segmentation, latency, cost
 
   @Test

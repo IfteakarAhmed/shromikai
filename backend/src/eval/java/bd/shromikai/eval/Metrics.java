@@ -382,4 +382,131 @@ public final class Metrics {
     }
     return new Segmentation(tp, p.size() - tp, g.size() - tp, correct, tp);
   }
+
+  // ------------------------------------------------------------------ M-29 to M-31 (indicative)
+
+  /**
+   * The label every indicative metric carries (evaluation.md §6): they rest on draft labels and a
+   * handful of runs, so they are never called accuracy against a gold standard.
+   */
+  static String indicative(boolean draft, long n, String unit) {
+    return "indicative, " + (draft ? "draft labels" : "labels") + ", n=" + n + " " + unit;
+  }
+
+  private static String ratio(long k, long n) {
+    return n == 0 ? "n = 0" : String.format(Locale.ROOT, "%.3f (%d of %d)", (double) k / n, k, n);
+  }
+
+  /** Clause types predicted for the clauses matched by printed label, per gold type (M-30). */
+  public static final class TypeConfusion {
+
+    private final Map<String, Map<String, Long>> byGold = new TreeMap<>();
+
+    /** Adds one contract; matching is by printed label exactly as in {@link #segmentation}. */
+    public void add(List<ClauseView> predicted, List<ClauseView> gold) {
+      Map<String, String> p = new LinkedHashMap<>();
+      predicted.forEach(c -> p.putIfAbsent(Matching.normaliseLabel(c.label()), c.type()));
+      Map<String, String> g = new LinkedHashMap<>();
+      gold.forEach(c -> g.putIfAbsent(Matching.normaliseLabel(c.label()), c.type()));
+      for (var e : p.entrySet()) {
+        String goldType = g.get(e.getKey());
+        if (goldType != null) {
+          byGold.computeIfAbsent(goldType, k -> new TreeMap<>()).merge(e.getValue(), 1L, Long::sum);
+        }
+      }
+    }
+
+    /** M-30 over everything added so far, with the per-type table in {@code byType}. */
+    public MetricResult result(long analysedRuns, boolean draft) {
+      long total = 0;
+      long correct = 0;
+      Map<String, Object> byType = new LinkedHashMap<>();
+      for (var gold : byGold.entrySet()) {
+        long typeTotal = gold.getValue().values().stream().mapToLong(Long::longValue).sum();
+        long typeCorrect = gold.getValue().getOrDefault(gold.getKey(), 0L);
+        Map<String, Long> wrong = new TreeMap<>();
+        gold.getValue()
+            .forEach(
+                (predicted, count) -> {
+                  if (!predicted.equals(gold.getKey())) {
+                    wrong.put(predicted, count);
+                  }
+                });
+        Map<String, Object> row = new LinkedHashMap<>();
+        row.put("correct", typeCorrect);
+        row.put("total", typeTotal);
+        row.put("accuracy", ratio(typeCorrect, typeTotal));
+        row.put("predictedAs", wrong);
+        byType.put(gold.getKey(), row);
+        total += typeTotal;
+        correct += typeCorrect;
+      }
+      if (total == 0) {
+        return MetricResult.notAvailable("M-30", "no clause was matched by printed label");
+      }
+      return MetricResult.proportion(
+          "M-30",
+          correct,
+          total,
+          indicative(draft, analysedRuns, "analysed runs")
+              + "; clauses matched by printed label, as in M-23",
+          Map.of("byType", byType));
+    }
+  }
+
+  /**
+   * M-31: precision and recall of the verifier on the adversarial set with VERIFIED as the positive
+   * class. The headline value is precision; recall (equal to M-05) and the rejection-side figures
+   * are in {@code extra}. Baseline and raw-agent claims are not included.
+   */
+  public static MetricResult verifierPrecisionRecall(List<CitationCase> cases) {
+    return verifierPrecisionRecall(cases, true);
+  }
+
+  public static MetricResult verifierPrecisionRecall(List<CitationCase> cases, boolean draft) {
+    long tp = 0;
+    long fn = 0;
+    long fp = 0;
+    long tn = 0;
+    Map<String, Map<String, Long>> byClass = new TreeMap<>();
+    for (CitationCase c : cases) {
+      boolean verified = "VERIFIED".equals(c.actualStatus());
+      if (c.fabricated()) {
+        if (verified) {
+          fp++;
+        } else {
+          tn++;
+        }
+      } else if (verified) {
+        tp++;
+      } else {
+        fn++;
+      }
+      byClass.computeIfAbsent(c.cls(), k -> new TreeMap<>()).merge(c.actualStatus(), 1L, Long::sum);
+    }
+    Map<String, Object> extra = new LinkedHashMap<>();
+    extra.put("tp", tp);
+    extra.put("fp", fp);
+    extra.put("fn", fn);
+    extra.put("tn", tn);
+    extra.put("recall", ratio(tp, tp + fn));
+    extra.put("recallCount", tp);
+    extra.put("recallN", tp + fn);
+    double[] ci = Stats.wilson(tp, tp + fn);
+    extra.put(
+        "recallCi95",
+        ci == null ? List.of() : List.of(MetricResult.round(ci[0]), MetricResult.round(ci[1])));
+    extra.put("recallMet", tp + fn == 0 ? null : (double) tp / (tp + fn) >= 0.90);
+    extra.put("precisionMet", tp + fp == 0 ? null : fp == 0);
+    extra.put("rejectionRecall", ratio(tn, tn + fp));
+    extra.put("rejectionPrecision", ratio(tn, tn + fn));
+    extra.put("byClass", byClass);
+    return MetricResult.proportion(
+        "M-31",
+        tp,
+        tp + fp,
+        indicative(draft, cases.size(), "adversarial cases")
+            + "; VERIFIED is the positive class; value is precision, recall is in the details",
+        extra);
+  }
 }

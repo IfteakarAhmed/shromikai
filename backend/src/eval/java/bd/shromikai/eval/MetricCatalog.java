@@ -76,6 +76,17 @@ public final class MetricCatalog {
         "Obligations precision and recall",
         "precision ≥ 0.80; recall ≥ 0.70 (targets)",
         null);
+    def(
+        "M-29",
+        "Risk F1 (indicative; lower bound: unjudged predictions count as wrong)",
+        "reported, no target",
+        null);
+    def("M-30", "Clause-classification accuracy (indicative)", "≥ 0.85", v -> v >= 0.85);
+    def(
+        "M-31",
+        "Citation-verifier precision and recall (indicative)",
+        "precision = 1.0; recall ≥ 0.90",
+        null);
   }
 
   private MetricCatalog() {}

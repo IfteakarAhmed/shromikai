@@ -337,6 +337,8 @@ public final class ReportGenerator {
                                 .append(" |\n")));
     md.append('\n');
 
+    indicativeSection(md, report.metricsBySystem().get("shromikai"));
+
     md.append("## Ablations\n\n");
     if (report.ablations().isEmpty()) {
       md.append("None run.\n");
@@ -362,6 +364,95 @@ public final class ReportGenerator {
     md.append("## Errata\n\n");
     list(md, report.errata(), "None.");
     return md.toString();
+  }
+
+  private static long long_(Object o) {
+    return o instanceof Number n ? n.longValue() : 0;
+  }
+
+  /** M-29 to M-31 with their confusion tables; each is labelled indicative (evaluation.md §6). */
+  private static void indicativeSection(StringBuilder md, Map<String, MetricResult> ours) {
+    md.append("## Indicative metrics (M-29 to M-31)\n\n");
+    md.append(
+        "These three are computed from recorded results on draft, unreviewed labels and a handful"
+            + " of runs. They are indicative, not accuracy against a gold standard.\n\n");
+    MetricResult m29 = ours.get("M-29");
+    md.append("- M-29 ").append(esc(m29.name())).append(": ").append(esc(m29.display()));
+    if (m29.status() == MetricResult.Status.MEASURED) {
+      md.append(" (")
+          .append(esc(m29.basis()))
+          .append("; TP ")
+          .append(m29.extra().get("tp"))
+          .append(", FP ")
+          .append(m29.extra().get("fp"))
+          .append(", FN ")
+          .append(m29.extra().get("fn"))
+          .append(")");
+    }
+    md.append('\n');
+    MetricResult m30 = ours.get("M-30");
+    md.append("- M-30 ").append(esc(m30.name())).append(": ").append(esc(m30.display()));
+    if (m30.status() == MetricResult.Status.MEASURED) {
+      md.append(" (").append(esc(m30.basis())).append(")");
+    }
+    md.append('\n');
+    MetricResult m31 = ours.get("M-31");
+    md.append("- M-31 ").append(esc(m31.name())).append(": precision ").append(esc(m31.display()));
+    if (m31.status() == MetricResult.Status.MEASURED) {
+      md.append("; recall ")
+          .append(m31.extra().get("recall"))
+          .append("; rejection recall ")
+          .append(m31.extra().get("rejectionRecall"))
+          .append("; rejection precision ")
+          .append(m31.extra().get("rejectionPrecision"))
+          .append(" (")
+          .append(esc(m31.basis()))
+          .append(")");
+    }
+    md.append("\n\n");
+    if (m30.status() == MetricResult.Status.MEASURED
+        && m30.extra().get("byType") instanceof Map<?, ?> byType) {
+      md.append("M-30 confusion by labelled clause type:\n\n");
+      md.append("| Labelled type | Matched | Correct | Wrong ones |\n| --- | --- | --- | --- |\n");
+      byType.forEach(
+          (type, row) -> {
+            Map<?, ?> r = (Map<?, ?>) row;
+            List<String> wrong = new java.util.ArrayList<>();
+            if (r.get("predictedAs") instanceof Map<?, ?> p) {
+              p.forEach((k, v) -> wrong.add("predicted as " + k + ": " + v));
+            }
+            md.append("| ")
+                .append(esc(String.valueOf(type)))
+                .append(" | ")
+                .append(r.get("total"))
+                .append(" | ")
+                .append(r.get("correct"))
+                .append(" | ")
+                .append(esc(String.join(", ", wrong)))
+                .append(" |\n");
+          });
+      md.append('\n');
+    }
+    if (m31.status() == MetricResult.Status.MEASURED) {
+      md.append("M-31 confusion on the adversarial set (VERIFIED is the positive class):\n\n");
+      md.append("| Verifier outcome | Valid controls | Fabricated |\n| --- | --- | --- |\n");
+      md.append("| VERIFIED | ")
+          .append(long_(m31.extra().get("tp")))
+          .append(" | ")
+          .append(long_(m31.extra().get("fp")))
+          .append(" |\n");
+      md.append("| not VERIFIED | ")
+          .append(long_(m31.extra().get("fn")))
+          .append(" | ")
+          .append(long_(m31.extra().get("tn")))
+          .append(" |\n\n");
+      if (m31.extra().get("byClass") instanceof Map<?, ?> byClass) {
+        md.append("By case class (outcomes): ");
+        List<String> parts = new java.util.ArrayList<>();
+        byClass.forEach((cls, outcomes) -> parts.add(cls + " " + outcomes));
+        md.append(esc(String.join("; ", parts))).append("\n\n");
+      }
+    }
   }
 
   private static String met(MetricResult m) {

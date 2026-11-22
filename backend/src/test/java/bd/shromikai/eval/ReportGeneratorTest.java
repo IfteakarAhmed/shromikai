@@ -249,4 +249,54 @@ class ReportGeneratorTest {
     }
     throw new AssertionError("no headline row " + id);
   }
+
+  @Test
+  void shouldFailWhenAnIndicativeMetricIsMissing_M29_to_M31() {
+    for (String id : List.of("M-29", "M-30", "M-31")) {
+      Map<String, MetricResult> metrics = allNotRun();
+      metrics.remove(id);
+      assertThatThrownBy(() -> ReportGenerator.write(report(metrics, 0), dir))
+          .hasMessageContaining(id);
+    }
+  }
+
+  @Test
+  void shouldRenderTheIndicativeSectionWithConfusionTablesAndNoBarePercentages_M29_to_M31()
+      throws IOException {
+    var confusion = new Metrics.TypeConfusion();
+    confusion.add(
+        List.of(new Metrics.ClauseView("1", "A"), new Metrics.ClauseView("2", "B")),
+        List.of(new Metrics.ClauseView("1", "A"), new Metrics.ClauseView("2", "X")));
+    Map<String, MetricResult> metrics = allNotRun();
+    metrics.put("M-30", confusion.result(1, true));
+    metrics.put(
+        "M-31",
+        Metrics.verifierPrecisionRecall(
+            List.of(
+                new EvalResults.CitationCase(
+                    "v1", "VALID_CONTROL", "VERIFIED", List.of(), null, true),
+                new EvalResults.CitationCase(
+                    "v2", "VALID_CONTROL", "UNCERTAIN", List.of(), null, true),
+                new EvalResults.CitationCase(
+                    "m1", "MISQUOTE", "REJECTED", List.of(), null, true))));
+
+    ReportGenerator.write(report(metrics, 0), dir);
+
+    String md = Files.readString(dir.resolve("report.md"));
+    assertThat(md)
+        .contains("## Indicative metrics (M-29 to M-31)")
+        .contains("indicative, draft labels, n=1 analysed runs")
+        .contains("| X | 1 | 0 |")
+        .contains("predicted as B: 1")
+        .contains("| VERIFIED | 1 | 0 |")
+        .contains("| not VERIFIED | 1 | 1 |")
+        .contains("not accuracy against a gold standard");
+    assertThat(md).doesNotContainPattern("\\d+(\\.\\d+)? ?%(?! \\()");
+    JsonNode json = new ObjectMapper().readTree(dir.resolve("report.json").toFile());
+    JsonNode m31 = json.get("metrics").get("shromikai").get("M-31");
+    assertThat(m31.get("count").asLong()).isEqualTo(1);
+    assertThat(m31.get("n").asLong()).isEqualTo(1);
+    assertThat(m31.get("ci95")).hasSize(2);
+    assertThat(m31.get("extra").get("recall").asText()).isEqualTo("0.500 (1 of 2)");
+  }
 }
