@@ -38,3 +38,4 @@
 - 2026-11-17T14:23:14.450696Z at-rest scan after step contracts: 0 hit(s) []
 - 2026-11-17T14:23:27.014860Z report written: ../eval/reports/report.md
 - 2026-11-17T14:43:32.418021Z report written: ../eval/reports/report.md
+- 2026-11-22T11:38:17.758640Z report written: ../eval/reports/report.md

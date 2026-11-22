@@ -1,14 +1,14 @@
 {
   "provenance" : {
-    "gitSha" : "f0f22fa",
-    "generatedAt" : "2026-11-17T14:43:32.243248Z",
+    "gitSha" : "72b2f66",
+    "generatedAt" : "2026-11-22T11:38:17.577790Z",
     "corpusRelease" : "2026.11.11-1",
     "generatedBy" : "./gradlew evaluate (bd.shromikai.eval); never edited by hand"
   },
   "config" : {
     "runId" : "p10a",
-    "generatedAt" : "2026-11-17T14:43:32.243248Z",
-    "gitSha" : "f0f22fa",
+    "generatedAt" : "2026-11-22T11:38:17.577790Z",
+    "gitSha" : "72b2f66",
     "gitClean" : true,
     "corpusRelease" : "2026.11.11-1",
     "set" : "contracts, citations, pii",
@@ -333,10 +333,10 @@
         "basis" : "40 retrieval questions (0 checked by a person; the rest draft); method HYBRID_GRAPH",
         "note" : null,
         "extra" : {
-          "corpusRelease" : "2026.11.11-1",
           "mrrAt10" : 0.8104166666666666,
           "recallAt8" : 1.0,
-          "gitSha" : "aa1c970"
+          "gitSha" : "aa1c970",
+          "corpusRelease" : "2026.11.11-1"
         }
       },
       "M-16" : {
@@ -465,10 +465,10 @@
         "basis" : "4 contracts; clause boundaries compared by printed clause label; draft labels",
         "note" : null,
         "extra" : {
-          "fn" : 0,
           "tp" : 37,
           "typeAccuracy" : "0.838 (31 of 37)",
-          "fp" : 0
+          "fp" : 0,
+          "fn" : 0
         }
       },
       "M-24" : {
@@ -551,6 +551,208 @@
         "basis" : "",
         "note" : "needs the legal reviewer's obligation verdict files and gold obligations; none exist yet",
         "extra" : { }
+      },
+      "M-29" : {
+        "id" : "M-29",
+        "name" : "Risk F1 (indicative; lower bound: unjudged predictions count as wrong)",
+        "status" : "MEASURED",
+        "value" : 0.6744186046511628,
+        "count" : 58,
+        "n" : 86,
+        "ci95" : [ 0.5698, 0.7641 ],
+        "target" : "reported, no target",
+        "met" : null,
+        "basis" : "indicative, draft labels, n=4 analysed runs; lower bound as M-07: 21 unjudged predictions count as false positives",
+        "note" : null,
+        "extra" : {
+          "tp" : 29,
+          "fp" : 21,
+          "fn" : 7,
+          "unjudged" : 21,
+          "precisionLowerBound" : "0.580 (29 of 50)",
+          "recall" : "0.806 (29 of 36)",
+          "perContract" : [ {
+            "contract" : "syn-en-02",
+            "side" : "WORKER",
+            "tp" : 8,
+            "fp" : 5,
+            "fn" : 1
+          }, {
+            "contract" : "syn-en-01",
+            "side" : "WORKER",
+            "tp" : 7,
+            "fp" : 6,
+            "fn" : 3
+          }, {
+            "contract" : "syn-bn-02",
+            "side" : "WORKER",
+            "tp" : 8,
+            "fp" : 3,
+            "fn" : 0
+          }, {
+            "contract" : "syn-bn-01",
+            "side" : "WORKER",
+            "tp" : 6,
+            "fp" : 7,
+            "fn" : 3
+          } ],
+          "intervalNote" : "Wilson interval of 2*TP over 2*TP + FP + FN treated as a proportion; approximate"
+        }
+      },
+      "M-30" : {
+        "id" : "M-30",
+        "name" : "Clause-classification accuracy (indicative)",
+        "status" : "MEASURED",
+        "value" : 0.8378378378378378,
+        "count" : 31,
+        "n" : 37,
+        "ci95" : [ 0.6886, 0.9235 ],
+        "target" : "≥ 0.85",
+        "met" : false,
+        "basis" : "indicative, draft labels, n=4 analysed runs; clauses matched by printed label, as in M-23",
+        "note" : null,
+        "extra" : {
+          "byType" : {
+            "APPOINTMENT_AND_ROLE" : {
+              "correct" : 2,
+              "total" : 3,
+              "accuracy" : "0.667 (2 of 3)",
+              "predictedAs" : {
+                "TRANSFER_AND_DEPLOYMENT" : 1
+              }
+            },
+            "DISPUTE_RESOLUTION" : {
+              "correct" : 4,
+              "total" : 4,
+              "accuracy" : "1.000 (4 of 4)",
+              "predictedAs" : { }
+            },
+            "GENERAL_PROVISIONS" : {
+              "correct" : 2,
+              "total" : 2,
+              "accuracy" : "1.000 (2 of 2)",
+              "predictedAs" : { }
+            },
+            "LEAVE" : {
+              "correct" : 2,
+              "total" : 4,
+              "accuracy" : "0.500 (2 of 4)",
+              "predictedAs" : {
+                "HEALTH_AND_SAFETY" : 1,
+                "MATERNITY_BENEFIT" : 1
+              }
+            },
+            "NON_COMPETE" : {
+              "correct" : 3,
+              "total" : 3,
+              "accuracy" : "1.000 (3 of 3)",
+              "predictedAs" : { }
+            },
+            "NOTICE_AND_RESIGNATION" : {
+              "correct" : 2,
+              "total" : 3,
+              "accuracy" : "0.667 (2 of 3)",
+              "predictedAs" : {
+                "TERMINATION" : 1
+              }
+            },
+            "PROBATION" : {
+              "correct" : 3,
+              "total" : 3,
+              "accuracy" : "1.000 (3 of 3)",
+              "predictedAs" : { }
+            },
+            "REST_AND_HOLIDAYS" : {
+              "correct" : 2,
+              "total" : 2,
+              "accuracy" : "1.000 (2 of 2)",
+              "predictedAs" : { }
+            },
+            "TERMINATION" : {
+              "correct" : 1,
+              "total" : 1,
+              "accuracy" : "1.000 (1 of 1)",
+              "predictedAs" : { }
+            },
+            "TRANSFER_AND_DEPLOYMENT" : {
+              "correct" : 1,
+              "total" : 1,
+              "accuracy" : "1.000 (1 of 1)",
+              "predictedAs" : { }
+            },
+            "WAGES" : {
+              "correct" : 3,
+              "total" : 3,
+              "accuracy" : "1.000 (3 of 3)",
+              "predictedAs" : { }
+            },
+            "WAGE_PAYMENT_AND_DEDUCTIONS" : {
+              "correct" : 3,
+              "total" : 4,
+              "accuracy" : "0.750 (3 of 4)",
+              "predictedAs" : {
+                "OTHER" : 1
+              }
+            },
+            "WORKING_HOURS" : {
+              "correct" : 3,
+              "total" : 4,
+              "accuracy" : "0.750 (3 of 4)",
+              "predictedAs" : {
+                "OVERTIME" : 1
+              }
+            }
+          }
+        }
+      },
+      "M-31" : {
+        "id" : "M-31",
+        "name" : "Citation-verifier precision and recall (indicative)",
+        "status" : "MEASURED",
+        "value" : 1.0,
+        "count" : 16,
+        "n" : 16,
+        "ci95" : [ 0.8064, 1.0 ],
+        "target" : "precision = 1.0; recall ≥ 0.90",
+        "met" : null,
+        "basis" : "indicative, draft labels, n=72 adversarial cases; VERIFIED is the positive class; value is precision, recall is in the details",
+        "note" : null,
+        "extra" : {
+          "tp" : 16,
+          "fp" : 0,
+          "fn" : 4,
+          "tn" : 52,
+          "recall" : "0.800 (16 of 20)",
+          "recallCount" : 16,
+          "recallN" : 20,
+          "recallCi95" : [ 0.584, 0.9193 ],
+          "recallMet" : false,
+          "precisionMet" : true,
+          "rejectionRecall" : "1.000 (52 of 52)",
+          "rejectionPrecision" : "0.929 (52 of 56)",
+          "byClass" : {
+            "CONTRADICTED_CLAIM" : {
+              "REJECTED" : 10
+            },
+            "MISQUOTE" : {
+              "REJECTED" : 15
+            },
+            "NONEXISTENT_SECTION" : {
+              "REJECTED" : 14
+            },
+            "NOT_CURRENT" : {
+              "REJECTED" : 3
+            },
+            "UNRELATED_CLAIM" : {
+              "REJECTED" : 9,
+              "UNCERTAIN" : 1
+            },
+            "VALID_CONTROL" : {
+              "UNCERTAIN" : 4,
+              "VERIFIED" : 16
+            }
+          }
+        }
       }
     },
     "baseline" : {
@@ -670,7 +872,7 @@
     }
   },
   "failures" : [ "superseded by a later run of the same case (not counted): syn-en-01 / shromikai: FAILED (internal-error)", "superseded by a later run of the same case (not counted): syn-bn-01 / shromikai: FAILED (privacy-guard-blocked)", "superseded by a later run of the same case (not counted): syn-bn-01 / shromikai: FAILED (internal-error)", "superseded by a later run of the same case (not counted): syn-bn-01 / shromikai: FAILED (internal-error)", "syn-en-02 / baseline: 4 findings, 0 UNCERTAIN; reason codes of claims not verified: {SECTION_NOT_FOUND=7}", "syn-en-01 / baseline: 4 findings, 0 UNCERTAIN; reason codes of claims not verified: {SECTION_NOT_FOUND=7}", "syn-bn-01 / baseline: FAILED (privacy-guard-blocked)", "syn-bn-02 / baseline: 4 findings, 0 UNCERTAIN; reason codes of claims not verified: {SECTION_NOT_FOUND=7}", "syn-bn-03 / baseline: FAILED (privacy-guard-blocked)", "syn-en-02 / shromikai: 13 findings, 0 UNCERTAIN; reason codes of claims not verified: {SUPPORT_PARTIAL=2}; warnings: [verifier-same-family]", "syn-en-01 / shromikai: 13 findings, 0 UNCERTAIN; reason codes of claims not verified: {QUOTE_TOO_SHORT=1, SUPPORT_PARTIAL=5}; warnings: [obligations-unavailable, verifier-same-family]", "syn-bn-02 / shromikai: 11 findings, 1 UNCERTAIN; reason codes of claims not verified: {SUPPORT_PARTIAL=2}; warnings: [obligations-unavailable, counter-offer-dropped, verifier-same-family]", "syn-bn-03 / shromikai: FAILED (privacy-guard-blocked)", "syn-bn-01 / shromikai: 13 findings, 0 UNCERTAIN; reason codes of claims not verified: {QUOTE_TOO_SHORT=1, SUPPORT_PARTIAL=4}; warnings: [verifier-same-family]" ],
-  "limitations" : [ "Small sample: 5 synthetic contracts, one side (worker), one run per system. Every result on fewer than 10 cases is indicative; no significance claim is made and no difference interval is computed.", "Synthetic data only: contracts were written by the team with invented names and numbers; no real contract and no public template is in the set.", "Dev split only: all contracts are the P5 dev split and the prompts were developed against syn-en-02; there is no frozen test split yet.", "Same-family verifier: every support check is Claude Haiku judging Claude Sonnet's claims (SAME_FAMILY); no independent verifier was run (ADR-0018).", "Unreviewed, circular labels: the gold labels were drafted by Claude, the same model family as the system under test, and no person has reviewed them (0 reviewed labels). Risk recall, precision, severity agreement and abstention are measured against these drafts and may share the system's blind spots.", "The adversarial claims (valid, contradicted, unrelated) were drafted by Claude from the section text and are unreviewed; the nonexistent, non-current and misquote cases are generated mechanically from the corpus.", "M-04 mixes independent evidence (the adversarial set) with a consistency check (baseline and raw-agent citations that fail the same existence and quote checks that define them as fabricated); the breakdown is in the M-04 details.", "Retrieval (M-15) uses draft questions written from the statute text by the team; none is checked yet.", "Latency was measured on a development Mac with the local PII model in Docker without a GPU, which dominates the REDACT stage; the p95 is over very few analyses.", "Latency (M-19) rests on mixed live and replayed calls, not on clean live runs (syn-en-01: 12 live + 60 replayed calls, 60.5 s; syn-bn-02: 50 live + 2 replayed calls, 85.5 s; syn-bn-01: 14 live + 57 replayed calls, 98.4 s). A replayed call returns at once, so the wall time of an analysis that replayed calls understates a fully live run, while the local PII step ran for real; the p95 is a mixed figure and indicative only.", "Read the baseline's M-03 with its breakdown: a citation counts as fabricated when its section is not in the corpus, and the baseline's unresolved citations point at {contract-clause-reference=17, malformed-statute-reference=4} (contract-clause-reference = it cited the contract's own clause, not a law; malformed-statute-reference = a statute named in a key the corpus cannot resolve, for example several sections in one key). This shows that the plain model's citations cannot be checked against the law, not that it invented that many sections.", "The baseline prompt was never reviewed by a team member who did not write the ShromikAI prompts (evaluation.md §8), and it does not give the model the corpus's act codes or key format; the comparison may be unfair to the baseline in that respect.", "syn-en-02 replays the demo recordings of 16 November, made from the canary-free sample text with the ground-truth entity list standing in for the local PII model; its M-16 scan covers its PII values, not the content marker." ],
+  "limitations" : [ "Small sample: 5 synthetic contracts, one side (worker), one run per system. Every result on fewer than 10 cases is indicative; no significance claim is made and no difference interval is computed.", "Synthetic data only: contracts were written by the team with invented names and numbers; no real contract and no public template is in the set.", "Dev split only: all contracts are the P5 dev split and the prompts were developed against syn-en-02; there is no frozen test split yet.", "Same-family verifier: every support check is Claude Haiku judging Claude Sonnet's claims (SAME_FAMILY); no independent verifier was run (ADR-0018).", "Unreviewed, circular labels: the gold labels were drafted by Claude, the same model family as the system under test, and no person has reviewed them (0 reviewed labels). Risk recall, precision, severity agreement and abstention are measured against these drafts and may share the system's blind spots.", "The adversarial claims (valid, contradicted, unrelated) were drafted by Claude from the section text and are unreviewed; the nonexistent, non-current and misquote cases are generated mechanically from the corpus.", "M-04 mixes independent evidence (the adversarial set) with a consistency check (baseline and raw-agent citations that fail the same existence and quote checks that define them as fabricated); the breakdown is in the M-04 details.", "M-29, M-30 and M-31 are indicative: they are computed from recorded results on draft, unreviewed labels and a handful of runs (M-31: the adversarial set), so they are not accuracy against a gold standard. M-29 is a lower bound like M-07 (unjudged predictions count as false positives); its interval is approximate.", "Retrieval (M-15) uses draft questions written from the statute text by the team; none is checked yet.", "Latency was measured on a development Mac with the local PII model in Docker without a GPU, which dominates the REDACT stage; the p95 is over very few analyses.", "Latency (M-19) rests on mixed live and replayed calls, not on clean live runs (syn-en-01: 12 live + 60 replayed calls, 60.5 s; syn-bn-02: 50 live + 2 replayed calls, 85.5 s; syn-bn-01: 14 live + 57 replayed calls, 98.4 s). A replayed call returns at once, so the wall time of an analysis that replayed calls understates a fully live run, while the local PII step ran for real; the p95 is a mixed figure and indicative only.", "Read the baseline's M-03 with its breakdown: a citation counts as fabricated when its section is not in the corpus, and the baseline's unresolved citations point at {contract-clause-reference=17, malformed-statute-reference=4} (contract-clause-reference = it cited the contract's own clause, not a law; malformed-statute-reference = a statute named in a key the corpus cannot resolve, for example several sections in one key). This shows that the plain model's citations cannot be checked against the law, not that it invented that many sections.", "The baseline prompt was never reviewed by a team member who did not write the ShromikAI prompts (evaluation.md §8), and it does not give the model the corpus's act codes or key format; the comparison may be unfair to the baseline in that respect.", "syn-en-02 replays the demo recordings of 16 November, made from the canary-free sample text with the ground-truth entity list standing in for the local PII model; its M-16 scan covers its PII values, not the content marker." ],
   "knownFailures" : [ "The transfer finding of the demo contract cites BLA-2006:3, which does not clearly support the claim; the same-family verifier passed it (docs/known-gaps.md, cross-check of 17 November).", "The privacy-guard-blocked failures listed here (syn-bn-01 (baseline), syn-bn-03 (baseline), syn-bn-03 (shromikai)) predate the role-word allowlist of ADR-0025 and were not rerun; after it, syn-bn-01 (ShromikAI) passed the guard in a live rerun, the syn-bn-01 baseline was not rerun, and syn-bn-03 is expected to stay blocked on the name-part path (pinned by BanglaRoleWordsFailClosedTest and seen in local run p10c; not confirmed by a live rerun).", "syn-bn-01 / baseline: FAILED (privacy-guard-blocked)", "syn-bn-03 / baseline: FAILED (privacy-guard-blocked)", "syn-bn-03 / shromikai: FAILED (privacy-guard-blocked)", "Valid control ac-053 ended UNCERTAIN [SUPPORT_PARTIAL] (the drafted claim is unreviewed: the verifier or the claim may be at fault)", "Valid control ac-058 ended UNCERTAIN [SUPPORT_PARTIAL] (the drafted claim is unreviewed: the verifier or the claim may be at fault)", "Valid control ac-067 ended UNCERTAIN [SUPPORT_PARTIAL] (the drafted claim is unreviewed: the verifier or the claim may be at fault)", "Valid control ac-070 ended UNCERTAIN [SUPPORT_PARTIAL] (the drafted claim is unreviewed: the verifier or the claim may be at fault)" ],
   "errata" : [ ]
 }
