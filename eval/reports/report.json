@@ -1,15 +1,15 @@
 {
   "provenance" : {
-    "gitSha" : "72b2f66",
-    "generatedAt" : "2026-11-22T11:38:17.577790Z",
+    "gitSha" : "067b416",
+    "generatedAt" : "2026-12-01T09:55:50.292819Z",
     "corpusRelease" : "2026.11.11-1",
     "generatedBy" : "./gradlew evaluate (bd.shromikai.eval); never edited by hand"
   },
   "config" : {
     "runId" : "p10a",
-    "generatedAt" : "2026-11-22T11:38:17.577790Z",
-    "gitSha" : "72b2f66",
-    "gitClean" : true,
+    "generatedAt" : "2026-12-01T09:55:50.292819Z",
+    "gitSha" : "067b416",
+    "gitClean" : false,
     "corpusRelease" : "2026.11.11-1",
     "set" : "contracts, citations, pii",
     "split" : "dev (no frozen test split exists)",
@@ -753,6 +753,217 @@
             }
           }
         }
+      },
+      "M-32" : {
+        "id" : "M-32",
+        "name" : "Per-language breakdown of M-29 and M-30 (indicative; confounded by contract)",
+        "status" : "MEASURED",
+        "value" : null,
+        "count" : null,
+        "n" : 4,
+        "ci95" : null,
+        "target" : "reported, no target",
+        "met" : null,
+        "basis" : "indicative, draft labels, n=4 analysed runs; per-language counts only; comparison confounded by contract (pairId null)",
+        "note" : null,
+        "extra" : {
+          "byLanguage" : {
+            "bn" : {
+              "analysedRuns" : 2,
+              "contracts" : [ "syn-bn-02", "syn-bn-01" ],
+              "riskF1" : {
+                "display" : "0.683 (28 of 41)",
+                "count" : 28,
+                "n" : 41,
+                "ci95" : [ 0.5302, 0.8044 ],
+                "tp" : 14,
+                "fp" : 10,
+                "fn" : 3,
+                "precisionLowerBound" : "0.583 (14 of 24)",
+                "recall" : "0.824 (14 of 17)"
+              },
+              "clauseAccuracy" : {
+                "display" : "0.778 (14 of 18)",
+                "count" : 14,
+                "n" : 18,
+                "ci95" : [ 0.5479, 0.91 ]
+              }
+            },
+            "en" : {
+              "analysedRuns" : 2,
+              "contracts" : [ "syn-en-02", "syn-en-01" ],
+              "riskF1" : {
+                "display" : "0.667 (30 of 45)",
+                "count" : 30,
+                "n" : 45,
+                "ci95" : [ 0.5207, 0.7864 ],
+                "tp" : 15,
+                "fp" : 11,
+                "fn" : 4,
+                "precisionLowerBound" : "0.577 (15 of 26)",
+                "recall" : "0.789 (15 of 19)"
+              },
+              "clauseAccuracy" : {
+                "display" : "0.895 (17 of 19)",
+                "count" : 17,
+                "n" : 19,
+                "ci95" : [ 0.6861, 0.9706 ]
+              }
+            }
+          },
+          "caveat" : "The Bangla and English contracts are different documents with different sectors (pairId is null), so this comparison is confounded by contract and sector and supports per-language counts only, not a language effect."
+        }
+      },
+      "M-33" : {
+        "id" : "M-33",
+        "name" : "Clause-type macro-F1 (indicative)",
+        "status" : "MEASURED",
+        "value" : 0.8703296703296703,
+        "count" : null,
+        "n" : 37,
+        "ci95" : [ 0.7487, 0.9705 ],
+        "target" : "reported, no target",
+        "met" : null,
+        "basis" : "indicative, draft labels, n=4 analysed runs; headline value is the supported-only convention; clauses matched by printed label; 95 percent interval is a percentile bootstrap, not Wilson",
+        "note" : null,
+        "extra" : {
+          "supportedOnly" : {
+            "value" : 0.8703,
+            "types" : 13,
+            "clauses" : 37,
+            "ci95" : [ 0.7487, 0.9705 ],
+            "display" : "0.870 (13 types, 37 clauses)"
+          },
+          "union" : {
+            "value" : 0.6655,
+            "types" : 17,
+            "clauses" : 37,
+            "ci95" : [ 0.5416, 0.8727 ],
+            "display" : "0.666 (17 types, 37 clauses)"
+          },
+          "perType" : {
+            "APPOINTMENT_AND_ROLE" : {
+              "support" : 3,
+              "tp" : 2,
+              "fp" : 0,
+              "fn" : 1,
+              "f1" : 0.8
+            },
+            "DISPUTE_RESOLUTION" : {
+              "support" : 4,
+              "tp" : 4,
+              "fp" : 0,
+              "fn" : 0,
+              "f1" : 1.0
+            },
+            "GENERAL_PROVISIONS" : {
+              "support" : 2,
+              "tp" : 2,
+              "fp" : 0,
+              "fn" : 0,
+              "f1" : 1.0
+            },
+            "HEALTH_AND_SAFETY" : {
+              "support" : 0,
+              "tp" : 0,
+              "fp" : 1,
+              "fn" : 0,
+              "f1" : 0.0
+            },
+            "LEAVE" : {
+              "support" : 4,
+              "tp" : 2,
+              "fp" : 0,
+              "fn" : 2,
+              "f1" : 0.6667
+            },
+            "MATERNITY_BENEFIT" : {
+              "support" : 0,
+              "tp" : 0,
+              "fp" : 1,
+              "fn" : 0,
+              "f1" : 0.0
+            },
+            "NON_COMPETE" : {
+              "support" : 3,
+              "tp" : 3,
+              "fp" : 0,
+              "fn" : 0,
+              "f1" : 1.0
+            },
+            "NOTICE_AND_RESIGNATION" : {
+              "support" : 3,
+              "tp" : 2,
+              "fp" : 0,
+              "fn" : 1,
+              "f1" : 0.8
+            },
+            "OTHER" : {
+              "support" : 0,
+              "tp" : 0,
+              "fp" : 1,
+              "fn" : 0,
+              "f1" : 0.0
+            },
+            "OVERTIME" : {
+              "support" : 0,
+              "tp" : 0,
+              "fp" : 1,
+              "fn" : 0,
+              "f1" : 0.0
+            },
+            "PROBATION" : {
+              "support" : 3,
+              "tp" : 3,
+              "fp" : 0,
+              "fn" : 0,
+              "f1" : 1.0
+            },
+            "REST_AND_HOLIDAYS" : {
+              "support" : 2,
+              "tp" : 2,
+              "fp" : 0,
+              "fn" : 0,
+              "f1" : 1.0
+            },
+            "TERMINATION" : {
+              "support" : 1,
+              "tp" : 1,
+              "fp" : 1,
+              "fn" : 0,
+              "f1" : 0.6667
+            },
+            "TRANSFER_AND_DEPLOYMENT" : {
+              "support" : 1,
+              "tp" : 1,
+              "fp" : 1,
+              "fn" : 0,
+              "f1" : 0.6667
+            },
+            "WAGES" : {
+              "support" : 3,
+              "tp" : 3,
+              "fp" : 0,
+              "fn" : 0,
+              "f1" : 1.0
+            },
+            "WAGE_PAYMENT_AND_DEDUCTIONS" : {
+              "support" : 4,
+              "tp" : 3,
+              "fp" : 0,
+              "fn" : 1,
+              "f1" : 0.8571
+            },
+            "WORKING_HOURS" : {
+              "support" : 4,
+              "tp" : 3,
+              "fp" : 0,
+              "fn" : 1,
+              "f1" : 0.8571
+            }
+          },
+          "note" : "per-type support is a few clauses at most; the two conventions differ by how types that occur only as a wrong prediction are counted; interval: percentile bootstrap"
+        }
       }
     },
     "baseline" : {
@@ -872,7 +1083,7 @@
     }
   },
   "failures" : [ "superseded by a later run of the same case (not counted): syn-en-01 / shromikai: FAILED (internal-error)", "superseded by a later run of the same case (not counted): syn-bn-01 / shromikai: FAILED (privacy-guard-blocked)", "superseded by a later run of the same case (not counted): syn-bn-01 / shromikai: FAILED (internal-error)", "superseded by a later run of the same case (not counted): syn-bn-01 / shromikai: FAILED (internal-error)", "syn-en-02 / baseline: 4 findings, 0 UNCERTAIN; reason codes of claims not verified: {SECTION_NOT_FOUND=7}", "syn-en-01 / baseline: 4 findings, 0 UNCERTAIN; reason codes of claims not verified: {SECTION_NOT_FOUND=7}", "syn-bn-01 / baseline: FAILED (privacy-guard-blocked)", "syn-bn-02 / baseline: 4 findings, 0 UNCERTAIN; reason codes of claims not verified: {SECTION_NOT_FOUND=7}", "syn-bn-03 / baseline: FAILED (privacy-guard-blocked)", "syn-en-02 / shromikai: 13 findings, 0 UNCERTAIN; reason codes of claims not verified: {SUPPORT_PARTIAL=2}; warnings: [verifier-same-family]", "syn-en-01 / shromikai: 13 findings, 0 UNCERTAIN; reason codes of claims not verified: {QUOTE_TOO_SHORT=1, SUPPORT_PARTIAL=5}; warnings: [obligations-unavailable, verifier-same-family]", "syn-bn-02 / shromikai: 11 findings, 1 UNCERTAIN; reason codes of claims not verified: {SUPPORT_PARTIAL=2}; warnings: [obligations-unavailable, counter-offer-dropped, verifier-same-family]", "syn-bn-03 / shromikai: FAILED (privacy-guard-blocked)", "syn-bn-01 / shromikai: 13 findings, 0 UNCERTAIN; reason codes of claims not verified: {QUOTE_TOO_SHORT=1, SUPPORT_PARTIAL=4}; warnings: [verifier-same-family]" ],
-  "limitations" : [ "Small sample: 5 synthetic contracts, one side (worker), one run per system. Every result on fewer than 10 cases is indicative; no significance claim is made and no difference interval is computed.", "Synthetic data only: contracts were written by the team with invented names and numbers; no real contract and no public template is in the set.", "Dev split only: all contracts are the P5 dev split and the prompts were developed against syn-en-02; there is no frozen test split yet.", "Same-family verifier: every support check is Claude Haiku judging Claude Sonnet's claims (SAME_FAMILY); no independent verifier was run (ADR-0018).", "Unreviewed, circular labels: the gold labels were drafted by Claude, the same model family as the system under test, and no person has reviewed them (0 reviewed labels). Risk recall, precision, severity agreement and abstention are measured against these drafts and may share the system's blind spots.", "The adversarial claims (valid, contradicted, unrelated) were drafted by Claude from the section text and are unreviewed; the nonexistent, non-current and misquote cases are generated mechanically from the corpus.", "M-04 mixes independent evidence (the adversarial set) with a consistency check (baseline and raw-agent citations that fail the same existence and quote checks that define them as fabricated); the breakdown is in the M-04 details.", "M-29, M-30 and M-31 are indicative: they are computed from recorded results on draft, unreviewed labels and a handful of runs (M-31: the adversarial set), so they are not accuracy against a gold standard. M-29 is a lower bound like M-07 (unjudged predictions count as false positives); its interval is approximate.", "Retrieval (M-15) uses draft questions written from the statute text by the team; none is checked yet.", "Latency was measured on a development Mac with the local PII model in Docker without a GPU, which dominates the REDACT stage; the p95 is over very few analyses.", "Latency (M-19) rests on mixed live and replayed calls, not on clean live runs (syn-en-01: 12 live + 60 replayed calls, 60.5 s; syn-bn-02: 50 live + 2 replayed calls, 85.5 s; syn-bn-01: 14 live + 57 replayed calls, 98.4 s). A replayed call returns at once, so the wall time of an analysis that replayed calls understates a fully live run, while the local PII step ran for real; the p95 is a mixed figure and indicative only.", "Read the baseline's M-03 with its breakdown: a citation counts as fabricated when its section is not in the corpus, and the baseline's unresolved citations point at {contract-clause-reference=17, malformed-statute-reference=4} (contract-clause-reference = it cited the contract's own clause, not a law; malformed-statute-reference = a statute named in a key the corpus cannot resolve, for example several sections in one key). This shows that the plain model's citations cannot be checked against the law, not that it invented that many sections.", "The baseline prompt was never reviewed by a team member who did not write the ShromikAI prompts (evaluation.md §8), and it does not give the model the corpus's act codes or key format; the comparison may be unfair to the baseline in that respect.", "syn-en-02 replays the demo recordings of 16 November, made from the canary-free sample text with the ground-truth entity list standing in for the local PII model; its M-16 scan covers its PII values, not the content marker." ],
+  "limitations" : [ "Small sample: 5 synthetic contracts, one side (worker), one run per system. Every result on fewer than 10 cases is indicative; no significance claim is made and no difference interval is computed.", "Synthetic data only: contracts were written by the team with invented names and numbers; no real contract and no public template is in the set.", "Dev split only: all contracts are the P5 dev split and the prompts were developed against syn-en-02; there is no frozen test split yet.", "Same-family verifier: every support check is Claude Haiku judging Claude Sonnet's claims (SAME_FAMILY); no independent verifier was run (ADR-0018).", "Unreviewed, circular labels: the gold labels were drafted by Claude, the same model family as the system under test, and no person has reviewed them (0 reviewed labels). Risk recall, precision, severity agreement and abstention are measured against these drafts and may share the system's blind spots.", "The adversarial claims (valid, contradicted, unrelated) were drafted by Claude from the section text and are unreviewed; the nonexistent, non-current and misquote cases are generated mechanically from the corpus.", "M-04 mixes independent evidence (the adversarial set) with a consistency check (baseline and raw-agent citations that fail the same existence and quote checks that define them as fabricated); the breakdown is in the M-04 details.", "M-29, M-30 and M-31 are indicative: they are computed from recorded results on draft, unreviewed labels and a handful of runs (M-31: the adversarial set), so they are not accuracy against a gold standard. M-29 is a lower bound like M-07 (unjudged predictions count as false positives); its interval is approximate.", "M-32 splits M-29 and M-30 by contract language, but the Bangla and English contracts are different contracts (different sectors, pairId null), so the split is confounded by contract and sector and supports per-language counts only, not a statement that one language works better; each language rests on very few runs.", "M-33 (clause-type macro-F1) has a support of a few clauses per type, so per-type F1 is coarse; the two conventions (supported-only and union) can differ widely and every figure names its convention; its interval is a seeded bootstrap over very few clauses.", "Retrieval (M-15) uses draft questions written from the statute text by the team; none is checked yet.", "Latency was measured on a development Mac with the local PII model in Docker without a GPU, which dominates the REDACT stage; the p95 is over very few analyses.", "Latency (M-19) rests on mixed live and replayed calls, not on clean live runs (syn-en-01: 12 live + 60 replayed calls, 60.5 s; syn-bn-02: 50 live + 2 replayed calls, 85.5 s; syn-bn-01: 14 live + 57 replayed calls, 98.4 s). A replayed call returns at once, so the wall time of an analysis that replayed calls understates a fully live run, while the local PII step ran for real; the p95 is a mixed figure and indicative only.", "Read the baseline's M-03 with its breakdown: a citation counts as fabricated when its section is not in the corpus, and the baseline's unresolved citations point at {contract-clause-reference=17, malformed-statute-reference=4} (contract-clause-reference = it cited the contract's own clause, not a law; malformed-statute-reference = a statute named in a key the corpus cannot resolve, for example several sections in one key). This shows that the plain model's citations cannot be checked against the law, not that it invented that many sections.", "The baseline prompt was never reviewed by a team member who did not write the ShromikAI prompts (evaluation.md §8), and it does not give the model the corpus's act codes or key format; the comparison may be unfair to the baseline in that respect.", "syn-en-02 replays the demo recordings of 16 November, made from the canary-free sample text with the ground-truth entity list standing in for the local PII model; its M-16 scan covers its PII values, not the content marker." ],
   "knownFailures" : [ "The transfer finding of the demo contract cites BLA-2006:3, which does not clearly support the claim; the same-family verifier passed it (docs/known-gaps.md, cross-check of 17 November).", "The privacy-guard-blocked failures listed here (syn-bn-01 (baseline), syn-bn-03 (baseline), syn-bn-03 (shromikai)) predate the role-word allowlist of ADR-0025 and were not rerun; after it, syn-bn-01 (ShromikAI) passed the guard in a live rerun, the syn-bn-01 baseline was not rerun, and syn-bn-03 is expected to stay blocked on the name-part path (pinned by BanglaRoleWordsFailClosedTest and seen in local run p10c; not confirmed by a live rerun).", "syn-bn-01 / baseline: FAILED (privacy-guard-blocked)", "syn-bn-03 / baseline: FAILED (privacy-guard-blocked)", "syn-bn-03 / shromikai: FAILED (privacy-guard-blocked)", "Valid control ac-053 ended UNCERTAIN [SUPPORT_PARTIAL] (the drafted claim is unreviewed: the verifier or the claim may be at fault)", "Valid control ac-058 ended UNCERTAIN [SUPPORT_PARTIAL] (the drafted claim is unreviewed: the verifier or the claim may be at fault)", "Valid control ac-067 ended UNCERTAIN [SUPPORT_PARTIAL] (the drafted claim is unreviewed: the verifier or the claim may be at fault)", "Valid control ac-070 ended UNCERTAIN [SUPPORT_PARTIAL] (the drafted claim is unreviewed: the verifier or the claim may be at fault)" ],
   "errata" : [ ]
 }
