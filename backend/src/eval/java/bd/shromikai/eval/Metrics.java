@@ -401,6 +401,7 @@ public final class Metrics {
   public static final class TypeConfusion {
 
     private final Map<String, Map<String, Long>> byGold = new TreeMap<>();
+    private final List<String[]> pairs = new ArrayList<>();
 
     /** Adds one contract; matching is by printed label exactly as in {@link #segmentation}. */
     public void add(List<ClauseView> predicted, List<ClauseView> gold) {
@@ -411,9 +412,138 @@ public final class Metrics {
       for (var e : p.entrySet()) {
         String goldType = g.get(e.getKey());
         if (goldType != null) {
+          pairs.add(new String[] {goldType, e.getValue()});
           byGold.computeIfAbsent(goldType, k -> new TreeMap<>()).merge(e.getValue(), 1L, Long::sum);
         }
       }
+    }
+
+    /** Per type: {support, TP, FP, FN} over the given (labelled, predicted) pairs. */
+    private static Map<String, long[]> counts(List<String[]> pairs) {
+      Map<String, long[]> out = new TreeMap<>();
+      for (String[] p : pairs) {
+        out.computeIfAbsent(p[0], k -> new long[4])[0]++;
+        out.computeIfAbsent(p[1], k -> new long[4]);
+        if (p[0].equals(p[1])) {
+          out.get(p[0])[1]++;
+        } else {
+          out.get(p[1])[2]++;
+          out.get(p[0])[3]++;
+        }
+      }
+      return out;
+    }
+
+    private static double f1(long[] c) {
+      long denominator = 2 * c[1] + c[2] + c[3];
+      return denominator == 0 ? 0 : 2.0 * c[1] / denominator;
+    }
+
+    /** {supported-only, union} macro-F1 and the type counts {supported, union}. */
+    private static double[] macro(List<String[]> pairs) {
+      double supported = 0;
+      double all = 0;
+      long supportedTypes = 0;
+      long unionTypes = 0;
+      for (long[] c : counts(pairs).values()) {
+        double f = f1(c);
+        unionTypes++;
+        all += f;
+        if (c[0] > 0) {
+          supportedTypes++;
+          supported += f;
+        }
+      }
+      return new double[] {
+        supportedTypes == 0 ? 0 : supported / supportedTypes,
+        unionTypes == 0 ? 0 : all / unionTypes,
+        supportedTypes,
+        unionTypes
+      };
+    }
+
+    /**
+     * M-33: macro-F1 over {@code ClauseType} under two conventions (supported-only and union), with
+     * per-type support, TP, FP, FN and F1 and a seeded percentile bootstrap over the matched
+     * clauses (10,000 resamples, seed 42; the type sets are recomputed in each resample).
+     */
+    public MetricResult macroF1(long analysedRuns, boolean draft) {
+      if (pairs.isEmpty()) {
+        return MetricResult.notAvailable("M-33", "no clause was matched by printed label");
+      }
+      double[] point = macro(pairs);
+      long n = pairs.size();
+      java.util.Random random = new java.util.Random(42);
+      double[] supportedSamples = new double[10_000];
+      double[] unionSamples = new double[10_000];
+      List<String[]> sample = new ArrayList<>(pairs.size());
+      for (int i = 0; i < supportedSamples.length; i++) {
+        sample.clear();
+        for (int j = 0; j < pairs.size(); j++) {
+          sample.add(pairs.get(random.nextInt(pairs.size())));
+        }
+        double[] m = macro(sample);
+        supportedSamples[i] = m[0];
+        unionSamples[i] = m[1];
+      }
+      List<Double> supportedCi = interval(supportedSamples);
+      List<Double> unionCi = interval(unionSamples);
+      Map<String, Object> perType = new LinkedHashMap<>();
+      counts(pairs)
+          .forEach(
+              (type, c) -> {
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("support", c[0]);
+                row.put("tp", c[1]);
+                row.put("fp", c[2]);
+                row.put("fn", c[3]);
+                row.put("f1", MetricResult.round(f1(c)));
+                perType.put(type, row);
+              });
+      Map<String, Object> extra = new LinkedHashMap<>();
+      extra.put("supportedOnly", convention(point[0], (long) point[2], n, supportedCi));
+      extra.put("union", convention(point[1], (long) point[3], n, unionCi));
+      extra.put("perType", perType);
+      extra.put(
+          "note",
+          "per-type support is a few clauses at most; the two conventions differ by how types that"
+              + " occur only as a wrong prediction are counted; interval: percentile bootstrap");
+      return new MetricResult(
+          "M-33",
+          MetricCatalog.get("M-33").name(),
+          MetricResult.Status.MEASURED,
+          point[0],
+          null,
+          n,
+          supportedCi,
+          MetricCatalog.get("M-33").target(),
+          null,
+          indicative(draft, analysedRuns, "analysed runs")
+              + "; headline value is the supported-only convention; clauses matched by printed label;"
+              + " 95 percent interval is a percentile bootstrap, not Wilson",
+          null,
+          extra);
+    }
+
+    private static List<Double> interval(double[] samples) {
+      double[] sorted = samples.clone();
+      java.util.Arrays.sort(sorted);
+      return List.of(
+          MetricResult.round(sorted[(int) Math.ceil(0.025 * sorted.length) - 1]),
+          MetricResult.round(sorted[(int) Math.ceil(0.975 * sorted.length) - 1]));
+    }
+
+    private static Map<String, Object> convention(
+        double value, long types, long clauses, List<Double> ci) {
+      Map<String, Object> out = new LinkedHashMap<>();
+      out.put("value", MetricResult.round(value));
+      out.put("types", types);
+      out.put("clauses", clauses);
+      out.put("ci95", ci);
+      out.put(
+          "display",
+          String.format(Locale.ROOT, "%.3f (%d types, %d clauses)", value, types, clauses));
+      return out;
     }
 
     /** M-30 over everything added so far, with the per-type table in {@code byType}. */

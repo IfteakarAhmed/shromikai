@@ -81,13 +81,48 @@ public final class EvalGate {
             results.analyses(), results.citations(), Labels.loadAll(labelDir), true);
     for (MetricResult m : indicative.values()) {
       if (m.status() == MetricResult.Status.MEASURED) {
-        compare(out, stated, m);
+        if (m.count() == null) {
+          compareTree(out, stated, m);
+        } else {
+          compare(out, stated, m);
+        }
       } else if ("MEASURED".equals(stated.path(m.id()).path("status").asText())) {
         out.add(
             m.id() + ": the results give no value (" + m.note() + ") but report.json states one");
       }
     }
     return out;
+  }
+
+  /** M-32 and M-33 have no single count: n, value and the whole details must be equal. */
+  private static void compareTree(List<String> out, JsonNode stated, MetricResult computed) {
+    ObjectMapper mapper = new ObjectMapper();
+    JsonNode m = stated.path(computed.id());
+    if (m.isMissingNode()) {
+      out.add(computed.id() + " is missing from report.json");
+      return;
+    }
+    try {
+      JsonNode expected = mapper.readTree(mapper.writeValueAsString(computed));
+      boolean sameValue =
+          expected.path("value").isNull()
+              ? m.path("value").isNull() || m.path("value").isMissingNode()
+              : Math.abs(m.path("value").asDouble(Double.NaN) - expected.path("value").asDouble())
+                  < 1e-9;
+      if (m.path("n").asLong(-1) != computed.n()
+          || !sameValue
+          || !m.path("extra").equals(expected.path("extra"))) {
+        out.add(
+            computed.id()
+                + ": report.json states n="
+                + m.path("n").asText()
+                + " and details that differ from what the results give (n="
+                + computed.n()
+                + ")");
+      }
+    } catch (IOException e) {
+      out.add(computed.id() + ": cannot compare (" + e.getMessage() + ")");
+    }
   }
 
   private static void compare(List<String> out, JsonNode stated, MetricResult computed) {

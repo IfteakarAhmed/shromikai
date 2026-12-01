@@ -284,7 +284,7 @@ class ReportGeneratorTest {
 
     String md = Files.readString(dir.resolve("report.md"));
     assertThat(md)
-        .contains("## Indicative metrics (M-29 to M-31)")
+        .contains("## Indicative metrics (M-29 to M-33)")
         .contains("indicative, draft labels, n=1 analysed runs")
         .contains("| X | 1 | 0 |")
         .contains("predicted as B: 1")
@@ -328,5 +328,96 @@ class ReportGeneratorTest {
                 .get("runDir")
                 .asText())
         .isEqualTo("runs/2026-11-20-other");
+  }
+
+  @Test
+  void shouldRenderPerLanguageAndMacroF1TablesWithTheConfoundingNote_M32_M33() throws IOException {
+    Map<String, MetricResult> metrics = allNotRun();
+    Map<String, Object> bn =
+        Map.of(
+            "analysedRuns", 1L,
+            "riskF1",
+                Map.of(
+                    "display",
+                    "1.000 (2 of 2)",
+                    "ci95",
+                    List.of(0.3424, 1.0),
+                    "tp",
+                    1L,
+                    "fp",
+                    0L,
+                    "fn",
+                    0L),
+            "clauseAccuracy", Map.of("display", "1.000 (2 of 2)", "ci95", List.of(0.3424, 1.0)));
+    metrics.put(
+        "M-32",
+        MetricResult.number(
+            "M-32",
+            Double.NaN,
+            1,
+            "indicative, draft labels, n=1 analysed runs",
+            Map.of(
+                "byLanguage",
+                Map.of("bn", bn),
+                "caveat",
+                "confounded by contract and sector (pairId null): per-language counts only")));
+    Map<String, Object> supported =
+        Map.of(
+            "value",
+            0.8333,
+            "types",
+            2L,
+            "clauses",
+            4L,
+            "ci95",
+            List.of(0.5, 1.0),
+            "display",
+            "0.833 (2 types, 4 clauses)");
+    Map<String, Object> union =
+        Map.of(
+            "value",
+            0.5556,
+            "types",
+            3L,
+            "clauses",
+            4L,
+            "ci95",
+            List.of(0.3333, 0.6667),
+            "display",
+            "0.556 (3 types, 4 clauses)");
+    metrics.put(
+        "M-33",
+        new MetricResult(
+            "M-33",
+            MetricCatalog.get("M-33").name(),
+            MetricResult.Status.MEASURED,
+            0.8333,
+            null,
+            4L,
+            List.of(0.5, 1.0),
+            MetricCatalog.get("M-33").target(),
+            null,
+            "indicative, draft labels, n=2 analysed runs",
+            null,
+            Map.of(
+                "supportedOnly", supported,
+                "union", union,
+                "perType",
+                    Map.of(
+                        "PROBATION",
+                        Map.of("support", 2L, "tp", 2L, "fp", 0L, "fn", 0L, "f1", 1.0)))));
+
+    ReportGenerator.write(report(metrics, 0), dir);
+
+    String md = Files.readString(dir.resolve("report.md"));
+    assertThat(md)
+        .contains(
+            "| bn | 1 | 1.000 (2 of 2) | 0.342 to 1.000 | 1 / 0 / 0 | 1.000 (2 of 2) | 0.342 to 1.000 |")
+        .contains("confounded")
+        .contains("per-language counts only")
+        .contains("supported-only: 0.833 (2 types, 4 clauses)")
+        .contains("union: 0.556 (3 types, 4 clauses)")
+        .contains("| PROBATION | 2 | 2 | 0 | 0 | 1.000 |");
+    assertThat(md).doesNotContainPattern("\\d+(\\.\\d+)? ?%(?! \\()");
   }
 }

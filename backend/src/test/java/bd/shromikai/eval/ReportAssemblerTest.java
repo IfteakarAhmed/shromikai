@@ -12,6 +12,7 @@ import bd.shromikai.eval.Labels.GoldRisk;
 import bd.shromikai.eval.Labels.LabelFile;
 import bd.shromikai.testsupport.Requirement;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -165,5 +166,161 @@ class ReportAssemblerTest {
                     && l.contains("M-31")
                     && l.contains("indicative")
                     && l.contains("not accuracy against a gold standard"));
+  }
+
+  private static LabelFile labelsFor(String id) {
+    return new LabelFile(
+        id,
+        "draft",
+        "test",
+        List.of(),
+        "r",
+        List.of(new GoldClause("1", "PROBATION"), new GoldClause("2", "WAGES")),
+        List.of(
+            new GoldRisk(
+                "G1",
+                List.of("1"),
+                "PROBATION",
+                "CONFLICT",
+                "HIGH",
+                false,
+                "BOTH",
+                List.of(),
+                false)),
+        0);
+  }
+
+  private static AnalysisCase languageRun(
+      String id, String language, String secondType, boolean extraFinding) {
+    var findings = new java.util.ArrayList<PredictedFinding>();
+    findings.add(
+        new PredictedFinding(
+            "f1",
+            List.of("1"),
+            "PROBATION",
+            "CONFLICT",
+            "HIGH",
+            "UNCERTAIN",
+            0.9,
+            List.of(),
+            "LLM"));
+    if (extraFinding) {
+      findings.add(
+          new PredictedFinding(
+              "f2", List.of("2"), "LEAVE", "CONFLICT", "LOW", "UNCERTAIN", 0.5, List.of(), "LLM"));
+    }
+    return AnalysisCase.builder(id, "shromikai", "WORKER")
+        .language(language)
+        .clauses(List.of(new ClauseRecord("1", "PROBATION"), new ClauseRecord("2", secondType)))
+        .findings(findings)
+        .build();
+  }
+
+  private static Map<String, MetricResult> assembleTwoLanguages() {
+    var results =
+        new EvalResults.Bundle(
+            List.of(
+                languageRun("syn-xx-01", "en", "OVERTIME", true),
+                languageRun("syn-xx-02", "bn", "WAGES", false)),
+            List.of(),
+            List.of());
+    var base = ReportAssembler.Inputs.forSmoke(results, "r", "toy");
+    return ReportAssembler.assemble(
+            new ReportAssembler.Inputs(
+                results,
+                base.config(),
+                List.of(labelsFor("syn-xx-01"), labelsFor("syn-xx-02")),
+                null,
+                List.of(),
+                List.of(),
+                List.of()))
+        .metricsBySystem()
+        .get("shromikai");
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  void shouldSplitRiskF1AndClauseAccuracyByLanguage_M32() {
+    var m = assembleTwoLanguages();
+
+    // en: TP 1, FP 1, FN 0 -> 2 of 3; clauses 1 of 2. bn: TP 1, FP 0, FN 0 -> 2 of 2; clauses 2 of
+    // 2.
+    MetricResult m32 = m.get("M-32");
+    assertThat(m32.status()).isEqualTo(MetricResult.Status.MEASURED);
+    assertThat(m32.n()).isEqualTo(2);
+    assertThat(m32.basis()).contains("indicative, draft labels, n=2 analysed runs");
+    var by = (Map<String, Map<String, Object>>) m32.extra().get("byLanguage");
+    assertThat(by).containsOnlyKeys("bn", "en");
+    assertThat(by.get("en")).containsEntry("analysedRuns", 1L);
+    var enRisk = (Map<String, Object>) by.get("en").get("riskF1");
+    assertThat(enRisk)
+        .containsEntry("display", "0.667 (2 of 3)")
+        .containsEntry("count", 2L)
+        .containsEntry("n", 3L)
+        .containsEntry("tp", 1L)
+        .containsEntry("fp", 1L)
+        .containsEntry("fn", 0L);
+    assertThat((List<?>) enRisk.get("ci95")).hasSize(2);
+    var bnRisk = (Map<String, Object>) by.get("bn").get("riskF1");
+    assertThat(bnRisk).containsEntry("display", "1.000 (2 of 2)");
+    var enClauses = (Map<String, Object>) by.get("en").get("clauseAccuracy");
+    assertThat(enClauses).containsEntry("display", "0.500 (1 of 2)");
+    assertThat((List<?>) enClauses.get("ci95")).hasSize(2);
+    assertThat(((Map<String, Object>) by.get("bn").get("clauseAccuracy")).get("display"))
+        .isEqualTo("1.000 (2 of 2)");
+    assertThat(m32.extra().get("caveat").toString())
+        .contains("confounded")
+        .contains("per-language counts")
+        .contains("pairId");
+    // The two languages together are the overall M-29 and M-30.
+    assertThat(m.get("M-29").display()).isEqualTo("0.800 (4 of 5)");
+    assertThat(m.get("M-30").display()).isEqualTo("0.750 (3 of 4)");
+  }
+
+  @Test
+  void shouldComputeMacroF1FromTheSameMatchedClausesAsM30_M33() {
+    var m = assembleTwoLanguages();
+
+    // Matched 4 clauses: PROBATION x2 correct, WAGES>WAGES, WAGES>OVERTIME. PROBATION F1 1;
+    // WAGES TP 1, FN 1, F1 2/3; OVERTIME predicted only. Supported-only 5/6; union 5/9.
+    MetricResult m33 = m.get("M-33");
+    assertThat(m33.n()).isEqualTo(m.get("M-30").n());
+    assertThat(m33.value()).isCloseTo(5.0 / 6, org.assertj.core.api.Assertions.within(1e-3));
+    @SuppressWarnings("unchecked")
+    var union = (Map<String, Object>) m33.extra().get("union");
+    assertThat((Double) union.get("value"))
+        .isCloseTo(5.0 / 9, org.assertj.core.api.Assertions.within(1e-3));
+  }
+
+  @Test
+  void shouldSayWhyM32AndM33AreMissingWithoutLabels_M32_M33() {
+    var results =
+        new EvalResults.Bundle(
+            List.of(languageRun("syn-xx-01", "en", "WAGES", false)), List.of(), List.of());
+    var base = ReportAssembler.Inputs.forSmoke(results, "r", "toy");
+    var m =
+        ReportAssembler.assemble(
+                new ReportAssembler.Inputs(
+                    results, base.config(), List.of(), null, List.of(), List.of(), List.of()))
+            .metricsBySystem()
+            .get("shromikai");
+    assertThat(m.get("M-32").status()).isEqualTo(MetricResult.Status.NOT_AVAILABLE);
+    assertThat(m.get("M-33").status()).isEqualTo(MetricResult.Status.NOT_AVAILABLE);
+  }
+
+  @Test
+  void shouldStateTheConfoundedLanguageComparisonInTheLimitations_M32() {
+    var results = new EvalResults.Bundle(List.of(), List.of(), List.of());
+    var report = ReportAssembler.assemble(ReportAssembler.Inputs.forSmoke(results, "r", "toy"));
+    assertThat(report.limitations())
+        .anyMatch(
+            l ->
+                l.contains("M-32")
+                    && l.contains("confounded")
+                    && l.contains("different contracts")
+                    && l.contains("per-language counts"));
+    assertThat(report.limitations())
+        .anyMatch(
+            l -> l.contains("M-33") && l.contains("support") && l.contains("two conventions"));
   }
 }

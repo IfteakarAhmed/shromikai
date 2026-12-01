@@ -101,8 +101,10 @@ public final class ReportGenerator {
     }
     for (var system : report.metricsBySystem().values()) {
       for (MetricResult m : system.values()) {
+        // M-33 is a macro average with a bootstrap interval, not a count over n.
         if (m.status() == MetricResult.Status.MEASURED
             && m.ci95() != null
+            && !"M-33".equals(m.id())
             && (m.count() == null || m.n() == null)) {
           throw new IllegalStateException(m.id() + " is a proportion without its count");
         }
@@ -401,9 +403,9 @@ public final class ReportGenerator {
 
   /** M-29 to M-31 with their confusion tables; each is labelled indicative (evaluation.md §6). */
   private static void indicativeSection(StringBuilder md, Map<String, MetricResult> ours) {
-    md.append("## Indicative metrics (M-29 to M-31)\n\n");
+    md.append("## Indicative metrics (M-29 to M-33)\n\n");
     md.append(
-        "These three are computed from recorded results on draft, unreviewed labels and a handful"
+        "These five are computed from recorded results on draft, unreviewed labels and a handful"
             + " of runs. They are indicative, not accuracy against a gold standard.\n\n");
     MetricResult m29 = ours.get("M-29");
     md.append("- M-29 ").append(esc(m29.name())).append(": ").append(esc(m29.display()));
@@ -481,6 +483,101 @@ public final class ReportGenerator {
         byClass.forEach((cls, outcomes) -> parts.add(cls + " " + outcomes));
         md.append(esc(String.join("; ", parts))).append("\n\n");
       }
+    }
+
+    renderLanguageAndMacro(md, ours);
+  }
+
+  private static String ci(Object o) {
+    if (o instanceof List<?> l && l.size() == 2) {
+      return String.format(
+          Locale.ROOT,
+          "%.3f to %.3f",
+          ((Number) l.get(0)).doubleValue(),
+          ((Number) l.get(1)).doubleValue());
+    }
+    return "";
+  }
+
+  private static void renderLanguageAndMacro(StringBuilder md, Map<String, MetricResult> ours) {
+    MetricResult m32 = ours.get("M-32");
+    md.append("M-32 ")
+        .append(esc(m32.name()))
+        .append(": ")
+        .append(esc(m32.display()))
+        .append("\n\n");
+    if (m32.status() == MetricResult.Status.MEASURED
+        && m32.extra().get("byLanguage") instanceof Map<?, ?> byLanguage) {
+      md.append(
+          "| Language | Analysed runs | Risk F1 | Risk F1 ci95 | TP / FP / FN | Clause accuracy |"
+              + " Clause accuracy ci95 |\n| --- | --- | --- | --- | --- | --- | --- |\n");
+      byLanguage.forEach(
+          (language, row) -> {
+            Map<?, ?> r = (Map<?, ?>) row;
+            Map<?, ?> risk = (Map<?, ?>) r.get("riskF1");
+            Map<?, ?> clause = (Map<?, ?>) r.get("clauseAccuracy");
+            md.append("| ")
+                .append(esc(String.valueOf(language)))
+                .append(" | ")
+                .append(r.get("analysedRuns"))
+                .append(" | ")
+                .append(esc(String.valueOf(risk.get("display"))))
+                .append(" | ")
+                .append(ci(risk.get("ci95")))
+                .append(" | ")
+                .append(risk.get("tp"))
+                .append(" / ")
+                .append(risk.get("fp"))
+                .append(" / ")
+                .append(risk.get("fn"))
+                .append(" | ")
+                .append(esc(String.valueOf(clause.get("display"))))
+                .append(" | ")
+                .append(ci(clause.get("ci95")))
+                .append(" |\n");
+          });
+      md.append("\n").append(esc(String.valueOf(m32.extra().get("caveat")))).append("\n\n");
+    }
+    MetricResult m33 = ours.get("M-33");
+    md.append("M-33 ")
+        .append(esc(m33.name()))
+        .append(": ")
+        .append(esc(m33.display()))
+        .append("\n\n");
+    if (m33.status() == MetricResult.Status.MEASURED) {
+      for (String key : List.of("supportedOnly", "union")) {
+        if (m33.extra().get(key) instanceof Map<?, ?> c) {
+          md.append("- ")
+              .append("supportedOnly".equals(key) ? "supported-only" : "union")
+              .append(": ")
+              .append(c.get("display"))
+              .append("; ci95 ")
+              .append(ci(c.get("ci95")))
+              .append(" (percentile bootstrap)\n");
+        }
+      }
+      md.append(
+          "\n| Type | Support | TP | FP | FN | F1 |\n| --- | --- | --- | --- | --- | --- |\n");
+      if (m33.extra().get("perType") instanceof Map<?, ?> perType) {
+        perType.forEach(
+            (type, row) -> {
+              Map<?, ?> r = (Map<?, ?>) row;
+              md.append("| ")
+                  .append(esc(String.valueOf(type)))
+                  .append(" | ")
+                  .append(r.get("support"))
+                  .append(" | ")
+                  .append(r.get("tp"))
+                  .append(" | ")
+                  .append(r.get("fp"))
+                  .append(" | ")
+                  .append(r.get("fn"))
+                  .append(" | ")
+                  .append(String.format(Locale.ROOT, "%.3f", ((Number) r.get("f1")).doubleValue()))
+                  .append(" |\n");
+            });
+      }
+      md.append("\n").append(esc(String.valueOf(m33.extra().get("note")))).append("\n\n");
     }
   }
 

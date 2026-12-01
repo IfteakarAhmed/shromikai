@@ -290,9 +290,10 @@ public final class ReportAssembler {
   }
 
   /**
-   * M-29 (risk F1), M-30 (clause-classification accuracy) and M-31 (verifier precision and recall),
-   * recomputed from recorded results only. {@code EvalGate} uses the same method to check the
-   * counts of a committed report.
+   * M-29 (risk F1), M-30 (clause-classification accuracy), M-31 (verifier precision and recall),
+   * M-32 (M-29 and M-30 by contract language) and M-33 (clause-type macro-F1), recomputed from
+   * recorded results only. {@code EvalGate} uses the same method to check the figures of a
+   * committed report.
    *
    * @param all the latest analysis of every contract, system and side
    */
@@ -313,11 +314,39 @@ public final class ReportAssembler {
             : RiskMetrics.of(ours, gold, draft).f1());
     Map<String, LabelFile> byContract = new LinkedHashMap<>();
     labels.forEach(l -> byContract.put(l.contractId(), l));
+    ClauseTypes all30 = clauseTypes(all, byContract, null);
+    out.put(
+        "M-30",
+        all30.contracts() == 0
+            ? MetricResult.notAvailable("M-30", "no labelled contract was segmented in this run")
+            : all30.confusion().result(all30.contracts(), draft));
+    out.put(
+        "M-31",
+        citations.isEmpty()
+            ? MetricResult.notRun("M-31", "no adversarial citation was verified in this run")
+            : Metrics.verifierPrecisionRecall(citations, adversarialDraft));
+    out.put("M-32", byLanguage(all, ours, gold, byContract, draft));
+    out.put(
+        "M-33",
+        all30.contracts() == 0
+            ? MetricResult.notAvailable("M-33", "no labelled contract was segmented in this run")
+            : all30.confusion().macroF1(all30.contracts(), draft));
+    return out;
+  }
+
+  /** The clause types of the first analysis with clauses of each labelled contract (as M-23). */
+  private record ClauseTypes(Metrics.TypeConfusion confusion, int contracts) {}
+
+  private static ClauseTypes clauseTypes(
+      List<AnalysisCase> all, Map<String, LabelFile> byContract, @Nullable String language) {
     Metrics.TypeConfusion confusion = new Metrics.TypeConfusion();
     Set<String> seen = new LinkedHashSet<>();
     for (AnalysisCase a : all) {
       LabelFile l = byContract.get(a.contractId());
-      if (l == null || a.clauses().isEmpty() || !seen.add(a.contractId())) {
+      if (l == null
+          || a.clauses().isEmpty()
+          || (language != null && !language.equals(languageOf(a)))
+          || !seen.add(a.contractId())) {
         continue;
       }
       confusion.add(
@@ -330,17 +359,81 @@ public final class ReportAssembler {
               .map(c -> new Metrics.ClauseView(c.label(), c.clauseType()))
               .toList());
     }
-    out.put(
-        "M-30",
-        seen.isEmpty()
-            ? MetricResult.notAvailable("M-30", "no labelled contract was segmented in this run")
-            : confusion.result(seen.size(), draft));
-    out.put(
-        "M-31",
-        citations.isEmpty()
-            ? MetricResult.notRun("M-31", "no adversarial citation was verified in this run")
-            : Metrics.verifierPrecisionRecall(citations, adversarialDraft));
+    return new ClauseTypes(confusion, seen.size());
+  }
+
+  private static String languageOf(AnalysisCase a) {
+    return a.language() == null || a.language().isBlank() ? "unknown" : a.language();
+  }
+
+  private static Map<String, Object> ratioEntry(MetricResult m) {
+    Map<String, Object> out = new LinkedHashMap<>();
+    out.put("display", m.display());
+    out.put("count", m.count());
+    out.put("n", m.n());
+    out.put("ci95", m.ci95());
     return out;
+  }
+
+  /** M-32: M-29 and M-30 per contract language; counts only, confounded by contract. */
+  private static MetricResult byLanguage(
+      List<AnalysisCase> all,
+      List<AnalysisCase> ours,
+      Map<String, List<GoldRisk>> gold,
+      Map<String, LabelFile> byContract,
+      boolean draft) {
+    if (gold.isEmpty() || ours.isEmpty()) {
+      return MetricResult.notAvailable("M-32", "no label files for the analysed contracts");
+    }
+    Set<String> languages = new java.util.TreeSet<>();
+    ours.forEach(a -> languages.add(languageOf(a)));
+    Map<String, Object> byLang = new LinkedHashMap<>();
+    long totalRuns = 0;
+    for (String language : languages) {
+      List<AnalysisCase> runs = ours.stream().filter(a -> languageOf(a).equals(language)).toList();
+      MetricResult f1 = RiskMetrics.of(runs, gold, draft).f1();
+      List<?> perContract = (List<?>) f1.extra().get("perContract");
+      if (perContract == null || perContract.isEmpty()) {
+        continue;
+      }
+      totalRuns += perContract.size();
+      Map<String, Object> entry = new LinkedHashMap<>();
+      entry.put("analysedRuns", (long) perContract.size());
+      entry.put(
+          "contracts",
+          perContract.stream().map(r -> ((Map<?, ?>) r).get("contract")).distinct().toList());
+      Map<String, Object> risk = ratioEntry(f1);
+      risk.put("tp", f1.extra().get("tp"));
+      risk.put("fp", f1.extra().get("fp"));
+      risk.put("fn", f1.extra().get("fn"));
+      risk.put("precisionLowerBound", f1.extra().get("precisionLowerBound"));
+      risk.put("recall", f1.extra().get("recall"));
+      entry.put("riskF1", risk);
+      ClauseTypes types = clauseTypes(all, byContract, language);
+      MetricResult accuracy =
+          types.contracts() == 0
+              ? MetricResult.notAvailable("M-30", "no labelled contract of this language")
+              : types.confusion().result(types.contracts(), draft);
+      entry.put("clauseAccuracy", ratioEntry(accuracy));
+      byLang.put(language, entry);
+    }
+    if (byLang.isEmpty()) {
+      return MetricResult.notAvailable("M-32", "no analysed run of a labelled contract");
+    }
+    Map<String, Object> extra = new LinkedHashMap<>();
+    extra.put("byLanguage", byLang);
+    extra.put(
+        "caveat",
+        "The Bangla and English contracts are different documents with different sectors (pairId is"
+            + " null), so this comparison is confounded by contract and sector and supports"
+            + " per-language counts only, not a language effect.");
+    return MetricResult.number(
+        "M-32",
+        Double.NaN,
+        totalRuns,
+        Metrics.indicative(draft, totalRuns, "analysed runs")
+            + "; per-language counts only; comparison confounded by contract (pairId null)",
+        extra);
   }
 
   private static MetricResult segmentation(List<AnalysisCase> all, List<LabelFile> labels) {
@@ -497,6 +590,10 @@ public final class ReportAssembler {
         "M-04 mixes independent evidence (the adversarial set) with a consistency check (baseline and raw-agent citations that fail the same existence and quote checks that define them as fabricated); the breakdown is in the M-04 details.");
     out.add(
         "M-29, M-30 and M-31 are indicative: they are computed from recorded results on draft, unreviewed labels and a handful of runs (M-31: the adversarial set), so they are not accuracy against a gold standard. M-29 is a lower bound like M-07 (unjudged predictions count as false positives); its interval is approximate.");
+    out.add(
+        "M-32 splits M-29 and M-30 by contract language, but the Bangla and English contracts are different contracts (different sectors, pairId null), so the split is confounded by contract and sector and supports per-language counts only, not a statement that one language works better; each language rests on very few runs.");
+    out.add(
+        "M-33 (clause-type macro-F1) has a support of a few clauses per type, so per-type F1 is coarse; the two conventions (supported-only and union) can differ widely and every figure names its convention; its interval is a seeded bootstrap over very few clauses.");
     out.add(
         "Retrieval (M-15) uses draft questions written from the statute text by the team; none is checked yet.");
     out.add(

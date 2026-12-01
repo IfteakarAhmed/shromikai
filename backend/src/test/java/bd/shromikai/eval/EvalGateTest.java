@@ -110,4 +110,71 @@ class EvalGateTest {
     assertThat(EvalGate.checkReport(report))
         .anyMatch(v -> v.startsWith("M-31: report.json states 2 of"));
   }
+
+  @Test
+  void shouldFailWhenTheReportStatesOtherLanguageOrMacroF1FiguresThanTheResultsGive_M32_M33()
+      throws IOException {
+    Path reports = dir.resolve("reports");
+    Path labels = dir.resolve("labels");
+    java.nio.file.Files.createDirectories(labels);
+    java.nio.file.Files.writeString(
+        labels.resolve("syn-xx-01.yaml"),
+        String.join(
+            "\n",
+            "contractId: syn-xx-01",
+            "schemaVersion: 1",
+            "status: draft",
+            "drafted_by: test",
+            "reviewed_by: null",
+            "corpusRelease: r",
+            "clauses:",
+            "  - { label: \"1\", clauseType: PROBATION, paragraphIds: [], facts: [] }",
+            "  - { label: \"2\", clauseType: WAGES, paragraphIds: [], facts: [] }",
+            "risks: []",
+            "obligations: []",
+            ""));
+    var run =
+        AnalysisCase.builder("syn-xx-01", "shromikai", "WORKER")
+            .language("en")
+            .clauses(
+                List.of(
+                    new EvalResults.ClauseRecord("1", "PROBATION"),
+                    new EvalResults.ClauseRecord("2", "OVERTIME")))
+            .shown(List.of(new ShownCitation("a", "XX-LAB:9@original", "VERIFIED")))
+            .cloudRequests(1)
+            .build();
+    EvalResults.write(reports.resolve("runs/r1"), List.of(run), List.of(caught()));
+    var bundle = EvalResults.read(reports.resolve("runs/r1"));
+    var computed =
+        ReportAssembler.indicative(
+            bundle.analyses(), bundle.citations(), Labels.loadAll(labels), true);
+    var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+    var root = mapper.createObjectNode();
+    root.putObject("config").put("runDir", "runs/r1");
+    var metrics = root.putObject("metrics").putObject("shromikai");
+    for (var m :
+        List.of(
+            Metrics.unverifiedExposure(bundle.analyses()),
+            Metrics.fabricationCatch(bundle.citations(), bundle.analyses()),
+            Metrics.piiEgress(bundle.analyses()))) {
+      metrics.putObject(m.id()).put("count", m.count()).put("n", m.n());
+    }
+    for (var m : computed.values()) {
+      metrics.set(m.id(), mapper.valueToTree(m));
+    }
+    Path report = reports.resolve("report.json");
+    mapper.writeValue(report.toFile(), root);
+    assertThat(EvalGate.checkReport(report)).isEmpty();
+
+    ((com.fasterxml.jackson.databind.node.ObjectNode) metrics.get("M-33")).put("n", 99);
+    mapper.writeValue(report.toFile(), root);
+    assertThat(EvalGate.checkReport(report)).anyMatch(v -> v.startsWith("M-33:"));
+
+    ((com.fasterxml.jackson.databind.node.ObjectNode) metrics.get("M-33"))
+        .put("n", computed.get("M-33").n());
+    var byLanguage = metrics.get("M-32").get("extra").get("byLanguage").get("en");
+    ((com.fasterxml.jackson.databind.node.ObjectNode) byLanguage.get("riskF1")).put("count", 99);
+    mapper.writeValue(report.toFile(), root);
+    assertThat(EvalGate.checkReport(report)).anyMatch(v -> v.startsWith("M-32:"));
+  }
 }

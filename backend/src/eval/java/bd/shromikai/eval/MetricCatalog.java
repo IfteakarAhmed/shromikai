@@ -87,6 +87,12 @@ public final class MetricCatalog {
         "Citation-verifier precision and recall (indicative)",
         "precision = 1.0; recall ≥ 0.90",
         null);
+    def(
+        "M-32",
+        "Per-language breakdown of M-29 and M-30 (indicative; confounded by contract)",
+        "reported, no target",
+        null);
+    def("M-33", "Clause-type macro-F1 (indicative)", "reported, no target", null);
   }
 
   private MetricCatalog() {}

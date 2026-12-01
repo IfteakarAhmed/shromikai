@@ -502,6 +502,85 @@ class MetricFormulaTest {
     assertThat(Metrics.verifierPrecisionRecall(List.of()).n()).isZero();
   }
 
+  // ---------------------------------------------------------------- M-33 (indicative)
+
+  private static Metrics.TypeConfusion macroToy() {
+    // Pairs (labelled, predicted): A>A, A>A, A>B, B>B, C>D.
+    var c = new Metrics.TypeConfusion();
+    c.add(
+        List.of(
+            new Metrics.ClauseView("1", "A"),
+            new Metrics.ClauseView("2", "A"),
+            new Metrics.ClauseView("3", "B"),
+            new Metrics.ClauseView("4", "B"),
+            new Metrics.ClauseView("5", "D")),
+        List.of(
+            new Metrics.ClauseView("1", "A"),
+            new Metrics.ClauseView("2", "A"),
+            new Metrics.ClauseView("3", "A"),
+            new Metrics.ClauseView("4", "B"),
+            new Metrics.ClauseView("5", "C")));
+    return c;
+  }
+
+  @Test
+  void shouldComputeMacroF1UnderBothConventionsWithPerTypeSupport_M33() {
+    MetricResult m33 = macroToy().macroF1(1, true);
+
+    // A: TP 2, FP 0, FN 1, F1 0.8. B: TP 1, FP 1, FN 0, F1 2/3. C: support 1, TP 0, F1 0.
+    // D: predicted only, F1 0. Supported-only = (0.8 + 2/3 + 0) / 3; union = same sum / 4.
+    assertThat(m33.id()).isEqualTo("M-33");
+    assertThat(m33.status()).isEqualTo(MetricResult.Status.MEASURED);
+    assertThat(m33.n()).isEqualTo(5);
+    assertThat(m33.value()).isCloseTo((0.8 + 2.0 / 3) / 3, within(1e-9));
+    assertThat(m33.met()).isNull();
+    assertThat(m33.ci95()).hasSize(2);
+    assertThat(m33.basis()).contains("indicative, draft labels, n=1 analysed runs");
+    @SuppressWarnings("unchecked")
+    Map<String, Object> supported = (Map<String, Object>) m33.extra().get("supportedOnly");
+    @SuppressWarnings("unchecked")
+    Map<String, Object> union = (Map<String, Object>) m33.extra().get("union");
+    assertThat((Double) supported.get("value")).isCloseTo((0.8 + 2.0 / 3) / 3, within(1e-4));
+    assertThat(supported).containsEntry("types", 3L).containsEntry("clauses", 5L);
+    assertThat(supported.get("display")).isEqualTo("0.489 (3 types, 5 clauses)");
+    assertThat((Double) union.get("value")).isCloseTo((0.8 + 2.0 / 3) / 4, within(1e-4));
+    assertThat(union).containsEntry("types", 4L).containsEntry("clauses", 5L);
+    assertThat(union.get("display")).isEqualTo("0.367 (4 types, 5 clauses)");
+    assertThat((List<?>) supported.get("ci95")).hasSize(2);
+    assertThat((List<?>) union.get("ci95")).hasSize(2);
+    @SuppressWarnings("unchecked")
+    Map<String, Map<String, Object>> perType =
+        (Map<String, Map<String, Object>>) m33.extra().get("perType");
+    assertThat(perType).containsOnlyKeys("A", "B", "C", "D");
+    assertThat(perType.get("A"))
+        .containsEntry("support", 3L)
+        .containsEntry("tp", 2L)
+        .containsEntry("fp", 0L)
+        .containsEntry("fn", 1L)
+        .containsEntry("f1", 0.8);
+    assertThat(perType.get("D"))
+        .containsEntry("support", 0L)
+        .containsEntry("tp", 0L)
+        .containsEntry("fp", 1L)
+        .containsEntry("fn", 0L)
+        .containsEntry("f1", 0.0);
+  }
+
+  @Test
+  void shouldGiveTheSameBootstrapIntervalOnEveryRun_M33() {
+    assertThat(macroToy().macroF1(1, true).extra()).isEqualTo(macroToy().macroF1(1, true).extra());
+    assertThat(macroToy().macroF1(1, true).ci95()).isEqualTo(macroToy().macroF1(1, true).ci95());
+    var ci = macroToy().macroF1(1, true).ci95();
+    assertThat(ci.get(0)).isBetween(0.0, 1.0);
+    assertThat(ci.get(1)).isBetween(ci.get(0), 1.0);
+  }
+
+  @Test
+  void shouldReportNoMacroF1WithoutMatchedClauses_M33() {
+    assertThat(new Metrics.TypeConfusion().macroF1(0, true).status())
+        .isEqualTo(MetricResult.Status.NOT_AVAILABLE);
+  }
+
   // ---------------------------------------------------------------- segmentation, latency, cost
 
   @Test
