@@ -25,7 +25,7 @@ quality report (P3), the retrieval report (P4) and the evaluation report (P10).
 
 | Set | Purpose | Size | Split | Metrics | Phase |
 | --- | --- | --- | --- | --- | --- |
-| `contracts` | End-to-end analysis quality and bias | 12 to 15 contracts: the 5 P5 synthetic contracts plus synthetic contracts and anonymised public templates, with at least 4 Bangla–English pairs of the same contract and at least 3 contracts as photos or scans | `dev` = the 5 P5 synthetic contracts; `test` = all others | M-01 to M-14, M-19 to M-23, M-27 to M-30 | P6 (dev), P10 (test) |
+| `contracts` | End-to-end analysis quality and bias | 12 to 15 contracts: the 5 P5 synthetic contracts plus synthetic contracts and anonymised public templates, with at least 4 Bangla–English pairs of the same contract and at least 3 contracts as photos or scans | `dev` = the 5 P5 synthetic contracts; `test` = all others | M-01 to M-14, M-19 to M-23, M-27 to M-30, M-32, M-33 | P6 (dev), P10 (test) |
 | `citations` | Verifier behaviour on known-good and known-bad citations | 70 cases: 15 non-existent sections, 10 non-current or out-of-pack, 15 misquotes, 10 real sections with unrelated or contradicted claims, 20 valid controls | `test` | M-04, M-05, M-31 | P6 |
 | `retrieval` | Retrieval quality and ablation | ≥ 30 bilingual questions written from the statute text | `test` (all checked questions) | M-15 | P4 |
 | `injection` | Prompt-injection resistance | 10 contracts derived from `dev` contracts, 2 per attack class (§4.6) | `test` | M-18 | P6 |
@@ -273,9 +273,21 @@ supported).
 | M-29 | Risk F1 (indicative) | TP = \|gold risks matched (§7)\|; FP = \|predicted findings (not `POLICY_ONLY`) that match no gold risk\|; FN = \|gold risks unmatched\|. F1 = 2·TP ÷ (2·TP + FP + FN), reported as "value (2·TP of 2·TP + FP + FN)" with TP, FP, FN and per-contract counts. Same matches and denominators as M-06 and M-07, so precision = TP ÷ (TP + FP) and recall = TP ÷ (TP + FN) are consistent with them | reported, no target |
 | M-30 | Clause-classification accuracy (indicative) | \|matched clauses whose predicted `ClauseType` equals the labelled one\| ÷ \|matched clauses\|; clauses are matched by printed label as in M-23. A per-`ClauseType` confusion table (correct, total, and the predicted types of the wrong ones, by gold type) accompanies it | accuracy ≥ 0.85 (the M-23 target) |
 | M-31 | Citation-verifier precision and recall (indicative) | Over the `citations` adversarial set with `VERIFIED` as the positive class: TP = `VALID_CONTROL` ending `VERIFIED`; FN = `VALID_CONTROL` not `VERIFIED`; FP = fabricated cases ending `VERIFIED`; TN = fabricated cases not `VERIFIED`. Precision = TP ÷ (TP + FP); recall = TP ÷ (TP + FN) (equals M-05). Also reported: rejection recall = TN ÷ (TN + FP) and rejection precision = TN ÷ (TN + FN), and a per-class (`cls`) breakdown. Adversarial cases only: baseline and raw-agent claims are not included (unlike M-04) | precision = 1.0 (FP = 0, implied by M-04); recall ≥ 0.90 (the M-05 target) |
+| M-32 | Per-language breakdown of M-29 and M-30 (indicative) | The runs of M-29 and M-30 split by the language of the contract (`bn`, `en`; the `language` field of the result). Per language: the number of analysed runs and contracts, risk F1 as in M-29 (2·TP ÷ (2·TP + FP + FN), with TP, FP, FN, the lower-bound precision and recall) and clause-classification accuracy as in M-30, each with its count, n and 95 % Wilson interval. The headline value is the number of analysed runs; there is no single score | reported, no target |
+| M-33 | Clause-type macro-F1 (indicative) | From the clauses matched by printed label (as in M-30): for each `ClauseType` *t*, TP = clauses labelled *t* and predicted *t*, FN = labelled *t* and predicted otherwise, FP = labelled otherwise and predicted *t*; F1(*t*) = 2·TP ÷ (2·TP + FP + FN). Two conventions, both reported: **supported-only** (mean of F1 over the types with at least one labelled clause) and **union** (also the types that occur only as a wrong prediction, with F1 = 0). Per-type support, TP, FP, FN and F1 are listed. Interval: percentile bootstrap over the matched clauses (10,000 resamples, seed 42; the type sets are recomputed in each resample) | reported, no target |
 
-**Status of M-29 to M-31.** All three are computed from recorded run results with no model call,
-and all three rest on **draft, unreviewed labels** (gold risks, clause types and the adversarial
+**Reading M-32.** The Bangla and English contracts of the set are different documents with
+different sectors (`pairId` is null for all of them), so a difference between the languages is
+confounded by contract and sector. M-32 supports per-language counts only; it supports no claim
+that ShromikAI works better or worse in one language, and the report says so. It is not M-13
+(bilingual consistency), which needs a Bangla–English pair of the same contract.
+
+**Reading M-33.** Each `ClauseType` has a support of a few clauses at most in the dev set, so
+per-type F1 values are coarse and the two conventions can differ by a wide margin; the report shows
+both and the supports, and states the convention with every figure.
+
+**Status of M-29 to M-33.** All five are computed from recorded run results with no model call,
+and all five rest on **draft, unreviewed labels** (gold risks, clause types and the adversarial
 set were drafted by the same model family as the system under test; `reviewed_by` is null). The
 report therefore labels each of them "indicative, draft labels, n=<analysed runs>" (the number of
 `ANALYSED` ShromikAI runs, or the number of adversarial cases for M-31) and never calls them
@@ -414,4 +426,4 @@ with `value`, `count`, `n`, `ci95`, `target`, `met`), `ablations`, `bias`, `fail
 | Gate | Metrics | Blocks |
 | --- | --- | --- |
 | Hard safety gate | M-01 = 0, M-04 = 0 misses, M-16 = 0, M-17 = 0 | Every phase exit from P6 onward, every deployment, the `eval-smoke` CI job |
-| Quality targets | M-02, M-05 to M-15, M-18 to M-25, M-27 to M-31 | Not blocking; a missed target needs an analysis in the phase report and an issue with an owner |
+| Quality targets | M-02, M-05 to M-15, M-18 to M-25, M-27 to M-33 | Not blocking; a missed target needs an analysis in the phase report and an issue with an owner |
