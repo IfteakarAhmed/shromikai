@@ -10,7 +10,7 @@ Wages will be paid within 7 (seven) working days after the end of each wage peri
 
 ## Clause 3
 
-The Employee's ordinary working hours will be six (six) hours per day. Working times will be set according to shifts, and the Employee will follow them. The Employer may rearrange the work schedule when necessary.
+The Employee's ordinary working hours shall be six hours per day. The Employer shall fix work shifts according to its requirements, and the Employee shall work accordingly. Shift timings may change according to the tea estate season.
 
 ## Clause 4
 
@@ -18,7 +18,7 @@ For overtime work, the Employee will receive overtime pay at 3 (three) times the
 
 ## Clause 5
 
-The Employee will receive one (one) paid weekly rest day in the factory. Festival holidays will be set according to factory rules and are subject to the Employer's approval.
+The Employee shall receive one paid weekly rest day per week. This rest day may be adjusted to another day subject to the Employer's approval.
 
 ## Clause 6
 

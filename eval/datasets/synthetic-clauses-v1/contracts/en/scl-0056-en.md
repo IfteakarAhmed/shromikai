@@ -22,7 +22,7 @@ The Employee's ordinary working hours shall be 48 hours per week. Work shifts sh
 
 ## Clause 6
 
-Where the Employee performs work beyond ordinary working hours at the request of the Employer, overtime wages shall be paid at two and a half times the ordinary rate. Overtime shall be recorded in accordance with the establishment's prescribed records.
+When the Employee works beyond the ordinary hours, the Employee shall receive overtime pay at two and a half times the ordinary rate. The Employer shall keep a record of each additional hour and pay it together with the monthly salary. This rate shall apply equally to all additional working days. If a dispute arises over the overtime record for any month, the Employer's written record shall be treated as final.
 
 ## Clause 7
 

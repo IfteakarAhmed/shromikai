@@ -18,7 +18,7 @@ A permanent Employee will give written notice of 60 (sixty) days before resignin
 
 ## Clause 5
 
-The Employer will give a permanent monthly-paid Employee written notice of one hundred twenty (one hundred twenty) days before ending the job.
+The Employer shall give a permanent monthly-paid Employee one hundred and twenty days of written notice before ending the employment.
 
 ## Clause 6
 

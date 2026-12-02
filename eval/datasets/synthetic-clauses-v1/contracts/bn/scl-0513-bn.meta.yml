@@ -1,0 +1,26 @@
+id: scl-0513-bn
+provenance: synthetic
+source: team spec (scl-0513) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0513
+specId: scl-0513
+specSha256: 4f6c014a65ea693d7a6d3cbcd86fddb54bf0b1a9457daa3055e6559106e415ce
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: e47b1d6
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: repair
+sector: tea estate
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1851
+specTokensIn: 4226
+specTokensOut: 3499

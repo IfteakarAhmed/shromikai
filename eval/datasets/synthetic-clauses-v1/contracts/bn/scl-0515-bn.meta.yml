@@ -1,0 +1,26 @@
+id: scl-0515-bn
+provenance: synthetic
+source: team spec (scl-0515) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0515
+specId: scl-0515
+specSha256: d05c616a926283cd413bd2a38416daf082099b298832b36875e13277bc8a2ae0
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: e47b1d6
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: repair
+sector: software and IT services
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1502
+specTokensIn: 2265
+specTokensOut: 2873

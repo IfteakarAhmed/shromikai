@@ -22,7 +22,7 @@ The Employee's ordinary working hours will be 48 hours per week. As work require
 
 ## Clause 6
 
-For overtime work, the Employee will receive overtime pay at two times (two) the ordinary rate, but this pay is subject to the Employer's approval and will be paid according to the procedure set by the Employer.
+When the Employee works overtime, the Employee will receive overtime pay at two times the ordinary rate, provided that this payment is subject to the Employer's prior approval and is determined on the basis of actual need.
 
 ## Clause 7
 

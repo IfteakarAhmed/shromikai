@@ -21,6 +21,10 @@ register: offer-letter style
 clausesInContract: 10
 clausesRejectedAndLeftOut: 0
 translation: model-written from the spec
-specCostMicrosUsd: 1463
-specTokensIn: 2326
-specTokensOut: 2782
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: e47b1d6
+specCostMicrosUsd: 1651
+specTokensIn: 4292
+specTokensOut: 3087
+repairCostMicrosUsd: 188

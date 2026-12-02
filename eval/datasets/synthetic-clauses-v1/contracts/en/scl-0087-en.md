@@ -14,7 +14,7 @@ The Employee's ordinary working hours will be 8 hours per day, but shifts may be
 
 ## Clause 4
 
-If the Employee works beyond regular working hours, overtime pay will be given at two times the ordinary rate. Approval for overtime work must be obtained from the Employer or its representative. Overtime will be calculated according to the monthly attendance record.
+If the Employee works overtime, the Employer will pay overtime wages at two times the ordinary rate. This wage will be calculated separately for each hour of extra work and paid with the next salary.
 
 ## Clause 5
 

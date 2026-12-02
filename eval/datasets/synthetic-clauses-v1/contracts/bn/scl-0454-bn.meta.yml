@@ -21,6 +21,10 @@ register: numbered handbook style
 clausesInContract: 10
 clausesRejectedAndLeftOut: 0
 translation: model-written from the spec
-specCostMicrosUsd: 1815
-specTokensIn: 4503
-specTokensOut: 3373
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: e47b1d6
+specCostMicrosUsd: 2069
+specTokensIn: 6474
+specTokensOut: 3809
+repairCostMicrosUsd: 254

@@ -1,0 +1,26 @@
+id: scl-0510-en
+provenance: synthetic
+source: team spec (scl-0510) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0510
+specId: scl-0510
+specSha256: cfd60e0309a1db78488db3e944fe75b29a317857d2e208c9dde1effba0d9d8da
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: e47b1d6
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: repair
+sector: pharmaceutical factory
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1390
+specTokensIn: 4426
+specTokensOut: 2536

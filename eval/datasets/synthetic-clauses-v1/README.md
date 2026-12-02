@@ -1,15 +1,31 @@
-# Synthetic clause-level dataset (v1, pilot stage)
+# Synthetic clause-level dataset (v1)
 
 **This dataset is synthetic. It is not real-world data.** Every contract and clause in it was
 written by a model from a specification made by the team. It contains no real contract, no real
 person and no real company. Nothing in it is legal advice (`এটা আইনি পরামর্শ নয়`).
 
-Status: **first full run** (506 specifications, 1,012 contract texts; 9,880 clause texts, i.e. 4,940
-translation pairs, 120 of 5,060 requested pairs finally rejected). Figures: `reports/dataset-report.json`.
-Known defect: `scl-0139-en-c04` contains the stray token "(WORDS)" (a style-instruction leak that the
-checks missed); it is left as generated. Labels are by construction and not human-reviewed. Defined by
+Status: **full run plus one repair and top-up** (515 specifications, 1,030 contract texts; 10,050
+clause texts, i.e. 5,025 translation pairs, 125 of 5,150 requested pairs finally rejected).
+Figures: `reports/dataset-report.json`. Labels are by construction and not human-reviewed.
+Defined by
 [ADR-0029](../../../docs/adr/0029-synthetic-clause-dataset.md) and `docs/spec/evaluation.md` §2.2.
 It is a separate set: it does not touch the frozen `eval/contracts` splits or any reported metric.
+
+## Known limits of the text
+
+- **Latin digits inside Bangla clauses.** Some Bangla clauses write a number in Latin digits
+  (for example "2 গুণ") instead of Bangla digits; the report counts them (`banglaTextsWithLatinDigits`).
+  They are left as generated.
+- **Reversed meaning is not checked automatically.** A Bangla clause can say "at most" where the
+  English says "at least" or nothing (seen once in a 10-pair read, `scl-0004-bn-c01`). The number
+  checks compare numbers only, and leave out the number 1; the direction of a limit is judged only in
+  the human spot-check, which has not been done.
+- **Pair checks.** Besides the fact, style, unit, vagueness, plain-Bangla and near-duplicate checks,
+  three pair checks run on every clause pair: a leaked instruction word such as `(WORDS)`, different
+  numbers in the Bangla and the English clause (digit scripts and number words are normalised), and
+  a number or short phrase echoed in brackets or a Latin or Bangla word in the wrong script. They
+  were added after the first run; the whole set was scanned, only the flagged pairs were
+  regenerated, and the report records each repair run.
 
 ## What it is
 

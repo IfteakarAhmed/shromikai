@@ -1,0 +1,26 @@
+id: scl-0514-bn
+provenance: synthetic
+source: team spec (scl-0514) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0514
+specId: scl-0514
+specSha256: 66d093f57fda8bc9a80292a01758ef6218505e9a5d1413ac1904fb2c2f541ee0
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: e47b1d6
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: repair
+sector: construction
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1409
+specTokensIn: 2632
+specTokensOut: 2612

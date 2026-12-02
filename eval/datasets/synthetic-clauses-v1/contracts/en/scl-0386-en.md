@@ -22,17 +22,13 @@ The Employee's ordinary working hours shall be forty-eight (48) hours per week. 
 
 ## Clause 6
 
-Where the Employee works overtime on the Employer's written instruction, the Employee shall be paid overtime wages at two times the ordinary rate.
+The Employer shall provide the Employee with 12 days of paid festival holidays each year. These holidays shall be counted separately from the weekly rest day, and the Employee shall receive full wages for them.
 
 ## Clause 7
 
-The Employer shall provide the Employee with 12 days of paid festival holidays each year. These holidays shall be counted separately from the weekly rest day, and the Employee shall receive full wages for them.
-
-## Clause 8
-
 The Employee shall be entitled to ten (10) days of casual leave per year on full wages. Sick leave and annual leave shall be governed by the Company's policy and the provisions of law, and the Employer's consent shall be required for the approval of leave.
 
-## Clause 9
+## Clause 8
 
 A permanent Employee wishing to resign must give the Employer written notice at least 75 days before resigning. The Employee shall not leave the place of work before the notice period expires without the Employer's permission, and dues shall be settled after the notice period takes effect.
 

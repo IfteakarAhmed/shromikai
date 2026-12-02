@@ -2,7 +2,7 @@
 
 ## Clause 1
 
-The Employee shall receive one (one) paid weekly rest day in every week. For festival holidays too, the Employer shall grant leave in accordance with the factory's prescribed rules. One (one) day is fixed as the paid weekly rest day.
+The Employee shall be entitled to one paid weekly rest day every week. The Employer shall fix the weekly rest day in accordance with the factory's working schedule, and festival holidays shall operate under the same arrangement.
 
 ## Clause 2
 

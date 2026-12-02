@@ -1,0 +1,256 @@
+id: scl-0511
+schemaVersion: 3
+seed: 20261202
+sector: hospitality
+register: formal legal drafting
+clauses:
+- id: c01
+  clauseType: APPOINTMENT_AND_ROLE
+  length: short
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: &id001 []
+    legalStatus: null
+  modelView:
+    id: c01
+    topic: appointment, job title and reporting line
+    mode: VAGUE
+    length: short
+- id: c02
+  clauseType: PROBATION
+  length: short
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c02
+    topic: probation period and confirmation
+    mode: NEUTRAL
+    length: short
+- id: c03
+  clauseType: WAGES
+  length: long
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c03
+    topic: monthly wage, allowances and increments
+    mode: VAGUE
+    length: long
+- id: c04
+  clauseType: WAGE_PAYMENT_AND_DEDUCTIONS
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: BOTH
+  facts:
+  - parameter: WAGE_PAYMENT_DEADLINE
+    what: working days after the wage period within which wages are paid
+    value: 5
+    unit: WORKING_DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT09
+    limitKind: MAX
+    limitValue: 7
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c04
+    topic: when and how wages are paid and what may be deducted
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - what: working days after the wage period within which wages are paid
+      value: 5
+      unit: working days
+    numberStyle: BOTH
+- id: c05
+  clauseType: WORKING_HOURS
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: WORDS
+  facts:
+  - parameter: DAILY_HOURS
+    what: ordinary working hours per day
+    value: 7
+    unit: HOURS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT01
+    limitKind: MAX
+    limitValue: 8
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c05
+    topic: working hours and shifts
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - what: ordinary working hours per day
+      value: 7
+      unit: hours
+    numberStyle: WORDS
+- id: c06
+  clauseType: OVERTIME
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: BOTH
+  facts:
+  - parameter: OVERTIME_RATE_MULTIPLE
+    what: overtime pay as a multiple of the ordinary rate
+    value: 2.5
+    unit: TIMES_ORDINARY_RATE
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT03
+    limitKind: MIN
+    limitValue: 2
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c06
+    topic: overtime work and its pay
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - what: overtime pay as a multiple of the ordinary rate
+      value: 2.5
+      unit: times the ordinary rate
+    numberStyle: BOTH
+- id: c07
+  clauseType: DISPUTE_RESOLUTION
+  length: medium
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c07
+    topic: how disputes between the parties are resolved
+    mode: VAGUE
+    length: medium
+- id: c08
+  clauseType: GOVERNING_LAW
+  length: short
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c08
+    topic: the law and courts that govern the contract
+    mode: VAGUE
+    length: short
+- id: c09
+  clauseType: GENERAL_PROVISIONS
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c09
+    topic: entire agreement, amendment and severability
+    mode: NEUTRAL
+    length: medium
+- id: c10
+  clauseType: OTHER
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c10
+    topic: a miscellaneous workplace rule not covered by another heading
+    mode: NEUTRAL
+    length: long
+plantedRisks:
+- clauseId: c01
+  clauseType: APPOINTMENT_AND_ROLE
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+- clauseId: c03
+  clauseType: WAGES
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+- clauseId: c07
+  clauseType: DISPUTE_RESOLUTION
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+- clauseId: c08
+  clauseType: GOVERNING_LAW
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+omissions:
+- clauseId: null
+  clauseType: REST_AND_HOLIDAYS
+  kind: OMISSION
+  nonObvious: true
+  sectionKey: BLA-2006:103@amend-2018

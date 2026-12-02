@@ -30,13 +30,9 @@ Maternity leave will be one hundred and twenty days. Benefits during this leave 
 
 ## Clause 8
 
-A permanent Employee who wishes to resign must give sixty days of written notice. Leaving employment before the notice period expires will be subject to the Employer's consent and the Company's procedure.
-
-## Clause 9
-
 Before ending the employment of a permanent monthly-paid Employee, the Employer will give written notice of 120 (one hundred and twenty) days. The process of ending employment will be completed in line with Company policy and management's decision.
 
-## Clause 10
+## Clause 9
 
 If the Employee is found to have committed misconduct or neglect of duty, the Employer may issue a written warning. If the same kind of incident occurs again, disciplinary action may be taken. In such a case, the Employer's internal discipline policy will be followed.
 

@@ -22,7 +22,7 @@ In the factory, the Employee will receive 1 paid weekly rest day each week, and 
 
 ## Clause 6
 
-The Employee will receive fourteen days of sick leave per year on full wages. Unused sick leave does not carry forward automatically to the following year.
+The Employee shall be entitled to fourteen days of sick leave per year on full wages. This leave must be used within the year and cannot be carried forward to the following year. The Employee must notify the Employer in good time when taking sick leave.
 
 ## Clause 7
 

@@ -14,7 +14,7 @@ The Employee's ordinary working hours will be 43 (forty-three) hours per week. W
 
 ## Clause 4
 
-If the Employee works overtime with the Employer's approval, the Employee will be paid overtime wages at one and a half times (one point five times) the ordinary rate.
+For overtime work, the Employee will be paid overtime pay at one and a half times the ordinary rate. The Employer will keep a record of the overtime the Employee has been authorised to work and will pay the overtime pay with the monthly salary according to that record. The Employer's written instructions will be final for calculating overtime and the overtime pay.
 
 ## Clause 5
 

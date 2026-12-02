@@ -36,7 +36,3 @@ The Employee will receive 14 days of sick leave per year on full wages. Casual a
 
 As maternity leave, the Employee will be entitled to 120 days of maternity leave. The wages and benefits for this leave will be paid subject to approval under the Company's policy and at the authority's discretion, and may be full or partial.
 
-## Clause 10
-
-A permanent Employee who wishes to resign must give the Employer written notice sixty (sixty) days in advance. The resignation will take effect only after the expiry of this notice period.
-

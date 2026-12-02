@@ -14,7 +14,7 @@ The Employee's monthly salary will be fixed at the rate stated in the appointmen
 
 ## Clause 4
 
-Wages will be paid at the end of each month and credited to the Employee's bank account within seven (WORDS) working days after the wage period, subject to the Employer's approval of any deductions that may apply.
+Wages will be paid within seven working days after the end of the wage period, although this period may be extended somewhat, subject to the Company's approval and operational requirements.
 
 ## Clause 5
 

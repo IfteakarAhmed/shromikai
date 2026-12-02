@@ -6,7 +6,7 @@ The Employer shall grant 12 (twelve) days of paid festival holidays per year. Th
 
 ## Clause 2
 
-The Employee shall be entitled to ten (ten) days of casual leave per year on full wages. This leave may be taken subject to the Employer's approval, and will be calculated on average over a longer period.
+The Employee shall be entitled to ten days of casual leave per year on full wages, but this leave is subject to the Employer's approval and will be accepted with regard to operational requirements. Leave applications must be submitted in good time.
 
 ## Clause 3
 

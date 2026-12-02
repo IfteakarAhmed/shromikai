@@ -22,7 +22,7 @@ The Employee's ordinary working hours will be 10 hours per day. The Employer may
 
 ## Clause 6
 
-If the Employee works overtime at the Employer's request, the Employee will be paid overtime at two times the ordinary rate.
+If the Employee works overtime, the Employee will receive overtime pay at two times the ordinary rate.
 
 ## Clause 7
 

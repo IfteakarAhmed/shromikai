@@ -18,9 +18,13 @@ legalLinks: unreviewed
 run: full
 sector: pharmaceutical factory
 register: offer-letter style
-clausesInContract: 10
-clausesRejectedAndLeftOut: 0
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
 translation: model translation of the Bangla clause, same call
-specCostMicrosUsd: 1703
-specTokensIn: 4741
-specTokensOut: 3102
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: e47b1d6
+specCostMicrosUsd: 2090
+specTokensIn: 8664
+specTokensOut: 3734
+repairCostMicrosUsd: 387

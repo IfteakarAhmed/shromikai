@@ -21,6 +21,10 @@ register: offer-letter style
 clausesInContract: 10
 clausesRejectedAndLeftOut: 0
 translation: model translation of the Bangla clause, same call
-specCostMicrosUsd: 1777
-specTokensIn: 6339
-specTokensOut: 3249
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: e47b1d6
+specCostMicrosUsd: 1974
+specTokensIn: 8289
+specTokensOut: 3574
+repairCostMicrosUsd: 197

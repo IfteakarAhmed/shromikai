@@ -21,6 +21,10 @@ register: plain everyday language
 clausesInContract: 10
 clausesRejectedAndLeftOut: 0
 translation: model translation of the Bangla clause, same call
-specCostMicrosUsd: 1266
-specTokensIn: 2708
-specTokensOut: 2312
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: e47b1d6
+specCostMicrosUsd: 2058
+specTokensIn: 7123
+specTokensOut: 3657
+repairCostMicrosUsd: 621

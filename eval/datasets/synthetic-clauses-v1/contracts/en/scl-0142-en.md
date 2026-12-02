@@ -14,7 +14,7 @@ The Employee's ordinary working hours will be 53 hours per week. Work may be all
 
 ## Clause 4
 
-If the Employee works beyond ordinary hours, overtime pay will be paid at two and a half times the ordinary rate.
+For overtime work, the Employee will be paid two and a half times the ordinary rate.
 
 ## Clause 5
 
@@ -22,7 +22,7 @@ Each year the Employee will receive 13 days of paid festival holidays. Weekly re
 
 ## Clause 6
 
-Each year the Employee will be entitled to 9 (nine) days of casual leave on full wages. The rules for sick leave and annual leave will apply under the Company's prevailing policy.
+The Employee will get nine (9) days of casual leave per year on full wages.
 
 ## Clause 7
 
@@ -30,7 +30,7 @@ The Employee will be entitled to 90 days of maternity leave for childbirth. Duri
 
 ## Clause 8
 
-A permanent Employee will give the Employer written notice fifty-four days before resigning.
+A permanent Employee must give written notice fifty-four days before resigning. Until the notice period ends, the Employee will continue to carry out his or her work as usual.
 
 ## Clause 9
 

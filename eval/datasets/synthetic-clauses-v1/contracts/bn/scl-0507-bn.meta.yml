@@ -1,0 +1,30 @@
+id: scl-0507-bn
+provenance: synthetic
+source: team spec (scl-0507) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0507
+specId: scl-0507
+specSha256: 9db0dd31cb009514967f4a65c76d0fc6d35bc349fb1456230464720789890bd9
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: e47b1d6
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: repair
+sector: construction
+register: plain everyday language
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model-written from the spec
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: e47b1d6
+specCostMicrosUsd: 2896
+specTokensIn: 9138
+specTokensOut: 5250
+repairCostMicrosUsd: 251

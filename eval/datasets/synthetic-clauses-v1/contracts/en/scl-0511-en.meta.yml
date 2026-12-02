@@ -1,0 +1,26 @@
+id: scl-0511-en
+provenance: synthetic
+source: team spec (scl-0511) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0511
+specId: scl-0511
+specSha256: 6f836a24bfa122c9b4b08eb6b7ae6b6cda2055965b473f3b1dac8b8bc51858c9
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: e47b1d6
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: repair
+sector: hospitality
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1727
+specTokensIn: 4363
+specTokensOut: 3224

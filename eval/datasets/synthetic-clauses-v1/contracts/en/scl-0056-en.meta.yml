@@ -21,6 +21,10 @@ register: formal legal drafting
 clausesInContract: 10
 clausesRejectedAndLeftOut: 0
 translation: model translation of the Bangla clause, same call
-specCostMicrosUsd: 1626
-specTokensIn: 4707
-specTokensOut: 2953
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: e47b1d6
+specCostMicrosUsd: 2183
+specTokensIn: 8632
+specTokensOut: 3925
+repairCostMicrosUsd: 557

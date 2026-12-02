@@ -18,9 +18,13 @@ legalLinks: unreviewed
 run: full
 sector: ready-made garments
 register: formal legal drafting
-clausesInContract: 9
-clausesRejectedAndLeftOut: 1
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
 translation: model-written from the spec
-specCostMicrosUsd: 2125
-specTokensIn: 6610
-specTokensOut: 3892
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: e47b1d6
+specCostMicrosUsd: 2393
+specTokensIn: 10542
+specTokensOut: 4285
+repairCostMicrosUsd: 268

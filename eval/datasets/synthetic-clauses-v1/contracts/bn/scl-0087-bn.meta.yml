@@ -21,6 +21,10 @@ register: plain everyday language
 clausesInContract: 10
 clausesRejectedAndLeftOut: 0
 translation: model-written from the spec
-specCostMicrosUsd: 2585
-specTokensIn: 7128
-specTokensOut: 4708
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: e47b1d6
+specCostMicrosUsd: 2752
+specTokensIn: 9090
+specTokensOut: 4970
+repairCostMicrosUsd: 167

@@ -2,7 +2,7 @@
 
 ## Clause 1
 
-The Employee will be entitled to maternity leave of one hundred fifty (one hundred fifty) days, which will be provided in accordance with the Employer's rules. During this leave, the Employee's salary and other benefits will be maintained according to the policy set by the Employer. The Employee shall notify the Employer in writing before the leave begins. Upon completion of the leave, the Employee shall have the right to return to the previous position.
+The maternity leave period shall be one hundred and fifty days. During this leave the Employee shall receive regular salary and benefits. Before the leave begins, the Employee shall notify the Employer in writing and submit the required medical certificate. On completion of the leave, the Employee shall return to his or her post.
 
 ## Clause 2
 

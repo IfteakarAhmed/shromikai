@@ -10,7 +10,7 @@ If a permanent Employee wishes to leave the job, they must give the Employer wri
 
 ## Clause 3
 
-Before ending the employment of a permanent monthly-paid Employee, the Employer will give the Employee one hundred eighty (one hundred eighty) days of written notice. Until the notice period ends, the Employee will continue to carry out regular duties, and the salary and benefits due to the Employee under the notice terms will remain in place.
+If the Employer wishes to end the employment of a permanent monthly-paid Employee, the Employer must give the Employee one hundred eighty days of written notice. Until this notice period is over, the Employee will continue to work regularly and will receive salary and benefits as usual.
 
 ## Clause 4
 

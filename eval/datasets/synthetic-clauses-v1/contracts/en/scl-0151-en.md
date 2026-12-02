@@ -10,7 +10,7 @@ Where the Employee works overtime with the Employer's prior written approval, th
 
 ## Clause 3
 
-An Employee working in the factory shall receive a paid weekly rest of half (half) a day each week.
+On the weekly rest day, the Employee shall be granted half a day of paid leave.
 
 ## Clause 4
 

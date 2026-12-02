@@ -18,11 +18,11 @@ The Employee's wage will be calculated at the end of each month and paid within 
 
 ## Clause 5
 
-The Employee's ordinary working hours will be sixty hours per week. Work shifts will be fixed by the Employer or the manager, and the shift schedule will be notified in advance.
+The Employee's ordinary working hours shall be sixty hours per week, and this time shall be fixed according to shifts. The Employer shall set the shift schedule according to the needs of the shop.
 
 ## Clause 6
 
-If the Employee works beyond ordinary hours, the Employee will be paid overtime at two times (twice) the ordinary rate, subject to the Employer's approval.
+For overtime work, the Employee shall receive pay at two times the ordinary rate, provided that it is paid subject to the Employer's approval.
 
 ## Clause 7
 

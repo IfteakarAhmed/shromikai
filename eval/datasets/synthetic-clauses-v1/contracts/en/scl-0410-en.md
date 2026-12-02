@@ -22,7 +22,7 @@ The Employee's ordinary working hours will be 48 (forty-eight) hours per week. W
 
 ## Clause 6
 
-For overtime work the Employee will be paid at two times the ordinary rate. Overtime work must be carried out with the Employer's approval.
+For overtime work, the Employee will receive overtime pay at two times the ordinary rate. The Employer will keep a record of approved overtime hours and pay it along with the monthly salary.
 
 ## Clause 7
 

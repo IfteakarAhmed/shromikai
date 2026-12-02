@@ -2,7 +2,7 @@
 
 ## Clause 1
 
-The Employee's ordinary working hours shall be eight (eight) hours per day. The Employer shall fix the shift schedule according to the business requirements, and the Employee shall follow that schedule.
+The Employee's ordinary working hours shall be eight hours per day. The Employer shall fix shifts according to the needs of the work, and the Employee shall perform duties in accordance with the shift so fixed.
 
 ## Clause 2
 

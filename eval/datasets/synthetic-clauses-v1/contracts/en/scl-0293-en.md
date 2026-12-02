@@ -14,7 +14,7 @@ The Employee will receive monthly wages, allowances and annual increments in acc
 
 ## Clause 4
 
-The Employee's wages will be paid within six (six) working days after the end of each wage period. No deduction may be made from wages except lawful tax, provident fund contributions and any other deduction to which the Employee has agreed in writing.
+The Employer shall deposit the Employee's salary into the Employee's bank account within six working days after the end of each wage period. Where any deduction is made from the salary, it shall be communicated to the Employee in writing and may be made only from the heads of deduction that are lawful and stated in this agreement.
 
 ## Clause 5
 

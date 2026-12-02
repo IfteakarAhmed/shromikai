@@ -2,7 +2,7 @@
 
 ## Clause 1
 
-The Employee shall work eight ghonta (eight) hours per day as ordinary working hours. However, these working hours may be adjusted according to the season, subject to the approval of the Employer.
+The Employee's ordinary working hours shall be eight hours per day, but the shift schedule may be changed subject to the manager's approval according to seasonal demand. Considering the nature of tea estate work, the Employer may determine working hours on an average basis differently where necessary.
 
 ## Clause 2
 

@@ -14,7 +14,7 @@ The Employee's monthly wage, applicable allowances and annual increments shall b
 
 ## Clause 4
 
-The Employee's wages shall be paid within seven (working days) after the end of each wage period, normally by bank transfer. No deduction may be made from wages other than lawful taxes, provident fund contributions and any other deduction authorised by the Employer in writing.
+The Employer shall pay the Employee's wages within seven working days after the end of each wage period. The Employer shall notify the Employee in writing of the mode and date on which wages will be paid. Only deductions that are lawfully permitted may be made from wages, and the particulars of each deduction shall be stated in the Employee's pay statement. The Employer shall give the Employee advance notice of any change to the wage payment schedule or procedure.
 
 ## Clause 5
 

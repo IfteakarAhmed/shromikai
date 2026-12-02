@@ -22,7 +22,7 @@ A female Employee shall be entitled to one hundred and fifty days of maternity l
 
 ## Clause 6
 
-A permanent Employee wishing to resign must give written notice to the Employer 45 (45) days in advance. Before the notice period expires, the Employee shall complete the handover of duties.
+If a permanent Employee wishes to leave employment, the Employee must give the Employer written notice 45 days before the date of resignation. After this notice is submitted, the Employer will arrange the handover and settlement of the Employee's outstanding dues. If the Employee leaves without completing the required notice period, the matter will be settled after discussion with the Employer.
 
 ## Clause 7
 

@@ -1,195 +1,240 @@
 {
   "synthetic" : true,
   "legalLinksNote" : "Legal links (section keys, limits, planted conflicts) are unreviewed: no person has checked them as law.",
-  "gitSha" : "8d9318b",
+  "gitSha" : "e47b1d6",
   "corpusRelease" : "2026.11.11-1",
   "model" : "claude-haiku-5-5",
   "promptId" : "clause-gen",
   "promptVersion" : 3,
   "seed" : 20261202,
   "summary" : {
-    "kind" : "full",
-    "specsRequested" : 506,
-    "specsRun" : 506,
-    "contractTexts" : 1012,
+    "kind" : "full+repair",
+    "specsRequested" : 515,
+    "specsRun" : 515,
+    "contractTexts" : 1030,
     "aborted" : false,
     "abortReason" : null,
-    "headline" : "9880 clause texts (4940 translation pairs)",
-    "clausePairsRequested" : 5060,
-    "clausePairsFinallyRejected" : 120,
+    "headline" : "10050 clause texts (5025 translation pairs)",
+    "clausePairsRequested" : 5150,
+    "clausePairsFinallyRejected" : 125,
     "finallyRejectedPercent" : 2.4,
     "rejectEventsByReason" : {
-      "FACT_MISSING_BN" : 59,
-      "FACT_MISSING_EN" : 5,
+      "ECHO_OR_SCRIPT_MIX" : 7,
+      "FACT_MISSING_BN" : 62,
+      "FACT_MISSING_EN" : 6,
       "MISSING" : 12,
-      "NEAR_DUPLICATE_BN" : 15,
+      "NEAR_DUPLICATE_BN" : 17,
       "NEAR_DUPLICATE_EN" : 22,
-      "OLD_BANGLA" : 174,
+      "OLD_BANGLA" : 177,
       "SELF_DESCRIBED_VAGUE" : 13,
-      "STYLE_MISMATCH" : 663
+      "STRAY_STYLE_TOKEN" : 1,
+      "STYLE_MISMATCH" : 678
     },
-    "regenerations" : 843,
-    "nearDuplicateRejectEvents" : 37,
+    "regenerations" : 914,
+    "nearDuplicateRejectEvents" : 39,
     "nearDuplicateThreshold" : 0.8,
     "maxJaccardSeen" : 0.789,
     "unitLeakRejectEvents" : 0,
-    "uppercaseTokenRowsInAcceptedText" : 2,
-    "uppercaseTokensInAcceptedText" : [ "BDT", "WORDS" ],
-    "vaguePairsAccepted" : 682,
+    "uppercaseTokenRowsInAcceptedText" : 1,
+    "uppercaseTokensInAcceptedText" : [ "BDT" ],
+    "banglaTextsAccepted" : 5025,
+    "banglaTextsWithLatinDigits" : 739,
+    "vaguePairsAccepted" : 695,
     "vaguePairsSelfDescribedInAcceptedText" : 0,
     "vagueRejectEvents" : 13,
-    "styleFirstAttemptChecked" : 1819,
-    "styleFirstAttemptCompliant" : 1404,
-    "styleAcceptedTexts" : 3446,
-    "styleAcceptedTextsCompliant" : 3446,
+    "styleFirstAttemptChecked" : 1851,
+    "styleFirstAttemptCompliant" : 1431,
+    "styleAcceptedTexts" : 3500,
+    "styleAcceptedTextsCompliant" : 3500,
     "legalLinksReviewed" : false,
     "legalStatusOfRowsUsed" : {
-      "unreviewed" : 1840
+      "unreviewed" : 1872
     },
     "modes" : {
-      "NEUTRAL" : 2538,
-      "STATE_FACTS" : 1512,
-      "STATE_FACTS_QUALIFIED" : 328,
-      "VAGUE" : 682
+      "NEUTRAL" : 2583,
+      "STATE_FACTS" : 1539,
+      "STATE_FACTS_QUALIFIED" : 333,
+      "VAGUE" : 695
     },
     "valueClassesPlanted" : {
-      "AMBIGUOUS_QUALIFIED" : 328,
-      "COMPLIANT_AT_LIMIT" : 641,
-      "COMPLIANT_GENEROUS" : 372,
-      "VIOLATING_FAR" : 176,
-      "VIOLATING_NEAR" : 323
+      "AMBIGUOUS_QUALIFIED" : 333,
+      "COMPLIANT_AT_LIMIT" : 652,
+      "COMPLIANT_GENEROUS" : 380,
+      "VIOLATING_FAR" : 179,
+      "VIOLATING_NEAR" : 328
     },
     "numberStylesRequested" : {
-      "BOTH" : 461,
-      "DIGITS" : 922,
-      "WORDS" : 457
+      "BOTH" : 470,
+      "DIGITS" : 937,
+      "WORDS" : 465
     },
     "balancePerClauseType" : {
       "APPOINTMENT_AND_ROLE" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 235
       },
       "PROBATION" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 235
       },
       "WAGES" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 234
       },
       "WAGE_PAYMENT_AND_DEDUCTIONS" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 229
+        "meetsTarget" : true,
+        "acceptedPairs" : 233
       },
       "WORKING_HOURS" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 216
+        "meetsTarget" : true,
+        "acceptedPairs" : 220
       },
       "OVERTIME" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 222
+        "meetsTarget" : true,
+        "acceptedPairs" : 225
       },
       "REST_AND_HOLIDAYS" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 211
-      },
-      "LEAVE" : {
         "meetsTarget" : true,
-        "targetPairs" : 200,
-        "acceptedPairs" : 218
-      },
-      "MATERNITY_BENEFIT" : {
-        "meetsTarget" : true,
-        "targetPairs" : 200,
         "acceptedPairs" : 214
       },
-      "NOTICE_AND_RESIGNATION" : {
-        "meetsTarget" : true,
+      "LEAVE" : {
         "targetPairs" : 200,
-        "acceptedPairs" : 206
+        "meetsTarget" : true,
+        "acceptedPairs" : 222
+      },
+      "MATERNITY_BENEFIT" : {
+        "targetPairs" : 200,
+        "meetsTarget" : true,
+        "acceptedPairs" : 217
+      },
+      "NOTICE_AND_RESIGNATION" : {
+        "targetPairs" : 200,
+        "meetsTarget" : true,
+        "acceptedPairs" : 208
       },
       "TERMINATION" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 207
+        "meetsTarget" : true,
+        "acceptedPairs" : 211
       },
       "DISCIPLINE_AND_MISCONDUCT" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 234
       },
       "SERVICE_BENEFITS" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 234
       },
       "TRANSFER_AND_DEPLOYMENT" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 234
       },
       "CONFIDENTIALITY" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 234
       },
       "NON_COMPETE" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 234
       },
       "INTELLECTUAL_PROPERTY" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 234
       },
       "HEALTH_AND_SAFETY" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 229
+        "meetsTarget" : true,
+        "acceptedPairs" : 233
       },
       "DISPUTE_RESOLUTION" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 234
       },
       "GOVERNING_LAW" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 234
       },
       "GENERAL_PROVISIONS" : {
-        "meetsTarget" : true,
         "targetPairs" : 200,
-        "acceptedPairs" : 228
+        "meetsTarget" : true,
+        "acceptedPairs" : 232
       },
       "OTHER" : {
-        "meetsTarget" : true,
         "targetPairs" : 80,
-        "acceptedPairs" : 230
+        "meetsTarget" : true,
+        "acceptedPairs" : 234
       }
     },
     "typesBelowTarget" : [ ],
-    "runSpendUsd" : 0.883039,
+    "runSpendUsd" : 0.908109,
     "runCapUsd" : 1.5,
     "stopAtUsd" : 1.2,
     "datasetLedgerCapUsd" : 1.5,
-    "tokensIn" : 2158659,
-    "tokensOut" : 1640536,
-    "calls" : 953,
-    "costPerSpecUsd" : 0.0017451363636363636,
-    "costPerContractTextUsd" : 8.725681818181818E-4,
-    "acceptedPairsPerSpec" : 9.762845849802371,
+    "tokensIn" : 2292121,
+    "tokensOut" : 1684873,
+    "calls" : 1018,
+    "costPerSpecUsd" : 0.0017633184466019419,
+    "costPerContractTextUsd" : 8.816592233009709E-4,
+    "acceptedPairsPerSpec" : 9.757281553398059,
     "fullRunSpecsNeededForFiveThousandDistinctClauses" : 513.0,
-    "projectedFullRunUsdMeasured" : 0.8952549545454546,
-    "projectedFullRunUsdWith15PercentAllowance" : 1.0295431977272727
+    "projectedFullRunUsdMeasured" : 0.9045823631067962,
+    "projectedFullRunUsdWith15PercentAllowance" : 1.0402697175728155,
+    "repairRuns" : [ {
+      "checksAdded" : [ "STRAY_STYLE_TOKEN", "NUMBER_MISMATCH", "ECHO_OR_SCRIPT_MIX" ],
+      "acceptedPairsBefore" : 4940,
+      "pairsFlaggedOnScan" : 31,
+      "flaggedByReason" : {
+        "ECHO_OR_SCRIPT_MIX" : 28,
+        "NUMBER_MISMATCH" : 2,
+        "STRAY_STYLE_TOKEN" : 1
+      },
+      "flaggedRecovered" : 27,
+      "flaggedStillRejected" : 4,
+      "topUpRounds" : 1,
+      "topUpSpecs" : 9,
+      "topUpSpecIds" : [ "scl-0507", "scl-0515" ],
+      "aborted" : false,
+      "abortReason" : null,
+      "repairRunSpendUsd" : 0.022737,
+      "datasetLedgerSpentAtRepairStartUsd" : 0.975155,
+      "datasetLedgerSpentAtEndUsd" : 0.997892,
+      "repairRunCapUsd" : 0.3,
+      "repairStopAtUsd" : 0.24
+    }, {
+      "checksAdded" : [ "STRAY_STYLE_TOKEN", "NUMBER_MISMATCH", "ECHO_OR_SCRIPT_MIX" ],
+      "acceptedPairsBefore" : 5025,
+      "pairsFlaggedOnScan" : 13,
+      "flaggedByReason" : {
+        "ECHO_OR_SCRIPT_MIX" : 13
+      },
+      "flaggedRecovered" : 13,
+      "flaggedStillRejected" : 0,
+      "topUpRounds" : 0,
+      "topUpSpecs" : 0,
+      "topUpSpecIds" : [ ],
+      "aborted" : false,
+      "abortReason" : null,
+      "repairRunSpendUsd" : 0.002333,
+      "datasetLedgerSpentAtRepairStartUsd" : 0.997892,
+      "datasetLedgerSpentAtEndUsd" : 1.000225,
+      "repairRunCapUsd" : 0.3,
+      "repairStopAtUsd" : 0.24
+    } ]
   },
   "batches" : [ {
     "batch" : 1,
@@ -246,6 +291,24 @@
     "specsDone" : 506,
     "acceptedPairsSoFar" : 4940,
     "cumulativeSpendUsd" : 0.883039
+  }, {
+    "batch" : 12,
+    "stage" : "repair",
+    "specsDone" : 506,
+    "acceptedPairsSoFar" : 4936,
+    "cumulativeSpendUsd" : 0.890088
+  }, {
+    "batch" : 13,
+    "stage" : "top-up",
+    "specsDone" : 515,
+    "acceptedPairsSoFar" : 5025,
+    "cumulativeSpendUsd" : 0.905776
+  }, {
+    "batch" : 14,
+    "stage" : "repair",
+    "specsDone" : 515,
+    "acceptedPairsSoFar" : 5025,
+    "cumulativeSpendUsd" : 0.908109
   } ],
   "contracts" : [ {
     "specId" : "scl-0001",
@@ -699,22 +762,24 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0051",
-    "calls" : 1,
-    "tokensIn" : 2320,
-    "tokensOut" : 3159,
-    "costMicros" : 1651,
+    "calls" : 3,
+    "tokensIn" : 6229,
+    "tokensOut" : 4259,
+    "costMicros" : 2271,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0052",
-    "calls" : 3,
-    "tokensIn" : 6541,
-    "tokensOut" : 2449,
-    "costMicros" : 1397,
+    "calls" : 5,
+    "tokensIn" : 10460,
+    "tokensOut" : 2697,
+    "costMicros" : 1592,
     "clausesRequested" : 10,
     "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0053",
     "calls" : 1,
@@ -744,13 +809,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0056",
-    "calls" : 2,
-    "tokensIn" : 4707,
-    "tokensOut" : 2953,
-    "costMicros" : 1626,
+    "calls" : 4,
+    "tokensIn" : 8632,
+    "tokensOut" : 3925,
+    "costMicros" : 2183,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0057",
     "calls" : 1,
@@ -807,13 +873,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0063",
-    "calls" : 1,
-    "tokensIn" : 2646,
-    "tokensOut" : 2450,
-    "costMicros" : 1329,
+    "calls" : 3,
+    "tokensIn" : 6547,
+    "tokensOut" : 3043,
+    "costMicros" : 1694,
     "clausesRequested" : 10,
-    "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "clausesAccepted" : 9,
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0064",
     "calls" : 2,
@@ -825,13 +892,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0065",
-    "calls" : 1,
-    "tokensIn" : 2692,
-    "tokensOut" : 1818,
-    "costMicros" : 1018,
+    "calls" : 2,
+    "tokensIn" : 4765,
+    "tokensOut" : 2250,
+    "costMicros" : 1281,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0066",
     "calls" : 1,
@@ -1023,13 +1091,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0087",
-    "calls" : 3,
-    "tokensIn" : 7128,
-    "tokensOut" : 4708,
-    "costMicros" : 2585,
+    "calls" : 4,
+    "tokensIn" : 9090,
+    "tokensOut" : 4970,
+    "costMicros" : 2752,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0088",
     "calls" : 2,
@@ -1491,13 +1560,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0139",
-    "calls" : 1,
-    "tokensIn" : 2336,
-    "tokensOut" : 2503,
-    "costMicros" : 1324,
+    "calls" : 2,
+    "tokensIn" : 4307,
+    "tokensOut" : 2709,
+    "costMicros" : 1463,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0140",
     "calls" : 3,
@@ -1518,13 +1588,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0142",
-    "calls" : 1,
-    "tokensIn" : 2689,
-    "tokensOut" : 2013,
-    "costMicros" : 1115,
+    "calls" : 2,
+    "tokensIn" : 4895,
+    "tokensOut" : 2430,
+    "costMicros" : 1383,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0143",
     "calls" : 1,
@@ -1536,13 +1607,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0144",
-    "calls" : 3,
-    "tokensIn" : 6556,
-    "tokensOut" : 3323,
-    "costMicros" : 1835,
+    "calls" : 4,
+    "tokensIn" : 8529,
+    "tokensOut" : 3566,
+    "costMicros" : 1993,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0145",
     "calls" : 1,
@@ -1563,13 +1635,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0147",
-    "calls" : 2,
-    "tokensIn" : 4408,
-    "tokensOut" : 3762,
-    "costMicros" : 2001,
+    "calls" : 3,
+    "tokensIn" : 6381,
+    "tokensOut" : 4073,
+    "costMicros" : 2193,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0148",
     "calls" : 3,
@@ -1599,13 +1672,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0151",
-    "calls" : 3,
-    "tokensIn" : 6896,
-    "tokensOut" : 3240,
-    "costMicros" : 1828,
+    "calls" : 5,
+    "tokensIn" : 10812,
+    "tokensOut" : 3508,
+    "costMicros" : 2032,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0152",
     "calls" : 1,
@@ -1617,13 +1691,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0153",
-    "calls" : 2,
-    "tokensIn" : 4741,
-    "tokensOut" : 3102,
-    "costMicros" : 1703,
+    "calls" : 4,
+    "tokensIn" : 8664,
+    "tokensOut" : 3734,
+    "costMicros" : 2090,
     "clausesRequested" : 10,
-    "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "clausesAccepted" : 9,
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0154",
     "calls" : 1,
@@ -1680,13 +1755,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0160",
-    "calls" : 1,
-    "tokensIn" : 2544,
-    "tokensOut" : 1957,
-    "costMicros" : 1072,
+    "calls" : 2,
+    "tokensIn" : 4508,
+    "tokensOut" : 2222,
+    "costMicros" : 1240,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0161",
     "calls" : 1,
@@ -2589,13 +2665,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0261",
-    "calls" : 3,
-    "tokensIn" : 7330,
-    "tokensOut" : 4899,
-    "costMicros" : 2701,
+    "calls" : 4,
+    "tokensIn" : 9291,
+    "tokensOut" : 5345,
+    "costMicros" : 2959,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0262",
     "calls" : 1,
@@ -2769,13 +2846,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0281",
-    "calls" : 3,
-    "tokensIn" : 6541,
-    "tokensOut" : 3602,
-    "costMicros" : 1973,
+    "calls" : 5,
+    "tokensIn" : 10450,
+    "tokensOut" : 4134,
+    "costMicros" : 2309,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0282",
     "calls" : 1,
@@ -2877,13 +2955,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0293",
-    "calls" : 1,
-    "tokensIn" : 2326,
-    "tokensOut" : 2782,
-    "costMicros" : 1463,
+    "calls" : 2,
+    "tokensIn" : 4292,
+    "tokensOut" : 3087,
+    "costMicros" : 1651,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0294",
     "calls" : 3,
@@ -3120,13 +3199,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0320",
-    "calls" : 3,
-    "tokensIn" : 6734,
-    "tokensOut" : 3321,
-    "costMicros" : 1852,
+    "calls" : 4,
+    "tokensIn" : 8817,
+    "tokensOut" : 3706,
+    "costMicros" : 2092,
     "clausesRequested" : 10,
     "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0321",
     "calls" : 1,
@@ -3237,13 +3317,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0333",
-    "calls" : 1,
-    "tokensIn" : 2532,
-    "tokensOut" : 2147,
-    "costMicros" : 1166,
+    "calls" : 2,
+    "tokensIn" : 4496,
+    "tokensOut" : 2277,
+    "costMicros" : 1267,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0334",
     "calls" : 2,
@@ -3300,13 +3381,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0340",
-    "calls" : 2,
-    "tokensIn" : 4989,
-    "tokensOut" : 3381,
-    "costMicros" : 1868,
+    "calls" : 4,
+    "tokensIn" : 8912,
+    "tokensOut" : 4280,
+    "costMicros" : 2388,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0341",
     "calls" : 2,
@@ -3498,13 +3580,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0362",
-    "calls" : 1,
-    "tokensIn" : 2708,
-    "tokensOut" : 2312,
-    "costMicros" : 1266,
+    "calls" : 3,
+    "tokensIn" : 7123,
+    "tokensOut" : 3657,
+    "costMicros" : 2058,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0363",
     "calls" : 3,
@@ -3597,13 +3680,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0373",
-    "calls" : 2,
-    "tokensIn" : 4743,
-    "tokensOut" : 2118,
-    "costMicros" : 1212,
+    "calls" : 3,
+    "tokensIn" : 6689,
+    "tokensOut" : 2382,
+    "costMicros" : 1378,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0374",
     "calls" : 3,
@@ -3714,13 +3798,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0386",
-    "calls" : 3,
-    "tokensIn" : 6610,
-    "tokensOut" : 3892,
-    "costMicros" : 2125,
+    "calls" : 5,
+    "tokensIn" : 10542,
+    "tokensOut" : 4285,
+    "costMicros" : 2393,
     "clausesRequested" : 10,
-    "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "clausesAccepted" : 8,
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0387",
     "calls" : 1,
@@ -3930,13 +4015,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0410",
-    "calls" : 3,
-    "tokensIn" : 6353,
-    "tokensOut" : 2805,
-    "costMicros" : 1556,
+    "calls" : 4,
+    "tokensIn" : 8317,
+    "tokensOut" : 3026,
+    "costMicros" : 1702,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0411",
     "calls" : 1,
@@ -3975,13 +4061,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0415",
-    "calls" : 3,
-    "tokensIn" : 6934,
-    "tokensOut" : 2757,
-    "costMicros" : 1589,
+    "calls" : 4,
+    "tokensIn" : 8889,
+    "tokensOut" : 3087,
+    "costMicros" : 1789,
     "clausesRequested" : 10,
     "clausesAccepted" : 8,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0416",
     "calls" : 3,
@@ -4011,13 +4098,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0419",
-    "calls" : 2,
-    "tokensIn" : 4636,
-    "tokensOut" : 2745,
-    "costMicros" : 1515,
+    "calls" : 4,
+    "tokensIn" : 8561,
+    "tokensOut" : 3252,
+    "costMicros" : 1839,
     "clausesRequested" : 10,
-    "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "clausesAccepted" : 9,
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0420",
     "calls" : 1,
@@ -4056,13 +4144,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0424",
-    "calls" : 3,
-    "tokensIn" : 6568,
-    "tokensOut" : 3473,
-    "costMicros" : 1911,
+    "calls" : 5,
+    "tokensIn" : 10467,
+    "tokensOut" : 3960,
+    "costMicros" : 2223,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0425",
     "calls" : 2,
@@ -4074,13 +4163,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0426",
-    "calls" : 3,
-    "tokensIn" : 6676,
-    "tokensOut" : 3474,
-    "costMicros" : 1922,
+    "calls" : 4,
+    "tokensIn" : 8646,
+    "tokensOut" : 3768,
+    "costMicros" : 2105,
     "clausesRequested" : 10,
     "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0427",
     "calls" : 1,
@@ -4137,13 +4227,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0433",
-    "calls" : 3,
-    "tokensIn" : 6339,
-    "tokensOut" : 3249,
-    "costMicros" : 1777,
+    "calls" : 4,
+    "tokensIn" : 8289,
+    "tokensOut" : 3574,
+    "costMicros" : 1974,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0434",
     "calls" : 2,
@@ -4155,13 +4246,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0435",
-    "calls" : 1,
-    "tokensIn" : 2544,
-    "tokensOut" : 2054,
-    "costMicros" : 1121,
+    "calls" : 3,
+    "tokensIn" : 6490,
+    "tokensOut" : 2403,
+    "costMicros" : 1369,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0436",
     "calls" : 2,
@@ -4245,13 +4337,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0445",
-    "calls" : 1,
-    "tokensIn" : 2443,
-    "tokensOut" : 2538,
-    "costMicros" : 1353,
+    "calls" : 2,
+    "tokensIn" : 4412,
+    "tokensOut" : 2785,
+    "costMicros" : 1513,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0446",
     "calls" : 3,
@@ -4326,13 +4419,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0454",
-    "calls" : 2,
-    "tokensIn" : 4503,
-    "tokensOut" : 3373,
-    "costMicros" : 1815,
+    "calls" : 3,
+    "tokensIn" : 6474,
+    "tokensOut" : 3809,
+    "costMicros" : 2069,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0455",
     "calls" : 3,
@@ -4569,13 +4663,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0481",
-    "calls" : 2,
-    "tokensIn" : 4964,
-    "tokensOut" : 3787,
-    "costMicros" : 2069,
+    "calls" : 4,
+    "tokensIn" : 8862,
+    "tokensOut" : 4350,
+    "costMicros" : 2419,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0482",
     "calls" : 1,
@@ -4686,13 +4781,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0494",
-    "calls" : 1,
-    "tokensIn" : 2699,
-    "tokensOut" : 2424,
-    "costMicros" : 1321,
+    "calls" : 2,
+    "tokensIn" : 4667,
+    "tokensOut" : 2761,
+    "costMicros" : 1526,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0495",
     "calls" : 1,
@@ -4798,6 +4894,88 @@
     "tokensIn" : 2272,
     "tokensOut" : 2621,
     "costMicros" : 1377,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0507",
+    "calls" : 4,
+    "tokensIn" : 9138,
+    "tokensOut" : 5250,
+    "costMicros" : 2896,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 9,
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
+  }, {
+    "specId" : "scl-0508",
+    "calls" : 1,
+    "tokensIn" : 2338,
+    "tokensOut" : 3711,
+    "costMicros" : 1929,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0509",
+    "calls" : 3,
+    "tokensIn" : 6329,
+    "tokensOut" : 3182,
+    "costMicros" : 1742,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0510",
+    "calls" : 2,
+    "tokensIn" : 4426,
+    "tokensOut" : 2536,
+    "costMicros" : 1390,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0511",
+    "calls" : 2,
+    "tokensIn" : 4363,
+    "tokensOut" : 3224,
+    "costMicros" : 1727,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0512",
+    "calls" : 2,
+    "tokensIn" : 4616,
+    "tokensOut" : 2706,
+    "costMicros" : 1493,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0513",
+    "calls" : 2,
+    "tokensIn" : 4226,
+    "tokensOut" : 3499,
+    "costMicros" : 1851,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0514",
+    "calls" : 1,
+    "tokensIn" : 2632,
+    "tokensOut" : 2612,
+    "costMicros" : 1409,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0515",
+    "calls" : 1,
+    "tokensIn" : 2265,
+    "tokensOut" : 2873,
+    "costMicros" : 1502,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
     "schemaErrors" : [ ]

@@ -6,7 +6,7 @@ The Employee will normally work 48 hours per week. Working hours and shifts will
 
 ## Clause 2
 
-If the Employee works beyond the set hours, the Employee will receive overtime pay at two and a half times the ordinary rate.
+For overtime work, the Employee will be paid at two and a half times the ordinary rate.
 
 ## Clause 3
 

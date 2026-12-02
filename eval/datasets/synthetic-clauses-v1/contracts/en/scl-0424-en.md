@@ -6,7 +6,7 @@ The Employer shall provide 12 days of paid festival holidays each year.
 
 ## Clause 2
 
-Each year, the Employee may take fifteen working days of casual leave on full wages. Casual leave may be taken for sudden and urgent personal needs, and prior approval must be obtained for it. The leave balance is counted from the start of the year, and unused casual leave cannot be carried forward to the following year. This benefit applies in accordance with the leave policy set by the Employer.
+Each year the Employee is entitled to fifteen days of casual leave on full wages. Casual leave may be used for sudden needs, and the Employer must be informed in advance. The rules for sick leave and annual leave are set out separately in the following section of this handbook. Every leave application must be submitted on the prescribed form.
 
 ## Clause 3
 

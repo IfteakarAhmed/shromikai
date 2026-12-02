@@ -14,7 +14,7 @@ The Employee's ordinary working hours will be 48 hours per week. Shifts and sche
 
 ## Clause 4
 
-For work beyond the prescribed working hours, the Employee will be paid overtime at two and a half times the ordinary rate.
+For overtime work, the Employee will be paid overtime wages at two and a half times the ordinary rate. The Employer will keep a separate record of overtime hours each month and pay it along with the next salary. This rate will apply in accordance with the Company's established policy.
 
 ## Clause 5
 

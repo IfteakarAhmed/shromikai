@@ -22,7 +22,7 @@ The Employee's ordinary working hours will be 72 hours per week and will be dist
 
 ## Clause 6
 
-For overtime work, the Employee will receive overtime pay at one and a half (one and a half) times the ordinary rate. The Employer will inform the concerned Employee before requiring overtime work, according to the needs of the establishment. Overtime pay will be paid on time, and its calculation will be shown separately from the monthly salary. A record of every overtime period will be kept, so that the Employee can verify it when necessary.
+For overtime work, the Employee shall be paid overtime pay at one and a half times the ordinary rate. The overtime calculation begins after the end of the daily working hours and shall be carried out in accordance with the Employer's written approval. Overtime pay shall be shown separately in the next salary payment. This overtime pay shall not apply where the Employee does not perform approved overtime work.
 
 ## Clause 7
 

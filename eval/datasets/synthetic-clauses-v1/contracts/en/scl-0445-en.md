@@ -14,7 +14,7 @@ The Employee's monthly salary shall be the amount fixed in this agreement. Trans
 
 ## Clause 4
 
-Wages for each month shall be paid within seven (সাত) working days after the end of that wage period. The Employer may deduct the necessary tax and lawful deductions, and any advance taken may be adjusted from the wages, although the instalment amount shall be subject to the Employer's approval.
+Wages will be paid into the Employee's bank account within seven working days after the end of each wage period. However, this period may be extended subject to the Employer's approval and the Company's prescribed process.
 
 ## Clause 5
 

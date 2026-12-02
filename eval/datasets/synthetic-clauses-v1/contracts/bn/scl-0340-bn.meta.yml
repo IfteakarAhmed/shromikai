@@ -21,6 +21,10 @@ register: concise sentences
 clausesInContract: 10
 clausesRejectedAndLeftOut: 0
 translation: model-written from the spec
-specCostMicrosUsd: 1868
-specTokensIn: 4989
-specTokensOut: 3381
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: e47b1d6
+specCostMicrosUsd: 2388
+specTokensIn: 8912
+specTokensOut: 4280
+repairCostMicrosUsd: 520
