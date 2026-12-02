@@ -6,7 +6,7 @@ Each week the Employee will receive one and a half days of paid weekly rest. Thi
 
 ## Clause 2
 
-The Employee may take up to 14 days of sick leave per year on full wages. This leave is available subject to the Employer's approval and the conditions of a medical certificate.
+The Employee will receive 14 days of sick leave per year on full wages, although the amount is subject to the Employer's approval and the applicable internal policy.
 
 ## Clause 3
 
@@ -14,7 +14,7 @@ A female Employee on the job shall be entitled to maternity leave of 120 (one hu
 
 ## Clause 4
 
-A permanent Employee who wishes to resign must give the Employer written notice of at least 60 (sixty) days. The Employee shall continue to perform their duties until the notice period has expired. The resignation takes effect only after the full notice period is completed, and all matters relating to the job shall be settled accordingly. The Employee shall leave employment only after completing a proper handover process.
+A permanent Employee is required to give the Employer 60 (sixty) days of written notice before resigning. When this notice is given on time, the resignation will take effect and the Employee's employment will end after the notice period expires.
 
 ## Clause 5
 

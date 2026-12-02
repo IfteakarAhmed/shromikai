@@ -21,6 +21,10 @@ register: numbered handbook style
 clausesInContract: 10
 clausesRejectedAndLeftOut: 0
 translation: model translation of the Bangla clause, same call
-specCostMicrosUsd: 1634
-specTokensIn: 2442
-specTokensOut: 3101
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: 1e99d7d
+specCostMicrosUsd: 1736
+specTokensIn: 4439
+specTokensOut: 3226
+repairCostMicrosUsd: 102

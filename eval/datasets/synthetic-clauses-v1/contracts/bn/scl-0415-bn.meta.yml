@@ -23,8 +23,8 @@ clausesRejectedAndLeftOut: 2
 translation: model-written from the spec
 repairRun: repair
 repairedOn: '2026-12-03'
-repairGitSha: e47b1d6
-specCostMicrosUsd: 1789
-specTokensIn: 8889
-specTokensOut: 3087
-repairCostMicrosUsd: 200
+repairGitSha: 1e99d7d
+specCostMicrosUsd: 2007
+specTokensIn: 10888
+specTokensOut: 3444
+repairCostMicrosUsd: 218

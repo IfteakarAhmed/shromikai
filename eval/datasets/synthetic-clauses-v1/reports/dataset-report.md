@@ -4,11 +4,11 @@
 
 ## Headline
 
-**10050 clause texts (5025 translation pairs)**
+**10044 clause texts (5022 translation pairs)**
 
 - Specs run: 515 of 515 (1030 contract texts)
-- Clause pairs requested: 5150; finally rejected: 125 (2.4 %). Rejected clauses are kept only in `clauses/clauses.jsonl`, marked rejected, and are not in the contract files.
-- Setup: model `claude-haiku-5-5`, prompt `clause-gen` v3, seed 20261202, corpus release 2026.11.11-1, git `e47b1d6`.
+- Clause pairs requested: 5150; finally rejected: 128 (2.5 %). Rejected clauses are kept only in `clauses/clauses.jsonl`, marked rejected, and are not in the contract files.
+- Setup: model `claude-haiku-5-5`, prompt `clause-gen` v3, seed 20261202, corpus release 2026.11.11-1, git `1e99d7d`.
 
 ## Balance per ClauseType
 
@@ -23,9 +23,9 @@ Accepted clause pairs against the target (200 per substantive type, 80 for `OTHE
 | WORKING_HOURS | 220 | 200 | yes |
 | OVERTIME | 225 | 200 | yes |
 | REST_AND_HOLIDAYS | 214 | 200 | yes |
-| LEAVE | 222 | 200 | yes |
+| LEAVE | 221 | 200 | yes |
 | MATERNITY_BENEFIT | 217 | 200 | yes |
-| NOTICE_AND_RESIGNATION | 208 | 200 | yes |
+| NOTICE_AND_RESIGNATION | 206 | 200 | yes |
 | TERMINATION | 211 | 200 | yes |
 | DISCIPLINE_AND_MISCONDUCT | 234 | 200 | yes |
 | SERVICE_BENEFITS | 234 | 200 | yes |
@@ -45,31 +45,32 @@ Types below target: none
 
 | Reason | Rejection events |
 | --- | ---: |
+| DIRECTION_MISMATCH | 2 |
 | ECHO_OR_SCRIPT_MIX | 7 |
 | FACT_MISSING_BN | 62 |
 | FACT_MISSING_EN | 6 |
 | MISSING | 12 |
-| NEAR_DUPLICATE_BN | 17 |
-| NEAR_DUPLICATE_EN | 22 |
-| OLD_BANGLA | 177 |
+| NEAR_DUPLICATE_BN | 18 |
+| NEAR_DUPLICATE_EN | 29 |
+| OLD_BANGLA | 179 |
 | SELF_DESCRIBED_VAGUE | 13 |
 | STRAY_STYLE_TOKEN | 1 |
-| STYLE_MISMATCH | 678 |
+| STYLE_MISMATCH | 679 |
 
-A rejected clause pair is regenerated up to 2 times; clause regenerations made: 914.
+A rejected clause pair is regenerated up to 2 times; clause regenerations made: 964.
 
 ## Dedup
 
 - Method: 5-word shingle Jaccard overlap against every accepted clause of the same type and language; rejected at 0.8 or more.
-- Near-duplicate rejection events: 39; highest overlap seen with an accepted clause: 0.789.
+- Near-duplicate rejection events: 47; highest overlap seen with an accepted clause: 0.789.
 
 ## Text checks
 
 - Unit-leak rejection events (raw tokens such as `DAYS`): 0; accepted texts with any capitalised Latin word of 3+ letters (independent scan): 1 [BDT].
-- Number style, first attempt: 1431 of 1851 clause pairs followed the requested style; accepted texts compliant: 3500 of 3500.
+- Number style, first attempt: 1431 of 1851 clause pairs followed the requested style; accepted texts compliant: 3494 of 3494.
 - Vague clauses: 0 of 695 accepted English texts describe themselves as unspecified or unclear; rejection events for it: 13.
 
-- Accepted Bangla clause texts that contain Latin digits (0-9): 739 of 5025.
+- Accepted Bangla clause texts that contain Latin digits (0-9): 714 of 5022.
 
 ## Planting
 
@@ -80,9 +81,9 @@ A rejected clause pair is regenerated up to 2 times; clause regenerations made: 
 
 ## Cost
 
-- Run spend: US$0.908109 of a run cap of US$1.5 (stop at US$1.2); dataset ledger cap US$1.5. The live-spend ledger was not used.
-- Calls: 1018; tokens: 2292121 in, 1684873 out.
-- Per spec: US$0.0017633184466019419; per contract text: US$8.816592233009709E-4.
+- Run spend: US$0.917223 of a run cap of US$1.5 (stop at US$1.2); dataset ledger cap US$1.5. The live-spend ledger was not used.
+- Calls: 1066; tokens: 2388439 in, 1697617 out.
+- Per spec: US$0.0017810155339805826; per contract text: US$8.905077669902913E-4.
 
 | Batch | Specs done | Accepted pairs | Cumulative spend (US$) |
 | ---: | ---: | ---: | ---: |
@@ -100,10 +101,11 @@ A rejected clause pair is regenerated up to 2 times; clause regenerations made: 
 | 12 | 506 | 4936 | 0.890088 |
 | 13 | 515 | 5025 | 0.905776 |
 | 14 | 515 | 5025 | 0.908109 |
+| 15 | 515 | 5022 | 0.917223 |
 
 ## Repair and top-up
 
-After the first run, pair checks were added (`STRAY_STYLE_TOKEN`: a leaked instruction word such as `(WORDS)`; `NUMBER_MISMATCH`: the Bangla and English clause do not state the same numbers; `ECHO_OR_SCRIPT_MIX`: a number or short phrase echoed in brackets, a Latin word in brackets in Bangla text or Bangla letters in English text). Each repair run scans the whole dataset, regenerates only the flagged pairs (at most twice each) and, if the dataset has fewer than 5,000 accepted pairs, adds new specifications after the existing ones.
+After the first run, pair checks were added (`STRAY_STYLE_TOKEN`: a leaked instruction word such as `(WORDS)`; `NUMBER_MISMATCH`: the Bangla and English clause do not state the same numbers; `ECHO_OR_SCRIPT_MIX`: a number or short phrase echoed in brackets, a Latin word in brackets in Bangla text or Bangla letters in English text; `DIRECTION_MISMATCH`: a direction word such as at most / at least that contradicts the direction of the limit in the spec, in either language, or points opposite ways in the two texts). Each repair run scans the whole dataset, regenerates only the flagged pairs (at most twice each) and, if the dataset has fewer than 5,000 accepted pairs, adds new specifications after the existing ones.
 
 **Repair run 1**
 
@@ -116,6 +118,12 @@ After the first run, pair checks were added (`STRAY_STYLE_TOKEN`: a leaked instr
 - Accepted pairs before: 5025; flagged: 13 {ECHO_OR_SCRIPT_MIX=13}; regenerated and accepted: 13; still rejected after regeneration: 0.
 - Top-up: 0 new specification(s) in 0 round(s) [].
 - Spend of this run: US$0.002333 of a cap of US$0.3 (stop at US$0.24); dataset ledger at its start US$0.997892, at its end US$1.000225 (the ledger also holds the pilots and any run that stopped before writing its report).
+
+**Repair run 3**
+
+- Accepted pairs before: 5025; flagged: 40 {DIRECTION_MISMATCH=40}; regenerated and accepted: 37; still rejected after regeneration: 3.
+- Top-up: 0 new specification(s) in 0 round(s) [].
+- Spend of this run: US$0.009114 of a cap of US$0.3 (stop at US$0.24); dataset ledger at its start US$1.000225, at its end US$1.009339 (the ledger also holds the pilots and any run that stopped before writing its report).
 
 The run spend in the cost section is the total of the first run and all repair runs.
 

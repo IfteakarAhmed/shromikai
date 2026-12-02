@@ -14,7 +14,7 @@ A female Employee is entitled to 132 (one hundred and thirty-two) days of matern
 
 ## Clause 4
 
-A permanent Employee who wishes to resign must notify the Employer in writing at least 60 days before leaving. Before the notice period ends, the Employee will hand over their duties and return all factory property.
+A permanent Employee who wishes to resign must give the Employer written notice 60 days in advance. Until the notice period ends, the Employee will continue to perform his or her regular duties, and the Employer will handle the resignation through the proper procedure. The resignation takes effect only after the notice period has ended, and from that point the employment relationship between the Employee and the Employer is treated as concluded.
 
 ## Clause 5
 

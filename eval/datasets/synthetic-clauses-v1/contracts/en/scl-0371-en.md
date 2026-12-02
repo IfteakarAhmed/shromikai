@@ -22,7 +22,7 @@ A female Employee may take 60 days of maternity leave. The matters concerning th
 
 ## Clause 6
 
-A permanent Employee who wishes to resign must give the Employer written notice at least 90 (ninety) days before the date of resignation. The Employee shall not be released from his or her duties until the notice period has expired, and the resignation shall not take effect until the Employer gives written consent.
+A permanent Employee who wishes to resign must give the Employer 90 (ninety) days of written notice. The resignation will take effect only after this notice period has ended. No exception to this time frame will be made except by written agreement with the Employer.
 
 ## Clause 7
 

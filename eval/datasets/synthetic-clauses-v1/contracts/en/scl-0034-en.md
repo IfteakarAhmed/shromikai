@@ -38,5 +38,5 @@ The Employee shall be entitled to one hundred twenty days of maternity leave. Du
 
 ## Clause 10
 
-A permanent Employee who wishes to resign must give the Employer written notice at least 66 (sixty-six) days before resigning. If the Employee leaves work before the notice period has ended, the Employer may take action under the applicable provisions.
+A permanent Employee shall give the Employer sixty-six (66) days of written notice before resigning. The notice period shall begin on the day the Employer receives the written notice, and during this period the Employee shall continue to perform their duties properly. When the notice period ends, the Employee's resignation shall take effect and all dues related to the Employee shall be settled from that day.
 

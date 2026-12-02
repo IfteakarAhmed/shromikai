@@ -30,7 +30,7 @@ The Employee may take 120 days of maternity leave. Maternity benefit shall be pa
 
 ## Clause 8
 
-A permanent Employee wishing to resign shall give the Employer written notice at least sixty (60) days before leaving the job. Until the notice period expires, the Employee shall remain bound to perform their duties.
+A permanent Employee who wishes to resign must give written notice of 60 (sixty) days before resigning. The notice must be submitted to the Employer, and the Employee will continue to perform his or her regular duties until the notice period has ended. Unless the Employer states otherwise in written consent, the terms of this notice will apply.
 
 ## Clause 9
 

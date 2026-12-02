@@ -18,9 +18,13 @@ legalLinks: unreviewed
 run: full
 sector: tea estate
 register: plain everyday language
-clausesInContract: 10
-clausesRejectedAndLeftOut: 0
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
 translation: model translation of the Bangla clause, same call
-specCostMicrosUsd: 1305
-specTokensIn: 2616
-specTokensOut: 2409
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: 1e99d7d
+specCostMicrosUsd: 1509
+specTokensIn: 6582
+specTokensOut: 2665
+repairCostMicrosUsd: 204

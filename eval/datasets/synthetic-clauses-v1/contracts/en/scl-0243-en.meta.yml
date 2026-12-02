@@ -18,9 +18,13 @@ legalLinks: unreviewed
 run: full
 sector: retail shop
 register: offer-letter style
-clausesInContract: 10
-clausesRejectedAndLeftOut: 0
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
 translation: model translation of the Bangla clause, same call
-specCostMicrosUsd: 1880
-specTokensIn: 4802
-specTokensOut: 3442
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: 1e99d7d
+specCostMicrosUsd: 2067
+specTokensIn: 8752
+specTokensOut: 3669
+repairCostMicrosUsd: 187

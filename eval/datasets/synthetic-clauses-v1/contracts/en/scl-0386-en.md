@@ -30,5 +30,5 @@ The Employee shall be entitled to ten (10) days of casual leave per year on full
 
 ## Clause 8
 
-A permanent Employee wishing to resign must give the Employer written notice at least 75 days before resigning. The Employee shall not leave the place of work before the notice period expires without the Employer's permission, and dues shall be settled after the notice period takes effect.
+A permanent Employee shall give the Employer written notice of 75 days before resigning. The resignation shall take effect only after the notice period has ended, and during this period the Employee shall continue to perform regular duties.
 

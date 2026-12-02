@@ -6,7 +6,7 @@ The Employer shall grant 12 (twelve) days of paid festival holidays per year. Th
 
 ## Clause 2
 
-The Employee shall be entitled to ten days of casual leave per year on full wages, but this leave is subject to the Employer's approval and will be accepted with regard to operational requirements. Leave applications must be submitted in good time.
+An Employee in the pharmaceutical factory will receive ten days of casual leave per year on full wages. However, this leave will be granted subject to the Employer's approval, and the Employer will decide the timing of the leave according to production requirements.
 
 ## Clause 3
 

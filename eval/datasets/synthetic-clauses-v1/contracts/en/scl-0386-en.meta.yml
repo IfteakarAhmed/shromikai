@@ -23,8 +23,8 @@ clausesRejectedAndLeftOut: 2
 translation: model translation of the Bangla clause, same call
 repairRun: repair
 repairedOn: '2026-12-03'
-repairGitSha: e47b1d6
-specCostMicrosUsd: 2393
-specTokensIn: 10542
-specTokensOut: 4285
-repairCostMicrosUsd: 268
+repairGitSha: 1e99d7d
+specCostMicrosUsd: 2565
+specTokensIn: 12555
+specTokensOut: 4548
+repairCostMicrosUsd: 172

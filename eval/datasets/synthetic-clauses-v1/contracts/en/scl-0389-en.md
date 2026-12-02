@@ -2,7 +2,7 @@
 
 ## Clause 1
 
-Under this handbook, maternity leave of up to 60 days is available.
+Maternity leave shall be 60 days, which the Employee shall take in accordance with the prescribed procedure.
 
 ## Clause 2
 

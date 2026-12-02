@@ -30,7 +30,7 @@ A female Employee may take one hundred and twenty days of maternity leave. The l
 
 ## Clause 8
 
-A permanent Employee who wishes to resign must give the Employer written notice at least 60 (sixty) days before resigning. During the notice period, the Employee shall continue to perform normal duties.
+A permanent Employee who wishes to resign must give the Employer written notice of 60 (sixty) days. Before the notice period ends, the Employee shall hand over their duties and return the hotel's property and documents. If the Employer fixes the notice period by written agreement, the employment will end accordingly.
 
 ## Clause 9
 

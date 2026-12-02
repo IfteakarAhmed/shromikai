@@ -38,5 +38,5 @@ A pregnant Employee will be entitled to 132 days of maternity leave for childbir
 
 ## Clause 10
 
-If the Employee wishes to resign, a permanent Employee must give written notice at least 60 days in advance. Before the notice period ends, the Employee will complete the handover of duties.
+A permanent Employee who wishes to resign must give the Employer written notice 60 days in advance. The resignation will take effect only after the notice has been duly accepted.
 

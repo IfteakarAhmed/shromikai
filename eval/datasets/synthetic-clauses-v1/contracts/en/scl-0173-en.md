@@ -14,7 +14,7 @@ You will be given half a day (half-day) paid weekly rest every week.
 
 ## Clause 4
 
-The Employee may take up to fourteen (14) days of sick leave per year on full wages, though this is subject to the Employer's approval and the Company's policy.
+The Employee will receive fourteen (14) days of sick leave per year on full wages, although this leave is subject to the Employer's approval and will be calculated on an average basis over the year.
 
 ## Clause 5
 

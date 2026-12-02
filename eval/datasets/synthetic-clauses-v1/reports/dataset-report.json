@@ -1,7 +1,7 @@
 {
   "synthetic" : true,
   "legalLinksNote" : "Legal links (section keys, limits, planted conflicts) are unreviewed: no person has checked them as law.",
-  "gitSha" : "e47b1d6",
+  "gitSha" : "1e99d7d",
   "corpusRelease" : "2026.11.11-1",
   "model" : "claude-haiku-5-5",
   "promptId" : "clause-gen",
@@ -14,38 +14,39 @@
     "contractTexts" : 1030,
     "aborted" : false,
     "abortReason" : null,
-    "headline" : "10050 clause texts (5025 translation pairs)",
+    "headline" : "10044 clause texts (5022 translation pairs)",
     "clausePairsRequested" : 5150,
-    "clausePairsFinallyRejected" : 125,
-    "finallyRejectedPercent" : 2.4,
+    "clausePairsFinallyRejected" : 128,
+    "finallyRejectedPercent" : 2.5,
     "rejectEventsByReason" : {
+      "DIRECTION_MISMATCH" : 2,
       "ECHO_OR_SCRIPT_MIX" : 7,
       "FACT_MISSING_BN" : 62,
       "FACT_MISSING_EN" : 6,
       "MISSING" : 12,
-      "NEAR_DUPLICATE_BN" : 17,
-      "NEAR_DUPLICATE_EN" : 22,
-      "OLD_BANGLA" : 177,
+      "NEAR_DUPLICATE_BN" : 18,
+      "NEAR_DUPLICATE_EN" : 29,
+      "OLD_BANGLA" : 179,
       "SELF_DESCRIBED_VAGUE" : 13,
       "STRAY_STYLE_TOKEN" : 1,
-      "STYLE_MISMATCH" : 678
+      "STYLE_MISMATCH" : 679
     },
-    "regenerations" : 914,
-    "nearDuplicateRejectEvents" : 39,
+    "regenerations" : 964,
+    "nearDuplicateRejectEvents" : 47,
     "nearDuplicateThreshold" : 0.8,
     "maxJaccardSeen" : 0.789,
     "unitLeakRejectEvents" : 0,
     "uppercaseTokenRowsInAcceptedText" : 1,
     "uppercaseTokensInAcceptedText" : [ "BDT" ],
-    "banglaTextsAccepted" : 5025,
-    "banglaTextsWithLatinDigits" : 739,
+    "banglaTextsAccepted" : 5022,
+    "banglaTextsWithLatinDigits" : 714,
     "vaguePairsAccepted" : 695,
     "vaguePairsSelfDescribedInAcceptedText" : 0,
     "vagueRejectEvents" : 13,
     "styleFirstAttemptChecked" : 1851,
     "styleFirstAttemptCompliant" : 1431,
-    "styleAcceptedTexts" : 3500,
-    "styleAcceptedTextsCompliant" : 3500,
+    "styleAcceptedTexts" : 3494,
+    "styleAcceptedTextsCompliant" : 3494,
     "legalLinksReviewed" : false,
     "legalStatusOfRowsUsed" : {
       "unreviewed" : 1872
@@ -70,130 +71,130 @@
     },
     "balancePerClauseType" : {
       "APPOINTMENT_AND_ROLE" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 235,
         "meetsTarget" : true,
-        "acceptedPairs" : 235
+        "targetPairs" : 200
       },
       "PROBATION" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 235,
         "meetsTarget" : true,
-        "acceptedPairs" : 235
+        "targetPairs" : 200
       },
       "WAGES" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 234,
         "meetsTarget" : true,
-        "acceptedPairs" : 234
+        "targetPairs" : 200
       },
       "WAGE_PAYMENT_AND_DEDUCTIONS" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 233,
         "meetsTarget" : true,
-        "acceptedPairs" : 233
+        "targetPairs" : 200
       },
       "WORKING_HOURS" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 220,
         "meetsTarget" : true,
-        "acceptedPairs" : 220
+        "targetPairs" : 200
       },
       "OVERTIME" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 225,
         "meetsTarget" : true,
-        "acceptedPairs" : 225
+        "targetPairs" : 200
       },
       "REST_AND_HOLIDAYS" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 214,
         "meetsTarget" : true,
-        "acceptedPairs" : 214
+        "targetPairs" : 200
       },
       "LEAVE" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 221,
         "meetsTarget" : true,
-        "acceptedPairs" : 222
+        "targetPairs" : 200
       },
       "MATERNITY_BENEFIT" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 217,
         "meetsTarget" : true,
-        "acceptedPairs" : 217
+        "targetPairs" : 200
       },
       "NOTICE_AND_RESIGNATION" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 206,
         "meetsTarget" : true,
-        "acceptedPairs" : 208
+        "targetPairs" : 200
       },
       "TERMINATION" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 211,
         "meetsTarget" : true,
-        "acceptedPairs" : 211
+        "targetPairs" : 200
       },
       "DISCIPLINE_AND_MISCONDUCT" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 234,
         "meetsTarget" : true,
-        "acceptedPairs" : 234
+        "targetPairs" : 200
       },
       "SERVICE_BENEFITS" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 234,
         "meetsTarget" : true,
-        "acceptedPairs" : 234
+        "targetPairs" : 200
       },
       "TRANSFER_AND_DEPLOYMENT" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 234,
         "meetsTarget" : true,
-        "acceptedPairs" : 234
+        "targetPairs" : 200
       },
       "CONFIDENTIALITY" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 234,
         "meetsTarget" : true,
-        "acceptedPairs" : 234
+        "targetPairs" : 200
       },
       "NON_COMPETE" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 234,
         "meetsTarget" : true,
-        "acceptedPairs" : 234
+        "targetPairs" : 200
       },
       "INTELLECTUAL_PROPERTY" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 234,
         "meetsTarget" : true,
-        "acceptedPairs" : 234
+        "targetPairs" : 200
       },
       "HEALTH_AND_SAFETY" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 233,
         "meetsTarget" : true,
-        "acceptedPairs" : 233
+        "targetPairs" : 200
       },
       "DISPUTE_RESOLUTION" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 234,
         "meetsTarget" : true,
-        "acceptedPairs" : 234
+        "targetPairs" : 200
       },
       "GOVERNING_LAW" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 234,
         "meetsTarget" : true,
-        "acceptedPairs" : 234
+        "targetPairs" : 200
       },
       "GENERAL_PROVISIONS" : {
-        "targetPairs" : 200,
+        "acceptedPairs" : 232,
         "meetsTarget" : true,
-        "acceptedPairs" : 232
+        "targetPairs" : 200
       },
       "OTHER" : {
-        "targetPairs" : 80,
+        "acceptedPairs" : 234,
         "meetsTarget" : true,
-        "acceptedPairs" : 234
+        "targetPairs" : 80
       }
     },
     "typesBelowTarget" : [ ],
-    "runSpendUsd" : 0.908109,
+    "runSpendUsd" : 0.917223,
     "runCapUsd" : 1.5,
     "stopAtUsd" : 1.2,
     "datasetLedgerCapUsd" : 1.5,
-    "tokensIn" : 2292121,
-    "tokensOut" : 1684873,
-    "calls" : 1018,
-    "costPerSpecUsd" : 0.0017633184466019419,
-    "costPerContractTextUsd" : 8.816592233009709E-4,
-    "acceptedPairsPerSpec" : 9.757281553398059,
+    "tokensIn" : 2388439,
+    "tokensOut" : 1697617,
+    "calls" : 1066,
+    "costPerSpecUsd" : 0.0017810155339805826,
+    "costPerContractTextUsd" : 8.905077669902913E-4,
+    "acceptedPairsPerSpec" : 9.751456310679611,
     "fullRunSpecsNeededForFiveThousandDistinctClauses" : 513.0,
-    "projectedFullRunUsdMeasured" : 0.9045823631067962,
-    "projectedFullRunUsdWith15PercentAllowance" : 1.0402697175728155,
+    "projectedFullRunUsdMeasured" : 0.9136609689320389,
+    "projectedFullRunUsdWith15PercentAllowance" : 1.0507101142718447,
     "repairRuns" : [ {
       "checksAdded" : [ "STRAY_STYLE_TOKEN", "NUMBER_MISMATCH", "ECHO_OR_SCRIPT_MIX" ],
       "acceptedPairsBefore" : 4940,
@@ -232,6 +233,25 @@
       "repairRunSpendUsd" : 0.002333,
       "datasetLedgerSpentAtRepairStartUsd" : 0.997892,
       "datasetLedgerSpentAtEndUsd" : 1.000225,
+      "repairRunCapUsd" : 0.3,
+      "repairStopAtUsd" : 0.24
+    }, {
+      "checksAdded" : [ "STRAY_STYLE_TOKEN", "NUMBER_MISMATCH", "ECHO_OR_SCRIPT_MIX", "DIRECTION_MISMATCH" ],
+      "acceptedPairsBefore" : 5025,
+      "pairsFlaggedOnScan" : 40,
+      "flaggedByReason" : {
+        "DIRECTION_MISMATCH" : 40
+      },
+      "flaggedRecovered" : 37,
+      "flaggedStillRejected" : 3,
+      "topUpRounds" : 0,
+      "topUpSpecs" : 0,
+      "topUpSpecIds" : [ ],
+      "aborted" : false,
+      "abortReason" : null,
+      "repairRunSpendUsd" : 0.009114,
+      "datasetLedgerSpentAtRepairStartUsd" : 1.000225,
+      "datasetLedgerSpentAtEndUsd" : 1.009339,
       "repairRunCapUsd" : 0.3,
       "repairStopAtUsd" : 0.24
     } ]
@@ -309,6 +329,12 @@
     "specsDone" : 515,
     "acceptedPairsSoFar" : 5025,
     "cumulativeSpendUsd" : 0.908109
+  }, {
+    "batch" : 15,
+    "stage" : "repair",
+    "specsDone" : 515,
+    "acceptedPairsSoFar" : 5022,
+    "cumulativeSpendUsd" : 0.917223
   } ],
   "contracts" : [ {
     "specId" : "scl-0001",
@@ -339,13 +365,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0004",
-    "calls" : 1,
-    "tokensIn" : 2447,
-    "tokensOut" : 2697,
-    "costMicros" : 1433,
+    "calls" : 2,
+    "tokensIn" : 4453,
+    "tokensOut" : 2986,
+    "costMicros" : 1823,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0005",
     "calls" : 1,
@@ -492,13 +519,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0021",
-    "calls" : 3,
-    "tokensIn" : 6710,
-    "tokensOut" : 3453,
-    "costMicros" : 1915,
+    "calls" : 4,
+    "tokensIn" : 8719,
+    "tokensOut" : 3836,
+    "costMicros" : 2352,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0022",
     "calls" : 1,
@@ -510,13 +538,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0023",
-    "calls" : 3,
-    "tokensIn" : 6535,
-    "tokensOut" : 3925,
-    "costMicros" : 2135,
+    "calls" : 5,
+    "tokensIn" : 10479,
+    "tokensOut" : 4846,
+    "costMicros" : 2874,
     "clausesRequested" : 10,
     "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0024",
     "calls" : 1,
@@ -609,13 +638,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0034",
-    "calls" : 1,
-    "tokensIn" : 2616,
-    "tokensOut" : 2399,
-    "costMicros" : 1300,
+    "calls" : 3,
+    "tokensIn" : 6644,
+    "tokensOut" : 3246,
+    "costMicros" : 2010,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0035",
     "calls" : 1,
@@ -690,13 +720,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0043",
-    "calls" : 1,
-    "tokensIn" : 2711,
-    "tokensOut" : 2697,
-    "costMicros" : 1459,
+    "calls" : 2,
+    "tokensIn" : 4722,
+    "tokensOut" : 3111,
+    "costMicros" : 1706,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0044",
     "calls" : 1,
@@ -735,13 +766,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0048",
-    "calls" : 2,
-    "tokensIn" : 4421,
-    "tokensOut" : 2592,
-    "costMicros" : 1417,
+    "calls" : 4,
+    "tokensIn" : 8397,
+    "tokensOut" : 2853,
+    "costMicros" : 1624,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0049",
     "calls" : 1,
@@ -1037,13 +1069,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0081",
-    "calls" : 1,
-    "tokensIn" : 2453,
-    "tokensOut" : 3618,
-    "costMicros" : 1894,
+    "calls" : 3,
+    "tokensIn" : 6419,
+    "tokensOut" : 4209,
+    "costMicros" : 2265,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0082",
     "calls" : 1,
@@ -1308,13 +1341,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0111",
-    "calls" : 3,
-    "tokensIn" : 6793,
-    "tokensOut" : 4458,
-    "costMicros" : 2427,
+    "calls" : 4,
+    "tokensIn" : 8799,
+    "tokensOut" : 4587,
+    "costMicros" : 2531,
     "clausesRequested" : 10,
     "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0112",
     "calls" : 1,
@@ -1335,13 +1369,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0114",
-    "calls" : 2,
-    "tokensIn" : 4402,
-    "tokensOut" : 2345,
-    "costMicros" : 1292,
+    "calls" : 3,
+    "tokensIn" : 6406,
+    "tokensOut" : 2568,
+    "costMicros" : 1443,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0115",
     "calls" : 1,
@@ -1533,13 +1568,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0136",
-    "calls" : 3,
-    "tokensIn" : 6313,
-    "tokensOut" : 3845,
-    "costMicros" : 2072,
+    "calls" : 4,
+    "tokensIn" : 8322,
+    "tokensOut" : 4143,
+    "costMicros" : 2261,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0137",
     "calls" : 2,
@@ -1737,13 +1773,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0158",
-    "calls" : 3,
-    "tokensIn" : 6613,
-    "tokensOut" : 4213,
-    "costMicros" : 2286,
+    "calls" : 4,
+    "tokensIn" : 8618,
+    "tokensOut" : 4480,
+    "costMicros" : 2459,
     "clausesRequested" : 10,
     "clausesAccepted" : 8,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0159",
     "calls" : 1,
@@ -1755,10 +1792,10 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0160",
-    "calls" : 2,
-    "tokensIn" : 4508,
-    "tokensOut" : 2222,
-    "costMicros" : 1240,
+    "calls" : 3,
+    "tokensIn" : 6521,
+    "tokensOut" : 2507,
+    "costMicros" : 1423,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
     "schemaErrors" : [ ],
@@ -1873,13 +1910,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0173",
-    "calls" : 2,
-    "tokensIn" : 4704,
-    "tokensOut" : 2502,
-    "costMicros" : 1400,
+    "calls" : 3,
+    "tokensIn" : 6712,
+    "tokensOut" : 2722,
+    "costMicros" : 1550,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0174",
     "calls" : 1,
@@ -1909,13 +1947,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0177",
-    "calls" : 1,
-    "tokensIn" : 2616,
-    "tokensOut" : 2409,
-    "costMicros" : 1305,
+    "calls" : 3,
+    "tokensIn" : 6582,
+    "tokensOut" : 2665,
+    "costMicros" : 1509,
     "clausesRequested" : 10,
-    "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "clausesAccepted" : 9,
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0178",
     "calls" : 1,
@@ -1990,13 +2029,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0186",
-    "calls" : 3,
-    "tokensIn" : 6828,
-    "tokensOut" : 3232,
-    "costMicros" : 1817,
+    "calls" : 5,
+    "tokensIn" : 11026,
+    "tokensOut" : 4039,
+    "costMicros" : 2319,
     "clausesRequested" : 10,
-    "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "clausesAccepted" : 8,
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0187",
     "calls" : 1,
@@ -2008,13 +2048,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0188",
-    "calls" : 1,
-    "tokensIn" : 2634,
-    "tokensOut" : 2984,
-    "costMicros" : 1595,
+    "calls" : 2,
+    "tokensIn" : 4649,
+    "tokensOut" : 3194,
+    "costMicros" : 1741,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0189",
     "calls" : 2,
@@ -2233,13 +2274,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0213",
-    "calls" : 2,
-    "tokensIn" : 4380,
-    "tokensOut" : 3801,
-    "costMicros" : 2017,
+    "calls" : 3,
+    "tokensIn" : 6373,
+    "tokensOut" : 4103,
+    "costMicros" : 2207,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0214",
     "calls" : 1,
@@ -2305,13 +2347,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0221",
-    "calls" : 2,
-    "tokensIn" : 4676,
-    "tokensOut" : 2457,
-    "costMicros" : 1375,
+    "calls" : 3,
+    "tokensIn" : 6679,
+    "tokensOut" : 2567,
+    "costMicros" : 1470,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0222",
     "calls" : 2,
@@ -2332,13 +2375,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0224",
-    "calls" : 1,
-    "tokensIn" : 2448,
-    "tokensOut" : 2475,
-    "costMicros" : 1322,
+    "calls" : 2,
+    "tokensIn" : 4466,
+    "tokensOut" : 2924,
+    "costMicros" : 1588,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0225",
     "calls" : 1,
@@ -2503,13 +2547,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0243",
-    "calls" : 2,
-    "tokensIn" : 4802,
-    "tokensOut" : 3442,
-    "costMicros" : 1880,
+    "calls" : 4,
+    "tokensIn" : 8752,
+    "tokensOut" : 3669,
+    "costMicros" : 2067,
     "clausesRequested" : 10,
-    "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "clausesAccepted" : 9,
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0244",
     "calls" : 3,
@@ -2647,13 +2692,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0259",
-    "calls" : 2,
-    "tokensIn" : 4495,
-    "tokensOut" : 3347,
-    "costMicros" : 1802,
+    "calls" : 3,
+    "tokensIn" : 6678,
+    "tokensOut" : 3819,
+    "costMicros" : 2096,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0260",
     "calls" : 1,
@@ -2983,13 +3029,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0296",
-    "calls" : 3,
-    "tokensIn" : 6638,
-    "tokensOut" : 4477,
-    "costMicros" : 2420,
+    "calls" : 5,
+    "tokensIn" : 10606,
+    "tokensOut" : 4724,
+    "costMicros" : 2619,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0297",
     "calls" : 1,
@@ -3145,13 +3192,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0314",
-    "calls" : 2,
-    "tokensIn" : 4509,
-    "tokensOut" : 3134,
-    "costMicros" : 1697,
+    "calls" : 3,
+    "tokensIn" : 6524,
+    "tokensOut" : 3597,
+    "costMicros" : 1969,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0315",
     "calls" : 1,
@@ -3245,13 +3293,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0325",
-    "calls" : 3,
-    "tokensIn" : 6760,
-    "tokensOut" : 2816,
-    "costMicros" : 1602,
+    "calls" : 4,
+    "tokensIn" : 8758,
+    "tokensOut" : 2923,
+    "costMicros" : 1695,
     "clausesRequested" : 10,
     "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0326",
     "calls" : 3,
@@ -3281,13 +3330,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0329",
-    "calls" : 1,
-    "tokensIn" : 2702,
-    "tokensOut" : 2299,
-    "costMicros" : 1259,
+    "calls" : 2,
+    "tokensIn" : 4711,
+    "tokensOut" : 2682,
+    "costMicros" : 1491,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0330",
     "calls" : 2,
@@ -3662,13 +3712,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0371",
-    "calls" : 3,
-    "tokensIn" : 6776,
-    "tokensOut" : 4005,
-    "costMicros" : 2198,
+    "calls" : 4,
+    "tokensIn" : 8786,
+    "tokensOut" : 4308,
+    "costMicros" : 2390,
     "clausesRequested" : 10,
     "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0372",
     "calls" : 2,
@@ -3699,13 +3750,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0375",
-    "calls" : 2,
-    "tokensIn" : 4679,
-    "tokensOut" : 2841,
-    "costMicros" : 1567,
+    "calls" : 3,
+    "tokensIn" : 6688,
+    "tokensOut" : 3270,
+    "costMicros" : 1822,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0376",
     "calls" : 2,
@@ -3798,14 +3850,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0386",
-    "calls" : 5,
-    "tokensIn" : 10542,
-    "tokensOut" : 4285,
-    "costMicros" : 2393,
+    "calls" : 6,
+    "tokensIn" : 12555,
+    "tokensOut" : 4548,
+    "costMicros" : 2565,
     "clausesRequested" : 10,
     "clausesAccepted" : 8,
     "schemaErrors" : [ ],
-    "repairCalls" : 2
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0387",
     "calls" : 1,
@@ -3826,13 +3878,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0389",
-    "calls" : 1,
-    "tokensIn" : 2442,
-    "tokensOut" : 3101,
-    "costMicros" : 1634,
+    "calls" : 2,
+    "tokensIn" : 4439,
+    "tokensOut" : 3226,
+    "costMicros" : 1736,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0390",
     "calls" : 3,
@@ -4061,10 +4114,10 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0415",
-    "calls" : 4,
-    "tokensIn" : 8889,
-    "tokensOut" : 3087,
-    "costMicros" : 1789,
+    "calls" : 5,
+    "tokensIn" : 10888,
+    "tokensOut" : 3444,
+    "costMicros" : 2007,
     "clausesRequested" : 10,
     "clausesAccepted" : 8,
     "schemaErrors" : [ ],
@@ -4080,13 +4133,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0417",
-    "calls" : 2,
-    "tokensIn" : 4645,
-    "tokensOut" : 3096,
-    "costMicros" : 1691,
+    "calls" : 4,
+    "tokensIn" : 8613,
+    "tokensOut" : 3343,
+    "costMicros" : 1890,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0418",
     "calls" : 2,
@@ -4182,13 +4236,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0428",
-    "calls" : 3,
-    "tokensIn" : 7059,
-    "tokensOut" : 4206,
-    "costMicros" : 2327,
+    "calls" : 4,
+    "tokensIn" : 9071,
+    "tokensOut" : 4466,
+    "costMicros" : 2498,
     "clausesRequested" : 10,
     "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0429",
     "calls" : 1,
@@ -4283,13 +4338,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0439",
-    "calls" : 2,
-    "tokensIn" : 4728,
-    "tokensOut" : 3481,
-    "costMicros" : 1892,
+    "calls" : 3,
+    "tokensIn" : 6739,
+    "tokensOut" : 3745,
+    "costMicros" : 2064,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0440",
     "calls" : 2,
@@ -4419,10 +4475,10 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0454",
-    "calls" : 3,
-    "tokensIn" : 6474,
-    "tokensOut" : 3809,
-    "costMicros" : 2069,
+    "calls" : 4,
+    "tokensIn" : 8490,
+    "tokensOut" : 4020,
+    "costMicros" : 2215,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
     "schemaErrors" : [ ],
@@ -4528,13 +4584,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0466",
-    "calls" : 3,
-    "tokensIn" : 6367,
-    "tokensOut" : 4214,
-    "costMicros" : 2262,
+    "calls" : 4,
+    "tokensIn" : 8379,
+    "tokensOut" : 4585,
+    "costMicros" : 2488,
     "clausesRequested" : 10,
     "clausesAccepted" : 9,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0467",
     "calls" : 2,
@@ -4627,13 +4684,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0477",
-    "calls" : 2,
-    "tokensIn" : 4653,
-    "tokensOut" : 3338,
-    "costMicros" : 1813,
+    "calls" : 3,
+    "tokensIn" : 6659,
+    "tokensOut" : 3646,
+    "costMicros" : 2007,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0478",
     "calls" : 3,
@@ -4700,13 +4758,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0485",
-    "calls" : 2,
-    "tokensIn" : 4598,
-    "tokensOut" : 2838,
-    "costMicros" : 1558,
+    "calls" : 4,
+    "tokensIn" : 8546,
+    "tokensOut" : 3058,
+    "costMicros" : 1741,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 2
   }, {
     "specId" : "scl-0486",
     "calls" : 2,
@@ -4800,13 +4859,14 @@
     "schemaErrors" : [ ]
   }, {
     "specId" : "scl-0496",
-    "calls" : 3,
-    "tokensIn" : 6621,
-    "tokensOut" : 2798,
-    "costMicros" : 1578,
+    "calls" : 4,
+    "tokensIn" : 8637,
+    "tokensOut" : 3023,
+    "costMicros" : 1731,
     "clausesRequested" : 10,
     "clausesAccepted" : 10,
-    "schemaErrors" : [ ]
+    "schemaErrors" : [ ],
+    "repairCalls" : 1
   }, {
     "specId" : "scl-0497",
     "calls" : 1,

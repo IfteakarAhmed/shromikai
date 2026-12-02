@@ -2,7 +2,7 @@
 
 ## Clause 1
 
-As maternity leave, the Employee will be entitled to 120 days of leave, but this leave is subject to the Employer's approval and the period of leave may be counted on an average basis in special cases.
+The Employee will be given 120 days of maternity leave, provided that the duration of this leave is subject to the Employer's approval and may be adjusted in line with the tea estate's operations.
 
 ## Clause 2
 

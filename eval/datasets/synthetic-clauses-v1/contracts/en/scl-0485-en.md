@@ -30,7 +30,7 @@ The Employee will receive 1 day of paid weekly rest in a factory each week. Fest
 
 ## Clause 8
 
-The Employee may take up to 14 days of sick leave per year on full wages. The rules for casual and annual leave will be set out in the Employer's policy.
+The Employee is entitled to 14 days of sick leave per year on full wages.
 
 ## Clause 9
 

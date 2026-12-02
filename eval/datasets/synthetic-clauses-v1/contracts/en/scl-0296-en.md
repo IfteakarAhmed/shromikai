@@ -30,7 +30,7 @@ A pregnant Employee shall be entitled to one hundred and eighty days of maternit
 
 ## Clause 8
 
-A permanent Employee who wishes to resign must give written notice to the Employer at least 60 days before leaving the job. Before the notice period ends, the Employee shall hand over their responsibilities and then be released from work.
+A permanent Employee shall give the Employer 60 days' written notice before resigning from employment.
 
 ## Clause 9
 

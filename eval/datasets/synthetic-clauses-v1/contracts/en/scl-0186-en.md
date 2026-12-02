@@ -18,7 +18,7 @@ Where the Employee works overtime with the Employer's written approval, overtime
 
 ## Clause 5
 
-The Employee shall be entitled to one weekly rest day. Up to 13 days of paid festival holidays are available each year, although the detailed schedule will be set according to the Company's holiday policy and project requirements and may be adjusted at the Employer's discretion.
+The Employee shall be entitled to 13 days of paid festival holidays per year. However, the number of festival holidays shall be subject to the Employer's approval and shall be determined on an average basis over the annual work schedule, as the Employer may notify from time to time.
 
 ## Clause 6
 
@@ -26,13 +26,9 @@ The Employee shall be entitled to 10 days of casual leave per year on full wages
 
 ## Clause 7
 
-A permanent Employee wishing to resign must give the Employer written notice at least 60 days before resigning. Before the notice period ends, the Employee shall hand over their responsibilities.
-
-## Clause 8
-
 The Employer shall give a permanent monthly-paid Employee one hundred twenty days of written notice before ending the Employee's employment.
 
-## Clause 9
+## Clause 8
 
 Where the Employee commits misconduct or breaches Company policy, the Employer may issue appropriate warnings. Before any disciplinary action is taken, the Employee shall be given an opportunity to present their account of the matter, and the matter shall be resolved in line with the Company's prevailing disciplinary policy. The decision shall be communicated to the Employee in writing.
 

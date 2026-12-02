@@ -6,7 +6,7 @@ The Employee shall receive 0.5 paid weekly rest days in the factory. Festival ho
 
 ## Clause 2
 
-The Employee shall be entitled to a maximum of 11 days of sick leave per year, on full wages.
+The Employee will receive 11 days of sick leave per year on full wages.
 
 ## Clause 3
 

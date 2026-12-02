@@ -26,7 +26,7 @@ The Employee shall receive one paid weekly rest day in the factory each week. Fe
 
 ## Clause 7
 
-In each year the Employee may take fourteen days of sick leave on full wages. A medical certificate must be shown where required. Casual and annual leave shall apply under the estate's usual policy, and leave applications must be submitted to the manager in advance. The final decision on approving leave rests with the Employer. How unused leave is calculated at year end will be set out in the policy.
+The Employee will be entitled to fourteen days of sick leave per year on full wages. When using sick leave, the Employee must follow the leave procedure set by the Employer and, where required, submit a medical certificate. Whether any unused portion of this leave in a given year may be carried forward to the following year will be decided by the Employer in accordance with company policy. The terms for casual leave and annual leave apply separately and will be communicated to the Employee in due course.
 
 ## Clause 8
 

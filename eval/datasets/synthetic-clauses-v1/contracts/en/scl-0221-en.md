@@ -30,7 +30,7 @@ The Employee shall be entitled to 1 day of paid weekly rest every week. Festival
 
 ## Clause 8
 
-The Employee may take up to 14 days of sick leave per year on full wages. Casual and annual leave rules shall be as set out in the Company's leave policy.
+The Employee will receive 14 days of sick leave per year on full wages.
 
 ## Clause 9
 

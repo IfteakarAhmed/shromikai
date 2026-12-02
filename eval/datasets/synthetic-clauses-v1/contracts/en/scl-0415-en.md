@@ -14,7 +14,7 @@ In the factory, the Employee will receive 1.5 days of paid weekly rest per week,
 
 ## Clause 4
 
-The Employee is entitled to sick leave of up to eleven (11) days per year on full wages, though this is subject to a medical certificate and may be payable in part.
+The Employee will receive eleven (11) days of sick leave per year on full wages. If the Employee needs to take sick leave, the Employee must inform the Employer in good time and, where required, provide a medical certificate. This leave is calculated afresh each year, and unused days cannot be carried forward to the following year.
 
 ## Clause 5
 

@@ -30,7 +30,7 @@ The Employee will be entitled to one weekly rest day each week, which will be fi
 
 ## Clause 8
 
-The Employee may take up to 10 days of casual leave per year on full wages. Approval of this leave will depend on the Employer's discretion and the needs of the work, applied under the prescribed rules.
+The Employee shall enjoy 10 days of casual leave per year on full wages. However, approval of this leave shall be subject to the Employer's discretion and the operational needs of the factory.
 
 ## Clause 9
 

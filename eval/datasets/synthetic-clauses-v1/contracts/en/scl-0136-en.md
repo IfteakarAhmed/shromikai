@@ -6,7 +6,7 @@ The Employer shall grant the Employee maternity leave of one hundred twenty days
 
 ## Clause 2
 
-A permanent Employee who wishes to resign must give the Employer written notice at least 66 days before the date of resignation. The Employee may not leave the workplace before the notice period expires.
+A permanent Employee who wishes to resign must give the Employer written notice 66 days in advance. The Employee may not leave the work before the notice period has ended. The resignation shall be treated as effective only after the notice has been duly received.
 
 ## Clause 3
 

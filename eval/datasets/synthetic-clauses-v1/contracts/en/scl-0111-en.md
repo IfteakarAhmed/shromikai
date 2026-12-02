@@ -30,7 +30,7 @@ The Employee shall enjoy 1 paid weekly rest day per week, to be given on the day
 
 ## Clause 8
 
-The Employee shall be entitled to sick leave of up to fourteen (14) days per year, for which the Employee shall receive full wages. Casual leave and annual leave shall apply in accordance with the Company's prevailing policy.
+Each year the Employee is entitled to 14 (fourteen) days of sick leave on full wages.
 
 ## Clause 9
 

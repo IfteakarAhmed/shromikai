@@ -4,8 +4,9 @@
 written by a model from a specification made by the team. It contains no real contract, no real
 person and no real company. Nothing in it is legal advice (`এটা আইনি পরামর্শ নয়`).
 
-Status: **full run plus one repair and top-up** (515 specifications, 1,030 contract texts; 10,050
-clause texts, i.e. 5,025 translation pairs, 125 of 5,150 requested pairs finally rejected).
+Status: **full run plus three repair runs and one top-up** (515 specifications, 1,030 contract
+texts; 10,044 clause texts, i.e. 5,022 translation pairs, 128 of 5,150 requested pairs finally
+rejected).
 Figures: `reports/dataset-report.json`. Labels are by construction and not human-reviewed.
 Defined by
 [ADR-0029](../../../docs/adr/0029-synthetic-clause-dataset.md) and `docs/spec/evaluation.md` §2.2.
@@ -16,16 +17,20 @@ It is a separate set: it does not touch the frozen `eval/contracts` splits or an
 - **Latin digits inside Bangla clauses.** Some Bangla clauses write a number in Latin digits
   (for example "2 গুণ") instead of Bangla digits; the report counts them (`banglaTextsWithLatinDigits`).
   They are left as generated.
-- **Reversed meaning is not checked automatically.** A Bangla clause can say "at most" where the
-  English says "at least" or nothing (seen once in a 10-pair read, `scl-0004-bn-c01`). The number
-  checks compare numbers only, and leave out the number 1; the direction of a limit is judged only in
-  the human spot-check, which has not been done.
+- **Direction of a limit is checked only by a word list.** For a clause with a limit in the spec
+  (a maximum or a minimum), a direction word that contradicts it ("at most", "up to" or "সর্বোচ্চ"
+  for a minimum; "at least", "minimum" or "কমপক্ষে" for a maximum) in either the Bangla or the
+  English text is flagged, and so is a Bangla and an English text that point opposite ways. It does
+  not see other wordings ("or more", "no later than"), a direction word in only one of the two texts
+  is not flagged, and a clause without a limit in the spec is checked only for the two texts
+  disagreeing. The number checks compare numbers only and leave out the number 1. Whether a clause
+  means what its label says is judged only in the human spot-check, which has not been done.
 - **Pair checks.** Besides the fact, style, unit, vagueness, plain-Bangla and near-duplicate checks,
-  three pair checks run on every clause pair: a leaked instruction word such as `(WORDS)`, different
-  numbers in the Bangla and the English clause (digit scripts and number words are normalised), and
-  a number or short phrase echoed in brackets or a Latin or Bangla word in the wrong script. They
-  were added after the first run; the whole set was scanned, only the flagged pairs were
-  regenerated, and the report records each repair run.
+  four pair checks run on every clause pair: a leaked instruction word such as `(WORDS)`, different
+  numbers in the Bangla and the English clause (digit scripts and number words are normalised), a
+  number or short phrase echoed in brackets or a word in the wrong script, and the direction check
+  above. They were added after the first run; the whole set was scanned each time, only the flagged
+  pairs were regenerated, and the report records each repair run.
 
 ## What it is
 

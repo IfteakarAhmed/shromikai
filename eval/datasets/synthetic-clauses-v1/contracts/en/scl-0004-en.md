@@ -2,7 +2,7 @@
 
 ## Clause 1
 
-A qualifying Employee will be entitled to maternity leave of up to 120 days, but this leave is subject to the Employer's approval and its benefits will be determined under the applicable policy. Whether the full period is paid at full pay and benefits will depend on the Employer's decision.
+A female Employee will be granted maternity leave of 120 days. However, full entitlement to this leave will depend on the Employer's approval and on the Company's internal policy, the complete details of which are not set out in this handbook.
 
 ## Clause 2
 

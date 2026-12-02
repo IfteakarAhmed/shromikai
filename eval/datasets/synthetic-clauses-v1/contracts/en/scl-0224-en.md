@@ -6,7 +6,7 @@ The Employee will be entitled to a total of 120 days of maternity leave, and dur
 
 ## Clause 2
 
-A permanent Employee who wishes to resign must give written notice at least 60 days in advance. However, subject to the Employer's approval, this notice period may be determined over a longer period on average, depending on the Company's own decision.
+A permanent Employee who wishes to resign must give the Employer written notice of 60 days. This notice period takes effect subject to the Employer's approval, and the Employer will determine how the last working day of the Employee is counted according to its own policy. After receiving the notice, the Employer may adjust its effect as management decides, if it considers this necessary.
 
 ## Clause 3
 

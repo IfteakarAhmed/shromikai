@@ -21,6 +21,10 @@ register: formal legal drafting
 clausesInContract: 10
 clausesRejectedAndLeftOut: 0
 translation: model-written from the spec
-specCostMicrosUsd: 2072
-specTokensIn: 6313
-specTokensOut: 3845
+repairRun: repair
+repairedOn: '2026-12-03'
+repairGitSha: 1e99d7d
+specCostMicrosUsd: 2261
+specTokensIn: 8322
+specTokensOut: 4143
+repairCostMicrosUsd: 189

@@ -30,7 +30,7 @@ A pregnant Employee will be entitled to 150 (one hundred and fifty) days of mate
 
 ## Clause 8
 
-A permanent Employee who wishes to resign must give the Employer written notice at least 60 days in advance. Before the notice period ends, the Employee will hand over his or her responsibilities and return all Company property.
+A permanent Employee who wishes to resign must give the Employer written notice 60 days in advance. Before the notice period ends, the Employee will hand over their responsibilities and complete work as directed by the Employer. The notice period will be counted from the date the notice is given, and the Employer will confirm the counting of the period in writing.
 
 ## Clause 9
 

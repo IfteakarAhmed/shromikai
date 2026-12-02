@@ -2,7 +2,7 @@
 
 ## Clause 1
 
-If an Employee applies for maternity leave during pregnancy, she will be entitled to maternity leave of up to 120 days. During this leave, the Employer will follow the set rules regarding payment of the Employee's salary and benefits. The start and end dates of the leave must be informed to the Employer in advance. After the leave ends, the Employee will have the right to return to her previous position.
+A female Employee who is in service will be entitled to 120 days of maternity leave. During this leave, the Employer will provide maternity-related benefits in accordance with the prescribed rules. The Employee will inform the Employer in advance of the start and end dates of the leave.
 
 ## Clause 2
 

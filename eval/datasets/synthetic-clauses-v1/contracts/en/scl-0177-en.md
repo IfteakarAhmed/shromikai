@@ -36,7 +36,3 @@ The Employee will be entitled to 14 days of sick leave per year on full wages. I
 
 As maternity leave, the Employee will be entitled to a total of 120 days of leave. Maternity benefits applicable during this period will be provided under the Employer's rules, and the leave application must be submitted before the leave begins.
 
-## Clause 10
-
-A permanent Employee who wishes to resign must give written notice at least 60 days in advance. If the Employee leaves before the notice period ends, the Employer will settle the dues according to the wages payable.
-

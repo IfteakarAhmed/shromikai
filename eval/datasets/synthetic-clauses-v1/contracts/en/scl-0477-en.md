@@ -2,7 +2,7 @@
 
 ## Clause 1
 
-As maternity leave, the Employee will be entitled to up to 120 days of leave. How pay and benefits will be provided during this leave will be decided subject to the Employer's approval and the Company's usual practice, and full pay for all days may not be paid at once.
+A female employee who is working will receive 120 days of maternity leave, but this leave benefit will be determined subject to the Employer's approval and the Company's internal requirements. The amount and timing of the leave allowance will depend on the decision of the authority.
 
 ## Clause 2
 

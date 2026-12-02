@@ -30,13 +30,9 @@ The Employer shall give the Employee 1 paid weekly rest day per week. This rest 
 
 ## Clause 8
 
-The Employee will be entitled to a maximum of 14 days of sick leave per year on full wages. The Employer must be properly informed in order to take the leave.
-
-## Clause 9
-
 If an Employee applies for maternity leave, she will be entitled to 120 days of maternity leave. During this period the Employer will provide the leave benefit in accordance with the prevailing rules. The leave application and the necessary documents must be submitted through the Company's prescribed procedure.
 
-## Clause 10
+## Clause 9
 
 A permanent Employee who wishes to resign must give 60 days of written notice. The Employee shall continue to perform his or her regular duties until the notice period ends.
 
