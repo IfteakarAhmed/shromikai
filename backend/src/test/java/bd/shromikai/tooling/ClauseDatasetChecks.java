@@ -1,0 +1,278 @@
+package bd.shromikai.tooling;
+
+import bd.shromikai.shared.text.BanglaNormalizer;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+/**
+ * Checks of the synthetic clause dataset generator (ADR-0029), kept apart from the live call so
+ * they can be unit-tested: does a clause state its number (in digits or in words, Bangla or
+ * English), is the Bangla plain modern Bangla, and is a clause a near-duplicate of an earlier one.
+ * Development tooling, not product code.
+ */
+final class ClauseDatasetChecks {
+
+  private ClauseDatasetChecks() {}
+
+  // ---------------------------------------------------------------- the fact checker
+
+  /** True when every value is stated in the text, as digits or as a number word. */
+  static boolean factsPresent(String text, List<? extends Number> values) {
+    return values.stream().allMatch(v -> factPresent(text, v.doubleValue()));
+  }
+
+  /**
+   * True when {@code value} is stated in {@code text}, as digits or as a Bangla or English word.
+   */
+  static boolean factPresent(String text, double value) {
+    String nfc = Normalizer.normalize(text, Normalizer.Form.NFC);
+    return digitsPresent(BanglaNormalizer.toLatinDigits(nfc), value) || wordPresent(nfc, value);
+  }
+
+  private static boolean digitsPresent(String text, double value) {
+    String v = value == Math.rint(value) ? String.valueOf((long) value) : String.valueOf(value);
+    return Pattern.compile("(?<![0-9.])" + Pattern.quote(v) + "(?![0-9]|\\.[0-9])")
+        .matcher(text)
+        .find();
+  }
+
+  private static final String LETTER = "[\\p{L}\\p{M}]";
+  private static final String BN_UNIT_SUFFIX =
+      "(?:দিন|ঘণ্টা|সপ্তাহ|মাস|বছর|কর্মদিবস|কার্যদিবস|গুণ|শতাংশ)";
+
+  private static boolean wordPresent(String text, double value) {
+    String lower = text.toLowerCase(java.util.Locale.ROOT);
+    for (String form : wordForms(value)) {
+      String f = Normalizer.normalize(form, Normalizer.Form.NFC);
+      boolean bangla = f.codePoints().anyMatch(c -> c >= 0x0980 && c <= 0x09FF);
+      String tail = bangla ? "(?!" + LETTER + ")|(?=" + BN_UNIT_SUFFIX + ")" : "(?!" + LETTER + ")";
+      Pattern p = Pattern.compile("(?<!" + LETTER + ")" + Pattern.quote(f) + "(?:" + tail + ")");
+      if (p.matcher(bangla ? text : lower).find()) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** Number words, Bangla and English, for a value; empty for a value without a word form. */
+  static Set<String> wordForms(double value) {
+    Set<String> out = new LinkedHashSet<>();
+    if (value == 0.5) {
+      out.addAll(List.of("আধা", "আধ", "অর্ধ", "অর্ধেক", "half"));
+    } else if (value == 1.5) {
+      out.addAll(List.of("দেড়", "দেড", "one and a half", "one-and-a-half", "one and half"));
+    } else if (value == 2.5) {
+      out.addAll(List.of("আড়াই", "আড়াই", "two and a half", "two-and-a-half"));
+    } else if (value == Math.rint(value) && value >= 0 && value <= 199) {
+      out.addAll(bnWords((int) value));
+      out.addAll(enWords((int) value));
+    }
+    return out;
+  }
+
+  private static final String[] BN_0_99 = {
+    "শূন্য", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়",
+    "দশ", "এগারো", "বারো", "তেরো", "চৌদ্দ", "পনেরো", "ষোলো", "সতেরো", "আঠারো", "উনিশ",
+    "বিশ", "একুশ", "বাইশ", "তেইশ", "চব্বিশ", "পঁচিশ", "ছাব্বিশ", "সাতাশ", "আটাশ", "ঊনত্রিশ",
+    "ত্রিশ", "একত্রিশ", "বত্রিশ", "তেত্রিশ", "চৌত্রিশ", "পঁয়ত্রিশ", "ছত্রিশ", "সাঁইত্রিশ",
+        "আটত্রিশ", "ঊনচল্লিশ",
+    "চল্লিশ", "একচল্লিশ", "বিয়াল্লিশ", "তেতাল্লিশ", "চুয়াল্লিশ", "পঁয়তাল্লিশ", "ছেচল্লিশ",
+        "সাতচল্লিশ", "আটচল্লিশ", "ঊনপঞ্চাশ",
+    "পঞ্চাশ", "একান্ন", "বাহান্ন", "তিপ্পান্ন", "চুয়ান্ন", "পঞ্চান্ন", "ছাপ্পান্ন", "সাতান্ন",
+        "আটান্ন", "ঊনষাট",
+    "ষাট", "একষট্টি", "বাষট্টি", "তেষট্টি", "চৌষট্টি", "পঁয়ষট্টি", "ছেষট্টি", "সাতষট্টি",
+        "আটষট্টি", "ঊনসত্তর",
+    "সত্তর", "একাত্তর", "বাহাত্তর", "তিয়াত্তর", "চুয়াত্তর", "পঁচাত্তর", "ছিয়াত্তর", "সাতাত্তর",
+        "আটাত্তর", "ঊনআশি",
+    "আশি", "একাশি", "বিরাশি", "তিরাশি", "চুরাশি", "পঁচাশি", "ছিয়াশি", "সাতাশি", "আটাশি", "ঊননব্বই",
+    "নব্বই", "একানব্বই", "বিরানব্বই", "তিরানব্বই", "চুরানব্বই", "পঁচানব্বই", "ছিয়ানব্বই",
+        "সাতানব্বই", "আটানব্বই", "নিরানব্বই"
+  };
+
+  /** Other spellings of the same word that modern writers use. */
+  private static final Map<Integer, List<String>> BN_VARIANTS = new HashMap<>();
+
+  static {
+    BN_VARIANTS.put(5, List.of("পাচ"));
+    BN_VARIANTS.put(2, List.of("দু"));
+    BN_VARIANTS.put(11, List.of("এগার"));
+    BN_VARIANTS.put(12, List.of("বার"));
+    BN_VARIANTS.put(13, List.of("তের"));
+    BN_VARIANTS.put(15, List.of("পনের"));
+    BN_VARIANTS.put(16, List.of("ষোল"));
+    BN_VARIANTS.put(17, List.of("সতের"));
+    BN_VARIANTS.put(18, List.of("আঠার"));
+    BN_VARIANTS.put(19, List.of("ঊনিশ", "উনিশ"));
+    BN_VARIANTS.put(24, List.of("চবিবশ"));
+    BN_VARIANTS.put(29, List.of("উনত্রিশ"));
+    BN_VARIANTS.put(39, List.of("উনচল্লিশ"));
+    BN_VARIANTS.put(49, List.of("উনপঞ্চাশ"));
+    BN_VARIANTS.put(59, List.of("উনষাট"));
+    BN_VARIANTS.put(69, List.of("উনসত্তর"));
+    BN_VARIANTS.put(79, List.of("উনআশি"));
+    BN_VARIANTS.put(89, List.of("উননব্বই"));
+  }
+
+  private static final String[] BN_HUNDRED = {"একশত", "একশ", "একশো", "এক শ", "এক শত", "এক শো"};
+
+  static List<String> bnWords(int n) {
+    List<String> out = new ArrayList<>();
+    if (n < 100) {
+      out.add(BN_0_99[n]);
+      out.addAll(BN_VARIANTS.getOrDefault(n, List.of()));
+      return out;
+    }
+    int rest = n - 100;
+    for (String hundred : BN_HUNDRED) {
+      if (rest == 0) {
+        out.add(hundred);
+      } else {
+        for (String r : bnWords(rest)) {
+          out.add(hundred + " " + r);
+        }
+      }
+    }
+    return out;
+  }
+
+  private static final String[] EN_UNITS = {
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen"
+  };
+  private static final String[] EN_TENS = {
+    "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"
+  };
+
+  static List<String> enWords(int n) {
+    List<String> out = new ArrayList<>();
+    if (n < 20) {
+      out.add(EN_UNITS[n]);
+    } else if (n < 100) {
+      String tens = EN_TENS[n / 10];
+      if (n % 10 == 0) {
+        out.add(tens);
+      } else {
+        out.add(tens + "-" + EN_UNITS[n % 10]);
+        out.add(tens + " " + EN_UNITS[n % 10]);
+      }
+    } else {
+      int rest = n - 100;
+      if (rest == 0) {
+        out.addAll(List.of("one hundred", "a hundred"));
+      } else {
+        for (String r : enWords(rest)) {
+          out.add("one hundred and " + r);
+          out.add("one hundred " + r);
+          out.add("a hundred and " + r);
+        }
+      }
+    }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- plain modern Bangla
+
+  /** Old literary verb and pronoun endings that the dataset avoids (plain modern Bangla only). */
+  private static final Pattern OLD_BANGLA =
+      Pattern.compile(
+          "(করিব|করিল|করিয়া|হইব|হইল|হইত|হইয়া|পাইব|পাইল|যাইব|থাকিব|জানাইব|দিবেন|দিবে|"
+              + "তাহা(?:র|কে|দের|ও)?|তাঁহা|হইতে|বলিয়া|দিয়া|লইয়া|কর্তৃক|উক্ত)");
+
+  static boolean isPlainModernBangla(String bangla) {
+    return !OLD_BANGLA.matcher(Normalizer.normalize(bangla, Normalizer.Form.NFC)).find();
+  }
+
+  // ---------------------------------------------------------------- near-duplicates
+
+  static Set<String> shingles(String text) {
+    String[] t =
+        text.toLowerCase(java.util.Locale.ROOT)
+            .replaceAll("[\\p{Punct}।]", " ")
+            .trim()
+            .split("\\s+");
+    Set<String> out = new HashSet<>();
+    if (t.length < 5) {
+      out.add(String.join(" ", t));
+      return out;
+    }
+    for (int i = 0; i + 5 <= t.length; i++) {
+      out.add(String.join(" ", Arrays.copyOfRange(t, i, i + 5)));
+    }
+    return out;
+  }
+
+  static double jaccard(Set<String> a, Set<String> b) {
+    if (a.isEmpty() || b.isEmpty()) {
+      return 0;
+    }
+    int common = 0;
+    for (String s : a) {
+      if (b.contains(s)) {
+        common++;
+      }
+    }
+    return (double) common / (a.size() + b.size() - common);
+  }
+
+  /** Accepted clauses by group (clause type and language); rejects a near-duplicate of one. */
+  static final class NearDuplicatePool {
+    private final double threshold;
+    private final Map<String, List<Set<String>>> groups = new HashMap<>();
+    private double maxSeen;
+
+    NearDuplicatePool(double threshold) {
+      this.threshold = threshold;
+    }
+
+    /** Highest overlap with an accepted clause of the group; the clause is not added. */
+    double worst(String group, String text) {
+      Set<String> s = shingles(text);
+      double worst = 0;
+      for (Set<String> other : groups.getOrDefault(group, List.of())) {
+        worst = Math.max(worst, jaccard(s, other));
+      }
+      return worst;
+    }
+
+    /** Adds the clause unless it is a near-duplicate; returns whether it was added. */
+    boolean accept(String group, String text) {
+      double worst = worst(group, text);
+      maxSeen = Math.max(maxSeen, worst);
+      if (worst >= threshold) {
+        return false;
+      }
+      groups.computeIfAbsent(group, k -> new ArrayList<>()).add(shingles(text));
+      return true;
+    }
+
+    double maxSeen() {
+      return maxSeen;
+    }
+  }
+}

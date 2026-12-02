@@ -107,7 +107,8 @@ public final class FixtureScanner {
   }
 
   private static final Pattern README_CLAIM =
-      Pattern.compile("(?is)(?=.*\\bsynthetic\\b)(?=.*\\bnot (a )?real-world\\b).*");
+      Pattern.compile(
+          "(?is)(?=.*\\bsynthetic\\b)(?=.*\\bnot (a )?real-world\\b)(?=.*\\bunreviewed\\b).*");
   private static final Pattern SECTION_KEY = Pattern.compile("[^:\\s]+:[^@\\s]+@[^\\s]+");
   private static final List<String> META_KEYS =
       List.of(
@@ -148,7 +149,8 @@ public final class FixtureScanner {
     Path readme = dataset.resolve("README.md");
     if (!Files.isRegularFile(readme)
         || !README_CLAIM.matcher(Files.readString(readme, StandardCharsets.UTF_8)).matches()) {
-      violations.add("README.md: must state that the data is synthetic and not real-world");
+      violations.add(
+          "README.md: must state that the data is synthetic, not real-world, and that legal links are unreviewed");
     }
     for (Path file : files) {
       String relative = dataset.relativize(file).toString().replace('\\', '/');
@@ -156,7 +158,11 @@ public final class FixtureScanner {
         continue;
       }
       if (isText(file)) {
-        checkPii(relative, Files.readString(file, StandardCharsets.UTF_8), canaries, violations);
+        // A SHA-256 (the spec hash of a source record) can hold a run of digits that looks like an
+        // identity number; it is not PII, so hashes are taken out before the PII check.
+        String text =
+            Files.readString(file, StandardCharsets.UTF_8).replaceAll("\\b[0-9a-f]{64}\\b", "");
+        checkPii(relative, text, canaries, violations);
       }
       if (relative.startsWith("contracts/") && relative.endsWith(".md")) {
         checkContractRecord(dataset, relative, file, violations);
@@ -261,10 +267,17 @@ public final class FixtureScanner {
       if (key == null || !SECTION_KEY.matcher(String.valueOf(key)).matches()) {
         violations.add("planting-table.yaml: row " + id + " has an invalid sectionKey");
       }
-      for (String needed : List.of("quote", "sourceUrl")) {
+      for (String needed : List.of("quote", "sourceUrl", "legalStatus")) {
         if (r.get(needed) == null || String.valueOf(r.get(needed)).isBlank()) {
           violations.add("planting-table.yaml: row " + id + " needs " + needed);
         }
+      }
+      String status = String.valueOf(r.get("legalStatus"));
+      if (r.get("legalStatus") != null && !Set.of("unreviewed", "reviewed").contains(status)) {
+        violations.add(
+            "planting-table.yaml: row " + id + " legalStatus must be unreviewed or reviewed");
+      } else if (status.equals("reviewed") && r.get("reviewer") == null) {
+        violations.add("planting-table.yaml: row " + id + " is marked reviewed without a reviewer");
       }
     }
   }

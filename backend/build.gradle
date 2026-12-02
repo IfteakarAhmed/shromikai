@@ -271,6 +271,24 @@ toolTask('checkFixtures', 'bd.shromikai.tooling.FixtureScanner',
         new File(repoRoot, 'eval/datasets/synthetic-clauses-v1').absolutePath,
 ])
 
+// ./gradlew datasetPilot -PliveOk=dataset: the 10-contract pilot of the synthetic clause dataset (ADR-0029).
+// Spends real money under its own ledger (.live-spend/dataset-ledger.json, total cap US$1.50, prefix dataset:);
+// -PpilotCapUsd is this run's hard cap (default 0.10); the run aborts at 80 % of it. The live-spend cap is untouched.
+tasks.register('datasetPilot', JavaExec) {
+    description = 'Runs the capped 10-contract pilot of the synthetic clause dataset (live cloud calls; needs -PliveOk=dataset).'
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'bd.shromikai.tooling.ClauseDatasetPilot'
+    args repoRoot.absolutePath, (project.findProperty('pilotSpecs') ?: '5'), (project.findProperty('pilotCapUsd') ?: '0.10')
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    doFirst {
+        if (project.findProperty('liveOk') != 'dataset') {
+            throw new GradleException('datasetPilot makes live, paid model calls: pass -PliveOk=dataset')
+        }
+    }
+}
+
 // scripts/demo-fake-citation.sh: the verifier catches a planted fake section (FR-46). Offline: scripted
 // stand-ins for the models, the statute text from the local corpus. Nothing is spent.
 tasks.register('demoFakeCitation', JavaExec) {

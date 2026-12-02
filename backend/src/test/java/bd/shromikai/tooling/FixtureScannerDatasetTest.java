@@ -33,7 +33,9 @@ class FixtureScannerDatasetTest {
     Path fixtures = Files.createDirectories(root.resolve("fixtures"));
     Files.writeString(fixtures.resolve("canaries.yml"), "values:\n  phones: ['01399999999']\n");
     dataset = Files.createDirectories(root.resolve("ds"));
-    write("README.md", "This dataset is synthetic. It is not real-world data.\n");
+    write(
+        "README.md",
+        "This dataset is synthetic. It is not real-world data. Legal links are unreviewed.\n");
     write(
         "planting-table.yaml",
         """
@@ -44,6 +46,7 @@ class FixtureScannerDatasetTest {
             value: 8
             unit: HOURS
             sectionKey: "XX-1:1@original"
+            legalStatus: unreviewed
             quote: "invented quote"
             sourceUrl: "https://example.invalid/xx"
         """);
@@ -126,7 +129,8 @@ class FixtureScannerDatasetTest {
     writeManifest();
 
     assertThat(scanner().scanDataset(dataset))
-        .containsExactly("README.md: must state that the data is synthetic and not real-world");
+        .containsExactly(
+            "README.md: must state that the data is synthetic, not real-world, and that legal links are unreviewed");
   }
 
   @Test
@@ -191,6 +195,40 @@ class FixtureScannerDatasetTest {
         .contains(
             "planting-table.yaml: row PT1 has an invalid sectionKey",
             "planting-table.yaml: row PT1 needs quote",
-            "planting-table.yaml: row PT1 needs sourceUrl");
+            "planting-table.yaml: row PT1 needs sourceUrl",
+            "planting-table.yaml: row PT1 needs legalStatus");
+  }
+
+  @Test
+  void shouldRequireALegalStatus_andAReviewerForAReviewedRow() throws IOException {
+    String row =
+        "rows:\n  - id: PT1\n    sectionKey: \"XX-1:1@original\"\n    quote: q\n"
+            + "    sourceUrl: u\n";
+    write("planting-table.yaml", row + "    legalStatus: checked\n");
+    writeManifest();
+    assertThat(scanner().scanDataset(dataset))
+        .containsExactly("planting-table.yaml: row PT1 legalStatus must be unreviewed or reviewed");
+
+    write("planting-table.yaml", row + "    legalStatus: reviewed\n    reviewer: null\n");
+    writeManifest();
+    assertThat(scanner().scanDataset(dataset))
+        .containsExactly("planting-table.yaml: row PT1 is marked reviewed without a reviewer");
+
+    write("planting-table.yaml", row + "    legalStatus: reviewed\n    reviewer: A Person\n");
+    writeManifest();
+    assertThat(scanner().scanDataset(dataset)).isEmpty();
+  }
+
+  @Test
+  void shouldNotTreatASha256HashAsPii_butStillRejectALooseLongNumber() throws IOException {
+    String hash = "6a224dc041952ce2ee51389508d6d2531161435e26143243b4b515261c2eae86";
+    write("notes.txt", "hash " + hash + "\n");
+    writeManifest();
+    assertThat(scanner().scanDataset(dataset)).isEmpty();
+
+    write("notes.txt", "id 1234567890123 and hash " + hash + "\n");
+    writeManifest();
+    assertThat(scanner().scanDataset(dataset))
+        .containsExactly("notes.txt: PII-like value not listed in canaries.yml");
   }
 }
