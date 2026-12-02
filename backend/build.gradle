@@ -289,6 +289,37 @@ tasks.register('datasetPilot', JavaExec) {
     }
 }
 
+// ./gradlew datasetScan [-PscanShow=N]: runs the pair checks over the synthetic clause dataset and prints what they flag.
+// No model call, no spend, nothing written.
+tasks.register('datasetScan', JavaExec) {
+    description = 'Dry scan of the synthetic clause dataset with the pair checks (no cloud call, no spend).'
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'bd.shromikai.tooling.ClauseDatasetScan'
+    args repoRoot.absolutePath, (project.findProperty('scanShow') ?: '0')
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    standardOutput = System.out
+}
+
+// ./gradlew datasetRepair -PliveOk=dataset [-PrepairCapUsd=0.30]: regenerates only the pairs the pair checks flag in the
+// synthetic clause dataset, then tops it up with new specs to at least 5,000 pairs (ADR-0029). Spends real money under the
+// dataset ledger only; aborts at 80 % of -PrepairCapUsd. The live-spend ledger and its cap are untouched.
+tasks.register('datasetRepair', JavaExec) {
+    description = 'Repairs the flagged pairs of the synthetic clause dataset and tops it up (live cloud calls; needs -PliveOk=dataset).'
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'bd.shromikai.tooling.ClauseDatasetRepair'
+    args repoRoot.absolutePath, (project.findProperty('repairCapUsd') ?: '0.30')
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    doFirst {
+        if (project.findProperty('liveOk') != 'dataset') {
+            throw new GradleException('datasetRepair makes live, paid model calls: pass -PliveOk=dataset')
+        }
+    }
+}
+
 // scripts/demo-fake-citation.sh: the verifier catches a planted fake section (FR-46). Offline: scripted
 // stand-ins for the models, the statute text from the local corpus. Nothing is spent.
 tasks.register('demoFakeCitation', JavaExec) {

@@ -91,15 +91,15 @@ public final class ClauseDatasetPilot {
   static final int QUOTA_SUBSTANTIVE = 200;
   static final int QUOTA_OTHER = 80;
 
-  private static final ObjectMapper JSON =
+  static final ObjectMapper JSON =
       new ObjectMapper().findAndRegisterModules().enable(SerializationFeature.INDENT_OUTPUT);
-  private static final ObjectMapper COMPACT = new ObjectMapper().findAndRegisterModules();
+  static final ObjectMapper COMPACT = new ObjectMapper().findAndRegisterModules();
   private static final Pattern UPPERCASE_TOKEN = Pattern.compile("\\b[A-Z]{3,}\\b");
 
   private ClauseDatasetPilot() {}
 
   /** One clause of one spec, as it ends the run. */
-  private static final class ClauseState {
+  static final class ClauseState {
     final Map<String, Object> spec;
     String bn = "";
     String en = "";
@@ -107,17 +107,23 @@ public final class ClauseDatasetPilot {
     boolean accepted;
     int attempts;
 
+    /** Not to be regenerated in this run: already accepted, or finally rejected earlier. */
+    boolean frozen;
+
+    /** Accepted earlier but flagged by a pair check: regenerated with the reason as a hint. */
+    boolean repair;
+
     ClauseState(Map<String, Object> spec) {
       this.spec = spec;
     }
   }
 
   /** What one spec produced. */
-  private record SpecResult(
+  record SpecResult(
       Map<String, Object> report, List<Map<String, Object>> rows, int accepted, int requested) {}
 
   /** Counters shared by the worker threads. */
-  private static final class Stats {
+  static final class Stats {
     final AtomicLong spendMicros = new AtomicLong();
     final AtomicLong tokensIn = new AtomicLong();
     final AtomicLong tokensOut = new AtomicLong();
@@ -142,7 +148,7 @@ public final class ClauseDatasetPilot {
   }
 
   /** Everything a worker needs to process a spec. */
-  private record Run(
+  record Run(
       Path ds,
       String system,
       String userTemplate,
@@ -193,6 +199,105 @@ public final class ClauseDatasetPilot {
       specSha.put(id, sha256(Files.readAllBytes(file)));
     }
 
+    Stats stats = new Stats();
+    Run run =
+        openRun(
+            repo,
+            ds,
+            runCapMicros,
+            specCount * (1 + MAX_REGENERATIONS) + 20,
+            specSha,
+            corpusRelease,
+            new ClauseDatasetChecks.NearDuplicatePool(NEAR_DUPLICATE),
+            stats,
+            kind,
+            specCount + " specs");
+
+    Files.createDirectories(ds.resolve("clauses"));
+    Path clausesFile = ds.resolve("clauses/clauses.jsonl");
+    Files.writeString(clausesFile, "", StandardCharsets.UTF_8);
+    List<Map<String, Object>> contractReports = new ArrayList<>();
+    List<Map<String, Object>> clauseRows = new ArrayList<>();
+    List<Map<String, Object>> batches = new ArrayList<>();
+    ExecutorService pool = Executors.newFixedThreadPool(THREADS);
+    try {
+      for (int from = 0; from < specs.size() && !stats.aborted.get(); from += BATCH) {
+        List<Future<SpecResult>> futures = new ArrayList<>();
+        for (Map<String, Object> spec : specs.subList(from, Math.min(specs.size(), from + BATCH))) {
+          futures.add(pool.submit(() -> processSpec(run, spec)));
+        }
+        StringBuilder jsonl = new StringBuilder();
+        for (Future<SpecResult> future : futures) {
+          SpecResult result = future.get();
+          if (result == null) {
+            continue;
+          }
+          contractReports.add(result.report());
+          clauseRows.addAll(result.rows());
+          for (Map<String, Object> row : result.rows()) {
+            jsonl.append(COMPACT.writeValueAsString(row)).append('\n');
+          }
+        }
+        Files.writeString(
+            clausesFile, jsonl.toString(), StandardCharsets.UTF_8, StandardOpenOption.APPEND);
+        long spent = run.ledger().spentMicros() - run.spentAtStart();
+        long pairs =
+            clauseRows.stream()
+                .filter(r -> "ACCEPTED".equals(r.get("status")) && "bn".equals(r.get("language")))
+                .count();
+        Map<String, Object> batch = new LinkedHashMap<>();
+        batch.put("batch", batches.size() + 1);
+        batch.put("specsDone", contractReports.size());
+        batch.put("acceptedPairsSoFar", pairs);
+        batch.put("cumulativeSpendUsd", spent / 1e6);
+        batches.add(batch);
+        System.out.println(
+            "batch "
+                + batches.size()
+                + ": "
+                + contractReports.size()
+                + " specs done, "
+                + pairs
+                + " accepted pairs, cumulative spend US$"
+                + spent / 1e6);
+      }
+    } finally {
+      pool.shutdownNow();
+    }
+
+    Map<String, Object> report =
+        report(
+            run,
+            specCount,
+            contractReports,
+            clauseRows,
+            batches,
+            run.ledger().spentMicros() - run.spentAtStart());
+    Files.createDirectories(ds.resolve("reports"));
+    Files.writeString(
+        ds.resolve("reports/dataset-report.json"),
+        JSON.writeValueAsString(report) + "\n",
+        StandardCharsets.UTF_8);
+    Files.writeString(
+        ds.resolve("reports/dataset-report.md"), markdown(report), StandardCharsets.UTF_8);
+    writeManifest(ds);
+    System.out.println(JSON.writeValueAsString(report.get("summary")));
+  }
+
+  /** Everything a run needs: the prompt, the model adapter with its egress guard, the ledger. */
+  static Run openRun(
+      Path repo,
+      Path ds,
+      long runCapMicros,
+      int maxCalls,
+      Map<String, String> specSha,
+      String corpusRelease,
+      ClauseDatasetChecks.NearDuplicatePool pool,
+      Stats stats,
+      String kind,
+      String scope)
+      throws Exception {
+    long abortMicros = Math.round(runCapMicros * 0.8);
     String promptFile =
         Files.readString(
             ds.resolve("prompts/clause-gen/v" + PROMPT_VERSION + ".md"), StandardCharsets.UTF_8);
@@ -231,123 +336,72 @@ public final class ClauseDatasetPilot {
             + ", stop at US$"
             + abortMicros / 1e6
             + ", "
-            + specCount
-            + " specs, batches of "
+            + scope
+            + ", batches of "
             + BATCH
             + " on "
             + THREADS
             + " threads");
-
-    Stats stats = new Stats();
-    Run run =
-        new Run(
-            ds,
-            system,
-            userTemplate,
-            schema,
-            adapter,
-            ledger,
-            cost,
-            runCapMicros,
-            spentAtStart,
-            abortMicros,
-            specCount * (1 + MAX_REGENERATIONS) + 20,
-            specSha,
-            corpusRelease,
-            git(repo, "rev-parse", "--short", "HEAD"),
-            canaries(repo),
-            new ClauseDatasetChecks.NearDuplicatePool(NEAR_DUPLICATE),
-            stats,
-            kind);
-
-    Files.createDirectories(ds.resolve("clauses"));
-    Path clausesFile = ds.resolve("clauses/clauses.jsonl");
-    Files.writeString(clausesFile, "", StandardCharsets.UTF_8);
-    List<Map<String, Object>> contractReports = new ArrayList<>();
-    List<Map<String, Object>> clauseRows = new ArrayList<>();
-    List<Map<String, Object>> batches = new ArrayList<>();
-    ExecutorService pool = Executors.newFixedThreadPool(THREADS);
-    try {
-      for (int from = 0; from < specs.size() && !stats.aborted.get(); from += BATCH) {
-        List<Future<SpecResult>> futures = new ArrayList<>();
-        for (Map<String, Object> spec : specs.subList(from, Math.min(specs.size(), from + BATCH))) {
-          futures.add(pool.submit(() -> processSpec(run, spec)));
-        }
-        StringBuilder jsonl = new StringBuilder();
-        for (Future<SpecResult> future : futures) {
-          SpecResult result = future.get();
-          if (result == null) {
-            continue;
-          }
-          contractReports.add(result.report());
-          clauseRows.addAll(result.rows());
-          for (Map<String, Object> row : result.rows()) {
-            jsonl.append(COMPACT.writeValueAsString(row)).append('\n');
-          }
-        }
-        Files.writeString(
-            clausesFile, jsonl.toString(), StandardCharsets.UTF_8, StandardOpenOption.APPEND);
-        long spent = ledger.spentMicros() - spentAtStart;
-        long pairs =
-            clauseRows.stream()
-                .filter(r -> "ACCEPTED".equals(r.get("status")) && "bn".equals(r.get("language")))
-                .count();
-        Map<String, Object> batch = new LinkedHashMap<>();
-        batch.put("batch", batches.size() + 1);
-        batch.put("specsDone", contractReports.size());
-        batch.put("acceptedPairsSoFar", pairs);
-        batch.put("cumulativeSpendUsd", spent / 1e6);
-        batches.add(batch);
-        System.out.println(
-            "batch "
-                + batches.size()
-                + ": "
-                + contractReports.size()
-                + " specs done, "
-                + pairs
-                + " accepted pairs, cumulative spend US$"
-                + spent / 1e6);
-      }
-    } finally {
-      pool.shutdownNow();
-    }
-
-    Map<String, Object> report =
-        report(
-            run,
-            specCount,
-            contractReports,
-            clauseRows,
-            batches,
-            ledger.spentMicros() - spentAtStart);
-    Files.createDirectories(ds.resolve("reports"));
-    Files.writeString(
-        ds.resolve("reports/dataset-report.json"),
-        JSON.writeValueAsString(report) + "\n",
-        StandardCharsets.UTF_8);
-    Files.writeString(
-        ds.resolve("reports/dataset-report.md"), markdown(report), StandardCharsets.UTF_8);
-    writeManifest(ds);
-    System.out.println(JSON.writeValueAsString(report.get("summary")));
+    return new Run(
+        ds,
+        system,
+        userTemplate,
+        schema,
+        adapter,
+        ledger,
+        cost,
+        runCapMicros,
+        spentAtStart,
+        abortMicros,
+        maxCalls,
+        specSha,
+        corpusRelease,
+        git(repo, "rev-parse", "--short", "HEAD"),
+        canaries(repo),
+        pool,
+        stats,
+        kind);
   }
 
   // ---------------------------------------------------------------- one spec
 
-  private static SpecResult processSpec(Run run, Map<String, Object> spec) throws Exception {
+  static SpecResult processSpec(Run run, Map<String, Object> spec) throws Exception {
+    return processSpec(run, spec, null, null);
+  }
+
+  /**
+   * Writes the clauses of a spec that are not frozen. {@code initial} gives the state of a spec
+   * that was written before (a repair run: its frozen clauses are kept as they are, flagged ones
+   * are regenerated); {@code previousMeta} (by language) carries the earlier cost into the new
+   * files.
+   */
+  static SpecResult processSpec(
+      Run run,
+      Map<String, Object> spec,
+      Map<String, ClauseState> initial,
+      Map<String, Map<String, Object>> previousMeta)
+      throws Exception {
     Stats stats = run.stats();
     String specId = (String) spec.get("id");
     @SuppressWarnings("unchecked")
     List<Map<String, Object>> clauses = (List<Map<String, Object>>) spec.get("clauses");
     Map<String, ClauseState> state = new LinkedHashMap<>();
-    clauses.forEach(c -> state.put((String) c.get("id"), new ClauseState(c)));
-    List<String> pending = new ArrayList<>(state.keySet());
+    if (initial == null) {
+      clauses.forEach(c -> state.put((String) c.get("id"), new ClauseState(c)));
+    } else {
+      state.putAll(initial);
+    }
+    List<String> pending =
+        state.entrySet().stream().filter(e -> !e.getValue().frozen).map(Map.Entry::getKey).toList();
+    boolean repairing = state.values().stream().anyMatch(cs -> cs.repair);
+    int lastAttempt = repairing ? MAX_REGENERATIONS - 1 : MAX_REGENERATIONS;
     int calls = 0;
     long tin = 0;
     long tout = 0;
     long micros = 0;
     List<String> schemaErrors = new ArrayList<>();
 
-    for (int attempt = 0; attempt <= MAX_REGENERATIONS && !pending.isEmpty(); attempt++) {
+    for (int attempt = 0; attempt <= lastAttempt && !pending.isEmpty(); attempt++) {
       if (stats.aborted.get()) {
         break;
       }
@@ -367,7 +421,7 @@ public final class ClauseDatasetPilot {
         @SuppressWarnings("unchecked")
         Map<String, Object> visible =
             new LinkedHashMap<>((Map<String, Object>) state.get(id).spec.get("modelView"));
-        if (attempt > 0) {
+        if (attempt > 0 || state.get(id).repair) {
           visible.put("retry", "rejected: " + state.get(id).reason);
         }
         viewClauses.add(COMPACT.valueToTree(visible));
@@ -435,7 +489,7 @@ public final class ClauseDatasetPilot {
       for (String id : pending) {
         ClauseState cs = state.get(id);
         cs.attempts++;
-        if (attempt > 0) {
+        if (attempt > 0 || cs.repair) {
           stats.regenerations.incrementAndGet();
         }
         JsonNode node = byId.get(id);
@@ -504,7 +558,8 @@ public final class ClauseDatasetPilot {
         rejected,
         micros,
         tin,
-        tout);
+        tout,
+        previousMeta == null ? null : previousMeta.get("bn"));
     writeContract(
         run,
         specId,
@@ -515,7 +570,8 @@ public final class ClauseDatasetPilot {
         rejected,
         micros,
         tin,
-        tout);
+        tout,
+        previousMeta == null ? null : previousMeta.get("en"));
 
     Map<String, Object> report = new LinkedHashMap<>();
     report.put("specId", specId);
@@ -540,7 +596,7 @@ public final class ClauseDatasetPilot {
       cs.attempts++;
       cs.reason = reason;
       stats.reject(reason);
-      if (attempt > 0) {
+      if (attempt > 0 || cs.repair) {
         stats.regenerations.incrementAndGet();
       }
     }
@@ -569,7 +625,7 @@ public final class ClauseDatasetPilot {
             ClauseDatasetChecks.numberStyleFollowed(bn, v.doubleValue(), style)
                 && ClauseDatasetChecks.numberStyleFollowed(en, v.doubleValue(), style);
       }
-      if (attempt == 0) {
+      if (attempt == 0 && !cs.repair) {
         run.stats().styleChecked.incrementAndGet();
         if (ok) {
           run.stats().styleOkFirst.incrementAndGet();
@@ -581,6 +637,10 @@ public final class ClauseDatasetPilot {
     }
     if (ClauseDatasetChecks.unitLeak(bn, units) || ClauseDatasetChecks.unitLeak(en, units)) {
       return "UNIT_LEAK";
+    }
+    String pairProblem = ClauseDatasetChecks.pairProblem(bn, en);
+    if (pairProblem != null) {
+      return pairProblem;
     }
     if ("VAGUE".equals(cs.spec.get("mode"))
         && (ClauseDatasetChecks.describesItselfAsVague(bn)
@@ -611,7 +671,7 @@ public final class ClauseDatasetPilot {
 
   // ---------------------------------------------------------------- output
 
-  private static void writeContract(
+  static void writeContract(
       Run run,
       String specId,
       String lang,
@@ -621,7 +681,8 @@ public final class ClauseDatasetPilot {
       int rejected,
       long cost,
       long tin,
-      long tout)
+      long tout,
+      Map<String, Object> previous)
       throws Exception {
     Path dir = Files.createDirectories(run.ds().resolve("contracts").resolve(lang));
     String id = specId + "-" + lang;
@@ -654,13 +715,28 @@ public final class ClauseDatasetPilot {
         lang.equals("en")
             ? "model translation of the Bangla clause, same call"
             : "model-written from the spec");
-    meta.put("specCostMicrosUsd", cost);
-    meta.put("specTokensIn", tin);
-    meta.put("specTokensOut", tout);
+    if (previous == null) {
+      meta.put("specCostMicrosUsd", cost);
+      meta.put("specTokensIn", tin);
+      meta.put("specTokensOut", tout);
+    } else {
+      // A repaired contract: the first run's figures stay, this run's are added beside them.
+      meta.put("run", previous.get("run"));
+      meta.put("generatedAt", previous.get("generatedAt"));
+      meta.put("gitSha", previous.get("gitSha"));
+      meta.put("repairRun", run.kind());
+      meta.put("repairedOn", LocalDate.now().toString());
+      meta.put("repairGitSha", run.gitSha());
+      meta.put(
+          "specCostMicrosUsd", ((Number) previous.get("specCostMicrosUsd")).longValue() + cost);
+      meta.put("specTokensIn", ((Number) previous.get("specTokensIn")).longValue() + tin);
+      meta.put("specTokensOut", ((Number) previous.get("specTokensOut")).longValue() + tout);
+      meta.put("repairCostMicrosUsd", cost);
+    }
     Files.writeString(dir.resolve(id + ".meta.yml"), dumpYaml(meta), StandardCharsets.UTF_8);
   }
 
-  private static Map<String, Object> report(
+  static Map<String, Object> report(
       Run run,
       int specCount,
       List<Map<String, Object>> contracts,
@@ -690,6 +766,8 @@ public final class ClauseDatasetPilot {
     int vagueSelfDescribed = 0;
     int styleRows = 0;
     int styleRowsOk = 0;
+    int banglaTexts = 0;
+    int banglaWithLatinDigits = 0;
     for (Map<String, Object> r : rows) {
       boolean accepted = "ACCEPTED".equals(r.get("status"));
       boolean bn = "bn".equals(r.get("language"));
@@ -712,6 +790,10 @@ public final class ClauseDatasetPilot {
         continue;
       }
       String text = String.valueOf(r.get("text"));
+      if (bn) {
+        banglaTexts++;
+        banglaWithLatinDigits += text.matches("(?s).*[0-9].*") ? 1 : 0;
+      }
       // Independent of the generation filter: any capitalised Latin word of three letters or more.
       var matcher = UPPERCASE_TOKEN.matcher(text);
       boolean any = false;
@@ -776,6 +858,8 @@ public final class ClauseDatasetPilot {
     summary.put("unitLeakRejectEvents", rejects.getOrDefault("UNIT_LEAK", 0));
     summary.put("uppercaseTokenRowsInAcceptedText", uppercaseRows);
     summary.put("uppercaseTokensInAcceptedText", uppercaseTokens);
+    summary.put("banglaTextsAccepted", banglaTexts);
+    summary.put("banglaTextsWithLatinDigits", banglaWithLatinDigits);
     summary.put("vaguePairsAccepted", vaguePairs);
     summary.put("vaguePairsSelfDescribedInAcceptedText", vagueSelfDescribed);
     summary.put("vagueRejectEvents", rejects.getOrDefault("SELF_DESCRIBED_VAGUE", 0));
@@ -823,7 +907,7 @@ public final class ClauseDatasetPilot {
   }
 
   @SuppressWarnings("unchecked")
-  private static String markdown(Map<String, Object> report) {
+  static String markdown(Map<String, Object> report) {
     Map<String, Object> s = (Map<String, Object>) report.get("summary");
     StringBuilder md = new StringBuilder();
     md.append("# Synthetic clause dataset: ").append(s.get("kind")).append(" report\n\n");
@@ -931,6 +1015,11 @@ public final class ClauseDatasetPilot {
             " accepted English texts describe themselves as unspecified or unclear; rejection events for it: ")
         .append(s.get("vagueRejectEvents"))
         .append(".\n\n");
+    md.append("- Accepted Bangla clause texts that contain Latin digits (0-9): ")
+        .append(s.get("banglaTextsWithLatinDigits"))
+        .append(" of ")
+        .append(s.get("banglaTextsAccepted"))
+        .append(".\n\n");
     md.append("## Planting\n\n- Modes: ")
         .append(s.get("modes"))
         .append("\n- Value classes planted: ")
@@ -976,11 +1065,49 @@ public final class ClauseDatasetPilot {
                     .append(" | ")
                     .append(b.get("cumulativeSpendUsd"))
                     .append(" |\n"));
+    if (s.get("repair") instanceof Map<?, ?> r) {
+      md.append("\n## Repair and top-up\n\n");
+      md.append(
+          "After the first run, three pair checks were added (`STRAY_STYLE_TOKEN`: a leaked instruction word such as `(WORDS)`; `NUMBER_MISMATCH`: the Bangla and English clause do not state the same numbers; `ECHO_OR_SCRIPT_MIX`: a number word echoed in brackets, a Latin word in brackets in Bangla text or Bangla letters in English text). They were run over the whole dataset, only the flagged pairs were regenerated (at most twice each), and new specifications were added until the dataset had at least 5,000 accepted pairs again.\n\n");
+      md.append("- Accepted pairs before: ")
+          .append(r.get("acceptedPairsBefore"))
+          .append("; flagged by the new checks: ")
+          .append(r.get("pairsFlaggedOnScan"))
+          .append(" ")
+          .append(r.get("flaggedByReason"))
+          .append("; regenerated and accepted: ")
+          .append(r.get("flaggedRecovered"))
+          .append("; still rejected after regeneration: ")
+          .append(r.get("flaggedStillRejected"))
+          .append(".\n");
+      md.append("- Top-up: ")
+          .append(r.get("topUpSpecs"))
+          .append(" new specifications in ")
+          .append(r.get("topUpRounds"))
+          .append(" round(s) ")
+          .append(r.get("topUpSpecIds"))
+          .append(".\n");
+      md.append("- Repair run spend: US$")
+          .append(r.get("repairRunSpendUsd"))
+          .append(" of a cap of US$")
+          .append(r.get("repairRunCapUsd"))
+          .append(" (stop at US$")
+          .append(r.get("repairStopAtUsd"))
+          .append(
+              Boolean.TRUE.equals(r.get("aborted"))
+                  ? "); **stopped early: " + r.get("abortReason") + "**"
+                  : ")")
+          .append(". The run spend above is the total of both runs.\n");
+    }
     md.append("\n## Limitations\n\n");
     md.append(
         "- Synthetic, model-written text; the English is a model translation made in the same call.\n");
     md.append(
         "- Gold risk labels are by construction. Legal links are unreviewed and some planted values may be lawful under other provisions (see `planting-table.yaml`).\n");
+    md.append(
+        "- Latin digits appear inside some Bangla clauses (counted above); this is left as generated.\n");
+    md.append(
+        "- A reversed meaning between the Bangla and the English clause (for example \"at most\" against \"at least\") is not checked automatically; the number checks compare numbers only, and leave out the number 1.\n");
     md.append(
         "- No human spot-check has been done (ADR-0029 decision 10); the checks above are automatic.\n");
     md.append(
@@ -988,7 +1115,7 @@ public final class ClauseDatasetPilot {
     return md.toString();
   }
 
-  private static void deleteTree(Path dir) throws IOException {
+  static void deleteTree(Path dir) throws IOException {
     if (!Files.exists(dir)) {
       return;
     }
@@ -1057,7 +1184,7 @@ public final class ClauseDatasetPilot {
     }
   }
 
-  private static void writeManifest(Path ds) throws Exception {
+  static void writeManifest(Path ds) throws Exception {
     StringBuilder lines = new StringBuilder();
     try (Stream<Path> walk = Files.walk(ds)) {
       for (Path file : walk.filter(Files::isRegularFile).sorted().toList()) {
@@ -1071,7 +1198,7 @@ public final class ClauseDatasetPilot {
   }
 
   @SuppressWarnings("unchecked")
-  private static PricingProperties pricing(Path repo) throws Exception {
+  static PricingProperties pricing(Path repo) throws Exception {
     String text =
         Files.readString(
             repo.resolve("backend/src/main/resources/application.yml"), StandardCharsets.UTF_8);
@@ -1097,7 +1224,7 @@ public final class ClauseDatasetPilot {
   }
 
   @SuppressWarnings("unchecked")
-  private static Set<String> canaries(Path repo) throws Exception {
+  static Set<String> canaries(Path repo) throws Exception {
     Map<String, Object> root =
         new Yaml(new SafeConstructor(new LoaderOptions()))
             .load(
@@ -1111,7 +1238,7 @@ public final class ClauseDatasetPilot {
     return values;
   }
 
-  private static String dumpYaml(Map<String, Object> map) {
+  static String dumpYaml(Map<String, Object> map) {
     DumperOptions o = new DumperOptions();
     o.setDefaultFlowStyle(DumperOptions.FlowStyle.BLOCK);
     o.setAllowUnicode(true);
@@ -1119,13 +1246,13 @@ public final class ClauseDatasetPilot {
     return new Yaml(o).dump(map);
   }
 
-  private static String between(String text, String open, String close) {
+  static String between(String text, String open, String close) {
     int a = text.indexOf(open) + open.length();
     int b = text.lastIndexOf(close);
     return text.substring(a, b);
   }
 
-  private static String git(Path repo, String... args) throws Exception {
+  static String git(Path repo, String... args) throws Exception {
     List<String> cmd = new ArrayList<>(List.of("git"));
     cmd.addAll(List.of(args));
     Process p = new ProcessBuilder(cmd).directory(repo.toFile()).redirectErrorStream(true).start();
@@ -1134,11 +1261,11 @@ public final class ClauseDatasetPilot {
     return out;
   }
 
-  private static String sha256(byte[] bytes) throws Exception {
+  static String sha256(byte[] bytes) throws Exception {
     return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
   }
 
-  private static String env(String name, String fallback) {
+  static String env(String name, String fallback) {
     String v = LiveEnv.get(name);
     return v == null || v.isBlank() ? fallback : v;
   }

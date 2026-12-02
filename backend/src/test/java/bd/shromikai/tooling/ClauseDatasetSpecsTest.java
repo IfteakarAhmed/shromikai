@@ -251,4 +251,14 @@ class ClauseDatasetSpecsTest {
       }
     }
   }
+
+  @Test
+  void shouldKeepTheEarlierSpecsUnchanged_whenMoreAreBuilt() {
+    // A top-up run adds specs after the existing ones; it must not change the ones already written.
+    List<Map<String, Object>> few = build(8, 7);
+    List<Map<String, Object>> more = build(14, 7);
+
+    assertThat(more.subList(0, 8)).isEqualTo(few);
+    assertThat(more.get(13).get("id")).isEqualTo("scl-0014");
+  }
 }

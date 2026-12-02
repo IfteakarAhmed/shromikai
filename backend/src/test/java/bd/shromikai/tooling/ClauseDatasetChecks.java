@@ -282,6 +282,150 @@ final class ClauseDatasetChecks {
     };
   }
 
+  // ---------------------------------------------------------------- stray style tokens
+
+  /**
+   * The instruction words the generator hands the model (number style, mode) that must never show
+   * in a clause: an upper-case token, or a lower-case one in brackets such as {@code (words)}.
+   */
+  private static final Pattern STRAY_STYLE_TOKEN =
+      Pattern.compile(
+          "\\b(?:WORDS|DIGITS|BOTH|NEUTRAL|VAGUE|STATE_FACTS(?:_QUALIFIED)?)\\b"
+              + "|\\((?i:words|digits|both)\\)");
+
+  /** True when a clause carries a leaked style or mode token such as {@code (WORDS)}. */
+  static boolean hasStrayStyleToken(String text) {
+    return STRAY_STYLE_TOKEN.matcher(Normalizer.normalize(text, Normalizer.Form.NFC)).find();
+  }
+
+  // ---------------------------------------------------------------- the numbers of a clause
+
+  private static final Pattern DIGIT_NUMBER =
+      Pattern.compile("(?<![0-9.])[0-9]+(?:\\.[0-9]+)?(?![0-9])");
+
+  /**
+   * A number word counts only when a unit of time, a multiplier or a percentage follows it, after
+   * at most one bracket and a few words ("thirteen paid festival holidays").
+   */
+  private static final String EN_UNIT_CONTEXT =
+      "(?=(?:\\s*\\([^)]{0,40}\\))?[\\s-]+(?:[\\p{L}'\u2019-]+\\s+){0,3}?"
+          + "(?:days?|hours?|weeks?|months?|years?|times|holidays?|per\\s?cent|percent|minutes?))";
+
+  private static final String BN_UNIT_CONTEXT =
+      "(?=(?:\\s*\\([^)]{0,40}\\))?\\s*"
+          + "(?:(?:কর্ম|কার্য|পূর্ণ|টানা|ক্যালেন্ডার|অতিরিক্ত)\\s*)?"
+          + "(?:দিন|দিবস|ঘণ্টা|ঘন্টা|সপ্তাহ|মাস|বছর|বৎসর|গুণ|শতাংশ|শতকরা|মিনিট))";
+
+  private record NumberWord(Pattern pattern, double value) {}
+
+  /** Every number word of 0 to 199 and the halves, longest form first so a long one wins. */
+  private static final List<NumberWord> NUMBER_WORDS = numberWords();
+
+  private static List<NumberWord> numberWords() {
+    List<double[]> values = new ArrayList<>();
+    for (int n = 0; n <= 199; n++) {
+      values.add(new double[] {n});
+    }
+    values.addAll(List.of(new double[] {0.5}, new double[] {1.5}, new double[] {2.5}));
+    List<NumberWord> out = new ArrayList<>();
+    // "one point five", "এক দশমিক পাঁচ"
+    for (int n = 0; n <= 9; n++) {
+      for (int d = 1; d <= 9; d++) {
+        double value = n + d / 10.0;
+        for (String form :
+            List.of(EN_UNITS[n] + " point " + EN_UNITS[d], BN_0_99[n] + " দশমিক " + BN_0_99[d])) {
+          out.add(new NumberWord(unitPattern(form), value));
+        }
+      }
+    }
+    for (double[] v : values) {
+      for (String form : wordForms(v[0])) {
+        out.add(new NumberWord(unitPattern(form), v[0]));
+      }
+    }
+    out.sort((a, b) -> b.pattern().pattern().length() - a.pattern().pattern().length());
+    return out;
+  }
+
+  private static Pattern unitPattern(String form) {
+    String f = Normalizer.normalize(form, Normalizer.Form.NFC).toLowerCase(java.util.Locale.ROOT);
+    boolean bangla = f.codePoints().anyMatch(c -> c >= 0x0980 && c <= 0x09FF);
+    return Pattern.compile(
+        "(?<!" + LETTER + ")" + Pattern.quote(f) + (bangla ? BN_UNIT_CONTEXT : EN_UNIT_CONTEXT));
+  }
+
+  /** The numbers a clause states, in digits (either script) or in number words (bn and en). */
+  static Set<Double> numbersIn(String text) {
+    String t =
+        BanglaNormalizer.toLatinDigits(Normalizer.normalize(text, Normalizer.Form.NFC))
+            .toLowerCase(java.util.Locale.ROOT)
+            .replaceAll("(?<=[0-9]),(?=[0-9]{3})", "");
+    Set<Double> out = new java.util.TreeSet<>();
+    var digits = DIGIT_NUMBER.matcher(t);
+    while (digits.find()) {
+      out.add(Double.parseDouble(digits.group()));
+    }
+    StringBuilder rest = new StringBuilder(t);
+    for (NumberWord word : NUMBER_WORDS) {
+      var m = word.pattern().matcher(rest.toString());
+      List<int[]> spans = new ArrayList<>();
+      while (m.find()) {
+        spans.add(new int[] {m.start(), m.end()});
+        out.add(word.value());
+      }
+      for (int[] span : spans) {
+        for (int i = span[0]; i < span[1]; i++) {
+          rest.setCharAt(i, '\u0001');
+        }
+      }
+    }
+    return out;
+  }
+
+  /**
+   * True when the Bangla and the English text state the same numbers. The number 1 is left out of
+   * the comparison on both sides: "one", "once" and "a" are too often not a figure (the fact
+   * checker already requires the spec's own values, 1 included, in both texts). A reversed meaning,
+   * such as "at most" against "at least", is not checked here.
+   */
+  static boolean numbersConsistent(String bn, String en) {
+    Set<Double> a = new java.util.TreeSet<>(numbersIn(bn));
+    Set<Double> b = new java.util.TreeSet<>(numbersIn(en));
+    a.remove(1.0);
+    b.remove(1.0);
+    return a.equals(b);
+  }
+
+  private static final Pattern ECHO = Pattern.compile("([\\p{L}\\p{M}]+)\\s*\\(\\s*\\1\\s*\\)");
+  private static final Pattern LATIN_BRACKET = Pattern.compile("\\(\\s*[A-Za-z][A-Za-z\\s.'-]*\\)");
+
+  /**
+   * True when a number word is echoed in brackets ("ten (ten) days"), the Bangla text has a Latin
+   * word in brackets ("পঞ্চাশ চার (fifty-four)") or the English text has Bangla letters in it.
+   */
+  static boolean hasEchoOrScriptMix(String bn, String en) {
+    String b = Normalizer.normalize(bn, Normalizer.Form.NFC);
+    String e = Normalizer.normalize(en, Normalizer.Form.NFC);
+    return ECHO.matcher(b).find()
+        || ECHO.matcher(e).find()
+        || LATIN_BRACKET.matcher(b).find()
+        || e.codePoints().anyMatch(c -> c >= 0x0980 && c <= 0x09FF);
+  }
+
+  /** The first problem of a clause pair found by the pair checks, or null. */
+  static String pairProblem(String bn, String en) {
+    if (hasStrayStyleToken(bn) || hasStrayStyleToken(en)) {
+      return "STRAY_STYLE_TOKEN";
+    }
+    if (hasEchoOrScriptMix(bn, en)) {
+      return "ECHO_OR_SCRIPT_MIX";
+    }
+    if (!numbersConsistent(bn, en)) {
+      return "NUMBER_MISMATCH";
+    }
+    return null;
+  }
+
   // ---------------------------------------------------------------- near-duplicates
 
   static Set<String> shingles(String text) {
