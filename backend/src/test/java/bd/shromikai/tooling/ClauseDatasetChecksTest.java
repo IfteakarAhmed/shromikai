@@ -389,4 +389,34 @@ class ClauseDatasetChecksTest {
     assertThat(ClauseDatasetChecks.pairProblem("১২০ দিন", "120 days", "MIN")).isNull();
     assertThat(ClauseDatasetChecks.pairProblem("১২০ দিন", "120 days")).isNull();
   }
+
+  // ---------------------------------------------------------------- direction basis
+
+  @Test
+  void shouldUseTheSpecDirectionOnlyWhereItIsTextual() {
+    assertThat(ClauseDatasetChecks.specDirection("MAX", "textual")).isEqualTo("MAX");
+    assertThat(ClauseDatasetChecks.specDirection("MIN", "textual")).isEqualTo("MIN");
+    assertThat(ClauseDatasetChecks.specDirection("MAX", "interpretive")).isNull();
+    assertThat(ClauseDatasetChecks.specDirection(null, "textual")).isNull();
+    // A label written before the field existed is still held to its direction.
+    assertThat(ClauseDatasetChecks.specDirection("MIN", null)).isEqualTo("MIN");
+  }
+
+  @Test
+  void shouldNotHoldAnInterpretiveRowToTheSpecDirection_butStillCheckThePairAgrees() {
+    String interpretive = ClauseDatasetChecks.specDirection("MAX", "interpretive");
+    // "at least 60 days" against a MAX that is only our reading: not a problem for the spec ...
+    assertThat(ClauseDatasetChecks.pairProblem("কমপক্ষে ৬০ দিন", "at least 60 days", interpretive))
+        .isNull();
+    // ... but Bangla and English pointing opposite ways still is.
+    assertThat(ClauseDatasetChecks.pairProblem("সর্বোচ্চ ৬০ দিন", "at least 60 days", interpretive))
+        .isEqualTo("DIRECTION_MISMATCH");
+    // A textual row keeps the check.
+    String textual = ClauseDatasetChecks.specDirection("MAX", "textual");
+    assertThat(ClauseDatasetChecks.pairProblem("কমপক্ষে ৮ ঘণ্টা", "at least 8 hours", textual))
+        .isEqualTo("DIRECTION_MISMATCH");
+    // The stray-token, number and echo checks do not depend on the basis.
+    assertThat(ClauseDatasetChecks.pairProblem("৭ দিন", "10 days", interpretive))
+        .isEqualTo("NUMBER_MISMATCH");
+  }
 }

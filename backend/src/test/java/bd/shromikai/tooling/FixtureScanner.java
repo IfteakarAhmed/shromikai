@@ -272,6 +272,10 @@ public final class FixtureScanner {
           violations.add("planting-table.yaml: row " + id + " needs " + needed);
         }
       }
+      if (!Set.of("textual", "interpretive").contains(String.valueOf(r.get("directionBasis")))) {
+        violations.add(
+            "planting-table.yaml: row " + id + " directionBasis must be textual or interpretive");
+      }
       String status = String.valueOf(r.get("legalStatus"));
       if (r.get("legalStatus") != null && !Set.of("unreviewed", "reviewed").contains(status)) {
         violations.add(

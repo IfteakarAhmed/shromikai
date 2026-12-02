@@ -320,6 +320,19 @@ tasks.register('datasetRepair', JavaExec) {
     }
 }
 
+// ./gradlew datasetAnnotate: adds directionBasis (from the planting table) to the specs, rows, sidecars and reports of the
+// synthetic clause dataset (ADR-0029). No model call, no spend, no clause text changed.
+tasks.register('datasetAnnotate', JavaExec) {
+    description = 'Adds directionBasis to an existing synthetic clause dataset (no cloud call, no spend, no text regenerated).'
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'bd.shromikai.tooling.ClauseDatasetAnnotate'
+    args repoRoot.absolutePath
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    standardOutput = System.out
+}
+
 // scripts/demo-fake-citation.sh: the verifier catches a planted fake section (FR-46). Offline: scripted
 // stand-ins for the models, the statute text from the local corpus. Nothing is spent.
 tasks.register('demoFakeCitation', JavaExec) {

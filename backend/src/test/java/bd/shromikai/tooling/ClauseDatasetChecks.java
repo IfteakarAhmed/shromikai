@@ -465,6 +465,16 @@ final class ClauseDatasetChecks {
   }
 
   /**
+   * The direction a clause is held to: the spec's {@code limitKind} where the row's direction is
+   * {@code textual} (the quote has a direction word) or the basis is not recorded, and null where
+   * it is {@code interpretive} (the direction is our reading), so only the pair-agreement check
+   * runs.
+   */
+  static String specDirection(String limitKind, String directionBasis) {
+    return "interpretive".equals(directionBasis) ? null : limitKind;
+  }
+
+  /**
    * True when a clause pair's direction wording is wrong: a word that contradicts the direction of
    * the limit in the spec ({@code limitKind} MAX or MIN, null when the clause has none), in the
    * Bangla or the English text, or the two texts pointing opposite ways. A direction word in only

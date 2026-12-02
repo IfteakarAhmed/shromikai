@@ -652,7 +652,12 @@ public final class ClauseDatasetPilot {
     Map<String, Object> gold = (Map<String, Object>) cs.spec.get("gold");
     String pairProblem =
         ClauseDatasetChecks.pairProblem(
-            bn, en, gold == null ? null : (String) gold.get("limitKind"));
+            bn,
+            en,
+            gold == null
+                ? null
+                : ClauseDatasetChecks.specDirection(
+                    (String) gold.get("limitKind"), (String) gold.get("directionBasis")));
     if (pairProblem != null) {
       return pairProblem;
     }
@@ -1047,7 +1052,17 @@ public final class ClauseDatasetPilot {
         .append(s.get("numberStylesRequested"))
         .append("\n- Legal status of the planting rows used: ")
         .append(s.get("legalStatusOfRowsUsed"))
-        .append(" (all unreviewed)\n\n");
+        .append(" (all unreviewed)\n");
+    if (s.get("directionBasis") instanceof Map<?, ?> basis) {
+      md.append(
+              "- Direction basis of the limit rows (accepted rows and pairs; `textual`: the quote has a direction word, `interpretive`: the direction is our reading, legal review pending): ")
+          .append(basis)
+          .append("; planting rows: ")
+          .append(s.get("plantingRowsByDirectionBasis"))
+          .append(
+              ". Interpretive rows are not held to the spec direction by the direction check; the Bangla and English texts must still agree. Filter on `directionBasis` in `clauses.jsonl`.\n");
+    }
+    md.append("\n");
     md.append("## Cost\n\n");
     md.append("- Run spend: US$")
         .append(s.get("runSpendUsd"))
@@ -1181,9 +1196,19 @@ public final class ClauseDatasetPilot {
               (String) m.get("quote"),
               (String) m.get("sourceUrl"),
               (String) m.get("legalStatus"),
-              (String) m.get("caveat")));
+              (String) m.get("caveat"),
+              requireBasis(m)));
     }
     return rows;
+  }
+
+  private static String requireBasis(Map<String, Object> row) {
+    Object basis = row.get("directionBasis");
+    if (!"textual".equals(basis) && !"interpretive".equals(basis)) {
+      throw new IllegalStateException(
+          "planting row " + row.get("id") + ": directionBasis must be textual or interpretive");
+    }
+    return (String) basis;
   }
 
   /**

@@ -47,6 +47,7 @@ class FixtureScannerDatasetTest {
             unit: HOURS
             sectionKey: "XX-1:1@original"
             legalStatus: unreviewed
+            directionBasis: textual
             quote: "invented quote"
             sourceUrl: "https://example.invalid/xx"
         """);
@@ -196,14 +197,31 @@ class FixtureScannerDatasetTest {
             "planting-table.yaml: row PT1 has an invalid sectionKey",
             "planting-table.yaml: row PT1 needs quote",
             "planting-table.yaml: row PT1 needs sourceUrl",
-            "planting-table.yaml: row PT1 needs legalStatus");
+            "planting-table.yaml: row PT1 needs legalStatus",
+            "planting-table.yaml: row PT1 directionBasis must be textual or interpretive");
+  }
+
+  @Test
+  void shouldRequireADirectionBasis_textualOrInterpretive() throws IOException {
+    String row =
+        "rows:\n  - id: PT1\n    sectionKey: \"XX-1:1@original\"\n    quote: q\n"
+            + "    sourceUrl: u\n    legalStatus: unreviewed\n";
+    write("planting-table.yaml", row + "    directionBasis: guess\n");
+    writeManifest();
+    assertThat(scanner().scanDataset(dataset))
+        .containsExactly(
+            "planting-table.yaml: row PT1 directionBasis must be textual or interpretive");
+
+    write("planting-table.yaml", row + "    directionBasis: interpretive\n");
+    writeManifest();
+    assertThat(scanner().scanDataset(dataset)).isEmpty();
   }
 
   @Test
   void shouldRequireALegalStatus_andAReviewerForAReviewedRow() throws IOException {
     String row =
         "rows:\n  - id: PT1\n    sectionKey: \"XX-1:1@original\"\n    quote: q\n"
-            + "    sourceUrl: u\n";
+            + "    sourceUrl: u\n    directionBasis: textual\n";
     write("planting-table.yaml", row + "    legalStatus: checked\n");
     writeManifest();
     assertThat(scanner().scanDataset(dataset))

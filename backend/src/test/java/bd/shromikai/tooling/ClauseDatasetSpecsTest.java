@@ -42,7 +42,8 @@ class ClauseDatasetSpecsTest {
         "an invented quote",
         "https://example.invalid/xx",
         "unreviewed",
-        "an invented caveat");
+        "an invented caveat",
+        id.equals("XX2") ? "interpretive" : "textual");
   }
 
   private static List<Map<String, Object>> build(int count, long seed) {
@@ -281,5 +282,27 @@ class ClauseDatasetSpecsTest {
       }
     }
     assertThat(seen).isGreaterThan(10);
+  }
+
+  @Test
+  void shouldCarryTheDirectionBasisOfThePlantingRowIntoTheGoldLabel_butNeverToTheModel()
+      throws Exception {
+    ObjectMapper json = new ObjectMapper();
+    Set<Object> seen = new HashSet<>();
+    for (Map<String, Object> spec : build(20, 7)) {
+      for (Map<String, Object> c : clauses(spec)) {
+        Map<String, Object> g = gold(c);
+        if (c.get("valueClass") != null) {
+          String expected = "XX2".equals(g.get("plantingRow")) ? "interpretive" : "textual";
+          assertThat(g.get("directionBasis")).isEqualTo(expected);
+          seen.add(g.get("directionBasis"));
+        } else {
+          assertThat(g.get("directionBasis")).isNull();
+        }
+        assertThat(json.writeValueAsString(c.get("modelView")).toLowerCase())
+            .doesNotContain("directionbasis", "interpretive", "textual");
+      }
+    }
+    assertThat(seen).containsExactlyInAnyOrder("textual", "interpretive");
   }
 }

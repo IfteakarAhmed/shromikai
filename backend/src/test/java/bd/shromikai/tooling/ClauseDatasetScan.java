@@ -54,7 +54,11 @@ public final class ClauseDatasetScan {
           ClauseDatasetChecks.pairProblem(
               bn.path("text").asText(),
               en.path("text").asText(),
-              kind.isTextual() ? kind.asText() : null);
+              ClauseDatasetChecks.specDirection(
+                  kind.isTextual() ? kind.asText() : null,
+                  bn.path("gold").path("directionBasis").isTextual()
+                      ? bn.path("gold").path("directionBasis").asText()
+                      : null));
       if (reason != null) {
         String[] k = e.getKey().split("\\|");
         out.add(new Flag(k[0], k[1], reason, bn.path("text").asText(), en.path("text").asText()));

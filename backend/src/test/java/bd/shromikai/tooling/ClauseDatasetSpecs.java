@@ -139,7 +139,8 @@ final class ClauseDatasetSpecs {
       String quote,
       String sourceUrl,
       String legalStatus,
-      String caveat) {}
+      String caveat,
+      String directionBasis) {}
 
   static List<Map<String, Object>> build(List<Row> rows, int count, long seed) {
     Random rng = new Random(seed);
@@ -226,6 +227,7 @@ final class ClauseDatasetSpecs {
           gold.put("requiresCitation", risk);
           gold.put("acceptableSectionKeys", risk ? List.of(row.sectionKey()) : List.of());
           gold.put("legalStatus", row.legalStatus());
+          gold.put("directionBasis", row.directionBasis());
           if (risk) {
             risks.add(
                 risk(id, type, violating ? "CONFLICT" : "AMBIGUITY", ambiguous, row.sectionKey()));
@@ -239,6 +241,7 @@ final class ClauseDatasetSpecs {
           gold.put("requiresCitation", false);
           gold.put("acceptableSectionKeys", List.of());
           gold.put("legalStatus", null);
+          gold.put("directionBasis", null);
           if (isVague) {
             risks.add(risk(id, type, "AMBIGUITY", true, null));
           }
