@@ -35,6 +35,9 @@ import org.yaml.snakeyaml.constructor.SafeConstructor;
  *   <li>No text file contains an e-mail, Bangladeshi mobile or NID match that is not listed in
  *       {@code fixtures/canaries.yml}. P5 extends this with the full {@code PiiDetector}.
  * </ul>
+ *
+ * <p>With a third argument it also scans the synthetic clause dataset folder ({@link #scanDataset},
+ * ADR-0029).
  */
 public final class FixtureScanner {
 
@@ -55,7 +58,11 @@ public final class FixtureScanner {
   }
 
   public static void main(String[] args) throws IOException {
-    List<String> violations = new FixtureScanner(Path.of(args[0]), Path.of(args[1])).scan();
+    FixtureScanner scanner = new FixtureScanner(Path.of(args[0]), Path.of(args[1]));
+    List<String> violations = scanner.scan();
+    for (int i = 2; i < args.length; i++) {
+      violations.addAll(scanner.scanDataset(Path.of(args[i])));
+    }
     if (!violations.isEmpty()) {
       violations.forEach(violation -> System.err.println("checkFixtures: " + violation));
       System.exit(1);
@@ -97,6 +104,179 @@ public final class FixtureScanner {
       }
     }
     return violations;
+  }
+
+  private static final Pattern README_CLAIM =
+      Pattern.compile("(?is)(?=.*\\bsynthetic\\b)(?=.*\\bnot (a )?real-world\\b).*");
+  private static final Pattern SECTION_KEY = Pattern.compile("[^:\\s]+:[^@\\s]+@[^\\s]+");
+  private static final List<String> META_KEYS =
+      List.of(
+          "source",
+          "licence",
+          "language",
+          "pairId",
+          "specId",
+          "specSha256",
+          "generator",
+          "promptId",
+          "promptVersion",
+          "seed",
+          "corpusRelease",
+          "gitSha",
+          "generatedAt",
+          "legallyReviewed");
+
+  /**
+   * The synthetic clause dataset folder ({@code eval/datasets/synthetic-clauses-v1}, ADR-0029): a
+   * README that says synthetic and not real-world; a source record beside every contract with the
+   * hash of its spec; a manifest that matches the files; a planting table whose rows carry a
+   * section key, quote and source; and no PII-like value outside {@code canaries.yml}. A folder
+   * that does not exist yields no violation. Quotes are checked against the corpus by the generator
+   * tool, which needs the database; this scan needs none.
+   */
+  public List<String> scanDataset(Path dataset) throws IOException {
+    List<String> violations = new ArrayList<>();
+    if (!Files.isDirectory(dataset)) {
+      return violations;
+    }
+    Set<String> canaries =
+        canaries(testResources.resolve("fixtures").resolve("canaries.yml"), violations);
+    List<Path> files;
+    try (Stream<Path> walk = Files.walk(dataset)) {
+      files = walk.filter(Files::isRegularFile).sorted().toList();
+    }
+    Path readme = dataset.resolve("README.md");
+    if (!Files.isRegularFile(readme)
+        || !README_CLAIM.matcher(Files.readString(readme, StandardCharsets.UTF_8)).matches()) {
+      violations.add("README.md: must state that the data is synthetic and not real-world");
+    }
+    for (Path file : files) {
+      String relative = dataset.relativize(file).toString().replace('\\', '/');
+      if (relative.equals("MANIFEST.sha256")) {
+        continue;
+      }
+      if (isText(file)) {
+        checkPii(relative, Files.readString(file, StandardCharsets.UTF_8), canaries, violations);
+      }
+      if (relative.startsWith("contracts/") && relative.endsWith(".md")) {
+        checkContractRecord(dataset, relative, file, violations);
+      }
+    }
+    checkManifest(dataset, files, violations);
+    checkPlantingTable(dataset.resolve("planting-table.yaml"), violations);
+    return violations;
+  }
+
+  private static void checkContractRecord(
+      Path dataset, String relative, Path file, List<String> violations) throws IOException {
+    String name = file.getFileName().toString();
+    Path sidecar = file.resolveSibling(name.substring(0, name.length() - 3) + ".meta.yml");
+    if (!Files.isRegularFile(sidecar)) {
+      violations.add(relative + ": missing source record " + sidecar.getFileName());
+      return;
+    }
+    Object loaded =
+        new Yaml(new SafeConstructor(new LoaderOptions())).load(Files.readString(sidecar));
+    if (!(loaded instanceof Map<?, ?> meta)) {
+      violations.add(relative + ": source record must be a mapping");
+      return;
+    }
+    if (!"synthetic".equals(String.valueOf(meta.get("provenance")))) {
+      violations.add(relative + ": provenance must be synthetic");
+    }
+    for (String key : META_KEYS) {
+      if (meta.get(key) == null || String.valueOf(meta.get(key)).isBlank()) {
+        violations.add(relative + ": source record needs " + key);
+      }
+    }
+    String lang = file.getParent().getFileName().toString();
+    if (meta.get("language") != null && !lang.equals(String.valueOf(meta.get("language")))) {
+      violations.add(relative + ": language does not match its folder");
+    }
+    Object specId = meta.get("specId");
+    Object recorded = meta.get("specSha256");
+    if (specId != null && recorded != null) {
+      Path spec = dataset.resolve("specs").resolve(specId + ".spec.yaml");
+      if (!Files.isRegularFile(spec)) {
+        violations.add(relative + ": spec specs/" + specId + ".spec.yaml is missing");
+      } else if (!sha256(spec).equals(String.valueOf(recorded))) {
+        violations.add(relative + ": specSha256 does not match specs/" + specId + ".spec.yaml");
+      }
+    }
+  }
+
+  private static void checkManifest(Path dataset, List<Path> files, List<String> violations)
+      throws IOException {
+    Path manifest = dataset.resolve("MANIFEST.sha256");
+    Map<String, String> listed = new java.util.LinkedHashMap<>();
+    if (Files.isRegularFile(manifest)) {
+      for (String line : Files.readAllLines(manifest, StandardCharsets.UTF_8)) {
+        if (!line.isBlank()) {
+          int gap = line.indexOf("  ");
+          if (gap != 64) {
+            violations.add("MANIFEST.sha256: malformed line");
+          } else {
+            listed.put(line.substring(gap + 2), line.substring(0, gap));
+          }
+        }
+      }
+    } else if (files.stream().anyMatch(f -> f.toString().contains("/contracts/"))) {
+      violations.add("MANIFEST.sha256 is missing");
+      return;
+    }
+    for (Path file : files) {
+      String relative = dataset.relativize(file).toString().replace('\\', '/');
+      if (relative.equals("MANIFEST.sha256") || !Files.isRegularFile(manifest)) {
+        continue;
+      }
+      String expected = listed.remove(relative);
+      if (expected == null) {
+        violations.add("MANIFEST.sha256: does not list " + relative);
+      } else if (!expected.equals(sha256(file))) {
+        violations.add("MANIFEST.sha256: hash differs for " + relative);
+      }
+    }
+    listed
+        .keySet()
+        .forEach(missing -> violations.add("MANIFEST.sha256: lists missing file " + missing));
+  }
+
+  private static void checkPlantingTable(Path table, List<String> violations) throws IOException {
+    if (!Files.isRegularFile(table)) {
+      return;
+    }
+    Object loaded =
+        new Yaml(new SafeConstructor(new LoaderOptions())).load(Files.readString(table));
+    if (!(loaded instanceof Map<?, ?> map) || !(map.get("rows") instanceof List<?> rows)) {
+      violations.add("planting-table.yaml: needs a rows list");
+      return;
+    }
+    for (Object row : rows) {
+      if (!(row instanceof Map<?, ?> r)) {
+        violations.add("planting-table.yaml: a row must be a mapping");
+        continue;
+      }
+      String id = String.valueOf(r.get("id"));
+      Object key = r.get("sectionKey");
+      if (key == null || !SECTION_KEY.matcher(String.valueOf(key)).matches()) {
+        violations.add("planting-table.yaml: row " + id + " has an invalid sectionKey");
+      }
+      for (String needed : List.of("quote", "sourceUrl")) {
+        if (r.get(needed) == null || String.valueOf(r.get(needed)).isBlank()) {
+          violations.add("planting-table.yaml: row " + id + " needs " + needed);
+        }
+      }
+    }
+  }
+
+  private static String sha256(Path file) throws IOException {
+    try {
+      return java.util.HexFormat.of()
+          .formatHex(
+              java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
+    } catch (java.security.NoSuchAlgorithmException e) {
+      throw new IOException(e);
+    }
   }
 
   private void checkLlmFixture(
