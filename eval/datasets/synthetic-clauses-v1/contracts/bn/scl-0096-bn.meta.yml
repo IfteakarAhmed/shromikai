@@ -1,0 +1,26 @@
+id: scl-0096-bn
+provenance: synthetic
+source: team spec (scl-0096) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0096
+specId: scl-0096
+specSha256: bb2c04a38be67f21bb77a0561db2d7890eb9a1dc6b47a06b02753c5cd4d8766f
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1681
+specTokensIn: 4706
+specTokensOut: 3064

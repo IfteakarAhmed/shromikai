@@ -1,0 +1,26 @@
+id: scl-0221-bn
+provenance: synthetic
+source: team spec (scl-0221) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0221
+specId: scl-0221
+specSha256: 021e9c9ec55a33447745a9ca453f8460d9247670c6de439c2f1d2a86eef0af82
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1375
+specTokensIn: 4676
+specTokensOut: 2457

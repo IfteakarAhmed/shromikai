@@ -1,0 +1,26 @@
+id: scl-0401-bn
+provenance: synthetic
+source: team spec (scl-0401) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0401
+specId: scl-0401
+specSha256: 10d91aba0b2cd1e3267f25126dfb276b4037792f57f515670327138a6593b2e2
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1938
+specTokensIn: 6487
+specTokensOut: 3543

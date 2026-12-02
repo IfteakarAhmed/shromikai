@@ -1,0 +1,26 @@
+id: scl-0304-bn
+provenance: synthetic
+source: team spec (scl-0304) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0304
+specId: scl-0304
+specSha256: dcdb84044188690963c834c8acaa5a97f0f68c3b4479ee035f02c53ba68710c8
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 2163
+specTokensIn: 4215
+specTokensOut: 4126

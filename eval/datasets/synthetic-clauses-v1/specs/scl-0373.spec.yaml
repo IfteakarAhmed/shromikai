@@ -1,0 +1,298 @@
+id: scl-0373
+schemaVersion: 3
+seed: 20261202
+sector: tea estate
+register: offer-letter style
+clauses:
+- id: c01
+  clauseType: WAGES
+  length: short
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: &id001 []
+    legalStatus: null
+  modelView:
+    id: c01
+    topic: monthly wage, allowances and increments
+    mode: NEUTRAL
+    length: short
+- id: c02
+  clauseType: WAGE_PAYMENT_AND_DEDUCTIONS
+  length: short
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: DIGITS
+  facts:
+  - parameter: WAGE_PAYMENT_DEADLINE
+    what: working days after the wage period within which wages are paid
+    value: 7
+    unit: WORKING_DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT09
+    limitKind: MAX
+    limitValue: 7
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c02
+    topic: when and how wages are paid and what may be deducted
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - value: 7
+      unit: working days
+      what: working days after the wage period within which wages are paid
+    numberStyle: DIGITS
+- id: c03
+  clauseType: WORKING_HOURS
+  length: medium
+  mode: STATE_FACTS
+  valueClass: VIOLATING_NEAR
+  numberStyle: BOTH
+  facts:
+  - parameter: DAILY_HOURS
+    what: ordinary working hours per day
+    value: 9
+    unit: HOURS
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT01
+    limitKind: MAX
+    limitValue: 8
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:100@original
+    legalStatus: unreviewed
+  modelView:
+    id: c03
+    topic: working hours and shifts
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 9
+      unit: hours
+      what: ordinary working hours per day
+    numberStyle: BOTH
+- id: c04
+  clauseType: OVERTIME
+  length: medium
+  mode: STATE_FACTS
+  valueClass: VIOLATING_NEAR
+  numberStyle: BOTH
+  facts:
+  - parameter: OVERTIME_RATE_MULTIPLE
+    what: overtime pay as a multiple of the ordinary rate
+    value: 1.5
+    unit: TIMES_ORDINARY_RATE
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT03
+    limitKind: MIN
+    limitValue: 2
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:108@amend-2018
+    legalStatus: unreviewed
+  modelView:
+    id: c04
+    topic: overtime work and its pay
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 1.5
+      unit: times the ordinary rate
+      what: overtime pay as a multiple of the ordinary rate
+    numberStyle: BOTH
+- id: c05
+  clauseType: REST_AND_HOLIDAYS
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: DIGITS
+  facts:
+  - parameter: WEEKLY_REST_FACTORY
+    what: paid weekly rest days in a factory
+    value: 1
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT04
+    limitKind: MIN
+    limitValue: 1
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c05
+    topic: weekly rest day and festival holidays
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 1
+      unit: days
+      what: paid weekly rest days in a factory
+    numberStyle: DIGITS
+- id: c06
+  clauseType: LEAVE
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: WORDS
+  facts:
+  - parameter: SICK_LEAVE
+    what: sick leave days per year on full wages
+    value: 14
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT07
+    limitKind: MIN
+    limitValue: 14
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c06
+    topic: casual, sick and annual leave
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 14
+      unit: days
+      what: sick leave days per year on full wages
+    numberStyle: WORDS
+- id: c07
+  clauseType: MATERNITY_BENEFIT
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: WORDS
+  facts:
+  - parameter: MATERNITY_LEAVE
+    what: maternity leave days
+    value: 120
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT08
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c07
+    topic: maternity leave and benefit
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 120
+      unit: days
+      what: maternity leave days
+    numberStyle: WORDS
+- id: c08
+  clauseType: NOTICE_AND_RESIGNATION
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: DIGITS
+  facts:
+  - parameter: NOTICE_BY_WORKER_PERMANENT
+    what: days of written notice a permanent Employee gives before resigning
+    value: 54
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT11
+    limitKind: MAX
+    limitValue: 60
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c08
+    topic: the Employee's resignation and notice
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 54
+      unit: days
+      what: days of written notice a permanent Employee gives before resigning
+    numberStyle: DIGITS
+- id: c09
+  clauseType: TERMINATION
+  length: long
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: DIGITS
+  facts:
+  - parameter: NOTICE_BY_EMPLOYER_PERMANENT_MONTHLY
+    what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    value: 180
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT10
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c09
+    topic: termination of employment by the Employer and notice
+    mode: STATE_FACTS
+    length: long
+    facts:
+    - value: 180
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    numberStyle: DIGITS
+- id: c10
+  clauseType: DISCIPLINE_AND_MISCONDUCT
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c10
+    topic: misconduct, warnings and disciplinary procedure
+    mode: NEUTRAL
+    length: medium
+plantedRisks:
+- clauseId: c03
+  clauseType: WORKING_HOURS
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:100@original
+- clauseId: c04
+  clauseType: OVERTIME
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:108@amend-2018
+omissions: []

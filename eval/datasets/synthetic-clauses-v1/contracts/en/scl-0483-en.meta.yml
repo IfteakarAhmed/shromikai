@@ -1,0 +1,26 @@
+id: scl-0483-en
+provenance: synthetic
+source: team spec (scl-0483) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0483
+specId: scl-0483
+specSha256: a55bb76abdf8402c8fa62f3f895f94a1693379fe165c5d87af29717f0eedd6ee
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1676
+specTokensIn: 4663
+specTokensOut: 3061

@@ -1,0 +1,26 @@
+id: scl-0244-bn
+provenance: synthetic
+source: team spec (scl-0244) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0244
+specId: scl-0244
+specSha256: dd4ed59f395a50cb9a8b8338349894a03576f2153477350491de31565a5959ad
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1767
+specTokensIn: 6308
+specTokensOut: 3236

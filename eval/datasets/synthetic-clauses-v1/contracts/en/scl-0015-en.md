@@ -2,41 +2,33 @@
 
 ## Clause 1
 
-Maternity leave shall be one hundred eighty (180) days, and during this period the Employee shall receive the maternity benefit.
+A permanent Employee shall give the Employer 60 days of written notice before resigning. Until the notice period ends, the Employee shall continue to perform the work.
 
 ## Clause 2
 
-A permanent Employee shall give the Employer 60 days' written notice before resigning.
+Employee misconduct, warnings and the disciplinary process shall be carried out in accordance with the Company's rules. Where necessary, the Employee shall be informed in writing and given an opportunity to be heard.
 
 ## Clause 3
 
-The Employer shall give a permanent monthly-paid Employee one hundred twenty (120) days' written notice before ending the employment, provided that the full notice period shall depend on the Employer's approval and the applicable policy. The policy is not set out in detail in this contract.
+At the end of employment, gratuity, provident fund and other entitled benefits shall be paid to the Employee in accordance with the applicable rules.
 
 ## Clause 4
 
-If misconduct occurs, the Employer may issue a written warning, and the standard disciplinary procedure shall be followed. The Employee shall be given an opportunity to present their side.
+The Employer may transfer or deploy the Employee from one factory to another as required. Such transfer shall not affect the Employee's position or basic salary.
 
 ## Clause 5
 
-At the end of employment, gratuity, provident fund and other end-of-service benefits shall be paid according to the Employer's prevailing rules.
+During and after employment, the Employee shall keep the Company's business information confidential. Such information shall not be disclosed to any third party without permission.
 
 ## Clause 6
 
-As required, the Employer may transfer or deploy the Employee from one factory to another.
+After leaving employment, the Employee shall observe appropriate time and limits regarding joining a competing business, as determined in light of the Employer's consideration and the prevailing policy.
 
 ## Clause 7
 
-The Employee shall keep confidential the business information learned during employment and shall not disclose or use it without the Employer's written permission. This obligation shall continue after employment ends.
+All work and inventions created by the Employee during employment shall be regarded as the Company's property. The Company shall hold ownership of such work.
 
 ## Clause 8
 
-After leaving, the Employee shall obtain the Company's appropriate permission before joining a competitor, the criteria for which are not specifically stated in this contract.
-
-## Clause 9
-
-All work product and inventions created by the Employee during employment shall be the property of the Employer, and the Company's standard policy on this matter shall apply.
-
-## Clause 10
-
-The Employer shall take appropriate measures to protect health and safety at the workplace, and necessary protective equipment shall be provided as the Company deems fit.
+The Employer shall take the necessary measures to protect workplace health and safety, and appropriate protective equipment shall be provided to the Employee where relevant.
 

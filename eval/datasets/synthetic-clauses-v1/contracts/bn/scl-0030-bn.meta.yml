@@ -1,0 +1,26 @@
+id: scl-0030-bn
+provenance: synthetic
+source: team spec (scl-0030) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0030
+specId: scl-0030
+specSha256: bea96cf03a61e0d91963b8a00b51ab9ff0284d545403baf73add4196c876e87e
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1269
+specTokensIn: 2659
+specTokensOut: 2328

@@ -1,0 +1,26 @@
+id: scl-0457-en
+provenance: synthetic
+source: team spec (scl-0457) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0457
+specId: scl-0457
+specSha256: 69a9a6aa61832c831d9d9fc7ab93c76e968d75ff0f22df55a7919412d10e7202
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1213
+specTokensIn: 2530
+specTokensOut: 2242

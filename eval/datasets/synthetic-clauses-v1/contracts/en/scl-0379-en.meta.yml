@@ -1,0 +1,26 @@
+id: scl-0379-en
+provenance: synthetic
+source: team spec (scl-0379) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0379
+specId: scl-0379
+specSha256: 8aee93c570c82e02ba529720afb430cb659f4d8890571fa8b77af8bed3916cec
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: ready-made garments
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1775
+specTokensIn: 2439
+specTokensOut: 3383

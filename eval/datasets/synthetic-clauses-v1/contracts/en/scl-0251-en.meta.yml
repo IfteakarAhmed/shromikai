@@ -1,0 +1,26 @@
+id: scl-0251-en
+provenance: synthetic
+source: team spec (scl-0251) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0251
+specId: scl-0251
+specSha256: 71633ea469d6a74e07dca6f73de50027345436909e2e5df1c9689880baa99d75
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1972
+specTokensIn: 4243
+specTokensOut: 3738

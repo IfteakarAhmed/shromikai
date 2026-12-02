@@ -1,5 +1,5 @@
 id: scl-0010
-schemaVersion: 2
+schemaVersion: 3
 seed: 20261202
 sector: construction
 register: concise sentences
@@ -49,9 +49,9 @@ clauses:
     mode: STATE_FACTS
     length: long
     facts:
-    - what: working days after the wage period within which wages are paid
-      value: 6
-      unit: WORKING_DAYS
+    - value: 6
+      unit: working days
+      what: working days after the wage period within which wages are paid
     numberStyle: DIGITS
 - id: c03
   clauseType: WORKING_HOURS
@@ -79,9 +79,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: ordinary working hours per week
-      value: 48
-      unit: HOURS
+    - value: 48
+      unit: hours
+      what: ordinary working hours per week
     numberStyle: WORDS
 - id: c04
   clauseType: OVERTIME
@@ -109,9 +109,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: overtime pay as a multiple of the ordinary rate
-      value: 3
-      unit: TIMES_ORDINARY_RATE
+    - value: 3
+      unit: times the ordinary rate
+      what: overtime pay as a multiple of the ordinary rate
     numberStyle: DIGITS
 - id: c05
   clauseType: REST_AND_HOLIDAYS
@@ -140,9 +140,9 @@ clauses:
     mode: STATE_FACTS
     length: long
     facts:
-    - what: paid festival holidays per year
-      value: 12
-      unit: DAYS
+    - value: 12
+      unit: days
+      what: paid festival holidays per year
     numberStyle: DIGITS
 - id: c06
   clauseType: LEAVE
@@ -171,9 +171,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: casual leave days per year on full wages
-      value: 9
-      unit: DAYS
+    - value: 9
+      unit: days
+      what: casual leave days per year on full wages
     numberStyle: WORDS
 - id: c07
   clauseType: MATERNITY_BENEFIT
@@ -202,9 +202,9 @@ clauses:
     mode: STATE_FACTS
     length: long
     facts:
-    - what: maternity leave days
-      value: 108
-      unit: DAYS
+    - value: 108
+      unit: days
+      what: maternity leave days
     numberStyle: BOTH
 - id: c08
   clauseType: NOTICE_AND_RESIGNATION
@@ -232,9 +232,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: days of written notice a permanent Employee gives before resigning
-      value: 60
-      unit: DAYS
+    - value: 60
+      unit: days
+      what: days of written notice a permanent Employee gives before resigning
     numberStyle: BOTH
 - id: c09
   clauseType: TERMINATION
@@ -262,9 +262,9 @@ clauses:
     mode: STATE_FACTS
     length: short
     facts:
-    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
-      value: 120
-      unit: DAYS
+    - value: 120
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
     numberStyle: DIGITS
 - id: c10
   clauseType: DISCIPLINE_AND_MISCONDUCT

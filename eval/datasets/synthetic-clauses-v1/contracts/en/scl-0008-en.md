@@ -2,41 +2,41 @@
 
 ## Clause 1
 
-The Employee's ordinary working hours shall be 60 hours per week. The Employer shall set the work schedule according to shifts and shall inform the Employee of it in advance.
+The ordinary working hours of the Employee shall be 60 hours per week. The Employer shall determine the work shifts, and the Employee shall attend in accordance with them.
 
 ## Clause 2
 
-For overtime work, the Employee shall receive overtime pay at 2.5 times the ordinary rate.
+If the Employee works beyond the regular working hours, the Employer shall pay overtime allowance for that extra time at 2.5 times the Employee's ordinary rate.
 
 ## Clause 3
 
-The Employee shall receive 13 (thirteen) days of paid festival holidays per year, provided that the dates of these holidays are fixed subject to the Employer's production requirements and the approval of the management.
+Each year the Employee shall be entitled to 13 days of paid festival holidays, although the list and timing of these holidays may be determined by the manager according to the Company's production requirements.
 
 ## Clause 4
 
-The Employee may take 10 (ten) days of casual leave per year on full wages. The rules for sick leave and annual leave are stated in the Company's prevailing policy, which may be amended later.
+Each year the Employee shall receive 10 casual leave days on full wages. Sick leave and annual leave shall be governed by the Employer's prevailing policy. The Employee shall submit leave applications in good time.
 
 ## Clause 5
 
-A pregnant Employee shall be entitled to 120 days of maternity leave, and during this period the maternity benefit shall be paid in accordance with the rules.
+A female Employee shall be entitled to 120 days of maternity leave for childbirth, and during this period maternity benefit shall be paid in accordance with the Employer's rules.
 
 ## Clause 6
 
-A permanent Employee who resigns shall give 45 (forty-five) days of written notice before resigning.
+A permanent Employee who wishes to resign must give 45 (forty-five) days of written notice before leaving the job.
 
 ## Clause 7
 
-Before ending the employment of a permanent monthly-paid Employee, the Employer shall give the Employee 180 days of written notice. The conditions and application of the notice shall be determined by the Employer's decision, which must be consistent with the Company's specific policy.
+Before ending the employment of a permanent monthly-paid Employee, the Employer shall give 180 days of written notice. The duration of the notice and its application shall be determined as decided by the Employer.
 
 ## Clause 8
 
-If an Employee commits misconduct, a warning may be issued and disciplinary action taken under the Company's disciplinary rules. The procedure for investigating the complaint and hearing the Employee's statement shall follow the way it is set out in the Company's regulations.
+In case of misconduct, the Employer may issue the necessary warnings and take disciplinary measures. In this process the Employee shall be given an opportunity to present their position, and decisions shall be taken in accordance with the Company's rules.
 
 ## Clause 9
 
-Gratuity, provident fund and other end-of-service benefits shall be determined under the Company's applicable policy and the prevailing law.
+Gratuity, provident fund and other end-of-service benefits shall be determined in line with the Company's prevailing policy.
 
 ## Clause 10
 
-The Employer may transfer the Employee from one factory or work site to another factory or work site as required. Management's decision shall be final on transfers and deployment, and the Employee shall be informed of a transfer within a reasonable time before it takes effect.
+The Employer may transfer or deploy the Employee from one factory or branch to another factory or branch as required. Such transfers and deployments shall be decided according to production needs, performance and management's judgment. The Employee shall be bound to comply with transfer orders and shall follow the Company's directions regarding changes of workplace.
 

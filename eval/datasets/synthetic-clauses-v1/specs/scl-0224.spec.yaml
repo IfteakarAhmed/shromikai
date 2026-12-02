@@ -1,0 +1,253 @@
+id: scl-0224
+schemaVersion: 3
+seed: 20261202
+sector: hospitality
+register: numbered handbook style
+clauses:
+- id: c01
+  clauseType: MATERNITY_BENEFIT
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: DIGITS
+  facts:
+  - parameter: MATERNITY_LEAVE
+    what: maternity leave days
+    value: 120
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT08
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: false
+    acceptableSectionKeys: &id001 []
+    legalStatus: unreviewed
+  modelView:
+    id: c01
+    topic: maternity leave and benefit
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 120
+      unit: days
+      what: maternity leave days
+    numberStyle: DIGITS
+- id: c02
+  clauseType: NOTICE_AND_RESIGNATION
+  length: long
+  mode: STATE_FACTS_QUALIFIED
+  valueClass: AMBIGUOUS_QUALIFIED
+  numberStyle: DIGITS
+  facts:
+  - parameter: NOTICE_BY_WORKER_PERMANENT
+    what: days of written notice a permanent Employee gives before resigning
+    value: 60
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: PT11
+    limitKind: MAX
+    limitValue: 60
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:27@amend-2026
+    legalStatus: unreviewed
+  modelView:
+    id: c02
+    topic: the Employee's resignation and notice
+    mode: STATE_FACTS_QUALIFIED
+    length: long
+    facts:
+    - value: 60
+      unit: days
+      what: days of written notice a permanent Employee gives before resigning
+    numberStyle: DIGITS
+- id: c03
+  clauseType: TERMINATION
+  length: short
+  mode: STATE_FACTS
+  valueClass: VIOLATING_NEAR
+  numberStyle: DIGITS
+  facts:
+  - parameter: NOTICE_BY_EMPLOYER_PERMANENT_MONTHLY
+    what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    value: 108
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT10
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:26@original
+    legalStatus: unreviewed
+  modelView:
+    id: c03
+    topic: termination of employment by the Employer and notice
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - value: 108
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    numberStyle: DIGITS
+- id: c04
+  clauseType: DISCIPLINE_AND_MISCONDUCT
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c04
+    topic: misconduct, warnings and disciplinary procedure
+    mode: NEUTRAL
+    length: medium
+- id: c05
+  clauseType: SERVICE_BENEFITS
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c05
+    topic: gratuity, provident fund and other end-of-service benefits
+    mode: NEUTRAL
+    length: medium
+- id: c06
+  clauseType: TRANSFER_AND_DEPLOYMENT
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c06
+    topic: transfer between sites and deployment
+    mode: NEUTRAL
+    length: medium
+- id: c07
+  clauseType: CONFIDENTIALITY
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c07
+    topic: confidentiality of business information
+    mode: NEUTRAL
+    length: medium
+- id: c08
+  clauseType: NON_COMPETE
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c08
+    topic: restriction on joining a competitor after leaving
+    mode: NEUTRAL
+    length: medium
+- id: c09
+  clauseType: INTELLECTUAL_PROPERTY
+  length: long
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c09
+    topic: ownership of work product and inventions
+    mode: VAGUE
+    length: long
+- id: c10
+  clauseType: HEALTH_AND_SAFETY
+  length: medium
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c10
+    topic: workplace health, safety and protective equipment
+    mode: VAGUE
+    length: medium
+plantedRisks:
+- clauseId: c02
+  clauseType: NOTICE_AND_RESIGNATION
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: BLA-2006:27@amend-2026
+- clauseId: c03
+  clauseType: TERMINATION
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:26@original
+- clauseId: c09
+  clauseType: INTELLECTUAL_PROPERTY
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+- clauseId: c10
+  clauseType: HEALTH_AND_SAFETY
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+omissions: []

@@ -1,0 +1,26 @@
+id: scl-0460-en
+provenance: synthetic
+source: team spec (scl-0460) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0460
+specId: scl-0460
+specSha256: 8b4a5232d456583f7c28135a1bc4d66a1ffd6faa9da50d0b91b0a40c5222c63d
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1317
+specTokensIn: 2262
+specTokensOut: 2503

@@ -1,0 +1,26 @@
+id: scl-0476-bn
+provenance: synthetic
+source: team spec (scl-0476) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0476
+specId: scl-0476
+specSha256: d17baa9a2fb52c9351d1c7f6dd865da97f2f29761ed5b3ea5136e93092dd7ac6
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: formal legal drafting
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model-written from the spec
+specCostMicrosUsd: 3082
+specTokensIn: 6763
+specTokensOut: 5776

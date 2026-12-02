@@ -1,0 +1,26 @@
+id: scl-0152-bn
+provenance: synthetic
+source: team spec (scl-0152) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0152
+specId: scl-0152
+specSha256: f14100ca92c50b381add4fa33c8ad4a4957de7a0e936badf2b4b7f7997c4af38
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1878
+specTokensIn: 2258
+specTokensOut: 3625

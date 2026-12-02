@@ -1,0 +1,26 @@
+id: scl-0229-en
+provenance: synthetic
+source: team spec (scl-0229) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0229
+specId: scl-0229
+specSha256: fe54bc7a970842d81f552d62d5fd2b1f635b2c9c50fdd19b5ace44f01f5978f0
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1679
+specTokensIn: 2264
+specTokensOut: 3226

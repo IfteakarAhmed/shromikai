@@ -1,0 +1,26 @@
+id: scl-0310-en
+provenance: synthetic
+source: team spec (scl-0310) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0310
+specId: scl-0310
+specSha256: 9b90a06fc1690e9e56fd5a3d065438b4f66d21f78e88587ab954550817ca894a
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1426
+specTokensIn: 2338
+specTokensOut: 2706

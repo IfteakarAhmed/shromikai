@@ -1,0 +1,26 @@
+id: scl-0469-en
+provenance: synthetic
+source: team spec (scl-0469) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0469
+specId: scl-0469
+specSha256: e5826fe208994c4eb9ce9ba9ee662d853a95714f80d5f465da9adb898a53806f
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1845
+specTokensIn: 2326
+specTokensOut: 3546

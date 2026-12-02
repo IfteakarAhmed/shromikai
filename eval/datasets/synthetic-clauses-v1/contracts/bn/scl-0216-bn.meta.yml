@@ -1,0 +1,26 @@
+id: scl-0216-bn
+provenance: synthetic
+source: team spec (scl-0216) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0216
+specId: scl-0216
+specSha256: a27c3332efb2e762356355e6c2c20634659d5f84ac0b2d9fa6ca1d236501a42a
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1505
+specTokensIn: 2325
+specTokensOut: 2867

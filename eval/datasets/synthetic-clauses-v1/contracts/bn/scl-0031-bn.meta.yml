@@ -1,0 +1,26 @@
+id: scl-0031-bn
+provenance: synthetic
+source: team spec (scl-0031) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0031
+specId: scl-0031
+specSha256: f1e8cf9621dd6acb57e8d99f30c05ce1f71bcaa99386336ae2e31eb931e84a18
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1617
+specTokensIn: 2261
+specTokensOut: 3104

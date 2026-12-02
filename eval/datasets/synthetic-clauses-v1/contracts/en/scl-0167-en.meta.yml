@@ -1,0 +1,26 @@
+id: scl-0167-en
+provenance: synthetic
+source: team spec (scl-0167) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0167
+specId: scl-0167
+specSha256: 3aaaf6750074c43940e606e28e36a68ac504ae55b3b1609a5b31f08fbcd45338
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1572
+specTokensIn: 2350
+specTokensOut: 2996

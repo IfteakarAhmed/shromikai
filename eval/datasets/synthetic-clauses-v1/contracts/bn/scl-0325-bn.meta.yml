@@ -1,0 +1,26 @@
+id: scl-0325-bn
+provenance: synthetic
+source: team spec (scl-0325) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0325
+specId: scl-0325
+specSha256: 29ad6c32aaee1972fb08549fdbfab8727f685d39d36514df09fb3000f3b46715
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: concise sentences
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model-written from the spec
+specCostMicrosUsd: 1602
+specTokensIn: 6760
+specTokensOut: 2816

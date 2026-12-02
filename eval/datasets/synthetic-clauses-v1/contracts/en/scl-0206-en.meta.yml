@@ -1,0 +1,26 @@
+id: scl-0206-en
+provenance: synthetic
+source: team spec (scl-0206) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0206
+specId: scl-0206
+specSha256: 55b207ef797e1a93843292faa61977f08d62ddc81b8499b2696de78e231769e9
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 2010
+specTokensIn: 6882
+specTokensOut: 3608

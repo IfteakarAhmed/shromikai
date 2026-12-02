@@ -4,7 +4,10 @@
 written by a model from a specification made by the team. It contains no real contract, no real
 person and no real company. Nothing in it is legal advice (`এটা আইনি পরামর্শ নয়`).
 
-Status: **pilot only** (20 specifications, 40 contract texts). Defined by
+Status: **first full run** (506 specifications, 1,012 contract texts; 9,880 clause texts, i.e. 4,940
+translation pairs, 120 of 5,060 requested pairs finally rejected). Figures: `reports/dataset-report.json`.
+Known defect: `scl-0139-en-c04` contains the stray token "(WORDS)" (a style-instruction leak that the
+checks missed); it is left as generated. Labels are by construction and not human-reviewed. Defined by
 [ADR-0029](../../../docs/adr/0029-synthetic-clause-dataset.md) and `docs/spec/evaluation.md` §2.2.
 It is a separate set: it does not touch the frozen `eval/contracts` splits or any reported metric.
 

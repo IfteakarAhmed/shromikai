@@ -1,5 +1,5 @@
 id: scl-0003
-schemaVersion: 2
+schemaVersion: 3
 seed: 20261202
 sector: construction
 register: offer-letter style
@@ -87,9 +87,9 @@ clauses:
     mode: STATE_FACTS
     length: long
     facts:
-    - what: working days after the wage period within which wages are paid
-      value: 6
-      unit: WORKING_DAYS
+    - value: 6
+      unit: working days
+      what: working days after the wage period within which wages are paid
     numberStyle: DIGITS
 - id: c05
   clauseType: WORKING_HOURS
@@ -118,9 +118,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: ordinary working hours per day
-      value: 12
-      unit: HOURS
+    - value: 12
+      unit: hours
+      what: ordinary working hours per day
     numberStyle: DIGITS
 - id: c06
   clauseType: OVERTIME
@@ -148,9 +148,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: overtime pay as a multiple of the ordinary rate
-      value: 2.5
-      unit: TIMES_ORDINARY_RATE
+    - value: 2.5
+      unit: times the ordinary rate
+      what: overtime pay as a multiple of the ordinary rate
     numberStyle: WORDS
 - id: c07
   clauseType: REST_AND_HOLIDAYS
@@ -179,9 +179,9 @@ clauses:
     mode: STATE_FACTS_QUALIFIED
     length: long
     facts:
-    - what: paid weekly rest days in a factory
-      value: 1
-      unit: DAYS
+    - value: 1
+      unit: days
+      what: paid weekly rest days in a factory
     numberStyle: DIGITS
 - id: c08
   clauseType: LEAVE
@@ -210,9 +210,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: sick leave days per year on full wages
-      value: 11
-      unit: DAYS
+    - value: 11
+      unit: days
+      what: sick leave days per year on full wages
     numberStyle: DIGITS
 - id: c09
   clauseType: GENERAL_PROVISIONS

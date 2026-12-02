@@ -1,5 +1,5 @@
 id: scl-0017
-schemaVersion: 2
+schemaVersion: 3
 seed: 20261202
 sector: construction
 register: plain everyday language
@@ -31,9 +31,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: paid weekly rest days in a factory
-      value: 0.5
-      unit: DAYS
+    - value: 0.5
+      unit: days
+      what: paid weekly rest days in a factory
     numberStyle: DIGITS
 - id: c02
   clauseType: LEAVE
@@ -61,9 +61,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: sick leave days per year on full wages
-      value: 14
-      unit: DAYS
+    - value: 14
+      unit: days
+      what: sick leave days per year on full wages
     numberStyle: DIGITS
 - id: c03
   clauseType: MATERNITY_BENEFIT
@@ -91,9 +91,9 @@ clauses:
     mode: STATE_FACTS
     length: long
     facts:
-    - what: maternity leave days
-      value: 120
-      unit: DAYS
+    - value: 120
+      unit: days
+      what: maternity leave days
     numberStyle: DIGITS
 - id: c04
   clauseType: NOTICE_AND_RESIGNATION
@@ -122,9 +122,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: days of written notice a permanent Employee gives before resigning
-      value: 66
-      unit: DAYS
+    - value: 66
+      unit: days
+      what: days of written notice a permanent Employee gives before resigning
     numberStyle: DIGITS
 - id: c05
   clauseType: TERMINATION
@@ -153,9 +153,9 @@ clauses:
     mode: STATE_FACTS
     length: long
     facts:
-    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
-      value: 108
-      unit: DAYS
+    - value: 108
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
     numberStyle: BOTH
 - id: c06
   clauseType: DISCIPLINE_AND_MISCONDUCT

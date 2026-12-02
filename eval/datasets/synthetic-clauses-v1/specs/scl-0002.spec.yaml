@@ -1,5 +1,5 @@
 id: scl-0002
-schemaVersion: 2
+schemaVersion: 3
 seed: 20261202
 sector: tea estate
 register: plain everyday language
@@ -31,9 +31,9 @@ clauses:
     mode: STATE_FACTS
     length: long
     facts:
-    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
-      value: 108
-      unit: DAYS
+    - value: 108
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
     numberStyle: WORDS
 - id: c02
   clauseType: DISCIPLINE_AND_MISCONDUCT

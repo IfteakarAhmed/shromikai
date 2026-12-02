@@ -1,0 +1,26 @@
+id: scl-0293-bn
+provenance: synthetic
+source: team spec (scl-0293) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0293
+specId: scl-0293
+specSha256: f15cba5c6a2cf71b77c7d18b5eff868d9df6f56149741f32c39bb52c494085ac
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1463
+specTokensIn: 2326
+specTokensOut: 2782

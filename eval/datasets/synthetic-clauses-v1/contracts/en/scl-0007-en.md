@@ -2,41 +2,41 @@
 
 ## Clause 1
 
-The Employer is appointing the Employee to a specific position in the hotel's operations department, with the job title of Assistant Manager. The Employee will report directly to the head of the department and carry out daily work as directed by them. If needed, the Employer may change the Employee's duties and reporting line from time to time, but this will be notified in writing. The Employee will work at the workplace mentioned in the appointment letter.
+The Employee is appointed to a specific position in the Employer's establishment, with the job title Hospitality Assistant. The Employee will report directly to the manager or supervisor, and the Employer may temporarily change the place of work and the nature of duties as needed. The Employee will carry out all assigned duties properly and on time and will follow the Employer's instructions. If there is any change in the job title or reporting line, the Employer will inform the Employee in writing.
 
 ## Clause 2
 
-The Employee will be on a trial period for the first few months. During this time, the Employer will decide whether to confirm the Employee in the job based on the quality of their work. If the work is found satisfactory, the Employee will be confirmed in writing.
+The Employee will be on probation for the first few months. During this time, the Employer will confirm the final appointment after reviewing the quality of work and conduct.
 
 ## Clause 3
 
-The Employee's monthly salary and allowances will be stated in the appointment letter. The Employer will decide annual salary increments based on performance, the company's financial condition and departmental evaluation. When and on what conditions any allowance applies will be determined under the company's usual policy, which may not always be written out in full.
+The Employee will receive a monthly salary, allowances and annual salary increments according to the Employer's policy and based on performance. The Employer may reconsider the amount of allowances and the timing of salary increments from time to time when it considers this necessary.
 
 ## Clause 4
 
-Wages will be paid within 11 (eleven) working days after the end of each wage period. Wages will be paid through a bank or another method set by the Employer. No deductions will be made except those permitted by law, and the reason for any deduction will be told to the Employee.
+Salary for each month will be paid into the Employee's bank account or in cash within 11 working days after the end of the month. No deduction will be made from salary for any reason other than lawful deductions.
 
 ## Clause 5
 
-Any writing, design, recipe, process or other work that the Employee creates during employment will belong to the Employer. New inventions or improvements that relate to the company's work will also be treated as the Employer's property. The Employee will not use or disclose such information elsewhere, either during or after employment, without the company's permission.
+All work, documents and inventions created by the Employee during employment will be treated as the property of the Employer. The Employee will not make any personal claim over these matters and will return all work materials after employment ends.
 
 ## Clause 6
 
-Keeping the workplace safe is the responsibility of both the Employer and the Employee. The Employer will provide the necessary protective equipment and training. The Employee will follow the set safety rules and report any danger or accident immediately. Hygiene standards must be properly followed in the kitchen and in food service.
+It is the Employer's responsibility to maintain a safe environment at the workplace. The Employee will follow safety instructions and use the protective equipment provided by the Employer properly. If any accident or risk occurs, the Employee will promptly inform the manager.
 
 ## Clause 7
 
-If any dispute arises between the Employer and the Employee, the parties will first try to settle it through discussion. If discussion does not resolve it, the matter may be sent to the company's designated internal committee. If the committee's decision is not accepted, the next step will depend on the applicable procedures. If both parties agree, the dispute may also be settled through mediation.
+If any dispute arises between the Employee and the Employer, both parties will first try to settle it through discussion. If the discussion does not resolve the matter, the issue will be sent to the internal committee designated by the Employer. If either party is not satisfied with the committee's decision, the matter may be pursued through legal channels at the next stage.
 
 ## Clause 8
 
-This contract will be interpreted and enforced under the applicable law of Bangladesh. If a legal matter arises, it will be settled in the appropriate court or before the proper authority, but which court or authority is most suitable will depend on the company's policy.
+The interpretation and enforceability of this contract will be determined according to the applicable rules, and related matters may be brought before the appropriate court where necessary. Which rules or court applies in each case will be decided by the Employer according to the circumstances.
 
 ## Clause 9
 
-This contract and its attachments form the complete agreement between the parties and replace all earlier oral or written discussions. Any amendment requires the written consent of both parties. If any part of the contract is considered invalid or unenforceable, the remaining parts will continue to apply as before.
+This contract will be treated as the entire agreement between the parties and will supersede all earlier oral or written discussions. This contract cannot be amended without the written consent of both parties. If any part of this contract becomes invalid or unenforceable, the remaining parts will continue to be in force.
 
 ## Clause 10
 
-The Employee will follow the hotel's dress code, attendance schedule and rules on behaviour with guests. Personal use of mobile phones is not allowed while on duty. Guests' information and the hotel's internal documents must be kept confidential. The Employer may amend these rules as needed, and the Employee will be informed of any changes.
+The Employee will maintain orderly conduct at the workplace and will behave courteously towards guests and colleagues. No information about the establishment may be disclosed to outsiders without the Employer's permission. The Employee will carry out their responsibilities in line with management decisions on all matters.
 

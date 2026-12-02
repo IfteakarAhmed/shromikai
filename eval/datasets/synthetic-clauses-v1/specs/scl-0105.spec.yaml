@@ -1,0 +1,273 @@
+id: scl-0105
+schemaVersion: 3
+seed: 20261202
+sector: hospitality
+register: concise sentences
+clauses:
+- id: c01
+  clauseType: REST_AND_HOLIDAYS
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: BOTH
+  facts:
+  - parameter: WEEKLY_REST_FACTORY
+    what: paid weekly rest days in a factory
+    value: 1
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT04
+    limitKind: MIN
+    limitValue: 1
+    requiresCitation: false
+    acceptableSectionKeys: &id001 []
+    legalStatus: unreviewed
+  modelView:
+    id: c01
+    topic: weekly rest day and festival holidays
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 1
+      unit: days
+      what: paid weekly rest days in a factory
+    numberStyle: BOTH
+- id: c02
+  clauseType: LEAVE
+  length: short
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: BOTH
+  facts:
+  - parameter: SICK_LEAVE
+    what: sick leave days per year on full wages
+    value: 14
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT07
+    limitKind: MIN
+    limitValue: 14
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c02
+    topic: casual, sick and annual leave
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - value: 14
+      unit: days
+      what: sick leave days per year on full wages
+    numberStyle: BOTH
+- id: c03
+  clauseType: MATERNITY_BENEFIT
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: DIGITS
+  facts:
+  - parameter: MATERNITY_LEAVE
+    what: maternity leave days
+    value: 120
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT08
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c03
+    topic: maternity leave and benefit
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 120
+      unit: days
+      what: maternity leave days
+    numberStyle: DIGITS
+- id: c04
+  clauseType: NOTICE_AND_RESIGNATION
+  length: long
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: DIGITS
+  facts:
+  - parameter: NOTICE_BY_WORKER_PERMANENT
+    what: days of written notice a permanent Employee gives before resigning
+    value: 60
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT11
+    limitKind: MAX
+    limitValue: 60
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c04
+    topic: the Employee's resignation and notice
+    mode: STATE_FACTS
+    length: long
+    facts:
+    - value: 60
+      unit: days
+      what: days of written notice a permanent Employee gives before resigning
+    numberStyle: DIGITS
+- id: c05
+  clauseType: TERMINATION
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: DIGITS
+  facts:
+  - parameter: NOTICE_BY_EMPLOYER_PERMANENT_MONTHLY
+    what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    value: 120
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT10
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c05
+    topic: termination of employment by the Employer and notice
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 120
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    numberStyle: DIGITS
+- id: c06
+  clauseType: DISCIPLINE_AND_MISCONDUCT
+  length: medium
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c06
+    topic: misconduct, warnings and disciplinary procedure
+    mode: VAGUE
+    length: medium
+- id: c07
+  clauseType: SERVICE_BENEFITS
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c07
+    topic: gratuity, provident fund and other end-of-service benefits
+    mode: NEUTRAL
+    length: long
+- id: c08
+  clauseType: TRANSFER_AND_DEPLOYMENT
+  length: long
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c08
+    topic: transfer between sites and deployment
+    mode: VAGUE
+    length: long
+- id: c09
+  clauseType: CONFIDENTIALITY
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c09
+    topic: confidentiality of business information
+    mode: NEUTRAL
+    length: medium
+- id: c10
+  clauseType: NON_COMPETE
+  length: short
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c10
+    topic: restriction on joining a competitor after leaving
+    mode: VAGUE
+    length: short
+plantedRisks:
+- clauseId: c06
+  clauseType: DISCIPLINE_AND_MISCONDUCT
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+- clauseId: c08
+  clauseType: TRANSFER_AND_DEPLOYMENT
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+- clauseId: c10
+  clauseType: NON_COMPETE
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+omissions:
+- clauseId: null
+  clauseType: WORKING_HOURS
+  kind: OMISSION
+  nonObvious: true
+  sectionKey: BLA-2006:100@original

@@ -1,0 +1,26 @@
+id: scl-0362-bn
+provenance: synthetic
+source: team spec (scl-0362) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0362
+specId: scl-0362
+specSha256: f8f04c42f8f34e44cf42fa6c127f30c33b5d739f4f0a2cf01bb3ea92f1dc16a8
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1266
+specTokensIn: 2708
+specTokensOut: 2312

@@ -2,41 +2,41 @@
 
 ## Clause 1
 
-The Employee will receive paid weekly rest of 0.5 DAYS (half a day) per week in the factory. Government-declared festival holidays are also included in this, and pay will not be deducted for those days. If work is required on a holiday, it will be recorded separately.
+In the factory, the Employee will receive 0.5 days of paid weekly rest every week, and will also take festival and public holidays with pay according to the set rules.
 
 ## Clause 2
 
-Each year the Employee may take up to 14 (fourteen) DAYS of sick leave and will receive full wages during that leave. The leave must be informed in advance, and a doctor's certificate may be required if needed. Whether unused leave can be carried into the next year will be decided according to the Company's rules.
+Each year, the Employee will get 14 days of sick leave on full wages. If taking sick leave, the Employee must inform the Employer in time.
 
 ## Clause 3
 
-A pregnant Employee will be entitled to maternity leave of 120 (one hundred twenty) DAYS. How her benefits and wages are paid during this period will be set according to the rules. She must inform the Employer in writing before the leave begins.
+As maternity leave, the Employee will have the right to 120 days of leave. How the leave and benefits are received during this period will be decided by the Employee and the Employer together. The leave application must be submitted in writing with the necessary medical certificate attached. At the end of the leave, the Employee will return to the earlier position.
 
 ## Clause 4
 
-A permanent Employee who wishes to resign must give the Employer written notice of 66 DAYS. During this time the Employee must hand over their duties. If the notice period is not completed, the resignation will not be considered fully effective.
+A permanent Employee who wants to leave the job must inform the Employer in writing 66 days in advance. If the Employee leaves before this period ends, the matter will be settled after discussion with the Employer.
 
 ## Clause 5
 
-If the Employer wishes to end the employment of a permanent, monthly-paid Employee, the Employer must give written notice of 108 (one hundred eight) DAYS. The Employee cannot be removed from the job before the notice period ends. Whether the Employer may pay wages equal to the notice period instead of giving notice will depend on the Company's decision.
+If the Employer wants to end the job of a permanent monthly-paid Employee, the Employer will give the Employee written notice 108 (one hundred and eight) days in advance.
 
 ## Clause 6
 
-In case of misconduct or breach of rules by the Employee, a written warning may first be issued. If needed, the matter will be reviewed through a hearing and a decision on punishment will be made. The type and degree of punishment will be determined by considering the seriousness of the incident.
+In case of breaking workplace rules or misconduct, the Employer may first issue a warning. If needed, disciplinary action will be taken according to company rules, and the Employee will be given a chance to present their side.
 
 ## Clause 7
 
-At the end of employment, gratuity, provident fund and other benefits will be paid according to the Company's usual rules. The amount of these benefits and the conditions for receiving them will be stated in a separate document.
+At the end of employment, gratuity, provident fund and other benefits will be paid according to prevailing law and company policy.
 
 ## Clause 8
 
-The Employee may be transferred from one work site to another as needed. The decision on transfer will be taken by considering the Company's business needs. After a transfer, the authority will inform the Employee how the nature of the work and benefits will be arranged.
+The Employee may be transferred from one site to another as needed. The Employer will decide on transfers by considering work requirements, and the Employee will be informed in advance.
 
 ## Clause 9
 
-The Employee will keep the Company's business information, plans, accounts, contracts and technical information confidential. This information must not be disclosed to anyone else during or after employment. It may not always be clearly stated which information counts as confidential, in which case the decision of the management must be followed. This duty applies to everything connected with the Employee's work.
+Through work, the Employee may learn any business information, designs, accounts or confidential documents of the Employer. During and after employment, such information must not be disclosed to or used by any third party. This duty must not be avoided without company permission, and if it is broken, action will be taken under prevailing law.
 
 ## Clause 10
 
-After leaving the job, the Employee may not join a competing company. How long this restriction lasts and which types of companies it applies to will depend on the Company's decision. The Company will separately inform the Employee of the list of specific competing companies.
+After leaving the job, the Employee may not join a competing company for a certain period. This restriction will be set according to the company's decision and needs.
 

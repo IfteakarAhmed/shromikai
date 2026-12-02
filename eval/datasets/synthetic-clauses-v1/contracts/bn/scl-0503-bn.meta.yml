@@ -1,0 +1,26 @@
+id: scl-0503-bn
+provenance: synthetic
+source: team spec (scl-0503) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0503
+specId: scl-0503
+specSha256: 2785f550890fedbf7903e7297d2ee5e1b938249bb1ace83c42d9eaaf21df87f4
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: offer-letter style
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
+translation: model-written from the spec
+specCostMicrosUsd: 1744
+specTokensIn: 6821
+specTokensOut: 3086

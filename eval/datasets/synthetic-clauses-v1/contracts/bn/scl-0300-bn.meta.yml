@@ -1,0 +1,26 @@
+id: scl-0300-bn
+provenance: synthetic
+source: team spec (scl-0300) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0300
+specId: scl-0300
+specSha256: 743bc3c4a43c26d5020887cc3feb028a489d823ed8516727ff746b37b82c94f3
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1313
+specTokensIn: 2533
+specTokensOut: 2441

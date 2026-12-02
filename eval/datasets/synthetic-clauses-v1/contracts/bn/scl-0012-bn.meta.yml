@@ -5,20 +5,22 @@ licence: CC0 (team-authored synthetic)
 language: bn
 pairId: scl-0012
 specId: scl-0012
-specSha256: eb862b75986cc6be76f62dd1884a97077c7ef4600ae3d946a1813698656e2de8
+specSha256: 8c67dfe19a73b4435c9de2a5094fd0877ddf2983db8ab6d0cbc245a4ced2cce7
 generator: claude-haiku-5-5
 promptId: clause-gen
-promptVersion: 2
+promptVersion: 3
 seed: 20261202
 corpusRelease: 2026.11.11-1
-gitSha: 2eb8e18
+gitSha: 8d9318b
 generatedAt: '2026-12-02'
 legallyReviewed: false
 legalLinks: unreviewed
-pilot: true
+run: full
 sector: retail shop
 register: plain everyday language
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
 translation: model-written from the spec
-specCostMicrosUsd: 1720
-specTokensIn: 5944
-specTokensOut: 3110
+specCostMicrosUsd: 1972
+specTokensIn: 6836
+specTokensOut: 3541

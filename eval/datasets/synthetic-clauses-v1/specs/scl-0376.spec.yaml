@@ -1,0 +1,220 @@
+id: scl-0376
+schemaVersion: 3
+seed: 20261202
+sector: retail shop
+register: formal legal drafting
+clauses:
+- id: c01
+  clauseType: TERMINATION
+  length: medium
+  mode: STATE_FACTS
+  valueClass: VIOLATING_NEAR
+  numberStyle: WORDS
+  facts:
+  - parameter: NOTICE_BY_EMPLOYER_PERMANENT_MONTHLY
+    what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    value: 108
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT10
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:26@original
+    legalStatus: unreviewed
+  modelView:
+    id: c01
+    topic: termination of employment by the Employer and notice
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 108
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    numberStyle: WORDS
+- id: c02
+  clauseType: DISCIPLINE_AND_MISCONDUCT
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: &id001 []
+    legalStatus: null
+  modelView:
+    id: c02
+    topic: misconduct, warnings and disciplinary procedure
+    mode: NEUTRAL
+    length: long
+- id: c03
+  clauseType: SERVICE_BENEFITS
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c03
+    topic: gratuity, provident fund and other end-of-service benefits
+    mode: NEUTRAL
+    length: medium
+- id: c04
+  clauseType: TRANSFER_AND_DEPLOYMENT
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c04
+    topic: transfer between sites and deployment
+    mode: NEUTRAL
+    length: long
+- id: c05
+  clauseType: CONFIDENTIALITY
+  length: medium
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c05
+    topic: confidentiality of business information
+    mode: VAGUE
+    length: medium
+- id: c06
+  clauseType: NON_COMPETE
+  length: short
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c06
+    topic: restriction on joining a competitor after leaving
+    mode: NEUTRAL
+    length: short
+- id: c07
+  clauseType: INTELLECTUAL_PROPERTY
+  length: short
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c07
+    topic: ownership of work product and inventions
+    mode: NEUTRAL
+    length: short
+- id: c08
+  clauseType: HEALTH_AND_SAFETY
+  length: short
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c08
+    topic: workplace health, safety and protective equipment
+    mode: NEUTRAL
+    length: short
+- id: c09
+  clauseType: DISPUTE_RESOLUTION
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c09
+    topic: how disputes between the parties are resolved
+    mode: NEUTRAL
+    length: medium
+- id: c10
+  clauseType: GOVERNING_LAW
+  length: short
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c10
+    topic: the law and courts that govern the contract
+    mode: NEUTRAL
+    length: short
+plantedRisks:
+- clauseId: c01
+  clauseType: TERMINATION
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:26@original
+- clauseId: c05
+  clauseType: CONFIDENTIALITY
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+omissions: []

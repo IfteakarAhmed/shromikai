@@ -1,0 +1,26 @@
+id: scl-0119-bn
+provenance: synthetic
+source: team spec (scl-0119) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0119
+specId: scl-0119
+specSha256: 0c8102fce9c3eb60703aaf7ff4f4747f53ce3ef1018a8c4ae63dc4d712f08ce0
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 2020
+specTokensIn: 4163
+specTokensOut: 3851

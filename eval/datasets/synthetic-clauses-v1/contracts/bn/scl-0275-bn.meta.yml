@@ -1,0 +1,26 @@
+id: scl-0275-bn
+provenance: synthetic
+source: team spec (scl-0275) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0275
+specId: scl-0275
+specSha256: 621b0ce65c9546b6708a33969b6d2360e6b76c6d18c551a83adf33f9473832d4
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1949
+specTokensIn: 2274
+specTokensOut: 3765

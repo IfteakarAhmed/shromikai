@@ -5,20 +5,22 @@ licence: CC0 (team-authored synthetic)
 language: bn
 pairId: scl-0009
 specId: scl-0009
-specSha256: 6e42a9d40b5c625b0edf7c144bc715e6e042434ca3fc75e9e2ce3bb6b9e76bee
+specSha256: 2e153658df567676536dfc624d49d5b2a7302090c18acf6e8ea9a48bd054ca84
 generator: claude-haiku-5-5
 promptId: clause-gen
-promptVersion: 2
+promptVersion: 3
 seed: 20261202
 corpusRelease: 2026.11.11-1
-gitSha: 2eb8e18
+gitSha: 8d9318b
 generatedAt: '2026-12-02'
 legallyReviewed: false
 legalLinks: unreviewed
-pilot: true
+run: full
 sector: tea estate
 register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
 translation: model-written from the spec
-specCostMicrosUsd: 1995
-specTokensIn: 2069
-specTokensOut: 3863
+specCostMicrosUsd: 1809
+specTokensIn: 2261
+specTokensOut: 3487

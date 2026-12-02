@@ -1,0 +1,26 @@
+id: scl-0094-en
+provenance: synthetic
+source: team spec (scl-0094) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0094
+specId: scl-0094
+specSha256: 3eeec51e8fd2feb42042db981984ea57d87ab8049d2fc0be8e99c4abd82c78d8
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: numbered handbook style
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1758
+specTokensIn: 6696
+specTokensOut: 3142

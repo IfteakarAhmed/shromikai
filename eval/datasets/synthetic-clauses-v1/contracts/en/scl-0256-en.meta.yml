@@ -1,0 +1,26 @@
+id: scl-0256-en
+provenance: synthetic
+source: team spec (scl-0256) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0256
+specId: scl-0256
+specSha256: c2dc6b13dc365ac96bbfe725d5d831377d7b8b280e52d0aab9293d9406a1c9c1
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1543
+specTokensIn: 4421
+specTokensOut: 2845

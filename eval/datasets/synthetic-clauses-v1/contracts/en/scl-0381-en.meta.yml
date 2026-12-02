@@ -1,0 +1,26 @@
+id: scl-0381-en
+provenance: synthetic
+source: team spec (scl-0381) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0381
+specId: scl-0381
+specSha256: 15b03a247beb351af29aba5c972350a5ecbe4a86c6c398a174d07f2897886ecc
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1920
+specTokensIn: 4289
+specTokensOut: 3626

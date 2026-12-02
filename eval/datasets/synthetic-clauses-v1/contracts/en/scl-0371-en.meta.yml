@@ -1,0 +1,26 @@
+id: scl-0371-en
+provenance: synthetic
+source: team spec (scl-0371) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0371
+specId: scl-0371
+specSha256: 30dcaed3c2cf2217a58107b4341d05a903f81b4af3bdbda60a35f96ab23595af
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: formal legal drafting
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 2198
+specTokensIn: 6776
+specTokensOut: 4005

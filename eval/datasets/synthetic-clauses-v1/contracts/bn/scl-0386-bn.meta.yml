@@ -1,0 +1,26 @@
+id: scl-0386-bn
+provenance: synthetic
+source: team spec (scl-0386) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0386
+specId: scl-0386
+specSha256: 1411bd0cc274a9a5222539c33d4e694727d69eb66443f045f57f172e2097a9de
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: ready-made garments
+register: formal legal drafting
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model-written from the spec
+specCostMicrosUsd: 2125
+specTokensIn: 6610
+specTokensOut: 3892

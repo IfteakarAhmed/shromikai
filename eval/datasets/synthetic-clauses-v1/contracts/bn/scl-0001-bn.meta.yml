@@ -5,20 +5,22 @@ licence: CC0 (team-authored synthetic)
 language: bn
 pairId: scl-0001
 specId: scl-0001
-specSha256: 399d7d9017af60b6558bd41f4f9afbb7d2e082ebe8ddb9eb6a9c3b81fc234a6b
+specSha256: 4386b57abbccdbc46522a91923c6c90e344f4e9289062a32726e081d3f9879c3
 generator: claude-haiku-5-5
 promptId: clause-gen
-promptVersion: 2
+promptVersion: 3
 seed: 20261202
 corpusRelease: 2026.11.11-1
-gitSha: 2eb8e18
+gitSha: 8d9318b
 generatedAt: '2026-12-02'
 legallyReviewed: false
 legalLinks: unreviewed
-pilot: true
+run: full
 sector: ready-made garments
 register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
 translation: model-written from the spec
-specCostMicrosUsd: 2031
-specTokensIn: 2473
-specTokensOut: 3488
+specCostMicrosUsd: 2818
+specTokensIn: 7175
+specTokensOut: 5164

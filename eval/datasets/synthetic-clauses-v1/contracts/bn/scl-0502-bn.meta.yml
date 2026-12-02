@@ -1,0 +1,26 @@
+id: scl-0502-bn
+provenance: synthetic
+source: team spec (scl-0502) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0502
+specId: scl-0502
+specSha256: 34364b03e2972a4107cd14618c502bfafec474a8b5194926d59d25f13fcc9694
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1184
+specTokensIn: 2319
+specTokensOut: 2225

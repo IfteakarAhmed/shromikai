@@ -2,41 +2,41 @@
 
 ## Clause 1
 
-As maternity leave, the Employee shall be entitled to 120 (one hundred and twenty) days of leave, but this leave is subject to the Employer's approval and may, where necessary, be spread over a longer period on average.
+A qualifying Employee will be entitled to maternity leave of up to 120 days, but this leave is subject to the Employer's approval and its benefits will be determined under the applicable policy. Whether the full period is paid at full pay and benefits will depend on the Employer's decision.
 
 ## Clause 2
 
-A permanent Employee who wishes to resign must give the Employer 60 (sixty) days' written notice before resigning.
+A permanent Employee who wishes to resign must give the Employer written notice 60 days in advance.
 
 ## Clause 3
 
-Before ending the employment of a permanent, monthly-salaried Employee, the Employer shall give the Employee 108 (one hundred and eight) days' written notice.
+If the Employer wishes to end the employment of a permanent monthly-paid Employee, the Employer will give written notice at least 108 days in advance.
 
 ## Clause 4
 
-In case of misconduct or breach of workplace discipline, the Employer may first issue a written warning. After giving the Employee an opportunity to present their side, action will be taken under the Company's prescribed disciplinary procedure. The details of this procedure will be set out in the Company's policies.
+In the case of misconduct or a breach of workplace discipline by an Employee, the Employer will carry out the necessary inquiry and may take appropriate warning or disciplinary action. In each case the Employee will be given an opportunity to present their statement.
 
 ## Clause 5
 
-At the end of employment, gratuity, provident fund and other end-of-service benefits will be paid in accordance with the Company's prevailing rules and applicable policies.
+Gratuity, provident fund and other end-of-service benefits payable on the termination of an Employee's employment will be determined in accordance with the prevailing law and the Company's established rules.
 
 ## Clause 6
 
-Where business needs require, the Employer may transfer the Employee from one work site to another or assign them to a project. In such cases, efforts will be made to keep the core structure of the Employee's duties and position as far as possible.
+According to the Company's requirements, the Employer may transfer an Employee from one workplace to another or assign them to various projects. Such transfer or deployment must be consistent with the relevant duties and working environment.
 
 ## Clause 7
 
-The Employee shall keep the Company's business information confidential during and after employment, as deemed appropriate.
+The Employee is responsible for keeping confidential all business information, source code, customer lists and plans that they come to know during employment. The scope of confidential information will be determined by the Employer as appropriate.
 
 ## Clause 8
 
-After leaving employment, the Employee shall not join a competing organisation, but the duration and which organisations count as competitors will depend on the Employer's judgement. Specific limits on this may be determined later.
+After leaving employment, the Employee may not join a competitor of the Employer where this is considered to be against the Employer's interests. The necessary limits in this regard will depend on the Employer's judgment.
 
 ## Clause 9
 
-All code, designs, documentation and inventions that the Employee produces during employment shall be wholly owned by the Employer or the Company, and the Employee shall not raise any personal claim over such work. If the Employee creates something in their own time and with their own resources outside work connected to the Company, its ownership will be reviewed separately. The Employee shall promptly disclose the results of their work to the Company and, where needed, sign the formal papers transferring ownership.
+All code, designs, documentation and inventions created by the Employee during employment will be considered the property of the Employer. The Employee may not claim ownership of this work. The scope and related boundaries will be determined according to the Company's needs. The Employee will follow the Employer's instructions and, where required, report on progress of the work. This condition will remain in effect even after employment ends.
 
 ## Clause 10
 
-The Employer shall take the necessary measures to ensure health and safety at the workplace. Protective equipment appropriate to the nature of the work will be provided to the Employee, who shall be obliged to use it properly. Any accident or risk must be reported immediately to the Employee's supervising authority.
+Ensuring health and safety in the workplace is the Employer's responsibility. Necessary protective equipment will be provided to Employees, and the Employee will use it properly. It is the Employee's duty to follow workplace safety rules and to report any risk that arises.
 

@@ -1,0 +1,26 @@
+id: scl-0504-bn
+provenance: synthetic
+source: team spec (scl-0504) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0504
+specId: scl-0504
+specSha256: 951bd35fd299c18cdd2716fc84e6111dade66f36075d1c3904df467bb3f5d4d3
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1792
+specTokensIn: 2266
+specTokensOut: 3452

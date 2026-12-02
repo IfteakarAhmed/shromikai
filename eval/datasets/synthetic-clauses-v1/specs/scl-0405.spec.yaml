@@ -1,0 +1,213 @@
+id: scl-0405
+schemaVersion: 3
+seed: 20261202
+sector: pharmaceutical factory
+register: concise sentences
+clauses:
+- id: c01
+  clauseType: APPOINTMENT_AND_ROLE
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: &id001 []
+    legalStatus: null
+  modelView:
+    id: c01
+    topic: appointment, job title and reporting line
+    mode: NEUTRAL
+    length: medium
+- id: c02
+  clauseType: PROBATION
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c02
+    topic: probation period and confirmation
+    mode: NEUTRAL
+    length: medium
+- id: c03
+  clauseType: CONFIDENTIALITY
+  length: medium
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c03
+    topic: confidentiality of business information
+    mode: VAGUE
+    length: medium
+- id: c04
+  clauseType: NON_COMPETE
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c04
+    topic: restriction on joining a competitor after leaving
+    mode: NEUTRAL
+    length: medium
+- id: c05
+  clauseType: INTELLECTUAL_PROPERTY
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c05
+    topic: ownership of work product and inventions
+    mode: NEUTRAL
+    length: long
+- id: c06
+  clauseType: HEALTH_AND_SAFETY
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c06
+    topic: workplace health, safety and protective equipment
+    mode: NEUTRAL
+    length: long
+- id: c07
+  clauseType: DISPUTE_RESOLUTION
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c07
+    topic: how disputes between the parties are resolved
+    mode: NEUTRAL
+    length: medium
+- id: c08
+  clauseType: GOVERNING_LAW
+  length: medium
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c08
+    topic: the law and courts that govern the contract
+    mode: VAGUE
+    length: medium
+- id: c09
+  clauseType: GENERAL_PROVISIONS
+  length: short
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c09
+    topic: entire agreement, amendment and severability
+    mode: NEUTRAL
+    length: short
+- id: c10
+  clauseType: OTHER
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c10
+    topic: a miscellaneous workplace rule not covered by another heading
+    mode: NEUTRAL
+    length: long
+plantedRisks:
+- clauseId: c03
+  clauseType: CONFIDENTIALITY
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+- clauseId: c08
+  clauseType: GOVERNING_LAW
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+omissions:
+- clauseId: null
+  clauseType: WORKING_HOURS
+  kind: OMISSION
+  nonObvious: true
+  sectionKey: BLA-2006:100@original

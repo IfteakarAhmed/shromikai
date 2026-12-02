@@ -2,41 +2,41 @@
 
 ## Clause 1
 
-The Employer shall appoint the Employee to a specific post, the job title of which shall be stated in the appointment letter. During the period of employment, the Employee shall work under the direction of a senior officer designated by the Employer, and shall submit reports to that officer.
+Under this agreement the Employee shall be appointed to a position in the Employer's establishment, and the job title and reporting officer shall be stated in the appointment letter. The Employer may adjust the Employee's duties and reporting structure from time to time as required, provided that such adjustment remains consistent with the Employee's principal place of work.
 
 ## Clause 2
 
-A probation period shall apply from the first day of employment. During this period, the Employer shall monitor the Employee's quality of work, attendance and conduct. If the Employer finds the work satisfactory, it shall confirm the Employee in permanent service in writing. If, during the probation period, the Employee's work is not satisfactory for any reason, the Employer may terminate this agreement by giving notice, and the Employer's decision in this matter shall be treated as final.
+From the first day of employment, the Employee shall be on a probation or trial period. During this period, the Employee's work quality, attendance and conduct will be assessed. On a satisfactory assessment, the Employer shall confirm the Employee in permanent service, and the confirmation shall be communicated in writing. During the probation period, the Employee's work shall be governed by the policy set by the Employer.
 
 ## Clause 3
 
-The Employee's monthly basic wage shall be fixed at the rate stated in the appointment letter. Where applicable, house rent, medical and conveyance allowances shall be added to it. Annual increments shall be granted in accordance with an assessment of the Employee's work and the Company's policy. The amount and eligibility for an increment shall be determined by the Employer, depending on the Employee's performance and the financial position of the Company.
+The Employee's monthly wage shall be fixed according to the basic pay structure stated in the appointment letter. Applicable allowances, such as house rent allowance, transport allowance and medical allowance, shall be added to the basic pay. The Employer may from time to time grant increments or pay rises, based on performance and the financial position of the Company.
 
 ## Clause 4
 
-The Employee's wages shall be paid within 5 working days after the last working day of each wage period. Wages may be paid by bank transfer or in cash. No deduction may be made from wages except on a lawful ground. Where the Employee has absences, has caused damage to equipment or has any other outstanding dues, an amount may be deducted from wages, provided the amount of the deduction is notified in writing.
+The Employee's wages shall be paid within 5 working days after the end of each wage period. Wages shall be paid through a bank or in cash by the method determined by the Employer. Only those deductions permitted under the law and the Employer's policy may be made from wages.
 
 ## Clause 5
 
-The Employee's ordinary working hours shall be nine hours per day. The Employer shall fix working times according to shifts, and shifts may be changed as required. The Company may revise the working schedule from time to time according to the production needs of the workplace.
+The Employee's ordinary working hours shall be nine hours per day. The Employer shall determine the shift schedule and inform the Employee of it. The Employee shall attend work at the designated times in accordance with this schedule.
 
 ## Clause 6
 
-Where the Employee works overtime outside ordinary hours with the Employer's approval, overtime allowance shall be paid for that time at 1.5 times the ordinary rate.
+Where the Employee works overtime, overtime wages shall be paid at 1.5 times the ordinary rate.
 
 ## Clause 7
 
-An Employee working in the factory shall be entitled to 1 paid weekly rest day per week. Festival holidays declared by the Government shall be fixed by the Employer, having regard to the Company's programme and production requirements, and the Employer's decision on any change of holiday dates shall apply.
+The Employee shall be entitled to 1 paid weekly rest day per week. The weekly rest day shall be fixed having regard to the factory's production schedule and prevailing practice, and festival holidays shall apply as per the official declaration, subject to the Employer's approval of any arrangement.
 
 ## Clause 8
 
-The Employee shall be entitled to 14 days of sick leave per year on full wages. Where leave is taken on account of illness, the Employee must submit a medical certificate, and the acceptability of the certificate shall depend on the Employer's judgement. Under the Company's internal policy, leave that is not considered necessary may not be approved.
+The Employee shall be entitled to 14 days of sick leave per year on full wages. Entitlement to and use of this leave shall be subject to the policy determined by the Employer and the approval of the authority, and the calculation may in practice differ.
 
 ## Clause 9
 
-A pregnant Employee shall be entitled to maternity leave of 120 days. The maternity leave benefit and related conditions shall be determined in line with the Company's policy and the length of the Employee's service.
+A female Employee shall be entitled to maternity leave of 120 days. Wages and benefits during the leave period shall be paid in accordance with prevailing rules.
 
 ## Clause 10
 
-A permanent Employee who wishes to resign must give 45 days' written notice before leaving employment. If the Employee leaves before the notice period expires, compensation may be considered by deduction from outstanding wages and other dues, in accordance with the Company's rules.
+A permanent Employee shall give the Employer 45 days of written notice before resigning. The Employee shall complete the handover of duties before the notice period expires.
 

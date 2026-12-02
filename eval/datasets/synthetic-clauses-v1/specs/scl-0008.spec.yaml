@@ -1,5 +1,5 @@
 id: scl-0008
-schemaVersion: 2
+schemaVersion: 3
 seed: 20261202
 sector: ready-made garments
 register: offer-letter style
@@ -31,9 +31,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: ordinary working hours per week
-      value: 60
-      unit: HOURS
+    - value: 60
+      unit: hours
+      what: ordinary working hours per week
     numberStyle: DIGITS
 - id: c02
   clauseType: OVERTIME
@@ -61,9 +61,9 @@ clauses:
     mode: STATE_FACTS
     length: short
     facts:
-    - what: overtime pay as a multiple of the ordinary rate
-      value: 2.5
-      unit: TIMES_ORDINARY_RATE
+    - value: 2.5
+      unit: times the ordinary rate
+      what: overtime pay as a multiple of the ordinary rate
     numberStyle: DIGITS
 - id: c03
   clauseType: REST_AND_HOLIDAYS
@@ -92,9 +92,9 @@ clauses:
     mode: STATE_FACTS_QUALIFIED
     length: short
     facts:
-    - what: paid festival holidays per year
-      value: 13
-      unit: DAYS
+    - value: 13
+      unit: days
+      what: paid festival holidays per year
     numberStyle: DIGITS
 - id: c04
   clauseType: LEAVE
@@ -122,9 +122,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: casual leave days per year on full wages
-      value: 10
-      unit: DAYS
+    - value: 10
+      unit: days
+      what: casual leave days per year on full wages
     numberStyle: DIGITS
 - id: c05
   clauseType: MATERNITY_BENEFIT
@@ -152,9 +152,9 @@ clauses:
     mode: STATE_FACTS
     length: short
     facts:
-    - what: maternity leave days
-      value: 120
-      unit: DAYS
+    - value: 120
+      unit: days
+      what: maternity leave days
     numberStyle: DIGITS
 - id: c06
   clauseType: NOTICE_AND_RESIGNATION
@@ -182,9 +182,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: days of written notice a permanent Employee gives before resigning
-      value: 45
-      unit: DAYS
+    - value: 45
+      unit: days
+      what: days of written notice a permanent Employee gives before resigning
     numberStyle: BOTH
 - id: c07
   clauseType: TERMINATION
@@ -212,9 +212,9 @@ clauses:
     mode: STATE_FACTS
     length: long
     facts:
-    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
-      value: 180
-      unit: DAYS
+    - value: 180
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
     numberStyle: DIGITS
 - id: c08
   clauseType: DISCIPLINE_AND_MISCONDUCT

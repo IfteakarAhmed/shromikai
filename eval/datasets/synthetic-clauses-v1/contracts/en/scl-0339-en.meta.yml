@@ -1,0 +1,26 @@
+id: scl-0339-en
+provenance: synthetic
+source: team spec (scl-0339) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0339
+specId: scl-0339
+specSha256: 2c8dbab4cf0b5d6ce75e48a1426207cd5ac5801990a85d05bdd342f4f0e46f35
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 2545
+specTokensIn: 6051
+specTokensOut: 4844

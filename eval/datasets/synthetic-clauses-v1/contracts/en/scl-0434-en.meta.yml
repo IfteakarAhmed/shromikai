@@ -1,0 +1,26 @@
+id: scl-0434-en
+provenance: synthetic
+source: team spec (scl-0434) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0434
+specId: scl-0434
+specSha256: 441822d62e134dee176d46c2f502c5eefd8c8c26f341e57d682a9af5d602b456
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1572
+specTokensIn: 4362
+specTokensOut: 2914

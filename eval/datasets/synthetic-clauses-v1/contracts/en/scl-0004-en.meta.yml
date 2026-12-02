@@ -5,20 +5,22 @@ licence: CC0 (team-authored synthetic)
 language: en
 pairId: scl-0004
 specId: scl-0004
-specSha256: 73464cf32e84ea79c6e530d0187e6675c056f2196228ec448e4449f8b30c511b
+specSha256: a057cadf3d69b913c6de279f0cb018a8aac8425d45f584f897f68dbc483da056
 generator: claude-haiku-5-5
 promptId: clause-gen
-promptVersion: 2
+promptVersion: 3
 seed: 20261202
 corpusRelease: 2026.11.11-1
-gitSha: 2eb8e18
+gitSha: 8d9318b
 generatedAt: '2026-12-02'
 legallyReviewed: false
 legalLinks: unreviewed
-pilot: true
+run: full
 sector: software and IT services
 register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
 translation: model translation of the Bangla clause, same call
-specCostMicrosUsd: 1450
-specTokensIn: 2264
-specTokensOut: 2734
+specCostMicrosUsd: 1433
+specTokensIn: 2447
+specTokensOut: 2697

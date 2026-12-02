@@ -1,0 +1,26 @@
+id: scl-0420-bn
+provenance: synthetic
+source: team spec (scl-0420) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0420
+specId: scl-0420
+specSha256: 11884af031c52b3131145eb42fbe8f7c61b4fac0b618571d0b557eb151f2c951
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1629
+specTokensIn: 2348
+specTokensOut: 3109

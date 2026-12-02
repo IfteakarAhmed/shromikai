@@ -1,0 +1,26 @@
+id: scl-0077-bn
+provenance: synthetic
+source: team spec (scl-0077) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0077
+specId: scl-0077
+specSha256: 4239238c2ba3cc31b4fa8d3357d72a35f91a41b1142c6c0d7f02ab2c9262bf4c
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1864
+specTokensIn: 2272
+specTokensOut: 3595

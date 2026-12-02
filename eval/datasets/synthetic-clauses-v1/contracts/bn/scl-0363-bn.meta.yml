@@ -1,0 +1,26 @@
+id: scl-0363-bn
+provenance: synthetic
+source: team spec (scl-0363) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0363
+specId: scl-0363
+specSha256: b81001740aa1cde7790bcce600d94209e914b3e82632cda1626bb63925964616
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: offer-letter style
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
+translation: model-written from the spec
+specCostMicrosUsd: 3193
+specTokensIn: 6205
+specTokensOut: 6108

@@ -1,0 +1,26 @@
+id: scl-0264-bn
+provenance: synthetic
+source: team spec (scl-0264) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0264
+specId: scl-0264
+specSha256: 9c56e4c4db93397e701515ceb5a9c5cfa4e47de118de50eaf1fc424b717e28ec
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1619
+specTokensIn: 2275
+specTokensOut: 3105

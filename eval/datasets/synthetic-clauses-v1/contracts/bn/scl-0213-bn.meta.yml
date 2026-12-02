@@ -1,0 +1,26 @@
+id: scl-0213-bn
+provenance: synthetic
+source: team spec (scl-0213) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0213
+specId: scl-0213
+specSha256: 9d1ca1b9dad900d78aee5366013fc191eef7ce73b3e67ce033a2a116fbd2c26f
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 2017
+specTokensIn: 4380
+specTokensOut: 3801

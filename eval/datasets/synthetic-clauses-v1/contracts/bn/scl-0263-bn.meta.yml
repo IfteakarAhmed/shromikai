@@ -1,0 +1,26 @@
+id: scl-0263-bn
+provenance: synthetic
+source: team spec (scl-0263) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0263
+specId: scl-0263
+specSha256: 52554273d6a5887e17e843c02fc7cb929b3140ee9c7d06425e5ad21433051ee6
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: offer-letter style
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model-written from the spec
+specCostMicrosUsd: 2226
+specTokensIn: 7053
+specTokensOut: 4007

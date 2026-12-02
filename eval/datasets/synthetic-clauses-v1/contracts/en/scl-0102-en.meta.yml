@@ -1,0 +1,26 @@
+id: scl-0102-en
+provenance: synthetic
+source: team spec (scl-0102) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0102
+specId: scl-0102
+specSha256: 07496eaf707b453bd1d0d4b798ac3b15366dbf9359a63fb0cd8d9337e721ab99
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1998
+specTokensIn: 4599
+specTokensOut: 3717

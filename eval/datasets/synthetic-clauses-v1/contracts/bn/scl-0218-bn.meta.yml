@@ -1,0 +1,26 @@
+id: scl-0218-bn
+provenance: synthetic
+source: team spec (scl-0218) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0218
+specId: scl-0218
+specSha256: 3039af9eadf7984306bbdfe2ca0766b4f5c414dc7561b694ef8065842066ec08
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: ready-made garments
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 2179
+specTokensIn: 4216
+specTokensOut: 4157

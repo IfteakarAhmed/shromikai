@@ -1,0 +1,26 @@
+id: scl-0506-en
+provenance: synthetic
+source: team spec (scl-0506) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0506
+specId: scl-0506
+specSha256: 23e6f4306ebbdbfb64615cb2aab93856aca5d72a244db42371b2c1bffd964870
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1377
+specTokensIn: 2272
+specTokensOut: 2621

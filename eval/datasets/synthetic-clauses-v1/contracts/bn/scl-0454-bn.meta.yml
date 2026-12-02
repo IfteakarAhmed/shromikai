@@ -1,0 +1,26 @@
+id: scl-0454-bn
+provenance: synthetic
+source: team spec (scl-0454) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0454
+specId: scl-0454
+specSha256: d44c50ff19a60d3a075c7b9933692b68f8de465b12e814dcb594858ddb566898
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1815
+specTokensIn: 4503
+specTokensOut: 3373

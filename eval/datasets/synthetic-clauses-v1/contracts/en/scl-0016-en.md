@@ -2,41 +2,41 @@
 
 ## Clause 1
 
-The Employee is appointed to a specific post at the Employer's tea estate. The Employee's job title, place of work and duties are stated in the appointment letter. The Employee reports directly to the estate manager and will also carry out any other duties the manager directs. The Employer may change the Employee's duties and reporting structure as required, provided this is notified in writing. The job title and reporting relationship stated in this contract form the basis of the Employee's work.
+The Employee is appointed to a specific position at the Employer's tea estate. The Employee's job title and place of work will remain as stated in this contract. The Employee is accountable to the estate manager for their work and will carry out duties as directed by the manager. Where necessary, the Employer may change the nature of the Employee's work and the reporting arrangement, provided this is notified in writing.
 
 ## Clause 2
 
-For the first few months of employment, the Employee will be on a probationary period. During this time the Employer will assess the Employee's work, conduct and skills. Once the probationary period has been completed satisfactorily, the Employee will be confirmed in the post, and this will be notified in writing.
+The Employee will serve a probationary period at the start of employment. During this period, the Employee's quality of work and conduct will be assessed. If the assessment is satisfactory, the Employer will confirm the Employee in permanent employment and will notify this in writing.
 
 ## Clause 3
 
-The Employee will receive a fixed monthly basic wage, together with the applicable allowances. The allowances may include housing, medical and transport allowances, which will be specified separately in the appointment letter. Taking into account performance and quality of work, the Employer may grant wage increases or increments from time to time. The details of the wage structure and allowances will be determined in accordance with the Employer's policy.
+The Employee's monthly wage will be as set out in the schedule to this contract. Applicable allowances, such as housing and transport allowances, will be added to the wage. The wage may be increased from time to time in line with the Employee's assessed performance and estate rules. The Employer will determine the rate and timing of any increment and will inform the Employee. Any change to the amount of an allowance will also be notified in writing.
 
 ## Clause 4
 
-The Employee's wages will be paid within seven (7) working days after the end of each wage period, subject to the Employer's approval and any applicable deductions.
+The Employee's wages will be paid within seven working days after the end of each wage period. No deductions will be made from wages other than statutory taxes and welfare fund contributions, although certain deductions may be made in accordance with set rules, subject to the Employee's consent.
 
 ## Clause 5
 
-The Employee must work ordinary working hours of 60 (sixty) hours per week. The working hours and shifts will be fixed by the Employer according to the needs of the estate, and the Employee will be informed of them in advance.
+The Employee's ordinary working hours will be sixty (60) hours per week. Working hours will be divided into shifts according to the needs of estate work, and the Employer will set the shift schedule. The Employee will attend work according to the assigned shift.
 
 ## Clause 6
 
-If the Employee works overtime at the Employer's request, the Employee will be paid overtime at 2 (two) times the ordinary rate for that work.
+If the Employee works beyond the ordinary working hours, they will be paid overtime at 2 times the ordinary rate for that work.
 
 ## Clause 7
 
-If any dispute arises in connection with this contract, the parties will first try to resolve it through discussion. If the matter cannot be settled through discussion, it will be referred to the internal authority designated by the Employer, whose decision will initially be treated as acceptable to both parties.
+If any dispute arises concerning this contract, the parties will first try to resolve it through discussion. If the matter is not resolved through discussion, it will be handled through the estate's usual grievance settlement arrangement, the detailed procedure for which will be determined by the Employer's rules.
 
 ## Clause 8
 
-This contract will be governed and interpreted in accordance with the laws in force in Bangladesh. The relevant courts of Bangladesh will have jurisdiction over any legal matter arising from this contract, although the preliminary settlement process will be followed.
+This contract will be governed and interpreted in accordance with the laws prevailing in Bangladesh. Any case arising from this contract may be filed in the appropriate court in Bangladesh, which will have jurisdiction over the relevant place of work.
 
 ## Clause 9
 
-This contract supersedes all prior understandings between the parties. This contract may not be amended except with the written consent of both parties. If any term is held to be invalid or unenforceable, the remaining terms will continue in force.
+This contract constitutes the entire agreement between the parties and replaces all earlier oral or written discussions. No amendment to this contract will be valid without the written consent of both parties. If any provision is held invalid, the remaining provisions will continue in force.
 
 ## Clause 10
 
-The Employee must maintain orderly conduct at the workplace on the estate and follow the rules on safety, cleanliness and respectful behaviour towards colleagues. Prohibited substances must not be carried or consumed at the workplace, and safety equipment must be used properly. The Employer may issue necessary instructions and rules to maintain discipline at the workplace, and these must be obeyed by the Employee. The Employee will be informed of these rules in good time, and applicable measures may be taken in the event of a breach.
+To maintain safety and discipline on the estate, the Employee will follow the code of conduct set by the Employer. Required protective equipment must be used during work, and any accident or hazard must be reported promptly to the supervisor. Estate property, machinery and facilities may be used only for work purposes. The Employer may amend these rules where necessary, and employees will be informed of any changes.
 

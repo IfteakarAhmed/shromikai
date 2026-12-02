@@ -1,0 +1,26 @@
+id: scl-0273-bn
+provenance: synthetic
+source: team spec (scl-0273) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0273
+specId: scl-0273
+specSha256: c07f7e3997f47ce467bcdfc43b41317c12f36b29bd7771e25971e9e75cdbd03e
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1737
+specTokensIn: 4168
+specTokensOut: 3283

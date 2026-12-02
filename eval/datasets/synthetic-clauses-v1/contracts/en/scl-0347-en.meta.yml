@@ -1,0 +1,26 @@
+id: scl-0347-en
+provenance: synthetic
+source: team spec (scl-0347) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0347
+specId: scl-0347
+specSha256: fa9a35855bccee01dcacaf849dfae488456f2a762c7c389dc9957e5d0d9c6f48
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: plain everyday language
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1736
+specTokensIn: 6936
+specTokensOut: 3049

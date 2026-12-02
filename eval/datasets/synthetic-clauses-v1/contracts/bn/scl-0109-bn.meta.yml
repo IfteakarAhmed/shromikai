@@ -1,0 +1,26 @@
+id: scl-0109-bn
+provenance: synthetic
+source: team spec (scl-0109) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0109
+specId: scl-0109
+specSha256: 6a5ecfcf40504233f7c46ea2c380de346ac138119e26ee0337080185a9562034
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: numbered handbook style
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
+translation: model-written from the spec
+specCostMicrosUsd: 2399
+specTokensIn: 6925
+specTokensOut: 4379

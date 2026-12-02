@@ -1,0 +1,26 @@
+id: scl-0424-bn
+provenance: synthetic
+source: team spec (scl-0424) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0424
+specId: scl-0424
+specSha256: a05a3fde096c9624ffb085f962ff0d40360db63e39a4d3e83447448a603bc2fd
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1911
+specTokensIn: 6568
+specTokensOut: 3473

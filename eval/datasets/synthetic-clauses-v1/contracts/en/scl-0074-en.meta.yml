@@ -1,0 +1,26 @@
+id: scl-0074-en
+provenance: synthetic
+source: team spec (scl-0074) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0074
+specId: scl-0074
+specSha256: 4558b151d3572accce59410a76762299e2c21e3b01a4fffc03b7e018b63443d2
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1970
+specTokensIn: 2647
+specTokensOut: 3732

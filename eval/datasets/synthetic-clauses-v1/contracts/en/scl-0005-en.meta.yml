@@ -5,20 +5,22 @@ licence: CC0 (team-authored synthetic)
 language: en
 pairId: scl-0005
 specId: scl-0005
-specSha256: eb81a8ba8caa53de505458d51bdce2b93448592860c8588e2029f51114352e85
+specSha256: e4e2a54aed131cc2a1556095c9253f41eba6580a58bac4ba163ca3282021f758
 generator: claude-haiku-5-5
 promptId: clause-gen
-promptVersion: 2
+promptVersion: 3
 seed: 20261202
 corpusRelease: 2026.11.11-1
-gitSha: 2eb8e18
+gitSha: 8d9318b
 generatedAt: '2026-12-02'
 legallyReviewed: false
 legalLinks: unreviewed
-pilot: true
+run: full
 sector: retail shop
 register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
 translation: model translation of the Bangla clause, same call
-specCostMicrosUsd: 1112
-specTokensIn: 2245
-specTokensOut: 2062
+specCostMicrosUsd: 1315
+specTokensIn: 2421
+specTokensOut: 2468

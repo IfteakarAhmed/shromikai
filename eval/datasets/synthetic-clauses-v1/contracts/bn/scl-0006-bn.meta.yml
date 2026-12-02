@@ -5,20 +5,22 @@ licence: CC0 (team-authored synthetic)
 language: bn
 pairId: scl-0006
 specId: scl-0006
-specSha256: e2b173c956d7984ef09d5dd2081de1fb93b3a8a011b2648972b7c3520f77cbf6
+specSha256: 6fc887ad0136383b2211476bad24baeafd66e57724fac72ddc11a19cd7bf6e05
 generator: claude-haiku-5-5
 promptId: clause-gen
-promptVersion: 2
+promptVersion: 3
 seed: 20261202
 corpusRelease: 2026.11.11-1
-gitSha: 2eb8e18
+gitSha: 8d9318b
 generatedAt: '2026-12-02'
 legallyReviewed: false
 legalLinks: unreviewed
-pilot: true
+run: full
 sector: pharmaceutical factory
 register: formal legal drafting
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
 translation: model-written from the spec
-specCostMicrosUsd: 2489
-specTokensIn: 6137
-specTokensOut: 4609
+specCostMicrosUsd: 2357
+specTokensIn: 6733
+specTokensOut: 4330

@@ -1,0 +1,26 @@
+id: scl-0123-bn
+provenance: synthetic
+source: team spec (scl-0123) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0123
+specId: scl-0123
+specSha256: b0f9adffacafd8e35eb3afd481d334b708c0ee4adb73187f526d6c7de0e53326
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1227
+specTokensIn: 2341
+specTokensOut: 2308

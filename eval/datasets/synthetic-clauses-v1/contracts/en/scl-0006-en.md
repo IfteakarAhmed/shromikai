@@ -2,41 +2,37 @@
 
 ## Clause 1
 
-The Employee shall be entitled to 20 (twenty) days of paid festival holidays per year. The weekly rest day and these festival holidays shall be availed in accordance with the rules set by the Employer. The holiday list shall be communicated to the Employees at the beginning of each year.
+In addition to the weekly rest day, the Employee shall be entitled to 20 paid festival holidays per year. The Employer shall notify the Employees of the dates of the festival holidays in good time each year.
 
 ## Clause 2
 
-The Employee shall be entitled to 5 (five) days of casual leave per year on full wages. Sick leave shall be regulated according to a medical certificate. The calculation and method of using annual leave shall be determined according to the Company's prevailing rules. Whether any unused leave may be carried forward to the following year shall depend on the Employer's approval.
+Each year the Employee shall be entitled to 5 casual leave days on full wages. The Employee shall apply for casual leave to the supervisor in charge of the workplace as far in advance as is practicable. Sick leave and annual leave shall be governed by the relevant provisions of this agreement and the Company's prevailing policy. A medical certificate may be required for sick leave.
 
 ## Clause 3
 
-A female Employee shall be entitled to 108 (one hundred and eight) days of maternity leave. The start date and duration of this leave shall be fixed based on medical advice and the Company's records. The amount of the leave benefit shall be paid on the basis of average wages under the Employer's rules.
+A female Employee may avail herself of 108 maternity leave days. During this leave, maternity benefit shall be provided in accordance with the Employer's policy.
 
 ## Clause 4
 
-A permanent Employee who resigns shall give written notice of 66 (sixty-six) days before resigning. Until the notice period expires, the Employee shall continue to perform his or her duties, unless the Employer agrees otherwise in writing.
+A permanent Employee who wishes to resign shall give the Employer written notice 66 days in advance.
 
 ## Clause 5
 
-The Employer shall give a permanent monthly-paid Employee written notice of one hundred and twenty days before ending the Employee's employment. Giving the full notice period shall be subject to the Employer's approval. The calculation of the notice period shall be completed under the Company's fixed policy, although the full details of that policy are not set out in this contract.
+In the event of any misconduct or breach of discipline by the Employee, the Employer shall take necessary action in accordance with the Company's disciplinary rules. Warnings, inquiry and hearing procedures shall be properly followed, and the Employer's decision in this matter shall be treated as final.
 
 ## Clause 6
 
-If the Employee commits misconduct, the Company may take warning, fines or other disciplinary action under its prevailing disciplinary rules. The authority shall decide the investigation procedure and the opportunity to be heard after considering the circumstances. The responsibility for defining misconduct and determining its seriousness shall rest with the Company.
+On termination of employment, the Employee shall receive gratuity, provident fund and other end-of-service benefits in accordance with applicable law and the Company's rules. The amount of these benefits and the time of payment shall be determined on the basis of the Company's policy and the applicable provisions.
 
 ## Clause 7
 
-At the end of employment, the Employee shall receive gratuity, provident fund and other post-retirement benefits according to the Company's policy and applicable law. The calculation and timing of payment of these benefits shall depend on the Company's prevailing arrangements. In determining the amount of the benefits, the length of service and the type of wages shall be taken into account.
+The Employer may transfer or deploy the Employee from one factory or work site of the Company to another as required. The Employer shall take such a decision having regard to business needs, and the Employee shall comply with it.
 
 ## Clause 8
 
-As required, the Company may transfer or deploy the Employee from one factory or workplace to another. Decisions on transfers shall be taken considering production needs and management requirements. The Employee shall be bound to comply with a transfer order.
+During and after employment, the Employee shall keep confidential the Company's business information, formulas, production processes and customer-related information. This information shall not be disclosed to or used by any third party without the Employer's written permission.
 
 ## Clause 9
 
-The Employee shall not disclose the Company's confidential business information, formulas, production processes and customer lists during or after employment. The responsibility for determining which information falls within confidentiality shall rest with the Company. This obligation shall apply beyond the scope of the Employee's duties.
-
-## Clause 10
-
-After leaving employment, the Employee shall not join any competitor of the Company for a certain period. The time limit and scope of this restriction shall be determined considering the Company's interests and the circumstances. Whether an organisation is a competitor shall depend on the Company's decision. The Employee agrees to comply with this restriction and shall not raise any objection to it.
+After leaving employment, the Employee shall not join any competitor of the Company or carry on any competing activity for a specified period. The duration, scope and applicability of this restriction shall be determined by the Employer on the basis of the Company's policy and the relevant circumstances. The Employee agrees to abide by this condition, and necessary legal action may be taken in case of its breach.
 

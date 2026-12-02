@@ -1,0 +1,26 @@
+id: scl-0331-bn
+provenance: synthetic
+source: team spec (scl-0331) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0331
+specId: scl-0331
+specSha256: 937eb8535dbb9eed311f288b347d55f4e7975d9721fb7ffaa5e64e9e6bedc223
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 2147
+specTokensIn: 4923
+specTokensOut: 3952

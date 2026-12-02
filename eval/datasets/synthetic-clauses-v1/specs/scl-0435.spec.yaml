@@ -1,0 +1,282 @@
+id: scl-0435
+schemaVersion: 3
+seed: 20261202
+sector: ready-made garments
+register: concise sentences
+clauses:
+- id: c01
+  clauseType: REST_AND_HOLIDAYS
+  length: medium
+  mode: STATE_FACTS
+  valueClass: VIOLATING_FAR
+  numberStyle: DIGITS
+  facts:
+  - parameter: WEEKLY_REST_FACTORY
+    what: paid weekly rest days in a factory
+    value: 0.5
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT04
+    limitKind: MIN
+    limitValue: 1
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:103@amend-2018
+    legalStatus: unreviewed
+  modelView:
+    id: c01
+    topic: weekly rest day and festival holidays
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 0.5
+      unit: days
+      what: paid weekly rest days in a factory
+    numberStyle: DIGITS
+- id: c02
+  clauseType: LEAVE
+  length: long
+  mode: STATE_FACTS
+  valueClass: VIOLATING_FAR
+  numberStyle: BOTH
+  facts:
+  - parameter: SICK_LEAVE
+    what: sick leave days per year on full wages
+    value: 11
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT07
+    limitKind: MIN
+    limitValue: 14
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:116@original
+    legalStatus: unreviewed
+  modelView:
+    id: c02
+    topic: casual, sick and annual leave
+    mode: STATE_FACTS
+    length: long
+    facts:
+    - value: 11
+      unit: days
+      what: sick leave days per year on full wages
+    numberStyle: BOTH
+- id: c03
+  clauseType: MATERNITY_BENEFIT
+  length: short
+  mode: STATE_FACTS
+  valueClass: VIOLATING_NEAR
+  numberStyle: BOTH
+  facts:
+  - parameter: MATERNITY_LEAVE
+    what: maternity leave days
+    value: 108
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT08
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:47@amend-2026
+    legalStatus: unreviewed
+  modelView:
+    id: c03
+    topic: maternity leave and benefit
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - value: 108
+      unit: days
+      what: maternity leave days
+    numberStyle: BOTH
+- id: c04
+  clauseType: NOTICE_AND_RESIGNATION
+  length: short
+  mode: STATE_FACTS_QUALIFIED
+  valueClass: AMBIGUOUS_QUALIFIED
+  numberStyle: BOTH
+  facts:
+  - parameter: NOTICE_BY_WORKER_PERMANENT
+    what: days of written notice a permanent Employee gives before resigning
+    value: 60
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: PT11
+    limitKind: MAX
+    limitValue: 60
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:27@amend-2026
+    legalStatus: unreviewed
+  modelView:
+    id: c04
+    topic: the Employee's resignation and notice
+    mode: STATE_FACTS_QUALIFIED
+    length: short
+    facts:
+    - value: 60
+      unit: days
+      what: days of written notice a permanent Employee gives before resigning
+    numberStyle: BOTH
+- id: c05
+  clauseType: TERMINATION
+  length: short
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: WORDS
+  facts:
+  - parameter: NOTICE_BY_EMPLOYER_PERMANENT_MONTHLY
+    what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    value: 120
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT10
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: false
+    acceptableSectionKeys: &id001 []
+    legalStatus: unreviewed
+  modelView:
+    id: c05
+    topic: termination of employment by the Employer and notice
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - value: 120
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    numberStyle: WORDS
+- id: c06
+  clauseType: DISCIPLINE_AND_MISCONDUCT
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c06
+    topic: misconduct, warnings and disciplinary procedure
+    mode: NEUTRAL
+    length: medium
+- id: c07
+  clauseType: SERVICE_BENEFITS
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c07
+    topic: gratuity, provident fund and other end-of-service benefits
+    mode: NEUTRAL
+    length: long
+- id: c08
+  clauseType: TRANSFER_AND_DEPLOYMENT
+  length: short
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c08
+    topic: transfer between sites and deployment
+    mode: NEUTRAL
+    length: short
+- id: c09
+  clauseType: CONFIDENTIALITY
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c09
+    topic: confidentiality of business information
+    mode: NEUTRAL
+    length: medium
+- id: c10
+  clauseType: NON_COMPETE
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c10
+    topic: restriction on joining a competitor after leaving
+    mode: NEUTRAL
+    length: long
+plantedRisks:
+- clauseId: c01
+  clauseType: REST_AND_HOLIDAYS
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:103@amend-2018
+- clauseId: c02
+  clauseType: LEAVE
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:116@original
+- clauseId: c03
+  clauseType: MATERNITY_BENEFIT
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:47@amend-2026
+- clauseId: c04
+  clauseType: NOTICE_AND_RESIGNATION
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: BLA-2006:27@amend-2026
+omissions:
+- clauseId: null
+  clauseType: WORKING_HOURS
+  kind: OMISSION
+  nonObvious: true
+  sectionKey: BLA-2006:100@original

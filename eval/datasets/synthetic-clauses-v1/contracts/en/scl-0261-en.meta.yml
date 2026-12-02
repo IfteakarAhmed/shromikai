@@ -1,0 +1,26 @@
+id: scl-0261-en
+provenance: synthetic
+source: team spec (scl-0261) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0261
+specId: scl-0261
+specSha256: acc244404153cf4831a59af687006cbb36baa813d82d0811e1f79184dcc39287
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 2701
+specTokensIn: 7330
+specTokensOut: 4899

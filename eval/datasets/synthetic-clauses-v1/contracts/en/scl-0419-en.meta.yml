@@ -1,0 +1,26 @@
+id: scl-0419-en
+provenance: synthetic
+source: team spec (scl-0419) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0419
+specId: scl-0419
+specSha256: 2293036c7d1e26b485d6311c98b4c4cb447c92d679fcdffdc791a6577d667839
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1515
+specTokensIn: 4636
+specTokensOut: 2745

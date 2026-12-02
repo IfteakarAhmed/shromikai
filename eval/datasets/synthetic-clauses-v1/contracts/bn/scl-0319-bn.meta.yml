@@ -1,0 +1,26 @@
+id: scl-0319-bn
+provenance: synthetic
+source: team spec (scl-0319) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0319
+specId: scl-0319
+specSha256: 66565a49b9fb242a0ea85dbc1eda84a5dae0f175f4a547d798092be0507f05b9
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 2062
+specTokensIn: 2270
+specTokensOut: 3991

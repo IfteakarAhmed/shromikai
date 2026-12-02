@@ -1,5 +1,5 @@
 id: scl-0004
-schemaVersion: 2
+schemaVersion: 3
 seed: 20261202
 sector: software and IT services
 register: numbered handbook style
@@ -31,9 +31,9 @@ clauses:
     mode: STATE_FACTS_QUALIFIED
     length: medium
     facts:
-    - what: maternity leave days
-      value: 120
-      unit: DAYS
+    - value: 120
+      unit: days
+      what: maternity leave days
     numberStyle: DIGITS
 - id: c02
   clauseType: NOTICE_AND_RESIGNATION
@@ -61,9 +61,9 @@ clauses:
     mode: STATE_FACTS
     length: short
     facts:
-    - what: days of written notice a permanent Employee gives before resigning
-      value: 60
-      unit: DAYS
+    - value: 60
+      unit: days
+      what: days of written notice a permanent Employee gives before resigning
     numberStyle: DIGITS
 - id: c03
   clauseType: TERMINATION
@@ -92,9 +92,9 @@ clauses:
     mode: STATE_FACTS
     length: short
     facts:
-    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
-      value: 108
-      unit: DAYS
+    - value: 108
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
     numberStyle: DIGITS
 - id: c04
   clauseType: DISCIPLINE_AND_MISCONDUCT

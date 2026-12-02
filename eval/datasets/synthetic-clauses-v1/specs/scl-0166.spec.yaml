@@ -1,0 +1,297 @@
+id: scl-0166
+schemaVersion: 3
+seed: 20261202
+sector: retail shop
+register: formal legal drafting
+clauses:
+- id: c01
+  clauseType: APPOINTMENT_AND_ROLE
+  length: short
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: &id001 []
+    legalStatus: null
+  modelView:
+    id: c01
+    topic: appointment, job title and reporting line
+    mode: NEUTRAL
+    length: short
+- id: c02
+  clauseType: PROBATION
+  length: long
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c02
+    topic: probation period and confirmation
+    mode: VAGUE
+    length: long
+- id: c03
+  clauseType: WAGES
+  length: short
+  mode: VAGUE
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c03
+    topic: monthly wage, allowances and increments
+    mode: VAGUE
+    length: short
+- id: c04
+  clauseType: WAGE_PAYMENT_AND_DEDUCTIONS
+  length: long
+  mode: STATE_FACTS
+  valueClass: VIOLATING_NEAR
+  numberStyle: DIGITS
+  facts:
+  - parameter: WAGE_PAYMENT_DEADLINE
+    what: working days after the wage period within which wages are paid
+    value: 8
+    unit: WORKING_DAYS
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT09
+    limitKind: MAX
+    limitValue: 7
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:123@amend-2013
+    legalStatus: unreviewed
+  modelView:
+    id: c04
+    topic: when and how wages are paid and what may be deducted
+    mode: STATE_FACTS
+    length: long
+    facts:
+    - value: 8
+      unit: working days
+      what: working days after the wage period within which wages are paid
+    numberStyle: DIGITS
+- id: c05
+  clauseType: WORKING_HOURS
+  length: short
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: BOTH
+  facts:
+  - parameter: WEEKLY_HOURS
+    what: ordinary working hours per week
+    value: 43
+    unit: HOURS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT02
+    limitKind: MAX
+    limitValue: 48
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c05
+    topic: working hours and shifts
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - value: 43
+      unit: hours
+      what: ordinary working hours per week
+    numberStyle: BOTH
+- id: c06
+  clauseType: OVERTIME
+  length: long
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: DIGITS
+  facts:
+  - parameter: OVERTIME_RATE_MULTIPLE
+    what: overtime pay as a multiple of the ordinary rate
+    value: 2
+    unit: TIMES_ORDINARY_RATE
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT03
+    limitKind: MIN
+    limitValue: 2
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c06
+    topic: overtime work and its pay
+    mode: STATE_FACTS
+    length: long
+    facts:
+    - value: 2
+      unit: times the ordinary rate
+      what: overtime pay as a multiple of the ordinary rate
+    numberStyle: DIGITS
+- id: c07
+  clauseType: REST_AND_HOLIDAYS
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: BOTH
+  facts:
+  - parameter: FESTIVAL_HOLIDAYS
+    what: paid festival holidays per year
+    value: 14
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT05
+    limitKind: MIN
+    limitValue: 13
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c07
+    topic: weekly rest day and festival holidays
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 14
+      unit: days
+      what: paid festival holidays per year
+    numberStyle: BOTH
+- id: c08
+  clauseType: LEAVE
+  length: short
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: BOTH
+  facts:
+  - parameter: CASUAL_LEAVE
+    what: casual leave days per year on full wages
+    value: 10
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT06
+    limitKind: MIN
+    limitValue: 10
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c08
+    topic: casual, sick and annual leave
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - value: 10
+      unit: days
+      what: casual leave days per year on full wages
+    numberStyle: BOTH
+- id: c09
+  clauseType: MATERNITY_BENEFIT
+  length: long
+  mode: STATE_FACTS_QUALIFIED
+  valueClass: AMBIGUOUS_QUALIFIED
+  numberStyle: DIGITS
+  facts:
+  - parameter: MATERNITY_LEAVE
+    what: maternity leave days
+    value: 120
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: PT08
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:47@amend-2026
+    legalStatus: unreviewed
+  modelView:
+    id: c09
+    topic: maternity leave and benefit
+    mode: STATE_FACTS_QUALIFIED
+    length: long
+    facts:
+    - value: 120
+      unit: days
+      what: maternity leave days
+    numberStyle: DIGITS
+- id: c10
+  clauseType: NOTICE_AND_RESIGNATION
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: WORDS
+  facts:
+  - parameter: NOTICE_BY_WORKER_PERMANENT
+    what: days of written notice a permanent Employee gives before resigning
+    value: 60
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT11
+    limitKind: MAX
+    limitValue: 60
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c10
+    topic: the Employee's resignation and notice
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 60
+      unit: days
+      what: days of written notice a permanent Employee gives before resigning
+    numberStyle: WORDS
+plantedRisks:
+- clauseId: c02
+  clauseType: PROBATION
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+- clauseId: c03
+  clauseType: WAGES
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: null
+- clauseId: c04
+  clauseType: WAGE_PAYMENT_AND_DEDUCTIONS
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:123@amend-2013
+- clauseId: c09
+  clauseType: MATERNITY_BENEFIT
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: BLA-2006:47@amend-2026
+omissions: []

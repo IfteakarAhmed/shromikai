@@ -1,0 +1,265 @@
+id: scl-0314
+schemaVersion: 3
+seed: 20261202
+sector: pharmaceutical factory
+register: numbered handbook style
+clauses:
+- id: c01
+  clauseType: REST_AND_HOLIDAYS
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: DIGITS
+  facts:
+  - parameter: FESTIVAL_HOLIDAYS
+    what: paid festival holidays per year
+    value: 20
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT05
+    limitKind: MIN
+    limitValue: 13
+    requiresCitation: false
+    acceptableSectionKeys: &id001 []
+    legalStatus: unreviewed
+  modelView:
+    id: c01
+    topic: weekly rest day and festival holidays
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - value: 20
+      unit: days
+      what: paid festival holidays per year
+    numberStyle: DIGITS
+- id: c02
+  clauseType: LEAVE
+  length: short
+  mode: STATE_FACTS
+  valueClass: VIOLATING_NEAR
+  numberStyle: BOTH
+  facts:
+  - parameter: CASUAL_LEAVE
+    what: casual leave days per year on full wages
+    value: 9
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT06
+    limitKind: MIN
+    limitValue: 10
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:115@original
+    legalStatus: unreviewed
+  modelView:
+    id: c02
+    topic: casual, sick and annual leave
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - value: 9
+      unit: days
+      what: casual leave days per year on full wages
+    numberStyle: BOTH
+- id: c03
+  clauseType: MATERNITY_BENEFIT
+  length: long
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: BOTH
+  facts:
+  - parameter: MATERNITY_LEAVE
+    what: maternity leave days
+    value: 132
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT08
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c03
+    topic: maternity leave and benefit
+    mode: STATE_FACTS
+    length: long
+    facts:
+    - value: 132
+      unit: days
+      what: maternity leave days
+    numberStyle: BOTH
+- id: c04
+  clauseType: NOTICE_AND_RESIGNATION
+  length: long
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: DIGITS
+  facts:
+  - parameter: NOTICE_BY_WORKER_PERMANENT
+    what: days of written notice a permanent Employee gives before resigning
+    value: 60
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT11
+    limitKind: MAX
+    limitValue: 60
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c04
+    topic: the Employee's resignation and notice
+    mode: STATE_FACTS
+    length: long
+    facts:
+    - value: 60
+      unit: days
+      what: days of written notice a permanent Employee gives before resigning
+    numberStyle: DIGITS
+- id: c05
+  clauseType: TERMINATION
+  length: short
+  mode: STATE_FACTS
+  valueClass: VIOLATING_FAR
+  numberStyle: WORDS
+  facts:
+  - parameter: NOTICE_BY_EMPLOYER_PERMANENT_MONTHLY
+    what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    value: 60
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT10
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:26@original
+    legalStatus: unreviewed
+  modelView:
+    id: c05
+    topic: termination of employment by the Employer and notice
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - value: 60
+      unit: days
+      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    numberStyle: WORDS
+- id: c06
+  clauseType: DISCIPLINE_AND_MISCONDUCT
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c06
+    topic: misconduct, warnings and disciplinary procedure
+    mode: NEUTRAL
+    length: medium
+- id: c07
+  clauseType: SERVICE_BENEFITS
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c07
+    topic: gratuity, provident fund and other end-of-service benefits
+    mode: NEUTRAL
+    length: medium
+- id: c08
+  clauseType: TRANSFER_AND_DEPLOYMENT
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c08
+    topic: transfer between sites and deployment
+    mode: NEUTRAL
+    length: long
+- id: c09
+  clauseType: CONFIDENTIALITY
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c09
+    topic: confidentiality of business information
+    mode: NEUTRAL
+    length: long
+- id: c10
+  clauseType: NON_COMPETE
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c10
+    topic: restriction on joining a competitor after leaving
+    mode: NEUTRAL
+    length: medium
+plantedRisks:
+- clauseId: c02
+  clauseType: LEAVE
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:115@original
+- clauseId: c05
+  clauseType: TERMINATION
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:26@original
+omissions: []

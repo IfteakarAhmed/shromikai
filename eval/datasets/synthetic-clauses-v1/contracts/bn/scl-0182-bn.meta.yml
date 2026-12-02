@@ -1,0 +1,26 @@
+id: scl-0182-bn
+provenance: synthetic
+source: team spec (scl-0182) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0182
+specId: scl-0182
+specSha256: 43a1d776ec24054a0f057ecf0cad960a8b2ef835e46ad4b644b18950f0cea871
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1289
+specTokensIn: 2541
+specTokensOut: 2391

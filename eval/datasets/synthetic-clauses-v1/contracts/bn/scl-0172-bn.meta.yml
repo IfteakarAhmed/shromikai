@@ -1,0 +1,26 @@
+id: scl-0172-bn
+provenance: synthetic
+source: team spec (scl-0172) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0172
+specId: scl-0172
+specSha256: 81ebff7486ba8fdd3cfe9053fe09c912a1984baa9caab637b7e6de4267a8335d
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 2103
+specTokensIn: 6225
+specTokensOut: 3925

@@ -1,0 +1,26 @@
+id: scl-0345-bn
+provenance: synthetic
+source: team spec (scl-0345) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0345
+specId: scl-0345
+specSha256: 2a8b0d251dfc26f1e45a7a10bc8c42dcf9c5db075cb0375fa5a96fdeb792ea3d
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 945
+specTokensIn: 2432
+specTokensOut: 1724

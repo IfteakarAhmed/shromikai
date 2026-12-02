@@ -1,0 +1,26 @@
+id: scl-0422-bn
+provenance: synthetic
+source: team spec (scl-0422) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0422
+specId: scl-0422
+specSha256: 4b908773b5d93b81204ff6c8709fc30196d103874501b37ef5b0ca0a7a44832a
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: plain everyday language
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model-written from the spec
+specCostMicrosUsd: 1981
+specTokensIn: 6607
+specTokensOut: 3604

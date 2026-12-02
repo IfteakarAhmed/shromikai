@@ -1,5 +1,5 @@
 id: scl-0014
-schemaVersion: 2
+schemaVersion: 3
 seed: 20261202
 sector: hospitality
 register: numbered handbook style
@@ -87,9 +87,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: working days after the wage period within which wages are paid
-      value: 7
-      unit: WORKING_DAYS
+    - value: 7
+      unit: working days
+      what: working days after the wage period within which wages are paid
     numberStyle: DIGITS
 - id: c05
   clauseType: WORKING_HOURS
@@ -117,9 +117,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: ordinary working hours per week
-      value: 36
-      unit: HOURS
+    - value: 36
+      unit: hours
+      what: ordinary working hours per week
     numberStyle: WORDS
 - id: c06
   clauseType: OVERTIME
@@ -148,9 +148,9 @@ clauses:
     mode: STATE_FACTS_QUALIFIED
     length: medium
     facts:
-    - what: overtime pay as a multiple of the ordinary rate
-      value: 2
-      unit: TIMES_ORDINARY_RATE
+    - value: 2
+      unit: times the ordinary rate
+      what: overtime pay as a multiple of the ordinary rate
     numberStyle: WORDS
 - id: c07
   clauseType: REST_AND_HOLIDAYS
@@ -178,9 +178,9 @@ clauses:
     mode: STATE_FACTS
     length: short
     facts:
-    - what: paid festival holidays per year
-      value: 13
-      unit: DAYS
+    - value: 13
+      unit: days
+      what: paid festival holidays per year
     numberStyle: WORDS
 - id: c08
   clauseType: LEAVE
@@ -209,9 +209,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: casual leave days per year on full wages
-      value: 9
-      unit: DAYS
+    - value: 9
+      unit: days
+      what: casual leave days per year on full wages
     numberStyle: DIGITS
 - id: c09
   clauseType: GENERAL_PROVISIONS

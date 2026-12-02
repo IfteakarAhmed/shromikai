@@ -1,0 +1,26 @@
+id: scl-0253-en
+provenance: synthetic
+source: team spec (scl-0253) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0253
+specId: scl-0253
+specSha256: c8691f415c8fa6b952dd73c7ab113dbda3782aeb354cd51fad9ca05c108b7b5a
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: ready-made garments
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1635
+specTokensIn: 2273
+specTokensOut: 3136

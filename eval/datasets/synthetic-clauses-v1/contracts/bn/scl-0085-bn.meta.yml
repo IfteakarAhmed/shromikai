@@ -1,0 +1,26 @@
+id: scl-0085-bn
+provenance: synthetic
+source: team spec (scl-0085) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0085
+specId: scl-0085
+specSha256: 373742207fcf74b69d3b43535e360e7620068097c75e99152fc8d09fcaa24d60
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: ready-made garments
+register: concise sentences
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
+translation: model-written from the spec
+specCostMicrosUsd: 1514
+specTokensIn: 6747
+specTokensOut: 2643

@@ -1,0 +1,26 @@
+id: scl-0473-en
+provenance: synthetic
+source: team spec (scl-0473) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0473
+specId: scl-0473
+specSha256: 9b9069c2ddb0fe95538b3ac9f2bc8792ace25df9ebea6dde0cb7598e9b9b61fa
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: software and IT services
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 2532
+specTokensIn: 2273
+specTokensOut: 4930

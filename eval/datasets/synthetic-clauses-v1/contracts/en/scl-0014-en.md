@@ -2,41 +2,41 @@
 
 ## Clause 1
 
-The Employee will be appointed to a specific position in the Employer's establishment. The Employee's job title and reporting manager will be stated in the appointment letter, and the Employee will be accountable to that manager for work matters. If the Employee is to be assigned to a different department or to different duties, the Employer will notify this in writing.
+The Employee is appointed to the designated position in the Employer's establishment. His or her job title and place of work will be stated in the appointment letter, and he or she will carry out duties as directed by his or her immediate supervisor. The Employee's direct reporting line will be fixed according to the Company's organisational structure.
 
 ## Clause 2
 
-At the start of employment the Employee will be under a probation or trial period. During this time the Employer will observe the Employee's performance, conduct and quality of work. If, at the end of the period, performance is considered satisfactory, the Employee will be confirmed in the post, and the Employer will give a written decision on this. The Employer retains the right to extend or shorten the probation period. During probation the Employee may leave the job by giving notice at any time, and the Employer may likewise end the agreement under the applicable rules. The decision on confirmation at the end of the period will generally be based on a performance assessment.
+For an initial period after appointment the Employee will remain on probation, during which the Employer will assess his or her quality of work and conduct. Once the probation period is completed satisfactorily, the Employee will be confirmed in service and this will be communicated in writing. The result of the assessment will be determined according to the Company's prevailing policy. During the probation period either party may terminate this agreement by giving reasonable notice. After confirmation the Employee will enjoy the benefits applicable to all permanent staff of the Company.
 
 ## Clause 3
 
-The Employee's monthly wage, allowances and annual increments will be determined according to the Employer's established policy. The type and amount of allowances and the rate of increment may be reconsidered from time to time, depending on performance and the condition of the establishment.
+The Employee's monthly wage, allowances and annual increments will be determined according to the Employer's decision and the Company's policy as set from time to time.
 
 ## Clause 4
 
-The Employee's wages will be paid within 7 (seven) working days after the wage period. Deductions from wages may be made only as lawful deductions, adjustment of advances taken, or deductions agreed in writing by the Employee.
+The Employee's wages will be paid within 7 working days after the end of the wage period. No deduction will be made from wages other than those lawfully permitted, and any deduction will be notified to the Employee in writing with its details.
 
 ## Clause 5
 
-The Employee's ordinary working hours will be thirty-six (36) hours per week. The Employer will set shifts and the work schedule according to the needs of the establishment, and the Employee will be informed in advance.
+The Employee's ordinary working hours shall be thirty-six hours per week, and the Employer shall fix shifts according to the duty schedule. The Employee shall be present during the assigned shift hours and shall not change shifts without the manager's permission.
 
 ## Clause 6
 
-For work done beyond ordinary hours, the Employee will be paid overtime at twice (two times) the ordinary rate for that period. However, approval of overtime and the method of calculation will depend on the Employer's prescribed rules, and will be settled after checking in line with the establishment's regulations.
+For overtime work, the Employee will receive overtime pay at two times the ordinary rate (two times the ordinary rate), but this rate will apply only to overtime work carried out with the Employer's prior approval, and the manager will decide the criteria for approval.
 
 ## Clause 7
 
-The Employee will be entitled to thirteen (13) days of paid festival holidays per year. The weekly rest day will follow the schedule set by the Employer.
+Each year the Employee shall be entitled to thirteen days of paid festival holidays. The weekly rest day shall follow the schedule set by the Employer.
 
 ## Clause 8
 
-The Employee will be entitled to 9 (nine) casual leave days per year on full wages. The conditions and application procedure for sick leave and annual leave will be stated in the Employer's leave policy, and approval will generally take into account the operational needs of the establishment.
+The Employee may take 9 days of casual leave per year on full wages. The conditions for sick leave and annual leave will be set out in the Company's leave policy, and leave applications will be granted subject to the Employer's approval.
 
 ## Clause 9
 
-This agreement will be regarded as the complete understanding between the Employee and the Employer on the subject matter, and will replace all earlier oral or written discussions. Any amendment may be made only in writing with the consent of both parties. If any part of this agreement becomes invalid, the remaining parts will continue to be in force.
+This agreement will be regarded as the entire understanding between the parties and will replace all earlier oral or written discussions. No amendment to this agreement will take effect without the written consent of both parties. If any term of this agreement becomes unenforceable, the remaining terms will continue in full force.
 
 ## Clause 10
 
-To maintain discipline and a proper working environment at the establishment, the Employee must follow the code of conduct set by the Employer. The Employee must behave politely and respectfully towards guests and colleagues, and must use the establishment's property and information properly. The rules on uniform, attendance registration and keeping the workplace clean will be communicated in good time. If the rules are breached, the Employer may take action under the applicable procedure. All such instructions will be contained in the Employer's handbook and written notices, and may be updated from time to time.
+Maintaining discipline at the workplace is the responsibility of every Employee. Respectful conduct must be shown towards guests, colleagues and property, and the Company's cleanliness and safety rules must be followed. Company resources must not be used for personal purposes at the workplace. Where any rule is breached, the Company's prevailing disciplinary procedure will be followed, and the Employer's decision on the matter will be final.
 

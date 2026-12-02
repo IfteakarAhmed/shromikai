@@ -1,0 +1,26 @@
+id: scl-0421-bn
+provenance: synthetic
+source: team spec (scl-0421) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0421
+specId: scl-0421
+specSha256: e600ddeed56e3a0e2790a6f57ed6f6390f793ee3a8e131f79a70a8d8ac7c4bd9
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: ready-made garments
+register: formal legal drafting
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
+translation: model-written from the spec
+specCostMicrosUsd: 2205
+specTokensIn: 6690
+specTokensOut: 4038

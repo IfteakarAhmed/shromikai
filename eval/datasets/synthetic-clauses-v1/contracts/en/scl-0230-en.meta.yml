@@ -1,0 +1,26 @@
+id: scl-0230-en
+provenance: synthetic
+source: team spec (scl-0230) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0230
+specId: scl-0230
+specSha256: 0f6cd2342eb8aef1e5535d5e7f8ed1bfadafd360bb5fde30a4e12ce579cf6c06
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1468
+specTokensIn: 4677
+specTokensOut: 2643

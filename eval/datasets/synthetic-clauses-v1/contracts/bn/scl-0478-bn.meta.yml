@@ -1,0 +1,26 @@
+id: scl-0478-bn
+provenance: synthetic
+source: team spec (scl-0478) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0478
+specId: scl-0478
+specSha256: 6c9100d87bda54c331a845bc063c7e0b5a5a24468fde9bc9d22a5ee589b984fc
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: offer-letter style
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model-written from the spec
+specCostMicrosUsd: 2360
+specTokensIn: 6676
+specTokensOut: 4348

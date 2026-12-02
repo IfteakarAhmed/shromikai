@@ -1,5 +1,5 @@
 id: scl-0007
-schemaVersion: 2
+schemaVersion: 3
 seed: 20261202
 sector: hospitality
 register: plain everyday language
@@ -88,9 +88,9 @@ clauses:
     mode: STATE_FACTS
     length: medium
     facts:
-    - what: working days after the wage period within which wages are paid
-      value: 11
-      unit: WORKING_DAYS
+    - value: 11
+      unit: working days
+      what: working days after the wage period within which wages are paid
     numberStyle: DIGITS
 - id: c05
   clauseType: INTELLECTUAL_PROPERTY

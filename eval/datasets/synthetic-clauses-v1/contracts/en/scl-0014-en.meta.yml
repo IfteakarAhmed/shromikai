@@ -5,20 +5,22 @@ licence: CC0 (team-authored synthetic)
 language: en
 pairId: scl-0014
 specId: scl-0014
-specSha256: df9e9fd5e5b7837cd6c67f6a0df44b42c2ffc8d744a988dfd23b690bb82d164a
+specSha256: e71559c64c00ff594460e68f011d9586e6e5aae880680a6008b5aead77ddc1eb
 generator: claude-haiku-5-5
 promptId: clause-gen
-promptVersion: 2
+promptVersion: 3
 seed: 20261202
 corpusRelease: 2026.11.11-1
-gitSha: 2eb8e18
+gitSha: 8d9318b
 generatedAt: '2026-12-02'
 legallyReviewed: false
 legalLinks: unreviewed
-pilot: true
+run: full
 sector: hospitality
 register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
 translation: model translation of the Bangla clause, same call
-specCostMicrosUsd: 1904
-specTokensIn: 2359
-specTokensOut: 3622
+specCostMicrosUsd: 2300
+specTokensIn: 6676
+specTokensOut: 4229

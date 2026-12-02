@@ -1,0 +1,26 @@
+id: scl-0412-bn
+provenance: synthetic
+source: team spec (scl-0412) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0412
+specId: scl-0412
+specSha256: 0728a96267a5e4b1a76843404d9f377d48be0cff8eec38d428f641d4c3918636
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1380
+specTokensIn: 2426
+specTokensOut: 2596

@@ -1,0 +1,26 @@
+id: scl-0210-en
+provenance: synthetic
+source: team spec (scl-0210) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0210
+specId: scl-0210
+specSha256: 459ad96e271994f0542709f8c222ad1a060603bd9d0fd3f16fcc0b54ee4689aa
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1330
+specTokensIn: 4559
+specTokensOut: 2391

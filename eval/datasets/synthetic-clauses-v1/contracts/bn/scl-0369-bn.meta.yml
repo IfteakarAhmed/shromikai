@@ -1,0 +1,26 @@
+id: scl-0369-bn
+provenance: synthetic
+source: team spec (scl-0369) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0369
+specId: scl-0369
+specSha256: c5ee5446f63a08ac0ea03eb8695ec6a84802c0ccf375a7385e046062fb5abfbb
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: numbered handbook style
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model-written from the spec
+specCostMicrosUsd: 1519
+specTokensIn: 6482
+specTokensOut: 2705

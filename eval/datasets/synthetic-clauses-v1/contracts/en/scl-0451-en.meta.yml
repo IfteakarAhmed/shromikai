@@ -1,0 +1,26 @@
+id: scl-0451-en
+provenance: synthetic
+source: team spec (scl-0451) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0451
+specId: scl-0451
+specSha256: d8b0b71a264dbead543e93844d1b963e212c22b2b4d748df8d2046e398ecdad1
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: formal legal drafting
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 2994
+specTokensIn: 6133
+specTokensOut: 5727

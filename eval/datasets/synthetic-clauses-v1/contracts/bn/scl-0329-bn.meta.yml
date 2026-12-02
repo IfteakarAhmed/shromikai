@@ -1,0 +1,26 @@
+id: scl-0329-bn
+provenance: synthetic
+source: team spec (scl-0329) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0329
+specId: scl-0329
+specSha256: 13d8963ecb52d32833d98d073c9c9ca4b2ecf3dde8babb3b96aa80adf341132f
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: hospitality
+register: numbered handbook style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1259
+specTokensIn: 2702
+specTokensOut: 2299

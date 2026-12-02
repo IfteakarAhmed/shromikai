@@ -1,0 +1,26 @@
+id: scl-0440-en
+provenance: synthetic
+source: team spec (scl-0440) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0440
+specId: scl-0440
+specSha256: 2defa07fa6420a12b35c75c3ad24359dbf13b15a89341e2894080ca6a0d96a76
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 2208
+specTokensIn: 4310
+specTokensOut: 4197

@@ -1,0 +1,26 @@
+id: scl-0272-en
+provenance: synthetic
+source: team spec (scl-0272) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0272
+specId: scl-0272
+specSha256: 29443db3f98733845b67cffdb4f699bec175ade7a79a9b5af363ed65d624bcc9
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: plain everyday language
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 2424
+specTokensIn: 7355
+specTokensOut: 4339

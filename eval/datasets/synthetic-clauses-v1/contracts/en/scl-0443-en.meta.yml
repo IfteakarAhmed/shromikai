@@ -1,0 +1,26 @@
+id: scl-0443-en
+provenance: synthetic
+source: team spec (scl-0443) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0443
+specId: scl-0443
+specSha256: 535027d411d149aae30a6f9a7d67160a651aba6c1be834c747a72cb2b71ddcf7
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: offer-letter style
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1703
+specTokensIn: 6675
+specTokensOut: 3036

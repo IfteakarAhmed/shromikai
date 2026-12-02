@@ -2,41 +2,41 @@
 
 ## Clause 1
 
-You are appointed to the software and IT services division of the Employer as an Employee. Your job title will be Engineer, and you will report directly to the project manager.
+You are appointed to the position of Senior Engineer in the Software Development department. You will report directly to the Project Manager.
 
 ## Clause 2
 
-The first few months of your employment will count as a probationary period. During this time your work and conduct will be assessed. If the Employer finds them satisfactory, it will confirm you in writing as a permanent Employee.
+The first six months from the date of joining will be treated as your probation period. During this time your work and conduct will be evaluated. Based on a satisfactory evaluation, the Employer will confirm your employment in writing.
 
 ## Clause 3
 
-Your monthly salary, allowances and annual salary increments will be determined according to the Employer's prevailing policy. The Employer may reconsider these matters from time to time, taking into account performance and the condition of the organisation.
+Your monthly wage, allowances and annual increments will be determined according to the Company's prevailing salary structure and performance appraisal policy.
 
 ## Clause 4
 
-Your wages will be paid within 7 (seven) working days after the end of each wage period. No deduction may be made from wages except those lawfully permitted.
+Wages will be paid within 7 working days after the end of the wage period. Apart from deductions permitted by law, such as tax and provident fund contributions, no other deduction will be made.
 
 ## Clause 5
 
-Ownership of code, designs or inventions you create during your work will be determined by the Employer's policies and the relevant project agreements. How much of any given work counts as the Employer's property will depend on the particular context.
+All software code, designs and inventions created during your work will be considered the property of the Company, as determined under the Company's policy. Management's decision will be considered final in determining whether a piece of work is related to the Company.
 
 ## Clause 6
 
-Maintaining health and safety standards in the workplace is the Employer's responsibility. Safety equipment will be provided where necessary, and you are required to follow the relevant safety instructions.
+The Employer will ensure a safe working environment at the workplace. The Employee will follow the prescribed safety rules and use the required protective equipment.
 
 ## Clause 7
 
-If a dispute arises between you and the Employer, the parties will first try to resolve it through discussion. If discussion does not resolve it, the matter will be referred to the Company's internal procedure.
+If any employment dispute arises, the parties will first try to resolve it through discussion. If it cannot be resolved through discussion, the matter will be referred to the Company's existing internal grievance procedure.
 
 ## Clause 8
 
-This agreement will be governed and interpreted in accordance with the laws of Bangladesh. The competent courts of Bangladesh will have jurisdiction over any legal matter arising from this agreement.
+This agreement will be governed by the prevailing laws of Bangladesh. The competent courts of Bangladesh will have jurisdiction over any matter relating to this agreement.
 
 ## Clause 9
 
-This letter and the policies attached to it set out the complete terms of your employment and replace all earlier oral or written discussions. No change to this agreement will take effect without written consent from both parties. If a court or authority declares any term of this agreement invalid, the remaining terms will continue in full effect so that the rest of the agreement remains intact. Each term is considered separately, and the invalidity of one will not affect the others.
+This letter and its attachments constitute the entire agreement regarding your employment and supersede all prior oral and written discussions and understandings. This agreement may not be amended except with the written consent of both parties. If any provision of this agreement is found to be illegal or unenforceable, the remaining provisions will continue in full force and effect.
 
 ## Clause 10
 
-It is your responsibility to follow the Company's general workplace rules and maintain professional conduct. These rules may be updated from time to time.
+All employees are required to comply with the Company's applicable policies and code of conduct in the workplace.
 

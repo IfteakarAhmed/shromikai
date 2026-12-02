@@ -1,0 +1,26 @@
+id: scl-0050-en
+provenance: synthetic
+source: team spec (scl-0050) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0050
+specId: scl-0050
+specSha256: 9b9fdf17668a822c8d1368d4f74b19e8841772c58bfc2d108a77f616d0b71a55
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: ready-made garments
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1427
+specTokensIn: 2548
+specTokensOut: 2666

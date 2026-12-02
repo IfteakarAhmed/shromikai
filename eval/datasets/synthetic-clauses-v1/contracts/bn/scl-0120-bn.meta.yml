@@ -1,0 +1,26 @@
+id: scl-0120-bn
+provenance: synthetic
+source: team spec (scl-0120) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0120
+specId: scl-0120
+specSha256: 2aa28a5faa5cdd7d9c35f3ab713835157005b67f578ff8c3f36935a757566e32
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: ready-made garments
+register: concise sentences
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model-written from the spec
+specCostMicrosUsd: 2301
+specTokensIn: 7320
+specTokensOut: 4102

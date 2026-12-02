@@ -1,0 +1,26 @@
+id: scl-0418-bn
+provenance: synthetic
+source: team spec (scl-0418) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0418
+specId: scl-0418
+specSha256: 420aeb35011c201914346f373945e5beff7091a09511ca34f0a1b75e050e35e1
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 2360
+specTokensIn: 4171
+specTokensOut: 4528

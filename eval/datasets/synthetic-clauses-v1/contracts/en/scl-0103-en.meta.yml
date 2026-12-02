@@ -1,0 +1,26 @@
+id: scl-0103-en
+provenance: synthetic
+source: team spec (scl-0103) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0103
+specId: scl-0103
+specSha256: ca2264d4ec76f0374693b50aeebf9cff4b0bcb0beed077139e2642741962e9bd
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: offer-letter style
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 2615
+specTokensIn: 6634
+specTokensOut: 4866

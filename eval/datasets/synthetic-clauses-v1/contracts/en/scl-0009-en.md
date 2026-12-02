@@ -2,41 +2,41 @@
 
 ## Clause 1
 
-The Employee will be appointed to a designated post on the Employer's tea estate, and the Employee's reporting duty will rest with the manager designated by the Employer. The detailed duties and the form of reporting may be determined later by the Employer as needed, and no clear criteria for this will be set out.
+The Employee shall be appointed to the position designated by the Employer, and his or her duties and the nature of work shall be determined by the Employer's decision. The Employee shall report to the relevant manager, although the scope of his or her responsibilities may be changed from time to time as work requires.
 
 ## Clause 2
 
-The first 6 (six) months of the Employee's service will be treated as a probationary period. At the end of this period, the Employer will consider the Employee's quality of work and confirm the Employee in a permanent position.
+The first six months of employment shall be treated as a probation period. After this period, the Employer shall confirm the Employee in permanent service based on the evaluation of his or her work.
 
 ## Clause 3
 
-The Employee shall keep confidential the Employer's business information, including tea production, pricing, customer lists, labour management and internal estate plans. Which information falls within this confidentiality will be determined by the Employer's general policy and needs, and no complete definition of this is provided in this agreement. The Employee shall protect such information with due care both during employment and after it ends, and shall not disclose it to any third party without the Employer's permission.
+The Employee shall keep confidential all business information of the Employer, including information relating to tea production, sales, pricing, customer lists, workforce management and financial matters. Which information is confidential shall be determined by the Company's prevailing policy and management's judgement, and the Employee shall not disclose any information on the basis of his or her own view on the matter. This obligation shall continue during employment and after it ends.
 
 ## Clause 4
 
-After leaving employment, the Employee shall not join any competing tea estate or tea business. This restriction will remain in effect for 12 (twelve) months and will cover the area within 50 (fifty) kilometres of the Employer's estate. If the Employee fails to comply with this rule, the Employer reserves the right to take legal action.
+After the end of employment, the Employee shall not join any competing tea producer or seller for a specified period. This restriction shall apply only in respect of the area in which the Employee previously performed duties and only to business competition. The restriction may be relaxed if the Employer gives written permission.
 
 ## Clause 5
 
-All work, designs, reports and inventions created by the Employee during employment shall be regarded as the property of the Employer. The Employee acknowledges the Employer's ownership of such work and will sign all documents necessary to transfer it to the Employer when required.
+All writings, designs, reports and inventions made by the Employee in the course of employment and in connection with the Employer's work shall be deemed to be the property of the Employer. The Employee shall not claim rights in such matters in his or her own name and shall, where necessary, transfer the rights in them to the Employer.
 
 ## Clause 6
 
-The Employer will take appropriate measures to ensure safety at the workplace on the estate and will provide the Employee with necessary protective equipment. However, which equipment is needed for which kind of work and in what quantity will be decided under the Employer's standing safety policy and the nature of the work, and no detailed list is included in this agreement. The Employee shall follow the prescribed safety rules.
+The Employer shall maintain health and safety standards at the workplace and shall provide protective equipment suitable to the nature of the work. The Employee shall use the protective equipment prescribed and follow safety rules. What equipment is required, and to what extent, shall be decided according to conditions at the workplace and the manager's assessment.
 
 ## Clause 7
 
-If a dispute arises between the Employee and the Employer, the parties shall first try to settle it through discussion. If discussion does not resolve the matter, it will be referred to the authority designated by the Employer, but this agreement does not specify what that authority's decision will be or within what time it must be made. Where further steps are needed, the procedure will depend on the Employer's standing policy, and the dispute may also be settled by another method with the agreement of the parties.
+If any dispute arises between the Employer and the Employee, an attempt shall first be made to settle it through the Company's usual internal procedure. If it is not resolved internally, the matter shall be referred to the appropriate authority, which shall follow such procedure as is determined as necessary. Decisions on matters settled through this process shall be treated as final for both parties.
 
 ## Clause 8
 
-This agreement shall be interpreted and enforced in accordance with the laws of Bangladesh. If any matter arising from this agreement is brought before a court, the appropriate court in Bangladesh will have jurisdiction, and the agreement does not specifically name which court or area that will be. The parties retain all their rights in legal proceedings concerning matters arising from this agreement.
+This contract shall be governed and interpreted by the prevailing laws of Bangladesh. For any legal dispute relating to this contract, the courts of Bangladesh shall have jurisdiction. If any term of the contract is inconsistent with the law, that part alone shall be set aside and the remaining terms shall continue to be effective.
 
 ## Clause 9
 
-This agreement shall be treated as the complete agreement between the Employee and the Employer, and it cancels all earlier oral or written discussions and understandings. Any change to any part of this agreement requires the written consent of both parties. If a court or authority declares any clause of this agreement invalid, the remaining clauses will continue to be fully in effect.
+This contract shall replace all earlier discussions and understandings between the Employer and the Employee. No part of this contract may be amended without the written consent of both parties. If any part of the contract becomes invalid, the other parts shall remain in force.
 
 ## Clause 10
 
-The Employee shall follow the estate's fixed working hours, attendance system and leave rules. It is the Employee's responsibility to follow the written instructions issued by the Employer to maintain discipline at the workplace.
+The Employee shall attend the workplace regularly and follow the work schedule. If he or she must be absent for personal reasons, the Employee shall inform the relevant manager in good time. All other general rules of the Company shall apply equally to the Employee.
 

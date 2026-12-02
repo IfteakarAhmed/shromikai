@@ -1,0 +1,26 @@
+id: scl-0041-bn
+provenance: synthetic
+source: team spec (scl-0041) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0041
+specId: scl-0041
+specSha256: eaec2b147736290d74c80c3bf11885d5b531b767e83c900a6fbb2f4d3a5c702e
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: formal legal drafting
+clausesInContract: 8
+clausesRejectedAndLeftOut: 2
+translation: model-written from the spec
+specCostMicrosUsd: 2574
+specTokensIn: 7034
+specTokensOut: 4706

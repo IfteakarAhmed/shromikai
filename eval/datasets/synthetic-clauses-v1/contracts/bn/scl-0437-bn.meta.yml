@@ -1,0 +1,26 @@
+id: scl-0437-bn
+provenance: synthetic
+source: team spec (scl-0437) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0437
+specId: scl-0437
+specSha256: 9a88163dacc2fc30c16d16fa7225c315e8cdef64dbd7091f70333d3886b9f1b2
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1275
+specTokensIn: 2656
+specTokensOut: 2340

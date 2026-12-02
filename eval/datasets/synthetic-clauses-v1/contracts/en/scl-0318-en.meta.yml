@@ -1,0 +1,26 @@
+id: scl-0318-en
+provenance: synthetic
+source: team spec (scl-0318) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0318
+specId: scl-0318
+specSha256: 64dcd0b78f94061e8d22d321b1d0a58e9d6cae061a4040938f8adfc36b481fd9
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: construction
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1953
+specTokensIn: 4993
+specTokensOut: 3551

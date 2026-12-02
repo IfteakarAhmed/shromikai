@@ -1,0 +1,26 @@
+id: scl-0282-bn
+provenance: synthetic
+source: team spec (scl-0282) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0282
+specId: scl-0282
+specSha256: 11503de37040ec995c9273cdd0918a22d5775e8909b1c0ca692de14e56950870
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1644
+specTokensIn: 2318
+specTokensOut: 3146

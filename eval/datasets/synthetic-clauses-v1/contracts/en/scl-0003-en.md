@@ -2,41 +2,33 @@
 
 ## Clause 1
 
-You are appointed to a position with the Employer, and the duties and reporting line for the position will be determined later at the Employer's discretion.
+The Employer appoints the Employee to the construction project. The job title and line of reporting will be determined in accordance with the arrangement referred to in the appointment letter.
 
 ## Clause 2
 
-For the first few months of employment, the Employee's work will be under supervision. At the end of this period, the Employee's work will be evaluated and permanent employment will be confirmed.
+The first part of the employment will be treated as a probationary period. At the end of this period, the Employer will inform the Employee whether the appointment will be made permanent, based on an assessment of the Employee's work.
 
 ## Clause 3
 
-The Employee's monthly wage will be fixed at the rate stated in the appointment letter. Allowances for transport, food and other purposes will be paid according to the Company's usual rules. The Employer may review increments from time to time based on performance and the Company's financial position. The rate and timing of any increment will be decided by the Employer and will be communicated in writing.
+The Employee will receive a monthly wage at a fixed amount, which will be stated in writing in the appointment letter. Where applicable, transport, food and housing allowances may be added to the wage, with their amounts and conditions determined according to company policy. The Employer may from time to time review a wage increase based on the quality of work and performance. The same method will be followed for annual increments.
 
 ## Clause 4
 
-The Employee's wages will be paid within 6 (six) working days after the end of each wage period. No deduction will be made from wages other than lawful deductions.
+Wages will be paid within 6 working days after the end of each wage period. Apart from deductions permitted by law, no other deduction may be made.
 
 ## Clause 5
 
-The Employee's ordinary working hours will be 12 (twelve) hours per day. Shifts and the work schedule will be set according to the needs of the project.
+The Employee's ordinary working hours will be 12 hours per day. Work shifts and timetables will be set by the Employer according to the needs of the project.
 
 ## Clause 6
 
-For overtime work, the Employee will receive overtime pay at two and a half times (two point five times) the ordinary rate.
+The Employee may take 11 days of sick leave per year on full wages. A medical certificate must be submitted in case of illness. Casual and annual leave will be administered in accordance with the company's leave policy.
 
 ## Clause 7
 
-In a factory, the Employee will be entitled to 1 (one) paid weekly rest day. National and religious festival holidays will apply according to government notifications and the Company's holiday list, although when a particular holiday takes effect may depend on the progress of project work.
+This contract and the appointment letter constitute the entire understanding between the parties. No amendment to them will be valid without written consent. If any one clause is held to be invalid, the other clauses will remain in force.
 
 ## Clause 8
 
-The Employee will be entitled to 11 (eleven) days of sick leave per year, for which full wages will be paid. This leave must be taken within the year, although some adjustment may be made based on the Company's average attendance.
-
-## Clause 9
-
-This agreement supersedes all earlier discussions between the Employee and the Employer. Any amendment must be made in writing with the consent of both parties. If any one term becomes invalid, the remaining terms will continue in force.
-
-## Clause 10
-
-It is the Employee's responsibility to maintain orderly conduct at the workplace. Use of safety equipment and compliance with the Company's internal rules are required, although the detailed particulars of these rules may later be notified separately on the Employer's instruction.
+It is the Employee's responsibility to use safety equipment and to follow the rules of the construction site at the workplace. Various aspects of the work will be carried out in accordance with the instructions of project management.
 

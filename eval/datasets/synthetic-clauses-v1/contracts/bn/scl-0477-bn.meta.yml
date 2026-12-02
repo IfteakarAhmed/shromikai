@@ -1,0 +1,26 @@
+id: scl-0477-bn
+provenance: synthetic
+source: team spec (scl-0477) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0477
+specId: scl-0477
+specSha256: 33d5415e1dabaec7f370609ee08533fe228fbc067c73b9169174a00b7e26c16a
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-03'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: ready-made garments
+register: plain everyday language
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1813
+specTokensIn: 4653
+specTokensOut: 3338

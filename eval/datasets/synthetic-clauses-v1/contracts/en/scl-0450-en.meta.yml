@@ -1,0 +1,26 @@
+id: scl-0450-en
+provenance: synthetic
+source: team spec (scl-0450) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0450
+specId: scl-0450
+specSha256: e71ce9f3eafb8052ca3b8354b44a9e1c75522f60b7cc800f9f7efb2c4cf5c661
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: tea estate
+register: concise sentences
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1889
+specTokensIn: 7052
+specTokensOut: 3332

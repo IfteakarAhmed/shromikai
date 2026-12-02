@@ -1,0 +1,26 @@
+id: scl-0390-bn
+provenance: synthetic
+source: team spec (scl-0390) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0390
+specId: scl-0390
+specSha256: 4600be971bcd082abe74ea936e49b51cf4f998ef1ac2d357c9dd863ed4341df9
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: retail shop
+register: concise sentences
+clausesInContract: 9
+clausesRejectedAndLeftOut: 1
+translation: model-written from the spec
+specCostMicrosUsd: 1718
+specTokensIn: 6317
+specTokensOut: 3136

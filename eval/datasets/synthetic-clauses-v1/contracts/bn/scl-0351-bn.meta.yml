@@ -1,0 +1,26 @@
+id: scl-0351-bn
+provenance: synthetic
+source: team spec (scl-0351) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0351
+specId: scl-0351
+specSha256: 3a730625479a39db7c8e3dc333c9397047984aaba78ba705851cf5bcd57d9e0c
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: ready-made garments
+register: formal legal drafting
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1929
+specTokensIn: 5007
+specTokensOut: 3499

@@ -1,0 +1,26 @@
+id: scl-0258-bn
+provenance: synthetic
+source: team spec (scl-0258) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0258
+specId: scl-0258
+specSha256: 4825f10d9e1ceec32dcaf4207edbee49f0e18061e0c94182d90441ac2f237a98
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 3
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 8d9318b
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+run: full
+sector: pharmaceutical factory
+register: offer-letter style
+clausesInContract: 10
+clausesRejectedAndLeftOut: 0
+translation: model-written from the spec
+specCostMicrosUsd: 1889
+specTokensIn: 2436
+specTokensOut: 3613
