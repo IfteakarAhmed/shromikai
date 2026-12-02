@@ -318,4 +318,75 @@ class ClauseDatasetChecksTest {
     assertThat(ClauseDatasetChecks.pairProblem("দশ (দশ) দিন", "ten days"))
         .isEqualTo("ECHO_OR_SCRIPT_MIX");
   }
+
+  // ---------------------------------------------------------------- direction of a limit
+
+  @Test
+  void shouldFindTheDirectionWordsOfAClause_inBothLanguages() {
+    assertThat(ClauseDatasetChecks.directionsIn("at most 8 hours")).containsExactly("MAX");
+    assertThat(ClauseDatasetChecks.directionsIn("up to 60 hours a week")).containsExactly("MAX");
+    assertThat(ClauseDatasetChecks.directionsIn("shall not exceed 10 hours"))
+        .containsExactly("MAX");
+    assertThat(ClauseDatasetChecks.directionsIn("not less than 120 days")).containsExactly("MIN");
+    assertThat(ClauseDatasetChecks.directionsIn("a minimum of 7 days")).containsExactly("MIN");
+    assertThat(ClauseDatasetChecks.directionsIn("সর্বোচ্চ ১২০ দিন")).containsExactly("MAX");
+    assertThat(ClauseDatasetChecks.directionsIn("৮ ঘণ্টার বেশি হবে না")).containsExactly("MAX");
+    assertThat(ClauseDatasetChecks.directionsIn("কমপক্ষে সাত দিন")).containsExactly("MIN");
+    assertThat(ClauseDatasetChecks.directionsIn("ন্যূনতম ১০ দিন")).containsExactly("MIN");
+    assertThat(ClauseDatasetChecks.directionsIn("১০ দিনের কম হবে না")).containsExactly("MIN");
+    assertThat(ClauseDatasetChecks.directionsIn("ten days of leave")).isEmpty();
+  }
+
+  @Test
+  void shouldNotTakeOrdinaryWordingForADirection() {
+    assertThat(ClauseDatasetChecks.directionsIn("overtime exceeding eight hours")).isEmpty();
+    assertThat(ClauseDatasetChecks.directionsIn("kept up to date")).isEmpty();
+    assertThat(ClauseDatasetChecks.directionsIn("paid not less than the minimum wage"))
+        .containsExactly("MIN");
+    assertThat(ClauseDatasetChecks.directionsIn("the minimum wage applies")).isEmpty();
+    assertThat(ClauseDatasetChecks.directionsIn("ন্যূনতম মজুরি আইন অনুযায়ী")).isEmpty();
+    assertThat(ClauseDatasetChecks.directionsIn("on the shop floor")).isEmpty();
+  }
+
+  @Test
+  void shouldFlagADirectionThatContradictsTheSpec_inEitherText() {
+    // The spec says the law sets a maximum (hours): "at least" contradicts it.
+    assertThat(ClauseDatasetChecks.directionProblem("সর্বনিম্ন ৮ ঘণ্টা", "8 hours", "MAX"))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.directionProblem("৮ ঘণ্টা", "at least 8 hours", "MAX")).isTrue();
+    // The spec says minimum (leave): "at most" and "up to" contradict it, the case seen in the
+    // data.
+    assertThat(ClauseDatasetChecks.directionProblem("সর্বোচ্চ ১২০ দিন", "120 days", "MIN"))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.directionProblem("১২০ দিন", "up to 120 days", "MIN")).isTrue();
+  }
+
+  @Test
+  void shouldAcceptADirectionThatMatchesTheSpec_orNone() {
+    assertThat(ClauseDatasetChecks.directionProblem("সর্বোচ্চ ৮ ঘণ্টা", "at most 8 hours", "MAX"))
+        .isFalse();
+    assertThat(ClauseDatasetChecks.directionProblem("৮ ঘণ্টা", "8 hours", "MAX")).isFalse();
+    assertThat(
+            ClauseDatasetChecks.directionProblem(
+                "কমপক্ষে ১২০ দিন", "not less than 120 days", "MIN"))
+        .isFalse();
+    assertThat(ClauseDatasetChecks.directionProblem("১২০ দিন", "120 days", "MIN")).isFalse();
+  }
+
+  @Test
+  void shouldFlagBanglaAndEnglishThatPointOppositeWays_whateverTheSpec() {
+    assertThat(ClauseDatasetChecks.directionProblem("সর্বোচ্চ ১০ দিন", "at least 10 days", null))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.directionProblem("সর্বোচ্চ ১০ দিন", "at most 10 days", null))
+        .isFalse();
+    assertThat(ClauseDatasetChecks.directionProblem("১০ দিন", "at least 10 days", null)).isFalse();
+  }
+
+  @Test
+  void shouldReportADirectionMismatchAsAPairProblem() {
+    assertThat(ClauseDatasetChecks.pairProblem("সর্বোচ্চ ১২০ দিন", "120 days", "MIN"))
+        .isEqualTo("DIRECTION_MISMATCH");
+    assertThat(ClauseDatasetChecks.pairProblem("১২০ দিন", "120 days", "MIN")).isNull();
+    assertThat(ClauseDatasetChecks.pairProblem("১২০ দিন", "120 days")).isNull();
+  }
 }

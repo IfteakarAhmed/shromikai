@@ -49,8 +49,12 @@ public final class ClauseDatasetScan {
       if (bn == null || en == null) {
         continue;
       }
+      JsonNode kind = bn.path("gold").path("limitKind");
       String reason =
-          ClauseDatasetChecks.pairProblem(bn.path("text").asText(), en.path("text").asText());
+          ClauseDatasetChecks.pairProblem(
+              bn.path("text").asText(),
+              en.path("text").asText(),
+              kind.isTextual() ? kind.asText() : null);
       if (reason != null) {
         String[] k = e.getKey().split("\\|");
         out.add(new Flag(k[0], k[1], reason, bn.path("text").asText(), en.path("text").asText()));

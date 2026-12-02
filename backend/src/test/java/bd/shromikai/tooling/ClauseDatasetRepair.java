@@ -278,7 +278,9 @@ public final class ClauseDatasetRepair {
     summary.put("stopAtUsd", oldSummary.path("stopAtUsd").asDouble());
     Map<String, Object> repair = new LinkedHashMap<>();
     repair.put(
-        "checksAdded", List.of("STRAY_STYLE_TOKEN", "NUMBER_MISMATCH", "ECHO_OR_SCRIPT_MIX"));
+        "checksAdded",
+        List.of(
+            "STRAY_STYLE_TOKEN", "NUMBER_MISMATCH", "ECHO_OR_SCRIPT_MIX", "DIRECTION_MISMATCH"));
     repair.put("acceptedPairsBefore", pairsBefore);
     repair.put("pairsFlaggedOnScan", flaggedCount);
     repair.put("flaggedByReason", flaggedByReason);

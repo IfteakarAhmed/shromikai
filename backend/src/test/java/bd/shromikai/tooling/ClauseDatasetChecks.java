@@ -415,8 +415,81 @@ final class ClauseDatasetChecks {
         || e.codePoints().anyMatch(c -> c >= 0x0980 && c <= 0x09FF);
   }
 
+  // ---------------------------------------------------------------- direction of a limit
+
+  private static Pattern directionPattern(String... alternatives) {
+    return Pattern.compile(
+        Normalizer.normalize("(?:" + String.join("|", alternatives) + ")", Normalizer.Form.NFC),
+        Pattern.CASE_INSENSITIVE);
+  }
+
+  private static final Pattern MAX_WORDS =
+      directionPattern(
+          "\\bat\\s+(?:the\\s+)?most\\b",
+          "\\bmaximum\\b",
+          "\\bup\\s+to\\b(?!\\s+date)",
+          "\\b(?:not|no)\\s+more\\s+than\\b",
+          "\\b(?:not|cannot|can\\s?not)\\s+exceed(?:ing)?\\b",
+          "\\bupper\\s+limit\\b",
+          "\\bceiling\\b",
+          "সর্বোচ্চ",
+          "সর্বাধিক",
+          "(?:বেশি|অধিক)\\s+(?:হবে\\s+না|নয়)",
+          "অতিক্রম\\s+(?:করবে\\s+না|করতে\\s+পারবে\\s+না|করা\\s+যাবে\\s+না)");
+
+  private static final Pattern MIN_WORDS =
+      directionPattern(
+          "\\bat\\s+least\\b",
+          "\\bminimum\\b(?!\\s+wages?\\b)",
+          "\\b(?:not|no)\\s+less\\s+than\\b",
+          "\\b(?:not|no)\\s+fewer\\s+than\\b",
+          "\\blower\\s+limit\\b",
+          "সর্বনিম্ন",
+          "কম\\s?পক্ষে",
+          "অন্তত",
+          "ন্যূনতম(?!\\s+(?:মজুরি|মজুরী|বেতন))",
+          "কম\\s+(?:হবে\\s+না|নয়)",
+          "কমে\\s+নয়");
+
+  /** The direction words a clause uses: {@code MAX} (at most, up to) and/or {@code MIN}. */
+  static Set<String> directionsIn(String text) {
+    String nfc = Normalizer.normalize(text, Normalizer.Form.NFC);
+    Set<String> out = new LinkedHashSet<>();
+    if (MAX_WORDS.matcher(nfc).find()) {
+      out.add("MAX");
+    }
+    if (MIN_WORDS.matcher(nfc).find()) {
+      out.add("MIN");
+    }
+    return out;
+  }
+
+  /**
+   * True when a clause pair's direction wording is wrong: a word that contradicts the direction of
+   * the limit in the spec ({@code limitKind} MAX or MIN, null when the clause has none), in the
+   * Bangla or the English text, or the two texts pointing opposite ways. A direction word in only
+   * one of the two texts is not flagged.
+   */
+  static boolean directionProblem(String bn, String en, String limitKind) {
+    Set<String> b = directionsIn(bn);
+    Set<String> e = directionsIn(en);
+    if (limitKind != null) {
+      String opposite = limitKind.equals("MAX") ? "MIN" : "MAX";
+      if (b.contains(opposite) || e.contains(opposite)) {
+        return true;
+      }
+    }
+    return (b.contains("MAX") && e.contains("MIN") && !e.contains("MAX"))
+        || (b.contains("MIN") && e.contains("MAX") && !e.contains("MIN"));
+  }
+
   /** The first problem of a clause pair found by the pair checks, or null. */
   static String pairProblem(String bn, String en) {
+    return pairProblem(bn, en, null);
+  }
+
+  /** As above, with the direction of the spec's limit ({@code MAX}, {@code MIN} or null). */
+  static String pairProblem(String bn, String en, String limitKind) {
     if (hasStrayStyleToken(bn) || hasStrayStyleToken(en)) {
       return "STRAY_STYLE_TOKEN";
     }
@@ -425,6 +498,9 @@ final class ClauseDatasetChecks {
     }
     if (!numbersConsistent(bn, en)) {
       return "NUMBER_MISMATCH";
+    }
+    if (directionProblem(bn, en, limitKind)) {
+      return "DIRECTION_MISMATCH";
     }
     return null;
   }

@@ -422,7 +422,7 @@ public final class ClauseDatasetPilot {
         Map<String, Object> visible =
             new LinkedHashMap<>((Map<String, Object>) state.get(id).spec.get("modelView"));
         if (attempt > 0 || state.get(id).repair) {
-          visible.put("retry", "rejected: " + state.get(id).reason);
+          visible.put("retry", retryHint(state.get(id).reason));
         }
         viewClauses.add(COMPACT.valueToTree(visible));
       }
@@ -602,6 +602,16 @@ public final class ClauseDatasetPilot {
     }
   }
 
+  /** What the model is told about a rejected clause; the direction reason is spelled out. */
+  static String retryHint(String reason) {
+    if ("DIRECTION_MISMATCH".equals(reason)) {
+      return "rejected: DIRECTION_MISMATCH (words such as at most, at least, maximum, minimum or"
+          + " up to contradicted the intended meaning or differed between the two languages; state"
+          + " the value plainly without such words, in both languages)";
+    }
+    return "rejected: " + reason;
+  }
+
   /** The reason a clause pair is rejected, or null when it is accepted (and added to the pool). */
   private static String evaluate(Run run, ClauseState cs, String bn, String en, int attempt) {
     if (bn.isBlank() || en.isBlank() || bn.equals("UNWRITABLE") || en.equals("UNWRITABLE")) {
@@ -638,7 +648,11 @@ public final class ClauseDatasetPilot {
     if (ClauseDatasetChecks.unitLeak(bn, units) || ClauseDatasetChecks.unitLeak(en, units)) {
       return "UNIT_LEAK";
     }
-    String pairProblem = ClauseDatasetChecks.pairProblem(bn, en);
+    @SuppressWarnings("unchecked")
+    Map<String, Object> gold = (Map<String, Object>) cs.spec.get("gold");
+    String pairProblem =
+        ClauseDatasetChecks.pairProblem(
+            bn, en, gold == null ? null : (String) gold.get("limitKind"));
     if (pairProblem != null) {
       return pairProblem;
     }
@@ -1073,7 +1087,7 @@ public final class ClauseDatasetPilot {
     if (s.get("repairRuns") instanceof List<?> runs && !runs.isEmpty()) {
       md.append("\n## Repair and top-up\n\n");
       md.append(
-          "After the first run, pair checks were added (`STRAY_STYLE_TOKEN`: a leaked instruction word such as `(WORDS)`; `NUMBER_MISMATCH`: the Bangla and English clause do not state the same numbers; `ECHO_OR_SCRIPT_MIX`: a number or short phrase echoed in brackets, a Latin word in brackets in Bangla text or Bangla letters in English text). Each repair run scans the whole dataset, regenerates only the flagged pairs (at most twice each) and, if the dataset has fewer than 5,000 accepted pairs, adds new specifications after the existing ones.\n\n");
+          "After the first run, pair checks were added (`STRAY_STYLE_TOKEN`: a leaked instruction word such as `(WORDS)`; `NUMBER_MISMATCH`: the Bangla and English clause do not state the same numbers; `ECHO_OR_SCRIPT_MIX`: a number or short phrase echoed in brackets, a Latin word in brackets in Bangla text or Bangla letters in English text; `DIRECTION_MISMATCH`: a direction word such as at most / at least that contradicts the direction of the limit in the spec, in either language, or points opposite ways in the two texts). Each repair run scans the whole dataset, regenerates only the flagged pairs (at most twice each) and, if the dataset has fewer than 5,000 accepted pairs, adds new specifications after the existing ones.\n\n");
       int n = 0;
       for (Object o : runs) {
         Map<?, ?> r = (Map<?, ?>) o;
