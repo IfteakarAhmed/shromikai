@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import bd.shromikai.testsupport.Requirement;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -260,5 +261,25 @@ class ClauseDatasetSpecsTest {
 
     assertThat(more.subList(0, 8)).isEqualTo(few);
     assertThat(more.get(13).get("id")).isEqualTo("scl-0014");
+  }
+
+  @Test
+  void shouldListTheKeysOfEveryModelViewFactInOneFixedOrder() {
+    // Map.of iterates in a different order in every JVM run; the written spec files must not.
+    int seen = 0;
+    for (Map<String, Object> spec : build(10, 7)) {
+      for (Map<String, Object> c : clauses(spec)) {
+        @SuppressWarnings("unchecked")
+        Map<String, Object> view = (Map<String, Object>) c.get("modelView");
+        if (view.get("facts") instanceof List<?> facts) {
+          for (Object f : facts) {
+            seen++;
+            assertThat(new ArrayList<Object>(((Map<?, ?>) f).keySet()))
+                .containsExactly("what", "value", "unit");
+          }
+        }
+      }
+    }
+    assertThat(seen).isGreaterThan(10);
   }
 }

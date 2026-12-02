@@ -258,15 +258,13 @@ final class ClauseDatasetSpecs {
         if (!facts.isEmpty()) {
           List<Map<String, Object>> viewFacts = new ArrayList<>();
           facts.forEach(
-              f ->
-                  viewFacts.add(
-                      Map.of(
-                          "what",
-                          f.get("what"),
-                          "value",
-                          f.get("value"),
-                          "unit",
-                          unitPhrase((String) f.get("unit")))));
+              f -> {
+                Map<String, Object> shown = new LinkedHashMap<>();
+                shown.put("what", f.get("what"));
+                shown.put("value", f.get("value"));
+                shown.put("unit", unitPhrase((String) f.get("unit")));
+                viewFacts.add(shown);
+              });
           view.put("facts", viewFacts);
           view.put("numberStyle", numberStyle);
         }

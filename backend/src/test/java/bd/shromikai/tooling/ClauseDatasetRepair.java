@@ -96,7 +96,11 @@ public final class ClauseDatasetRepair {
       String id = (String) spec.get("id");
       byte[] onDisk = Files.readAllBytes(ds.resolve("specs").resolve(id + ".spec.yaml"));
       byte[] rebuilt = ClauseDatasetPilot.dumpYaml(spec).getBytes(StandardCharsets.UTF_8);
-      if (!ClauseDatasetPilot.sha256(onDisk).equals(ClauseDatasetPilot.sha256(rebuilt))) {
+      // Compared as data, not as bytes: the first run wrote some key orders that differ.
+      Yaml yaml = new Yaml(new SafeConstructor(new LoaderOptions()));
+      if (!java.util.Objects.equals(
+          yaml.load(new String(onDisk, StandardCharsets.UTF_8)),
+          yaml.load(new String(rebuilt, StandardCharsets.UTF_8)))) {
         throw new IllegalStateException("spec " + id + " differs from the file on disk");
       }
       specSha.put(id, ClauseDatasetPilot.sha256(onDisk));
@@ -290,9 +294,20 @@ public final class ClauseDatasetRepair {
     repair.put("aborted", stats.aborted.get());
     repair.put("abortReason", stats.abortReason);
     repair.put("repairRunSpendUsd", thisRunMicros / 1e6);
+    repair.put("datasetLedgerSpentAtRepairStartUsd", run.spentAtStart() / 1e6);
+    repair.put("datasetLedgerSpentAtEndUsd", run.ledger().spentMicros() / 1e6);
     repair.put("repairRunCapUsd", run.runCapMicros() / 1e6);
     repair.put("repairStopAtUsd", run.abortMicros() / 1e6);
-    summary.put("repair", repair);
+    // Every repair run is kept as its own record; this run's is added to the earlier ones.
+    List<Object> runs = new ArrayList<>();
+    JsonNode earlier = oldSummary.path("repairRuns");
+    if (earlier.isArray()) {
+      earlier.forEach(n -> runs.add(ClauseDatasetPilot.COMPACT.convertValue(n, MAP)));
+    } else if (oldSummary.path("repair").isObject()) {
+      runs.add(ClauseDatasetPilot.COMPACT.convertValue(oldSummary.path("repair"), MAP));
+    }
+    runs.add(repair);
+    summary.put("repairRuns", runs);
     Files.writeString(
         ds.resolve("reports/dataset-report.json"),
         ClauseDatasetPilot.JSON.writeValueAsString(report) + "\n",
@@ -302,7 +317,7 @@ public final class ClauseDatasetRepair {
         ClauseDatasetPilot.markdown(report),
         StandardCharsets.UTF_8);
     ClauseDatasetPilot.writeManifest(ds);
-    System.out.println(ClauseDatasetPilot.JSON.writeValueAsString(summary.get("repair")));
+    System.out.println(ClauseDatasetPilot.JSON.writeValueAsString(repair));
     System.out.println("headline: " + summary.get("headline"));
   }
 

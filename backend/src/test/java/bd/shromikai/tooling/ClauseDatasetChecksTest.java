@@ -291,6 +291,19 @@ class ClauseDatasetChecksTest {
   }
 
   @Test
+  void shouldFindAPhraseOrANumberEchoedInBrackets() {
+    assertThat(ClauseDatasetChecks.hasEchoOrScriptMix("সাধারণ হারের দুই গুণ (দুই গুণ) হারে", "x"))
+        .isTrue();
+    assertThat(
+            ClauseDatasetChecks.hasEchoOrScriptMix(
+                "x", "The Employee will get 13 days (13 days) of leave"))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.hasEchoOrScriptMix("x", "notice 45 (45) days in advance"))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.hasEchoOrScriptMix("আট ঘণ্টা (আট ঘণ্টা) হবে", "x")).isTrue();
+  }
+
+  @Test
   void shouldAcceptAnOrdinaryBracketedNumber_andALatinWordInBangla() {
     assertThat(ClauseDatasetChecks.hasEchoOrScriptMix("ষাট (৬০) ঘণ্টা", "sixty (60) hours"))
         .isFalse();

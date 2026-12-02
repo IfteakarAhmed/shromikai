@@ -396,12 +396,15 @@ final class ClauseDatasetChecks {
     return a.equals(b);
   }
 
-  private static final Pattern ECHO = Pattern.compile("([\\p{L}\\p{M}]+)\\s*\\(\\s*\\1\\s*\\)");
+  private static final Pattern ECHO =
+      Pattern.compile(
+          "([\\p{L}\\p{M}\\p{N}]+(?:\\s+[\\p{L}\\p{M}\\p{N}]+){0,3})\\s*\\(\\s*\\1\\s*\\)");
   private static final Pattern LATIN_BRACKET = Pattern.compile("\\(\\s*[A-Za-z][A-Za-z\\s.'-]*\\)");
 
   /**
-   * True when a number word is echoed in brackets ("ten (ten) days"), the Bangla text has a Latin
-   * word in brackets ("পঞ্চাশ চার (fifty-four)") or the English text has Bangla letters in it.
+   * True when a number or a short phrase is echoed in brackets ("ten (ten) days", "13 days (13
+   * days)"), the Bangla text has a Latin word in brackets ("পঞ্চাশ চার (fifty-four)") or the
+   * English text has Bangla letters in it.
    */
   static boolean hasEchoOrScriptMix(String bn, String en) {
     String b = Normalizer.normalize(bn, Normalizer.Form.NFC);

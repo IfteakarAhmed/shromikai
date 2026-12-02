@@ -880,7 +880,7 @@ public final class ClauseDatasetPilot {
     summary.put("datasetLedgerCapUsd", DATASET_LEDGER_CAP_MICROS / 1e6);
     summary.put("tokensIn", stats.tokensIn.get());
     summary.put("tokensOut", stats.tokensOut.get());
-    summary.put("calls", contracts.stream().mapToInt(c -> (Integer) c.get("calls")).sum());
+    summary.put("calls", totalCalls(contracts));
     summary.put("costPerSpecUsd", perSpec / 1e6);
     summary.put("costPerContractTextUsd", perSpec / 2e6);
     summary.put("acceptedPairsPerSpec", pairsPerSpec);
@@ -904,6 +904,11 @@ public final class ClauseDatasetPilot {
     report.put("batches", batches);
     report.put("contracts", contracts);
     return report;
+  }
+
+  /** Calls over all contracts; a figure may be an Integer or, once merged, a Long. */
+  static int totalCalls(List<Map<String, Object>> contracts) {
+    return contracts.stream().mapToInt(c -> ((Number) c.get("calls")).intValue()).sum();
   }
 
   @SuppressWarnings("unchecked")
@@ -1065,39 +1070,52 @@ public final class ClauseDatasetPilot {
                     .append(" | ")
                     .append(b.get("cumulativeSpendUsd"))
                     .append(" |\n"));
-    if (s.get("repair") instanceof Map<?, ?> r) {
+    if (s.get("repairRuns") instanceof List<?> runs && !runs.isEmpty()) {
       md.append("\n## Repair and top-up\n\n");
       md.append(
-          "After the first run, three pair checks were added (`STRAY_STYLE_TOKEN`: a leaked instruction word such as `(WORDS)`; `NUMBER_MISMATCH`: the Bangla and English clause do not state the same numbers; `ECHO_OR_SCRIPT_MIX`: a number word echoed in brackets, a Latin word in brackets in Bangla text or Bangla letters in English text). They were run over the whole dataset, only the flagged pairs were regenerated (at most twice each), and new specifications were added until the dataset had at least 5,000 accepted pairs again.\n\n");
-      md.append("- Accepted pairs before: ")
-          .append(r.get("acceptedPairsBefore"))
-          .append("; flagged by the new checks: ")
-          .append(r.get("pairsFlaggedOnScan"))
-          .append(" ")
-          .append(r.get("flaggedByReason"))
-          .append("; regenerated and accepted: ")
-          .append(r.get("flaggedRecovered"))
-          .append("; still rejected after regeneration: ")
-          .append(r.get("flaggedStillRejected"))
-          .append(".\n");
-      md.append("- Top-up: ")
-          .append(r.get("topUpSpecs"))
-          .append(" new specifications in ")
-          .append(r.get("topUpRounds"))
-          .append(" round(s) ")
-          .append(r.get("topUpSpecIds"))
-          .append(".\n");
-      md.append("- Repair run spend: US$")
-          .append(r.get("repairRunSpendUsd"))
-          .append(" of a cap of US$")
-          .append(r.get("repairRunCapUsd"))
-          .append(" (stop at US$")
-          .append(r.get("repairStopAtUsd"))
-          .append(
-              Boolean.TRUE.equals(r.get("aborted"))
-                  ? "); **stopped early: " + r.get("abortReason") + "**"
-                  : ")")
-          .append(". The run spend above is the total of both runs.\n");
+          "After the first run, pair checks were added (`STRAY_STYLE_TOKEN`: a leaked instruction word such as `(WORDS)`; `NUMBER_MISMATCH`: the Bangla and English clause do not state the same numbers; `ECHO_OR_SCRIPT_MIX`: a number or short phrase echoed in brackets, a Latin word in brackets in Bangla text or Bangla letters in English text). Each repair run scans the whole dataset, regenerates only the flagged pairs (at most twice each) and, if the dataset has fewer than 5,000 accepted pairs, adds new specifications after the existing ones.\n\n");
+      int n = 0;
+      for (Object o : runs) {
+        Map<?, ?> r = (Map<?, ?>) o;
+        n++;
+        md.append("**Repair run ").append(n).append("**\n\n");
+        md.append("- Accepted pairs before: ")
+            .append(r.get("acceptedPairsBefore"))
+            .append("; flagged: ")
+            .append(r.get("pairsFlaggedOnScan"))
+            .append(" ")
+            .append(r.get("flaggedByReason"))
+            .append("; regenerated and accepted: ")
+            .append(r.get("flaggedRecovered"))
+            .append("; still rejected after regeneration: ")
+            .append(r.get("flaggedStillRejected"))
+            .append(".\n");
+        md.append("- Top-up: ")
+            .append(r.get("topUpSpecs"))
+            .append(" new specification(s) in ")
+            .append(r.get("topUpRounds"))
+            .append(" round(s) ")
+            .append(r.get("topUpSpecIds"))
+            .append(".\n");
+        md.append("- Spend of this run: US$")
+            .append(r.get("repairRunSpendUsd"))
+            .append(" of a cap of US$")
+            .append(r.get("repairRunCapUsd"))
+            .append(" (stop at US$")
+            .append(r.get("repairStopAtUsd"))
+            .append(
+                Boolean.TRUE.equals(r.get("aborted"))
+                    ? "); **stopped early: " + r.get("abortReason") + "**"
+                    : ")")
+            .append("; dataset ledger at its start US$")
+            .append(r.get("datasetLedgerSpentAtRepairStartUsd"))
+            .append(", at its end US$")
+            .append(r.get("datasetLedgerSpentAtEndUsd"))
+            .append(
+                " (the ledger also holds the pilots and any run that stopped before writing its report).\n\n");
+      }
+      md.append(
+          "The run spend in the cost section is the total of the first run and all repair runs.\n");
     }
     md.append("\n## Limitations\n\n");
     md.append(
