@@ -24,15 +24,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c01
     topic: maternity leave and benefit
     mode: STATE_FACTS
     length: short
     facts:
-    - value: 150
+    - what: maternity leave days
+      value: 150
       unit: days
-      what: maternity leave days
     numberStyle: WORDS
 - id: c02
   clauseType: NOTICE_AND_RESIGNATION
@@ -55,15 +56,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:27@amend-2026
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c02
     topic: the Employee's resignation and notice
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 75
+    - what: days of written notice a permanent Employee gives before resigning
+      value: 75
       unit: days
-      what: days of written notice a permanent Employee gives before resigning
     numberStyle: DIGITS
 - id: c03
   clauseType: TERMINATION
@@ -86,15 +88,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:26@original
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c03
     topic: termination of employment by the Employer and notice
     mode: STATE_FACTS_QUALIFIED
     length: medium
     facts:
-    - value: 120
+    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+      value: 120
       unit: days
-      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
     numberStyle: DIGITS
 - id: c04
   clauseType: DISCIPLINE_AND_MISCONDUCT
@@ -110,6 +113,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c04
     topic: misconduct, warnings and disciplinary procedure
@@ -129,6 +133,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c05
     topic: gratuity, provident fund and other end-of-service benefits
@@ -148,6 +153,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c06
     topic: transfer between sites and deployment
@@ -167,6 +173,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c07
     topic: confidentiality of business information
@@ -186,6 +193,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c08
     topic: restriction on joining a competitor after leaving
@@ -205,6 +213,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c09
     topic: ownership of work product and inventions
@@ -224,6 +233,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c10
     topic: workplace health, safety and protective equipment

@@ -254,7 +254,25 @@
       "datasetLedgerSpentAtEndUsd" : 1.009339,
       "repairRunCapUsd" : 0.3,
       "repairStopAtUsd" : 0.24
-    } ]
+    } ],
+    "directionBasis" : {
+      "textual" : {
+        "rows" : 2226,
+        "pairs" : 1113
+      },
+      "interpretive" : {
+        "rows" : 1268,
+        "pairs" : 634
+      },
+      "none" : {
+        "rows" : 6550,
+        "pairs" : 3275
+      }
+    },
+    "plantingRowsByDirectionBasis" : {
+      "textual" : [ "PT01", "PT02", "PT03", "PT04", "PT05", "PT06", "PT07", "PT09" ],
+      "interpretive" : [ "PT08", "PT10", "PT11" ]
+    }
   },
   "batches" : [ {
     "batch" : 1,

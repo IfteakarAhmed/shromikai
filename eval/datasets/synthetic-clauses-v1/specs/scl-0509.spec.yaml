@@ -18,6 +18,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c01
     topic: appointment, job title and reporting line
@@ -37,6 +38,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c02
     topic: probation period and confirmation
@@ -56,6 +58,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c03
     topic: monthly wage, allowances and increments
@@ -82,6 +85,7 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:123@amend-2013
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c04
     topic: when and how wages are paid and what may be deducted
@@ -113,6 +117,7 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:100@original
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c05
     topic: working hours and shifts
@@ -143,6 +148,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c06
     topic: overtime work and its pay
@@ -173,6 +179,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c07
     topic: weekly rest day and festival holidays
@@ -203,6 +210,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c08
     topic: casual, sick and annual leave
@@ -227,6 +235,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c09
     topic: entire agreement, amendment and severability
@@ -246,6 +255,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c10
     topic: a miscellaneous workplace rule not covered by another heading

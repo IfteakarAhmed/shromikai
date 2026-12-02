@@ -25,15 +25,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:102@original
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c01
     topic: working hours and shifts
     mode: STATE_FACTS
     length: long
     facts:
-    - value: 53
+    - what: ordinary working hours per week
+      value: 53
       unit: hours
-      what: ordinary working hours per week
     numberStyle: WORDS
 - id: c02
   clauseType: OVERTIME
@@ -55,15 +56,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c02
     topic: overtime work and its pay
     mode: STATE_FACTS
     length: long
     facts:
-    - value: 2.5
+    - what: overtime pay as a multiple of the ordinary rate
+      value: 2.5
       unit: times the ordinary rate
-      what: overtime pay as a multiple of the ordinary rate
     numberStyle: DIGITS
 - id: c03
   clauseType: REST_AND_HOLIDAYS
@@ -85,15 +87,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c03
     topic: weekly rest day and festival holidays
     mode: STATE_FACTS
     length: short
     facts:
-    - value: 13
+    - what: paid festival holidays per year
+      value: 13
       unit: days
-      what: paid festival holidays per year
     numberStyle: DIGITS
 - id: c04
   clauseType: LEAVE
@@ -115,15 +118,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c04
     topic: casual, sick and annual leave
     mode: STATE_FACTS
     length: long
     facts:
-    - value: 10
+    - what: casual leave days per year on full wages
+      value: 10
       unit: days
-      what: casual leave days per year on full wages
     numberStyle: DIGITS
 - id: c05
   clauseType: MATERNITY_BENEFIT
@@ -146,15 +150,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:47@amend-2026
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c05
     topic: maternity leave and benefit
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 90
+    - what: maternity leave days
+      value: 90
       unit: days
-      what: maternity leave days
     numberStyle: DIGITS
 - id: c06
   clauseType: NOTICE_AND_RESIGNATION
@@ -177,15 +182,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:27@amend-2026
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c06
     topic: the Employee's resignation and notice
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 90
+    - what: days of written notice a permanent Employee gives before resigning
+      value: 90
       unit: days
-      what: days of written notice a permanent Employee gives before resigning
     numberStyle: WORDS
 - id: c07
   clauseType: TERMINATION
@@ -207,15 +213,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c07
     topic: termination of employment by the Employer and notice
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 120
+    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+      value: 120
       unit: days
-      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
     numberStyle: WORDS
 - id: c08
   clauseType: DISCIPLINE_AND_MISCONDUCT
@@ -231,6 +238,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c08
     topic: misconduct, warnings and disciplinary procedure
@@ -250,6 +258,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c09
     topic: gratuity, provident fund and other end-of-service benefits
@@ -269,6 +278,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c10
     topic: transfer between sites and deployment

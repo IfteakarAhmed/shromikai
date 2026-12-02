@@ -18,6 +18,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c01
     topic: monthly wage, allowances and increments
@@ -44,15 +45,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:123@amend-2013
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c02
     topic: when and how wages are paid and what may be deducted
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 11
+    - what: working days after the wage period within which wages are paid
+      value: 11
       unit: working days
-      what: working days after the wage period within which wages are paid
     numberStyle: DIGITS
 - id: c03
   clauseType: WORKING_HOURS
@@ -74,15 +76,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c03
     topic: working hours and shifts
     mode: STATE_FACTS
     length: long
     facts:
-    - value: 48
+    - what: ordinary working hours per week
+      value: 48
       unit: hours
-      what: ordinary working hours per week
     numberStyle: DIGITS
 - id: c04
   clauseType: OVERTIME
@@ -105,15 +108,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:108@amend-2018
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c04
     topic: overtime work and its pay
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 1.5
+    - what: overtime pay as a multiple of the ordinary rate
+      value: 1.5
       unit: times the ordinary rate
-      what: overtime pay as a multiple of the ordinary rate
     numberStyle: DIGITS
 - id: c05
   clauseType: REST_AND_HOLIDAYS
@@ -135,15 +139,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c05
     topic: weekly rest day and festival holidays
     mode: STATE_FACTS
     length: short
     facts:
-    - value: 14
+    - what: paid festival holidays per year
+      value: 14
       unit: days
-      what: paid festival holidays per year
     numberStyle: BOTH
 - id: c06
   clauseType: LEAVE
@@ -166,15 +171,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:115@original
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c06
     topic: casual, sick and annual leave
     mode: STATE_FACTS_QUALIFIED
     length: medium
     facts:
-    - value: 10
+    - what: casual leave days per year on full wages
+      value: 10
       unit: days
-      what: casual leave days per year on full wages
     numberStyle: WORDS
 - id: c07
   clauseType: MATERNITY_BENEFIT
@@ -196,15 +202,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c07
     topic: maternity leave and benefit
     mode: STATE_FACTS
     length: short
     facts:
-    - value: 132
+    - what: maternity leave days
+      value: 132
       unit: days
-      what: maternity leave days
     numberStyle: DIGITS
 - id: c08
   clauseType: NOTICE_AND_RESIGNATION
@@ -226,15 +233,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c08
     topic: the Employee's resignation and notice
     mode: STATE_FACTS
     length: long
     facts:
-    - value: 60
+    - what: days of written notice a permanent Employee gives before resigning
+      value: 60
       unit: days
-      what: days of written notice a permanent Employee gives before resigning
     numberStyle: BOTH
 - id: c09
   clauseType: TERMINATION
@@ -257,15 +265,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:26@original
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c09
     topic: termination of employment by the Employer and notice
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 108
+    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+      value: 108
       unit: days
-      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
     numberStyle: DIGITS
 - id: c10
   clauseType: DISCIPLINE_AND_MISCONDUCT
@@ -281,6 +290,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c10
     topic: misconduct, warnings and disciplinary procedure

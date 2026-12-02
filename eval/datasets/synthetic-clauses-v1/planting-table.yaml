@@ -4,6 +4,9 @@
 # legalStatus: unreviewed on every row: no person has checked that a planted value really conflicts with the
 # law. mayBeLawfulUnder and caveat name other provisions under which the value might be lawful.
 # limitKind MAX: a larger value conflicts with the section; MIN: a smaller value conflicts.
+# directionBasis textual: the quote itself has a direction word (not more than, within), so the limitKind
+# follows the text. interpretive: the quote states a fixed term or entitlement with no direction word and the
+# limitKind is our reading of it (legal review pending); the direction check does not hold a clause to it.
 rows:
   - id: PT01
     clauseType: WORKING_HOURS
@@ -11,6 +14,7 @@ rows:
     value: 8
     unit: HOURS
     limitKind: MAX
+    directionBasis: textual
     sectionKey: "BLA-2006:100@original"
     quote: "সাধারণতঃ দৈনিক আট ঘণ্টার অধিক সময় কাজ করিবেন না"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29427.html"
@@ -26,6 +30,7 @@ rows:
     value: 48
     unit: HOURS
     limitKind: MAX
+    directionBasis: textual
     sectionKey: "BLA-2006:102@original"
     quote: "সপ্তাহে আটচল্লিশ ঘণ্টার অধিক সময় কাজ করিবেন না"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29429.html"
@@ -41,6 +46,7 @@ rows:
     value: 2
     unit: TIMES_ORDINARY_RATE
     limitKind: MIN
+    directionBasis: textual
     sectionKey: "BLA-2006:108@amend-2018"
     quote: "সাধারণ হারের দ্বিগুণ হারে ভাতা পাইবেন"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29435.html"
@@ -56,6 +62,7 @@ rows:
     value: 1
     unit: DAYS
     limitKind: MIN
+    directionBasis: textual
     sectionKey: "BLA-2006:103@amend-2018"
     quote: "প্রতি সপ্তাহে কারখানা ও শিল্পের ক্ষেত্রে একদিন"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29430.html"
@@ -71,6 +78,7 @@ rows:
     value: 13
     unit: DAYS
     limitKind: MIN
+    directionBasis: textual
     sectionKey: "BLA-2006:118@amend-2026"
     quote: "১৩ (তের)] দিনের মজুরীসহ উৎসব ছুটি"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29445.html"
@@ -86,6 +94,7 @@ rows:
     value: 10
     unit: DAYS
     limitKind: MIN
+    directionBasis: textual
     sectionKey: "BLA-2006:115@original"
     quote: "পূর্ণ মজুরীতে দশ দিনের নৈমিত্তিক ছুটি"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29442.html"
@@ -101,6 +110,7 @@ rows:
     value: 14
     unit: DAYS
     limitKind: MIN
+    directionBasis: textual
     sectionKey: "BLA-2006:116@original"
     quote: "পূর্ণ মজুরীতে চৌদ্দ দিনের পীড়া ছুটি"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29443.html"
@@ -116,6 +126,7 @@ rows:
     value: 120
     unit: DAYS
     limitKind: MIN
+    directionBasis: interpretive
     sectionKey: "BLA-2006:47@amend-2026"
     quote: "১২০ (একশত বিশ) দিন"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-26453.html"
@@ -131,6 +142,7 @@ rows:
     value: 7
     unit: WORKING_DAYS
     limitKind: MAX
+    directionBasis: textual
     sectionKey: "BLA-2006:123@amend-2013"
     quote: "পরবর্তী সাত কর্মদিবসের মধ্যে তাহার মজুরী পরিশোধ করিতে হইবে"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29450.html"
@@ -146,6 +158,7 @@ rows:
     value: 120
     unit: DAYS
     limitKind: MIN
+    directionBasis: interpretive
     sectionKey: "BLA-2006:26@original"
     quote: "একশত বিশ দিনের"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29913.html"
@@ -161,6 +174,7 @@ rows:
     value: 60
     unit: DAYS
     limitKind: MAX
+    directionBasis: interpretive
     sectionKey: "BLA-2006:27@amend-2026"
     quote: "ষাট দিনের লিখিত নোটিশ প্রদান করিয়া তাহার চাকুরী হইতে ইস্তফা দিতে পারিবেন"
     sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29914.html"

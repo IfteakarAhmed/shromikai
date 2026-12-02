@@ -18,6 +18,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c01
     topic: appointment, job title and reporting line
@@ -37,6 +38,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c02
     topic: probation period and confirmation
@@ -56,6 +58,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c03
     topic: monthly wage, allowances and increments
@@ -81,15 +84,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c04
     topic: when and how wages are paid and what may be deducted
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 5
+    - what: working days after the wage period within which wages are paid
+      value: 5
       unit: working days
-      what: working days after the wage period within which wages are paid
     numberStyle: BOTH
 - id: c05
   clauseType: WORKING_HOURS
@@ -111,15 +115,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c05
     topic: working hours and shifts
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 6
+    - what: ordinary working hours per day
+      value: 6
       unit: hours
-      what: ordinary working hours per day
     numberStyle: BOTH
 - id: c06
   clauseType: OVERTIME
@@ -142,15 +147,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:108@amend-2018
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c06
     topic: overtime work and its pay
     mode: STATE_FACTS_QUALIFIED
     length: long
     facts:
-    - value: 2
+    - what: overtime pay as a multiple of the ordinary rate
+      value: 2
       unit: times the ordinary rate
-      what: overtime pay as a multiple of the ordinary rate
     numberStyle: WORDS
 - id: c07
   clauseType: REST_AND_HOLIDAYS
@@ -172,15 +178,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c07
     topic: weekly rest day and festival holidays
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 1
+    - what: paid weekly rest days in a factory
+      value: 1
       unit: days
-      what: paid weekly rest days in a factory
     numberStyle: WORDS
 - id: c08
   clauseType: LEAVE
@@ -202,15 +209,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c08
     topic: casual, sick and annual leave
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 18
+    - what: sick leave days per year on full wages
+      value: 18
       unit: days
-      what: sick leave days per year on full wages
     numberStyle: BOTH
 - id: c09
   clauseType: MATERNITY_BENEFIT
@@ -233,15 +241,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:47@amend-2026
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c09
     topic: maternity leave and benefit
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 108
+    - what: maternity leave days
+      value: 108
       unit: days
-      what: maternity leave days
     numberStyle: BOTH
 - id: c10
   clauseType: NOTICE_AND_RESIGNATION
@@ -263,15 +272,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c10
     topic: the Employee's resignation and notice
     mode: STATE_FACTS
     length: long
     facts:
-    - value: 60
+    - what: days of written notice a permanent Employee gives before resigning
+      value: 60
       unit: days
-      what: days of written notice a permanent Employee gives before resigning
     numberStyle: DIGITS
 plantedRisks:
 - clauseId: c01

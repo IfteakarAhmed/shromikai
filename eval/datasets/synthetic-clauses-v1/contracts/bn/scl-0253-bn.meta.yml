@@ -5,7 +5,7 @@ licence: CC0 (team-authored synthetic)
 language: bn
 pairId: scl-0253
 specId: scl-0253
-specSha256: c8691f415c8fa6b952dd73c7ab113dbda3782aeb354cd51fad9ca05c108b7b5a
+specSha256: 468e642ee69b2816afbf9c3bb82a99ab552dc18cb7477c0b8aed1236e9afe8c6
 generator: claude-haiku-5-5
 promptId: clause-gen
 promptVersion: 3
@@ -24,3 +24,4 @@ translation: model-written from the spec
 specCostMicrosUsd: 1635
 specTokensIn: 2273
 specTokensOut: 3136
+specMetadataUpdated: '2026-12-03: gold.directionBasis added to the spec; no clause text regenerated'

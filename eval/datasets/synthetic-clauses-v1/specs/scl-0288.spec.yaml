@@ -25,15 +25,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:26@original
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c01
     topic: termination of employment by the Employer and notice
     mode: STATE_FACTS_QUALIFIED
     length: medium
     facts:
-    - value: 120
+    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+      value: 120
       unit: days
-      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
     numberStyle: DIGITS
 - id: c02
   clauseType: DISCIPLINE_AND_MISCONDUCT
@@ -49,6 +50,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c02
     topic: misconduct, warnings and disciplinary procedure
@@ -68,6 +70,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c03
     topic: gratuity, provident fund and other end-of-service benefits
@@ -87,6 +90,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c04
     topic: transfer between sites and deployment
@@ -106,6 +110,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c05
     topic: confidentiality of business information
@@ -125,6 +130,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c06
     topic: restriction on joining a competitor after leaving
@@ -144,6 +150,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c07
     topic: ownership of work product and inventions
@@ -163,6 +170,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c08
     topic: workplace health, safety and protective equipment
@@ -182,6 +190,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c09
     topic: how disputes between the parties are resolved
@@ -201,6 +210,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c10
     topic: the law and courts that govern the contract

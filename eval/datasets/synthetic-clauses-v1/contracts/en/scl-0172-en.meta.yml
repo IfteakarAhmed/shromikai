@@ -5,7 +5,7 @@ licence: CC0 (team-authored synthetic)
 language: en
 pairId: scl-0172
 specId: scl-0172
-specSha256: 81ebff7486ba8fdd3cfe9053fe09c912a1984baa9caab637b7e6de4267a8335d
+specSha256: 784bebdc6e5107700a5334f4f951db6cc9c3c558d812943425e34d41be483b24
 generator: claude-haiku-5-5
 promptId: clause-gen
 promptVersion: 3
@@ -24,3 +24,4 @@ translation: model translation of the Bangla clause, same call
 specCostMicrosUsd: 2103
 specTokensIn: 6225
 specTokensOut: 3925
+specMetadataUpdated: '2026-12-03: gold.directionBasis added to the spec; no clause text regenerated'

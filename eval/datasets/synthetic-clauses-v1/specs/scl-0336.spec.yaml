@@ -25,15 +25,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:118@amend-2026
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c01
     topic: weekly rest day and festival holidays
     mode: STATE_FACTS
     length: long
     facts:
-    - value: 12
+    - what: paid festival holidays per year
+      value: 12
       unit: days
-      what: paid festival holidays per year
     numberStyle: WORDS
 - id: c02
   clauseType: LEAVE
@@ -55,15 +56,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c02
     topic: casual, sick and annual leave
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 10
+    - what: casual leave days per year on full wages
+      value: 10
       unit: days
-      what: casual leave days per year on full wages
     numberStyle: DIGITS
 - id: c03
   clauseType: MATERNITY_BENEFIT
@@ -86,15 +88,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:47@amend-2026
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c03
     topic: maternity leave and benefit
     mode: STATE_FACTS
     length: long
     facts:
-    - value: 108
+    - what: maternity leave days
+      value: 108
       unit: days
-      what: maternity leave days
     numberStyle: DIGITS
 - id: c04
   clauseType: NOTICE_AND_RESIGNATION
@@ -116,15 +119,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c04
     topic: the Employee's resignation and notice
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 60
+    - what: days of written notice a permanent Employee gives before resigning
+      value: 60
       unit: days
-      what: days of written notice a permanent Employee gives before resigning
     numberStyle: BOTH
 - id: c05
   clauseType: TERMINATION
@@ -146,15 +150,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c05
     topic: termination of employment by the Employer and notice
     mode: STATE_FACTS
     length: long
     facts:
-    - value: 120
+    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+      value: 120
       unit: days
-      what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
     numberStyle: BOTH
 - id: c06
   clauseType: DISCIPLINE_AND_MISCONDUCT
@@ -170,6 +175,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c06
     topic: misconduct, warnings and disciplinary procedure
@@ -189,6 +195,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c07
     topic: gratuity, provident fund and other end-of-service benefits
@@ -208,6 +215,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c08
     topic: transfer between sites and deployment
@@ -227,6 +235,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c09
     topic: confidentiality of business information
@@ -246,6 +255,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c10
     topic: restriction on joining a competitor after leaving

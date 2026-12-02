@@ -18,6 +18,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c01
     topic: appointment, job title and reporting line
@@ -37,6 +38,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c02
     topic: probation period and confirmation
@@ -56,6 +58,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c03
     topic: monthly wage, allowances and increments
@@ -81,15 +84,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c04
     topic: when and how wages are paid and what may be deducted
     mode: STATE_FACTS
     length: short
     facts:
-    - value: 6
+    - what: working days after the wage period within which wages are paid
+      value: 6
       unit: working days
-      what: working days after the wage period within which wages are paid
     numberStyle: DIGITS
 - id: c05
   clauseType: INTELLECTUAL_PROPERTY
@@ -105,6 +109,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c05
     topic: ownership of work product and inventions
@@ -124,6 +129,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c06
     topic: workplace health, safety and protective equipment
@@ -143,6 +149,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c07
     topic: how disputes between the parties are resolved
@@ -162,6 +169,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c08
     topic: the law and courts that govern the contract
@@ -181,6 +189,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c09
     topic: entire agreement, amendment and severability
@@ -200,6 +209,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c10
     topic: a miscellaneous workplace rule not covered by another heading

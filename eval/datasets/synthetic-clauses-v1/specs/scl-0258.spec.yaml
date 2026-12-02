@@ -18,6 +18,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c01
     topic: appointment, job title and reporting line
@@ -37,6 +38,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c02
     topic: probation period and confirmation
@@ -56,6 +58,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c03
     topic: monthly wage, allowances and increments
@@ -81,15 +84,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c04
     topic: when and how wages are paid and what may be deducted
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 7
+    - what: working days after the wage period within which wages are paid
+      value: 7
       unit: working days
-      what: working days after the wage period within which wages are paid
     numberStyle: WORDS
 - id: c05
   clauseType: WORKING_HOURS
@@ -112,15 +116,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:102@original
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c05
     topic: working hours and shifts
     mode: STATE_FACTS_QUALIFIED
     length: medium
     facts:
-    - value: 48
+    - what: ordinary working hours per week
+      value: 48
       unit: hours
-      what: ordinary working hours per week
     numberStyle: BOTH
 - id: c06
   clauseType: OVERTIME
@@ -142,15 +147,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c06
     topic: overtime work and its pay
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 3
+    - what: overtime pay as a multiple of the ordinary rate
+      value: 3
       unit: times the ordinary rate
-      what: overtime pay as a multiple of the ordinary rate
     numberStyle: DIGITS
 - id: c07
   clauseType: DISPUTE_RESOLUTION
@@ -166,6 +172,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c07
     topic: how disputes between the parties are resolved
@@ -185,6 +192,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c08
     topic: the law and courts that govern the contract
@@ -204,6 +212,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c09
     topic: entire agreement, amendment and severability
@@ -223,6 +232,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c10
     topic: a miscellaneous workplace rule not covered by another heading

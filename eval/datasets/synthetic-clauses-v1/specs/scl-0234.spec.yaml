@@ -18,6 +18,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c01
     topic: appointment, job title and reporting line
@@ -37,6 +38,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c02
     topic: probation period and confirmation
@@ -56,6 +58,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c03
     topic: monthly wage, allowances and increments
@@ -81,15 +84,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c04
     topic: when and how wages are paid and what may be deducted
     mode: STATE_FACTS
     length: short
     facts:
-    - value: 6
+    - what: working days after the wage period within which wages are paid
+      value: 6
       unit: working days
-      what: working days after the wage period within which wages are paid
     numberStyle: DIGITS
 - id: c05
   clauseType: WORKING_HOURS
@@ -112,15 +116,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:102@original
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c05
     topic: working hours and shifts
     mode: STATE_FACTS
     length: short
     facts:
-    - value: 72
+    - what: ordinary working hours per week
+      value: 72
       unit: hours
-      what: ordinary working hours per week
     numberStyle: WORDS
 - id: c06
   clauseType: OVERTIME
@@ -142,15 +147,16 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c06
     topic: overtime work and its pay
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 2
+    - what: overtime pay as a multiple of the ordinary rate
+      value: 2
       unit: times the ordinary rate
-      what: overtime pay as a multiple of the ordinary rate
     numberStyle: DIGITS
 - id: c07
   clauseType: REST_AND_HOLIDAYS
@@ -173,15 +179,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:118@amend-2026
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c07
     topic: weekly rest day and festival holidays
     mode: STATE_FACTS
     length: medium
     facts:
-    - value: 12
+    - what: paid festival holidays per year
+      value: 12
       unit: days
-      what: paid festival holidays per year
     numberStyle: DIGITS
 - id: c08
   clauseType: LEAVE
@@ -204,15 +211,16 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:115@original
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c08
     topic: casual, sick and annual leave
     mode: STATE_FACTS
     length: short
     facts:
-    - value: 9
+    - what: casual leave days per year on full wages
+      value: 9
       unit: days
-      what: casual leave days per year on full wages
     numberStyle: BOTH
 - id: c09
   clauseType: GENERAL_PROVISIONS
@@ -228,6 +236,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c09
     topic: entire agreement, amendment and severability
@@ -247,6 +256,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c10
     topic: a miscellaneous workplace rule not covered by another heading

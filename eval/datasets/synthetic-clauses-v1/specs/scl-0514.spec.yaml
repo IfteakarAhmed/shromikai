@@ -25,6 +25,7 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:102@original
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c01
     topic: working hours and shifts
@@ -55,6 +56,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: &id001 []
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c02
     topic: overtime work and its pay
@@ -86,6 +88,7 @@ clauses:
     acceptableSectionKeys:
     - BLA-2006:118@amend-2026
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c03
     topic: weekly rest day and festival holidays
@@ -116,6 +119,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: textual
   modelView:
     id: c04
     topic: casual, sick and annual leave
@@ -146,6 +150,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c05
     topic: maternity leave and benefit
@@ -176,6 +181,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c06
     topic: the Employee's resignation and notice
@@ -206,6 +212,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: unreviewed
+    directionBasis: interpretive
   modelView:
     id: c07
     topic: termination of employment by the Employer and notice
@@ -230,6 +237,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c08
     topic: misconduct, warnings and disciplinary procedure
@@ -249,6 +257,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c09
     topic: gratuity, provident fund and other end-of-service benefits
@@ -268,6 +277,7 @@ clauses:
     requiresCitation: false
     acceptableSectionKeys: *id001
     legalStatus: null
+    directionBasis: null
   modelView:
     id: c10
     topic: transfer between sites and deployment

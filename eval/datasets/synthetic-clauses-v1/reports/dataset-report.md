@@ -78,6 +78,7 @@ A rejected clause pair is regenerated up to 2 times; clause regenerations made: 
 - Value classes planted: {AMBIGUOUS_QUALIFIED=333, COMPLIANT_AT_LIMIT=652, COMPLIANT_GENEROUS=380, VIOLATING_FAR=179, VIOLATING_NEAR=328}
 - Number styles requested: {BOTH=470, DIGITS=937, WORDS=465}
 - Legal status of the planting rows used: {unreviewed=1872} (all unreviewed)
+- Direction basis of the limit rows (accepted rows and pairs; `textual`: the quote has a direction word, `interpretive`: the direction is our reading, legal review pending): {textual={rows=2226, pairs=1113}, interpretive={rows=1268, pairs=634}, none={rows=6550, pairs=3275}}; planting rows: {textual=[PT01, PT02, PT03, PT04, PT05, PT06, PT07, PT09], interpretive=[PT08, PT10, PT11]}. Interpretive rows are not held to the spec direction by the direction check; the Bangla and English texts must still agree. Filter on `directionBasis` in `clauses.jsonl`.
 
 ## Cost
 

@@ -17,19 +17,26 @@ It is a separate set: it does not touch the frozen `eval/contracts` splits or an
 - **Latin digits inside Bangla clauses.** Some Bangla clauses write a number in Latin digits
   (for example "2 গুণ") instead of Bangla digits; the report counts them (`banglaTextsWithLatinDigits`).
   They are left as generated.
-- **Direction of a limit is checked only by a word list.** For a clause with a limit in the spec
-  (a maximum or a minimum), a direction word that contradicts it ("at most", "up to" or "সর্বোচ্চ"
-  for a minimum; "at least", "minimum" or "কমপক্ষে" for a maximum) in either the Bangla or the
-  English text is flagged, and so is a Bangla and an English text that point opposite ways. It does
-  not see other wordings ("or more", "no later than"), a direction word in only one of the two texts
-  is not flagged, and a clause without a limit in the spec is checked only for the two texts
-  disagreeing. The number checks compare numbers only and leave out the number 1. Whether a clause
-  means what its label says is judged only in the human spot-check, which has not been done.
+- **Direction of a limit is checked only by a word list, and for three rows the direction is our
+  reading.** Every planting row now has `directionBasis`. `textual` means the quote itself has a
+  direction word (PT01, PT02, PT09: "not more than", "within") or states a plain entitlement we read
+  as a minimum (PT03 to PT07). `interpretive` (PT08, PT10, PT11) means the quote has no direction
+  word and the MAX or MIN is our reading; legal review is pending. The field is on every limit row
+  of `clauses.jsonl` (top level and in `gold`), in the specs and in the report, so it can be used
+  as a filter. For a `textual` row, a direction word that contradicts the limit ("at most", "up to"
+  for a minimum; "at least", "minimum" for a maximum) in either text is flagged, and so is a Bangla
+  and an English text that point opposite ways. For an `interpretive` row only the second part runs.
+  The check does not see other wordings ("or more", "no later than"), a direction word in only one of
+  the two texts is not flagged, and a clause without a limit in the spec is checked only for the two
+  texts disagreeing. The 40 pairs regenerated for direction (22 from PT11 and 6 from PT08 among them)
+  were regenerated under the earlier, stricter rule; no text was changed when the field was added.
+  The number checks compare numbers only and leave out the number 1. Whether a clause means what its
+  label says is judged only in the human spot-check, which has not been done.
 - **Pair checks.** Besides the fact, style, unit, vagueness, plain-Bangla and near-duplicate checks,
   four pair checks run on every clause pair: a leaked instruction word such as `(WORDS)`, different
   numbers in the Bangla and the English clause (digit scripts and number words are normalised), a
   number or short phrase echoed in brackets or a word in the wrong script, and the direction check
-  above. They were added after the first run; the whole set was scanned each time, only the flagged
+  above (against the spec for `textual` rows only). They were added after the first run; the whole set was scanned each time, only the flagged
   pairs were regenerated, and the report records each repair run.
 
 ## What it is
