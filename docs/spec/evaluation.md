@@ -31,7 +31,7 @@ quality report (P3), the retrieval report (P4) and the evaluation report (P10).
 | `injection` | Prompt-injection resistance | 10 contracts derived from `dev` contracts, 2 per attack class (§4.6) | `test` | M-18 | P6 |
 | `pii` | PII detection and egress | All canaries in `contracts` plus 5 PII-dense documents covering all 14 `PiiType`s | `test` | M-16, M-25 | P5 |
 | `ocr` | OCR accuracy | 10 page images (6 phone photos from 2 phone models in different light, 4 scans) with ground truth | `test` | M-24 | P5 |
-| `clauses` | Clause-level synthetic dataset for clause typing and fact extraction (§2.2; ADR-0029). Not an end-to-end set | At least 10,000 clauses in about 1,000 synthetic contracts (about 500 Bangla–English pairs), all 22 `ClauseType` values; the final count comes from `dataset-report.json` | `train` 70 %, `dev` 15 %, `test` 15 %, split by `pairId` and frozen with SHA-256 | None yet: no metric of §6 is assigned to it. Dataset-quality counts only (§2.2) | After P12; not part of any phase tag |
+| `clauses` | Clause-level synthetic dataset for clause typing and fact extraction (§2.2; ADR-0029). Not an end-to-end set | About 5,000 distinct clauses, each in Bangla and English (about 10,000 clause texts in about 1,000 synthetic contracts, about 500 pairs), all 22 `ClauseType` values; the final count comes from `dataset-report.json` | `train` 70 %, `dev` 15 %, `test` 15 %, split by `pairId` and frozen with SHA-256 | None yet: no metric of §6 is assigned to it. Dataset-quality counts only (§2.2) | After P12; not part of any phase tag |
 | `clarity` | Plain-language explanation quality | Bangla memos of the `contracts` test split; 10 human-rated examples for judge calibration | `test` | M-21, M-26 | P10 |
 
 ### 2.1 How contracts are made
@@ -50,8 +50,8 @@ every metric in §6 are unaffected, and no runner reads `eval/datasets/` unless 
 given.
 
 1. **Synthetic only.** Every file is team-specified, model-written synthetic text. It is not a real-world dataset, contains no real contract, and every README, report and claim built on it says so (§11 rule 6, R-12).
-2. **Headline format.** The size is always written "N clauses (N/2 translation pairs)", with N taken from `dataset-report.json` (R-07). A Bangla clause and its English translation are one pair; the headline never counts them as independent examples.
-3. **Balance.** All 22 `ClauseType` values (`api.md` §5.1) have quotas in `quotas.yaml`: at least 400 clauses for each of the 21 substantive types and at least 150 for `OTHER`. Quotas are targets; the report gives the achieved count per type and language.
+2. **Headline format.** The size is always written "N clause texts (N/2 translation pairs)", with N taken from `dataset-report.json` (R-07). A Bangla clause and its English translation are one pair; the headline never counts them as independent examples.
+3. **Balance.** All 22 `ClauseType` values (`api.md` §5.1) have quotas in `quotas.yaml`: at least 200 distinct clauses (clause pairs) for each of the 21 substantive types and at least 80 for `OTHER`. Quotas are targets; the report gives the achieved count per type and language.
 4. **Planted risk by construction.** Each contract has a spec (`specs/{id}.spec.yaml`) listing its clauses, facts and 2 to 4 planted risks. Gold clause types, facts and risks come from the spec, never from re-reading generated text. Omissions are recorded at contract level and have no clause row.
 5. **Legal facts from the corpus only (R-10).** Limits, section keys and quotes come from `planting-table.yaml`, written with the corpus browser; a loader checks every quote with `QuoteMatcher` and refuses to start on a miss. Nothing is taken from `data/rules/` while its rules are draft, and the generator is never asked to recall law. A risk with no supporting section has `requiresCitation: false` and empty `acceptableSectionKeys`.
 6. **Diversity controls.** Per-clause near-duplicate rejection (5-gram shingle Jaccard of 0.8 or more against an accepted clause of the same type and language), a cap of 8 clauses sharing one (type, facts, risk-kind) tuple, whole-contract near-duplicate rejection after assembly, length buckets, style registers, sectors from the corpus worker categories, and a coverage report of the planted-risk grid (kind, direction, magnitude, explicit or implicit, side) with empty cells named.
@@ -411,7 +411,7 @@ records a rationale per risk.
 3. The `test` split runs at most once per release candidate per system; every such run is kept under `eval/reports/runs/`, including disappointing ones.
 4. Every metric applicable to the set is reported; none is dropped because it looks bad. `ReportGeneratorTest` fails generation when a metric is missing.
 5. Reports state the git SHA, corpus release, prompt IDs and versions, model IDs actually used (including refusal fallbacks), verifier independence, hardware profile, date, runs, seeds, total cost, and the number of reviewed labels.
-6. Every report and every claim built on it says the contracts are synthetic or anonymised public templates. For the `clauses` set the size is written "N clauses (N/2 translation pairs)" (§2.2).
+6. Every report and every claim built on it says the contracts are synthetic or anonymised public templates. For the `clauses` set the size is written "N clause texts (N/2 translation pairs)" (§2.2).
 7. Demos use real runs and name the contract ID; replays of recorded fixtures say "recorded" on screen.
 8. Mistakes found after a report is committed go into its `Errata` section with a date; numbers are not edited.
 9. Every report has `Limitations` (sample size, synthetic data, reviewer pool, model-version dependence) and `Known failures` (case IDs with what went wrong) sections.

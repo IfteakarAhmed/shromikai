@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed (no generation, pilot or model call has run) |
+| Status | Proposed (amended 2026-12-02; only capped pilots have run, no full run) |
 | Date | 2026-12-02 |
 | Deciders | Project owner (chose all 22 `ClauseType` values, the headline format and the paperwork-first order), Claude (author) |
 | Related | AGENTS.md R-02, R-03, R-05, R-07, R-10, R-12 and §9 items 3 and 5; `docs/spec/evaluation.md` §2.2; `docs/spec/api.md` §5.1; memory-recorded spend cap (US$3.30 total, US$1.60 demo reserve) |
@@ -25,11 +25,15 @@ about 2,000 files of model-written text to git and sends specs to a cloud model 
    are in `docs/spec/evaluation.md` §2.2 and §3. The frozen `contracts` splits, their hashes and all
    §6 metrics are untouched. No runner reads the folder without `-Pset=clauses`, and no metric is
    assigned to the set by this ADR.
-2. **Size and headline.** About 1,000 synthetic contracts (about 500 Bangla–English pairs), 10 to 14
-   clauses each, at least 10,000 clauses after near-duplicate removal and balancing. The headline is
-   always "N clauses (N/2 translation pairs)", with N from `dataset-report.json`.
-3. **All 22 `ClauseType` values** (`api.md` §5.1), with quotas of at least 400 clauses per
-   substantive type and at least 150 for `OTHER`. Quotas are targets, not claims.
+2. **Size and headline.** (Amended 2026-12-02: the target is 5,000 distinct clauses, each in Bangla
+   and English.) About 500 specs, each written as one Bangla and one English contract of 10 clauses,
+   so about 1,000 contract texts and 10,000 clause texts after near-duplicate removal and
+   balancing. The headline is always "N clause texts (N/2 translation pairs)", with N from
+   `dataset-report.json`.
+3. **All 22 `ClauseType` values** (`api.md` §5.1), with quotas of at least 200 distinct clauses
+   (clause pairs) per substantive type and at least 80 for `OTHER`. (Amended 2026-12-02: the first
+   figures, 400 and 150, were sized for 10,000 clauses and do not fit 5,000.) Quotas are targets,
+   not claims.
 4. **Synthetic, and said so.** Every README, report and claim states that the data is synthetic and
    not a real-world dataset, that the English text is model-translated, and that labels come from
    construction and are checked only on a sample. It is never called "real-world".
@@ -44,18 +48,26 @@ about 2,000 files of model-written text to git and sends specs to a cloud model 
    no `model_role` is added. Their ID and version are recorded in each file's `.meta.yml`, and a
    released version is never edited, only superseded by `v{n+1}`. If the team later wants them in
    the runtime registry, that needs a new ADR.
-7. **Model calls go through the existing path.** Generation uses the existing provider adapters,
-   `ModelGateway` (schema validation, repair, cost ledger) and egress guard, under the ledger purpose
-   prefix `dataset:`, so its spend is separate from `eval:`. A cloud call carries only spec values
-   and invented canary values, never user contract text, so R-03 is not engaged. The model is the
-   cheapest that can write acceptable Bangla, chosen after the pilot.
-8. **Pilot first, hard cap.** Ten contracts (five pairs) are generated with a hard spend cap before
-   anything else. The owner sets the cap and confirms the live balance; it must never touch the
-   US$1.60 demo reserve and never raise the existing caps. The pilot's token and USD figures, and
-   the projection for the full run, go in the dataset report. The full run needs the owner's explicit
-   yes in chat. If the projection is too high, the fallback is a model-written phrasing bank
-   assembled by deterministic slot-filling, and the pilot decides whether its template artifacts are
-   acceptable.
+7. **Model calls use the adapter and `CappedChatPort`, not `ModelGateway`.** (Amended 2026-12-02;
+   this replaces the first wording, which named `ModelGateway`.) `ModelGateway` renders only
+   runtime prompts registered with `PromptRegistry`, and decision 6 keeps these prompts out of that
+   registry. The generator therefore calls the existing Anthropic adapter directly, wrapped in
+   `CappedChatPort` (spend cap, call limit, stop on invalid output), with an egress guard that
+   blocks any prompt containing a PII-like value, and checks every answer locally against the
+   output JSON Schema. There is no repair attempt: an invalid or rejected answer is regenerated as
+   a new request for the failing clauses only, at most twice, and a clause still failing is
+   recorded as rejected. A cloud call carries only spec values and invented canary values, never
+   user contract text, so R-03 is not engaged. The model is the cheapest that writes acceptable
+   Bangla, chosen after the pilot.
+8. **Pilot first, hard cap, separate ledger.** (Amended 2026-12-02.) Dataset generation has its
+   own spend ledger (`.live-spend/dataset-ledger.json`, purpose prefix `dataset:`, total cap
+   US$1.50) and each run its own hard cap with an abort at 80 %. The live-spend ledger and its cap
+   (US$3.30, eval sub-cap US$1.45) are not changed or read by the generator. Neither ledger sees the
+   Console balance, so the owner confirms that balance before any run, and the US$1.60 demo reserve
+   is never to be touched. The pilot reports token and USD figures and a projection for the full
+   run. The full run needs the owner's explicit yes in chat. If the projection is too high, the
+   fallback is a model-written phrasing bank assembled by deterministic slot-filling, and the pilot
+   decides whether its template artifacts are acceptable.
 9. **Provenance and scanning.** Every contract has a `.meta.yml` source record and a
    `MANIFEST.sha256` entry. The fixture scanner (R-02) is extended to the folder before any
    generated file is committed.
