@@ -1,0 +1,24 @@
+id: scl-0010-en
+provenance: synthetic
+source: team spec (scl-0010) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0010
+specId: scl-0010
+specSha256: cb58b7ea5d0b6f6801afb0ad0391c93fe5bbed07f623ee32c0221898fd7f3701
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 2
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 2eb8e18
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+pilot: true
+sector: construction
+register: concise sentences
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1105
+specTokensIn: 2523
+specTokensOut: 1992

@@ -1,0 +1,24 @@
+id: scl-0009-en
+provenance: synthetic
+source: team spec (scl-0009) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0009
+specId: scl-0009
+specSha256: 6e42a9d40b5c625b0edf7c144bc715e6e042434ca3fc75e9e2ce3bb6b9e76bee
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 2
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 2eb8e18
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+pilot: true
+sector: tea estate
+register: numbered handbook style
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1995
+specTokensIn: 2069
+specTokensOut: 3863

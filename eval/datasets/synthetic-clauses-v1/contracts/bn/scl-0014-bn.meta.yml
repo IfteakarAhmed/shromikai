@@ -1,0 +1,24 @@
+id: scl-0014-bn
+provenance: synthetic
+source: team spec (scl-0014) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0014
+specId: scl-0014
+specSha256: df9e9fd5e5b7837cd6c67f6a0df44b42c2ffc8d744a988dfd23b690bb82d164a
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 2
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 2eb8e18
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+pilot: true
+sector: hospitality
+register: numbered handbook style
+translation: model-written from the spec
+specCostMicrosUsd: 1904
+specTokensIn: 2359
+specTokensOut: 3622

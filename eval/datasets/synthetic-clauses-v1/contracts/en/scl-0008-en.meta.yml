@@ -1,0 +1,24 @@
+id: scl-0008-en
+provenance: synthetic
+source: team spec (scl-0008) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0008
+specId: scl-0008
+specSha256: 65f8076bc34b7c98a4860d099241708765049ac2b164be08b931f4703f5e333f
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 2
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 2eb8e18
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+pilot: true
+sector: ready-made garments
+register: offer-letter style
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1186
+specTokensIn: 2482
+specTokensOut: 2162

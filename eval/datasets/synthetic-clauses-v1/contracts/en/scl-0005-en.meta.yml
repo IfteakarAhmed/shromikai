@@ -1,0 +1,24 @@
+id: scl-0005-en
+provenance: synthetic
+source: team spec (scl-0005) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0005
+specId: scl-0005
+specSha256: eb81a8ba8caa53de505458d51bdce2b93448592860c8588e2029f51114352e85
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 2
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 2eb8e18
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+pilot: true
+sector: retail shop
+register: concise sentences
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1112
+specTokensIn: 2245
+specTokensOut: 2062

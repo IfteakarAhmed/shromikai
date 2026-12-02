@@ -1,0 +1,287 @@
+id: scl-0008
+schemaVersion: 2
+seed: 20261202
+sector: ready-made garments
+register: offer-letter style
+clauses:
+- id: c01
+  clauseType: WORKING_HOURS
+  length: medium
+  mode: STATE_FACTS
+  valueClass: VIOLATING_FAR
+  numberStyle: DIGITS
+  facts:
+  - parameter: WEEKLY_HOURS
+    what: ordinary working hours per week
+    value: 60
+    unit: HOURS
+  gold:
+    planted: true
+    riskKind: CONFLICT
+    plantingRow: PT02
+    limitKind: MAX
+    limitValue: 48
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:102@original
+    legalStatus: unreviewed
+  modelView:
+    id: c01
+    topic: working hours and shifts
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - what: ordinary working hours per week
+      value: 60
+      unit: HOURS
+    numberStyle: DIGITS
+- id: c02
+  clauseType: OVERTIME
+  length: short
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: DIGITS
+  facts:
+  - parameter: OVERTIME_RATE_MULTIPLE
+    what: overtime pay as a multiple of the ordinary rate
+    value: 2.5
+    unit: TIMES_ORDINARY_RATE
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT03
+    limitKind: MIN
+    limitValue: 2
+    requiresCitation: false
+    acceptableSectionKeys: &id001 []
+    legalStatus: unreviewed
+  modelView:
+    id: c02
+    topic: overtime work and its pay
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - what: overtime pay as a multiple of the ordinary rate
+      value: 2.5
+      unit: TIMES_ORDINARY_RATE
+    numberStyle: DIGITS
+- id: c03
+  clauseType: REST_AND_HOLIDAYS
+  length: short
+  mode: STATE_FACTS_QUALIFIED
+  valueClass: AMBIGUOUS_QUALIFIED
+  numberStyle: DIGITS
+  facts:
+  - parameter: FESTIVAL_HOLIDAYS
+    what: paid festival holidays per year
+    value: 13
+    unit: DAYS
+  gold:
+    planted: true
+    riskKind: AMBIGUITY
+    plantingRow: PT05
+    limitKind: MIN
+    limitValue: 13
+    requiresCitation: true
+    acceptableSectionKeys:
+    - BLA-2006:118@amend-2026
+    legalStatus: unreviewed
+  modelView:
+    id: c03
+    topic: weekly rest day and festival holidays
+    mode: STATE_FACTS_QUALIFIED
+    length: short
+    facts:
+    - what: paid festival holidays per year
+      value: 13
+      unit: DAYS
+    numberStyle: DIGITS
+- id: c04
+  clauseType: LEAVE
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: DIGITS
+  facts:
+  - parameter: CASUAL_LEAVE
+    what: casual leave days per year on full wages
+    value: 10
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT06
+    limitKind: MIN
+    limitValue: 10
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c04
+    topic: casual, sick and annual leave
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - what: casual leave days per year on full wages
+      value: 10
+      unit: DAYS
+    numberStyle: DIGITS
+- id: c05
+  clauseType: MATERNITY_BENEFIT
+  length: short
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_AT_LIMIT
+  numberStyle: DIGITS
+  facts:
+  - parameter: MATERNITY_LEAVE
+    what: maternity leave days
+    value: 120
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT08
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c05
+    topic: maternity leave and benefit
+    mode: STATE_FACTS
+    length: short
+    facts:
+    - what: maternity leave days
+      value: 120
+      unit: DAYS
+    numberStyle: DIGITS
+- id: c06
+  clauseType: NOTICE_AND_RESIGNATION
+  length: medium
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: BOTH
+  facts:
+  - parameter: NOTICE_BY_WORKER_PERMANENT
+    what: days of written notice a permanent Employee gives before resigning
+    value: 45
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT11
+    limitKind: MAX
+    limitValue: 60
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c06
+    topic: the Employee's resignation and notice
+    mode: STATE_FACTS
+    length: medium
+    facts:
+    - what: days of written notice a permanent Employee gives before resigning
+      value: 45
+      unit: DAYS
+    numberStyle: BOTH
+- id: c07
+  clauseType: TERMINATION
+  length: long
+  mode: STATE_FACTS
+  valueClass: COMPLIANT_GENEROUS
+  numberStyle: DIGITS
+  facts:
+  - parameter: NOTICE_BY_EMPLOYER_PERMANENT_MONTHLY
+    what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+    value: 180
+    unit: DAYS
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: PT10
+    limitKind: MIN
+    limitValue: 120
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: unreviewed
+  modelView:
+    id: c07
+    topic: termination of employment by the Employer and notice
+    mode: STATE_FACTS
+    length: long
+    facts:
+    - what: days of written notice the Employer gives a permanent monthly-paid Employee before ending the job
+      value: 180
+      unit: DAYS
+    numberStyle: DIGITS
+- id: c08
+  clauseType: DISCIPLINE_AND_MISCONDUCT
+  length: medium
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c08
+    topic: misconduct, warnings and disciplinary procedure
+    mode: NEUTRAL
+    length: medium
+- id: c09
+  clauseType: SERVICE_BENEFITS
+  length: short
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c09
+    topic: gratuity, provident fund and other end-of-service benefits
+    mode: NEUTRAL
+    length: short
+- id: c10
+  clauseType: TRANSFER_AND_DEPLOYMENT
+  length: long
+  mode: NEUTRAL
+  valueClass: null
+  numberStyle: null
+  facts: []
+  gold:
+    planted: false
+    riskKind: null
+    plantingRow: null
+    requiresCitation: false
+    acceptableSectionKeys: *id001
+    legalStatus: null
+  modelView:
+    id: c10
+    topic: transfer between sites and deployment
+    mode: NEUTRAL
+    length: long
+plantedRisks:
+- clauseId: c01
+  clauseType: WORKING_HOURS
+  kind: CONFLICT
+  nonObvious: false
+  sectionKey: BLA-2006:102@original
+- clauseId: c03
+  clauseType: REST_AND_HOLIDAYS
+  kind: AMBIGUITY
+  nonObvious: true
+  sectionKey: BLA-2006:118@amend-2026
+omissions: []

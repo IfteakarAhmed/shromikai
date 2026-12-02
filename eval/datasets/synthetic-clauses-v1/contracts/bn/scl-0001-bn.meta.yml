@@ -1,0 +1,24 @@
+id: scl-0001-bn
+provenance: synthetic
+source: team spec (scl-0001) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0001
+specId: scl-0001
+specSha256: 399d7d9017af60b6558bd41f4f9afbb7d2e082ebe8ddb9eb6a9c3b81fc234a6b
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 2
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 2eb8e18
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+pilot: true
+sector: ready-made garments
+register: formal legal drafting
+translation: model-written from the spec
+specCostMicrosUsd: 2031
+specTokensIn: 2473
+specTokensOut: 3488

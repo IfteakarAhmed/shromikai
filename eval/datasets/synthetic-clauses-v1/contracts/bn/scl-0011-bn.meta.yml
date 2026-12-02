@@ -1,0 +1,24 @@
+id: scl-0011-bn
+provenance: synthetic
+source: team spec (scl-0011) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0011
+specId: scl-0011
+specSha256: d5711cf2431b266e470a3695732cbb06c70b0c2808b656b6c0579e9b34a855c3
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 2
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 2eb8e18
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+pilot: true
+sector: software and IT services
+register: formal legal drafting
+translation: model-written from the spec
+specCostMicrosUsd: 2019
+specTokensIn: 2081
+specTokensOut: 3908

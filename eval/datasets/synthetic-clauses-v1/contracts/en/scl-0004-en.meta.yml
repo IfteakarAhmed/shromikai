@@ -1,0 +1,24 @@
+id: scl-0004-en
+provenance: synthetic
+source: team spec (scl-0004) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0004
+specId: scl-0004
+specSha256: 73464cf32e84ea79c6e530d0187e6675c056f2196228ec448e4449f8b30c511b
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 2
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 2eb8e18
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+pilot: true
+sector: software and IT services
+register: numbered handbook style
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1450
+specTokensIn: 2264
+specTokensOut: 2734

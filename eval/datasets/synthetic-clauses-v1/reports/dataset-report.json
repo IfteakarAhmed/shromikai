@@ -1,0 +1,258 @@
+{
+  "kind" : "pilot",
+  "synthetic" : true,
+  "legalLinksNote" : "Legal links (section keys, limits, planted conflicts) are unreviewed: no person has checked them as law.",
+  "gitSha" : "2eb8e18",
+  "corpusRelease" : "2026.11.11-1",
+  "model" : "claude-haiku-5-5",
+  "promptId" : "clause-gen",
+  "promptVersion" : 2,
+  "summary" : {
+    "specsRun" : 20,
+    "contractTexts" : 40,
+    "aborted" : false,
+    "abortReason" : null,
+    "headline" : "396 clause texts (198 translation pairs)",
+    "clausePairsRequested" : 200,
+    "clausePairsFinallyRejected" : 2,
+    "rejectEventsByReason" : {
+      "OLD_BANGLA" : 5,
+      "FACT_MISSING_BN" : 3
+    },
+    "regenerations" : 6,
+    "maxJaccardSeen" : 0.387,
+    "legalLinksReviewed" : false,
+    "legalStatusOfRowsUsed" : {
+      "unreviewed" : 72
+    },
+    "valueClassesPlanted" : {
+      "COMPLIANT_GENEROUS" : 16,
+      "VIOLATING_NEAR" : 16,
+      "AMBIGUOUS_QUALIFIED" : 11,
+      "COMPLIANT_AT_LIMIT" : 22,
+      "VIOLATING_FAR" : 7
+    },
+    "numberStyles" : {
+      "DIGITS" : 42,
+      "WORDS" : 20,
+      "BOTH" : 10
+    },
+    "acceptedPairsByClauseType" : {
+      "APPOINTMENT_AND_ROLE" : 10,
+      "PROBATION" : 10,
+      "WAGES" : 9,
+      "WAGE_PAYMENT_AND_DEDUCTIONS" : 9,
+      "WORKING_HOURS" : 8,
+      "OVERTIME" : 9,
+      "REST_AND_HOLIDAYS" : 8,
+      "LEAVE" : 9,
+      "MATERNITY_BENEFIT" : 9,
+      "NOTICE_AND_RESIGNATION" : 9,
+      "TERMINATION" : 9,
+      "DISCIPLINE_AND_MISCONDUCT" : 9,
+      "SERVICE_BENEFITS" : 9,
+      "TRANSFER_AND_DEPLOYMENT" : 9,
+      "CONFIDENTIALITY" : 9,
+      "NON_COMPETE" : 9,
+      "INTELLECTUAL_PROPERTY" : 9,
+      "HEALTH_AND_SAFETY" : 9,
+      "DISPUTE_RESOLUTION" : 9,
+      "GOVERNING_LAW" : 9,
+      "GENERAL_PROVISIONS" : 9,
+      "OTHER" : 9
+    },
+    "runSpendUsd" : 0.032362,
+    "runCapUsd" : 0.1,
+    "abortAtUsd" : 0.08,
+    "datasetLedgerCapUsd" : 1.5,
+    "tokensIn" : 52962,
+    "tokensOut" : 60644,
+    "costPerSpecUsd" : 0.0016181,
+    "costPerContractTextUsd" : 8.0905E-4,
+    "acceptedPairsPerSpec" : 9.9,
+    "fullRunSpecsNeededForFiveThousandDistinctClauses" : 506.0,
+    "projectedFullRunUsdMeasured" : 0.8187586,
+    "projectedFullRunUsdWith15PercentAllowance" : 0.9415723899999999
+  },
+  "contracts" : [ {
+    "specId" : "scl-0001",
+    "calls" : 1,
+    "tokensIn" : 2473,
+    "tokensOut" : 3488,
+    "costMicros" : 2031,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0002",
+    "calls" : 1,
+    "tokensIn" : 2146,
+    "tokensOut" : 2976,
+    "costMicros" : 1559,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0003",
+    "calls" : 1,
+    "tokensIn" : 2362,
+    "tokensOut" : 2420,
+    "costMicros" : 1303,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0004",
+    "calls" : 1,
+    "tokensIn" : 2264,
+    "tokensOut" : 2734,
+    "costMicros" : 1450,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0005",
+    "calls" : 1,
+    "tokensIn" : 2245,
+    "tokensOut" : 2062,
+    "costMicros" : 1112,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0006",
+    "calls" : 3,
+    "tokensIn" : 6137,
+    "tokensOut" : 4609,
+    "costMicros" : 2489,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 9,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0007",
+    "calls" : 1,
+    "tokensIn" : 2136,
+    "tokensOut" : 3659,
+    "costMicros" : 1900,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0008",
+    "calls" : 1,
+    "tokensIn" : 2482,
+    "tokensOut" : 2162,
+    "costMicros" : 1186,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0009",
+    "calls" : 1,
+    "tokensIn" : 2069,
+    "tokensOut" : 3863,
+    "costMicros" : 1995,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0010",
+    "calls" : 1,
+    "tokensIn" : 2523,
+    "tokensOut" : 1992,
+    "costMicros" : 1105,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0011",
+    "calls" : 1,
+    "tokensIn" : 2081,
+    "tokensOut" : 3908,
+    "costMicros" : 2019,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0012",
+    "calls" : 3,
+    "tokensIn" : 5944,
+    "tokensOut" : 3110,
+    "costMicros" : 1720,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 9,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0013",
+    "calls" : 1,
+    "tokensIn" : 2159,
+    "tokensOut" : 3533,
+    "costMicros" : 1839,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0014",
+    "calls" : 1,
+    "tokensIn" : 2359,
+    "tokensOut" : 3622,
+    "costMicros" : 1904,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0015",
+    "calls" : 1,
+    "tokensIn" : 2260,
+    "tokensOut" : 1837,
+    "costMicros" : 1001,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0016",
+    "calls" : 1,
+    "tokensIn" : 2259,
+    "tokensOut" : 3405,
+    "costMicros" : 1785,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0017",
+    "calls" : 1,
+    "tokensIn" : 2362,
+    "tokensOut" : 3071,
+    "costMicros" : 1628,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0018",
+    "calls" : 1,
+    "tokensIn" : 2137,
+    "tokensOut" : 2585,
+    "costMicros" : 1363,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0019",
+    "calls" : 1,
+    "tokensIn" : 2488,
+    "tokensOut" : 2692,
+    "costMicros" : 1451,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  }, {
+    "specId" : "scl-0020",
+    "calls" : 1,
+    "tokensIn" : 2076,
+    "tokensOut" : 2916,
+    "costMicros" : 1522,
+    "clausesRequested" : 10,
+    "clausesAccepted" : 10,
+    "schemaErrors" : [ ]
+  } ]
+}

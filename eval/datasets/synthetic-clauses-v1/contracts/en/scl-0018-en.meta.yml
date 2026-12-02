@@ -1,0 +1,24 @@
+id: scl-0018-en
+provenance: synthetic
+source: team spec (scl-0018) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: en
+pairId: scl-0018
+specId: scl-0018
+specSha256: 81dda50a1061602b0f6218002c9cab6539ed58d4c76449935ceb3b2f420932dd
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 2
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 2eb8e18
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+pilot: true
+sector: software and IT services
+register: offer-letter style
+translation: model translation of the Bangla clause, same call
+specCostMicrosUsd: 1363
+specTokensIn: 2137
+specTokensOut: 2585

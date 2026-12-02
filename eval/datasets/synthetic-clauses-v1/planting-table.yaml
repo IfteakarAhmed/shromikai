@@ -1,0 +1,172 @@
+# Planting table: the only source of legal facts for the dataset (R-10).
+# Every row is a limit read from the ingested corpus: section key, verbatim quote and source URL.
+# status: draft. Written by Claude from the corpus; reviewer is null until a named person reviews it.
+# legalStatus: unreviewed on every row: no person has checked that a planted value really conflicts with the
+# law. mayBeLawfulUnder and caveat name other provisions under which the value might be lawful.
+# limitKind MAX: a larger value conflicts with the section; MIN: a smaller value conflicts.
+rows:
+  - id: PT01
+    clauseType: WORKING_HOURS
+    parameter: DAILY_HOURS
+    value: 8
+    unit: HOURS
+    limitKind: MAX
+    sectionKey: "BLA-2006:100@original"
+    quote: "সাধারণতঃ দৈনিক আট ঘণ্টার অধিক সময় কাজ করিবেন না"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29427.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:108@amend-2018"]
+    caveat: "Section 100 itself allows up to ten hours a day under the overtime rules of section 108, so a longer ordinary day may be lawful if it is overtime-compliant."
+  - id: PT02
+    clauseType: WORKING_HOURS
+    parameter: WEEKLY_HOURS
+    value: 48
+    unit: HOURS
+    limitKind: MAX
+    sectionKey: "BLA-2006:102@original"
+    quote: "সপ্তাহে আটচল্লিশ ঘণ্টার অধিক সময় কাজ করিবেন না"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29429.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:102@original", "BLA-2006:108@amend-2018"]
+    caveat: "Section 102(2) allows more than 48 hours in a week, up to a stated total, under the overtime rules of section 108."
+  - id: PT03
+    clauseType: OVERTIME
+    parameter: OVERTIME_RATE_MULTIPLE
+    value: 2
+    unit: TIMES_ORDINARY_RATE
+    limitKind: MIN
+    sectionKey: "BLA-2006:108@amend-2018"
+    quote: "সাধারণ হারের দ্বিগুণ হারে ভাতা পাইবেন"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29435.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:108@amend-2018"]
+    caveat: "Section 108(2) takes piece-rate workers out of the double-rate rule, so a lower multiple may be lawful for them."
+  - id: PT04
+    clauseType: REST_AND_HOLIDAYS
+    parameter: WEEKLY_REST_FACTORY
+    value: 1
+    unit: DAYS
+    limitKind: MIN
+    sectionKey: "BLA-2006:103@amend-2018"
+    quote: "প্রতি সপ্তাহে কারখানা ও শিল্পের ক্ষেত্রে একদিন"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29430.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:103@amend-2018"]
+    caveat: "Section 103 gives shops and establishments one and a half days and road transport a separate rule, so the figure depends on the establishment type."
+  - id: PT05
+    clauseType: REST_AND_HOLIDAYS
+    parameter: FESTIVAL_HOLIDAYS
+    value: 13
+    unit: DAYS
+    limitKind: MIN
+    sectionKey: "BLA-2006:118@amend-2026"
+    quote: "১৩ (তের)] দিনের মজুরীসহ উৎসব ছুটি"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29445.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:118@amend-2026"]
+    caveat: "Section 118(3) deals with work on a festival day; the figure follows the corpus version amend-2026."
+  - id: PT06
+    clauseType: LEAVE
+    parameter: CASUAL_LEAVE
+    value: 10
+    unit: DAYS
+    limitKind: MIN
+    sectionKey: "BLA-2006:115@original"
+    quote: "পূর্ণ মজুরীতে দশ দিনের নৈমিত্তিক ছুটি"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29442.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:115@original"]
+    caveat: "The proviso of the same section excludes tea-garden workers, so a lower figure may be lawful for them."
+  - id: PT07
+    clauseType: LEAVE
+    parameter: SICK_LEAVE
+    value: 14
+    unit: DAYS
+    limitKind: MIN
+    sectionKey: "BLA-2006:116@original"
+    quote: "পূর্ণ মজুরীতে চৌদ্দ দিনের পীড়া ছুটি"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29443.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:116@original"]
+    caveat: "Section 116(2) gives newspaper workers a separate, shorter entitlement, so a lower figure may be lawful for them."
+  - id: PT08
+    clauseType: MATERNITY_BENEFIT
+    parameter: MATERNITY_LEAVE
+    value: 120
+    unit: DAYS
+    limitKind: MIN
+    sectionKey: "BLA-2006:47@amend-2026"
+    quote: "১২০ (একশত বিশ) দিন"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-26453.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:46@amend-2026"]
+    caveat: "Section 46 sets eligibility (for example six months of service), so a shorter leave may be lawful for an ineligible worker."
+  - id: PT09
+    clauseType: WAGE_PAYMENT_AND_DEDUCTIONS
+    parameter: WAGE_PAYMENT_DEADLINE
+    value: 7
+    unit: WORKING_DAYS
+    limitKind: MAX
+    sectionKey: "BLA-2006:123@amend-2013"
+    quote: "পরবর্তী সাত কর্মদিবসের মধ্যে তাহার মজুরী পরিশোধ করিতে হইবে"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29450.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:123@amend-2013"]
+    caveat: "Section 123(2) gives a separate, longer period after termination of service, so a longer period may be lawful in that case."
+  - id: PT10
+    clauseType: TERMINATION
+    parameter: NOTICE_BY_EMPLOYER_PERMANENT_MONTHLY
+    value: 120
+    unit: DAYS
+    limitKind: MIN
+    sectionKey: "BLA-2006:26@original"
+    quote: "একশত বিশ দিনের"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29913.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:26@original"]
+    caveat: "Section 26 allows other ways of ending service and notice in lieu, so a shorter notice may be lawful in those cases."
+  - id: PT11
+    clauseType: NOTICE_AND_RESIGNATION
+    parameter: NOTICE_BY_WORKER_PERMANENT
+    value: 60
+    unit: DAYS
+    limitKind: MAX
+    sectionKey: "BLA-2006:27@amend-2026"
+    quote: "ষাট দিনের লিখিত নোটিশ প্রদান করিয়া তাহার চাকুরী হইতে ইস্তফা দিতে পারিবেন"
+    sourceUrl: "http://bdlaws.minlaw.gov.bd/act-952/section-29914.html"
+    status: draft
+    author: Claude (from the corpus browser text)
+    reviewer: null
+    legalStatus: unreviewed
+    mayBeLawfulUnder: ["BLA-2006:27@amend-2026"]
+    caveat: "Section 27(3) lets a worker leave without notice by paying wages in lieu, so a different notice term may be lawful in that case."

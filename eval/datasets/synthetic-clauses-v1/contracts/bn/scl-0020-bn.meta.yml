@@ -1,0 +1,24 @@
+id: scl-0020-bn
+provenance: synthetic
+source: team spec (scl-0020) written out by a model; not a real contract
+licence: CC0 (team-authored synthetic)
+language: bn
+pairId: scl-0020
+specId: scl-0020
+specSha256: 8ab8cbcc75c90e08fe900282d4d71da801760ae2809201c2c1db22e6d9ae970d
+generator: claude-haiku-5-5
+promptId: clause-gen
+promptVersion: 2
+seed: 20261202
+corpusRelease: 2026.11.11-1
+gitSha: 2eb8e18
+generatedAt: '2026-12-02'
+legallyReviewed: false
+legalLinks: unreviewed
+pilot: true
+sector: pharmaceutical factory
+register: concise sentences
+translation: model-written from the spec
+specCostMicrosUsd: 1522
+specTokensIn: 2076
+specTokensOut: 2916
