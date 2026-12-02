@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed (amended 2026-12-02; only capped pilots have run, no full run) |
+| Status | Proposed (amended 2026-12-03; the full run and two repair runs have been made; no human review yet) |
 | Date | 2026-12-02 |
 | Deciders | Project owner (chose all 22 `ClauseType` values, the headline format and the paperwork-first order), Claude (author) |
 | Related | AGENTS.md R-02, R-03, R-05, R-07, R-10, R-12 and §9 items 3 and 5; `docs/spec/evaluation.md` §2.2; `docs/spec/api.md` §5.1; memory-recorded spend cap (US$3.30 total, US$1.60 demo reserve) |
@@ -75,7 +75,13 @@ about 2,000 files of model-written text to git and sends specs to a cloud model 
     pairs, 40 full contracts read, and a legal-link check of 30 planted risks if a legal reviewer is
     available. No file is marked reviewed by Claude. `reviewed_by` and any legal-review flag stay
     unset until a named person sets them.
-11. **Scope.** Not part of any phase tag. It starts after P12 and does not change the submission
+11. **Pair checks and repair.** (Added 2026-12-03.) Three checks on a Bangla and English clause
+    pair (a leaked instruction word, different numbers in the two texts, an echoed or wrong-script
+    bracket) are applied when a clause is accepted and, by `datasetScan` / `datasetRepair`, to an
+    existing dataset. A repair run regenerates only the flagged pairs (at most twice each) and adds
+    specs after the existing ones if fewer than 5,000 pairs remain; it spends from the dataset ledger
+    only. Reversed meaning ("at most" against "at least") stays unchecked and is named in the README.
+12. **Scope.** Not part of any phase tag. It starts after P12 and does not change the submission
     claims or any number already reported.
 
 ## Consequences
