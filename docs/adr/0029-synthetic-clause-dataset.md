@@ -81,7 +81,12 @@ about 2,000 files of model-written text to git and sends specs to a cloud model 
     texts) are applied when a clause is accepted and, by `datasetScan` / `datasetRepair`, to an
     existing dataset. A repair run regenerates only the flagged pairs (at most twice each) and adds
     specs after the existing ones if fewer than 5,000 pairs remain; it spends from the dataset ledger
-    only. The direction check is a word list; other wordings of a limit stay unchecked and the README says so.
+    only. The direction check is a word list; other wordings of a limit stay unchecked and the README says
+    so. Every planting row records `directionBasis`: `textual` (the quote has a direction word, or
+    is a plain entitlement read as a minimum) or `interpretive` (the quote has none and the MAX or
+    MIN is our reading; PT08, PT10 and PT11, legal review pending). An `interpretive` row is not
+    held to the spec direction, only to the Bangla and English texts agreeing. The field is in the
+    specs, in every limit row of `clauses.jsonl` and in the report; adding it regenerated no text.
 12. **Scope.** Not part of any phase tag. It starts after P12 and does not change the submission
     claims or any number already reported.
 
