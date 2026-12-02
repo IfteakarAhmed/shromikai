@@ -231,4 +231,24 @@ class ClauseDatasetSpecsTest {
     }
     assertThat(any).isTrue();
   }
+
+  @Test
+  void shouldShowTheModelANaturalUnitPhrase_neverTheRawEnumToken() {
+    assertThat(ClauseDatasetSpecs.unitPhrase("DAYS")).isEqualTo("days");
+    assertThat(ClauseDatasetSpecs.unitPhrase("WORKING_DAYS")).isEqualTo("working days");
+    assertThat(ClauseDatasetSpecs.unitPhrase("TIMES_ORDINARY_RATE"))
+        .isEqualTo("times the ordinary rate");
+    for (Map<String, Object> spec : build(10, 7)) {
+      for (Map<String, Object> c : clauses(spec)) {
+        @SuppressWarnings("unchecked")
+        Map<String, Object> view = (Map<String, Object>) c.get("modelView");
+        if (view.get("facts") instanceof List<?> facts) {
+          for (Object f : facts) {
+            String unit = String.valueOf(((Map<?, ?>) f).get("unit"));
+            assertThat(unit).isEqualTo(unit.toLowerCase()).doesNotContain("_");
+          }
+        }
+      }
+    }
+  }
 }

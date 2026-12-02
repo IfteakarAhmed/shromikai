@@ -115,4 +115,71 @@ class ClauseDatasetChecksTest {
     assertThat(ClauseDatasetChecks.jaccard(java.util.Set.of("a", "b"), java.util.Set.of("b", "c")))
         .isEqualTo(1.0 / 3.0);
   }
+
+  @Test
+  void shouldFindARawUnitToken_butNotNaturalUnitWords() {
+    java.util.List<String> units = java.util.List.of("DAYS", "WORKING_DAYS");
+    assertThat(ClauseDatasetChecks.unitLeak("paid rest of 0.5 DAYS (half a day)", units)).isTrue();
+    assertThat(ClauseDatasetChecks.unitLeak("within 7 WORKING_DAYS", units)).isTrue();
+    assertThat(ClauseDatasetChecks.unitLeak("a rate of TIMES_ORDINARY_RATE", java.util.List.of()))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.unitLeak("0.5 days of paid rest", units)).isFalse();
+    assertThat(ClauseDatasetChecks.unitLeak("৭ কার্যদিবসের মধ্যে", units)).isFalse();
+    assertThat(ClauseDatasetChecks.unitLeak("the CCTV policy applies", units)).isFalse();
+  }
+
+  @Test
+  void shouldFlagAClauseThatDescribesItselfAsVague() {
+    assertThat(
+            ClauseDatasetChecks.describesItselfAsVague(
+                "This agreement does not specify what the decision will be."))
+        .isTrue();
+    assertThat(
+            ClauseDatasetChecks.describesItselfAsVague(
+                "The procedure is not defined in this contract."))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.describesItselfAsVague("The meaning of the term is unclear."))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.describesItselfAsVague("The details are left open.")).isTrue();
+    assertThat(ClauseDatasetChecks.describesItselfAsVague("এই চুক্তিতে তা নির্দিষ্ট করা নেই।"))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.describesItselfAsVague("বিষয়টি স্পষ্টভাবে উল্লেখ করা হয়নি।"))
+        .isTrue();
+    assertThat(
+            ClauseDatasetChecks.describesItselfAsVague(
+                "The Employer may transfer the Employee as the work requires."))
+        .isFalse();
+    assertThat(
+            ClauseDatasetChecks.describesItselfAsVague(
+                "The notice period shall be specified in the offer letter."))
+        .isFalse();
+    assertThat(
+            ClauseDatasetChecks.describesItselfAsVague(
+                "নিয়োগকর্তা প্রয়োজনে কর্মচারীকে বদলি করতে পারবেন।"))
+        .isFalse();
+  }
+
+  @Test
+  void shouldCheckTheNumberStyle_digitsOnly_wordsOnly_orBoth() {
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("The day is 9 hours.", 9, "DIGITS"))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("The day is nine (9) hours.", 9, "DIGITS"))
+        .isFalse();
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("The day is nine hours.", 9, "WORDS"))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("The day is nine (9) hours.", 9, "WORDS"))
+        .isFalse();
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("The day is 9 (nine) hours.", 9, "BOTH"))
+        .isTrue();
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("The day is 9 hours.", 9, "BOTH")).isFalse();
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("প্রতি বছর ১৩ (তেরো) দিন", 13, "DIGITS"))
+        .isFalse();
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("প্রতি বছর ১৩ দিন", 13, "DIGITS")).isTrue();
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("প্রতি বছর তেরো দিন", 13, "WORDS")).isTrue();
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("আধা দিন বিশ্রাম", 0.5, "WORDS")).isTrue();
+    assertThat(ClauseDatasetChecks.numberStyleFollowed("rest of 0.5 days", 0.5, "DIGITS")).isTrue();
+    assertThat(
+            ClauseDatasetChecks.numberStyleFollowed("pay at 1.75 times the rate", 1.75, "DIGITS"))
+        .isTrue();
+  }
 }

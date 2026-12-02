@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:shromikai:dataset:clause-gen:3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["clauses"],
+  "properties": {
+    "clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "bn", "en"],
+        "properties": {
+          "id": { "type": "string" },
+          "bn": { "type": "string" },
+          "en": { "type": "string" }
+        }
+      }
+    }
+  }
+}

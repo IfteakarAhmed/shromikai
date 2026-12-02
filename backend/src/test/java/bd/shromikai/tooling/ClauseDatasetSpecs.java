@@ -261,7 +261,12 @@ final class ClauseDatasetSpecs {
               f ->
                   viewFacts.add(
                       Map.of(
-                          "what", f.get("what"), "value", f.get("value"), "unit", f.get("unit"))));
+                          "what",
+                          f.get("what"),
+                          "value",
+                          f.get("value"),
+                          "unit",
+                          unitPhrase((String) f.get("unit")))));
           view.put("facts", viewFacts);
           view.put("numberStyle", numberStyle);
         }
@@ -270,7 +275,7 @@ final class ClauseDatasetSpecs {
       }
       Map<String, Object> spec = new LinkedHashMap<>();
       spec.put("id", String.format("scl-%04d", i + 1));
-      spec.put("schemaVersion", 2);
+      spec.put("schemaVersion", 3);
       spec.put("seed", seed);
       spec.put("sector", SECTORS.get(i % SECTORS.size()));
       spec.put("register", REGISTERS.get(i % REGISTERS.size()));
@@ -371,6 +376,14 @@ final class ClauseDatasetSpecs {
     r.put("nonObvious", nonObvious);
     r.put("sectionKey", sectionKey);
     return r;
+  }
+
+  /** The unit as plain English for the model, never the raw enum token. */
+  static String unitPhrase(String unit) {
+    if (unit.equals("TIMES_ORDINARY_RATE")) {
+      return "times the ordinary rate";
+    }
+    return unit.toLowerCase().replace('_', ' ');
   }
 
   static Object num(double v) {

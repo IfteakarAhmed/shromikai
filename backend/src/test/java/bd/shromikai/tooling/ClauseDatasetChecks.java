@@ -208,6 +208,80 @@ final class ClauseDatasetChecks {
     return !OLD_BANGLA.matcher(Normalizer.normalize(bangla, Normalizer.Form.NFC)).find();
   }
 
+  // ---------------------------------------------------------------- unit leaks, vagueness, style
+
+  private static final Pattern RAW_TOKEN =
+      Pattern.compile("\\b(?:[A-Z]{2,}_[A-Z_]+|DAYS|HOURS|WEEKS|MONTHS|YEARS)\\b");
+
+  /**
+   * True when the text shows a raw enum token such as {@code 0.5 DAYS} instead of natural wording.
+   */
+  static boolean unitLeak(String text, java.util.Collection<String> rawUnits) {
+    for (String unit : rawUnits) {
+      if (Pattern.compile("(?<![A-Za-z_])" + Pattern.quote(unit) + "(?![A-Za-z_])")
+          .matcher(text)
+          .find()) {
+        return true;
+      }
+    }
+    return RAW_TOKEN.matcher(text).find();
+  }
+
+  private static final Pattern VAGUE_EN =
+      Pattern.compile(
+          "(?i)\\b(?:(?:does|do|did|is|are|has|have|was|were)(?:\\s+not|n't)|not(?:\\s+yet)?)\\s+"
+              + "(?:been\\s+)?(?:specif|defin|stat(?:e|ed)\\b|set out|clear|fixed|determined|described|laid down|decided)"
+              + "|\\bunclear\\b|\\bvague(?:ly)?\\b|\\bambiguous\\b|\\bundefined\\b|\\bleft open\\b");
+
+  private static final List<String> VAGUE_BN =
+      List.of(
+          "নির্দিষ্ট করা নেই",
+          "নির্দিষ্ট করা হয়নি",
+          "নির্দিষ্ট করা হয় নি",
+          "উল্লেখ করা হয়নি",
+          "উল্লেখ করা নেই",
+          "উল্লেখ নেই",
+          "স্পষ্ট নয়",
+          "স্পষ্ট করা নেই",
+          "স্পষ্ট করা হয়নি",
+          "অস্পষ্ট",
+          "অনির্দিষ্ট",
+          "সংজ্ঞায়িত নয়",
+          "সংজ্ঞা দেওয়া নেই",
+          "নির্ধারিত নেই",
+          "নির্ধারণ করা নেই",
+          "ঠিক করা নেই",
+          "বলা নেই");
+
+  /**
+   * True when a clause says or hints that it is vague, unspecified or unclear (it must show it, not
+   * say it).
+   */
+  static boolean describesItselfAsVague(String text) {
+    String nfc = Normalizer.normalize(text, Normalizer.Form.NFC);
+    if (VAGUE_EN.matcher(nfc).find()) {
+      return true;
+    }
+    return VAGUE_BN.stream()
+        .anyMatch(p -> nfc.contains(Normalizer.normalize(p, Normalizer.Form.NFC)));
+  }
+
+  /**
+   * True when the text writes {@code value} as the style asks: {@code DIGITS} (digits and no word
+   * form), {@code WORDS} (a word form and no digits) or {@code BOTH} (digits and a word form).
+   */
+  static boolean numberStyleFollowed(String text, double value, String style) {
+    String nfc = Normalizer.normalize(text, Normalizer.Form.NFC);
+    boolean digits = digitsPresent(BanglaNormalizer.toLatinDigits(nfc), value);
+    boolean words = wordPresent(nfc, value);
+    return switch (style) {
+      case "DIGITS" -> digits && !words;
+      case "WORDS" -> words && !digits;
+      case "BOTH" -> digits && words;
+      default -> true;
+    };
+  }
+
   // ---------------------------------------------------------------- near-duplicates
 
   static Set<String> shingles(String text) {
