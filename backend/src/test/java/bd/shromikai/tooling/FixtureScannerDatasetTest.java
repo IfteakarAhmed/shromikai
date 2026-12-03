@@ -249,4 +249,104 @@ class FixtureScannerDatasetTest {
     assertThat(scanner().scanDataset(dataset))
         .containsExactly("notes.txt: PII-like value not listed in canaries.yml");
   }
+
+  // ---------------------------------------------------------------- the CSV export
+
+  private static List<String> exportRow(String clauseId, String lang, String pair, String split) {
+    List<String> cells =
+        new java.util.ArrayList<>(
+            java.util.Collections.nCopies(ClauseDatasetExport.COLUMNS.size(), ""));
+    cells.set(0, clauseId);
+    cells.set(1, pair + "-" + lang);
+    cells.set(2, pair);
+    cells.set(3, lang);
+    cells.set(4, split);
+    cells.set(5, "GOVERNING_LAW");
+    cells.set(6, "Laws apply, \"always\".");
+    cells.set(7, "false");
+    cells.set(15, "false");
+    return cells;
+  }
+
+  private void writeExport(List<List<String>> rows, boolean bom) throws IOException {
+    write(
+        "clauses/clauses.jsonl",
+        "{\"clauseId\":\"s1-bn-c01\",\"status\":\"ACCEPTED\"}\n"
+            + "{\"clauseId\":\"s1-en-c01\",\"status\":\"ACCEPTED\"}\n"
+            + "{\"clauseId\":\"s1-bn-c02\",\"status\":\"REJECTED_X\"}\n");
+    byte[] csv = ClauseDatasetExport.toCsvBytes(ClauseDatasetExport.COLUMNS, rows);
+    if (!bom) {
+      csv = java.util.Arrays.copyOfRange(csv, 3, csv.length);
+    }
+    Files.createDirectories(dataset.resolve("export"));
+    Files.write(dataset.resolve("export/clauses.csv"), csv);
+    writeManifest();
+  }
+
+  @Test
+  void shouldPassAnExportWhoseRowsAreTheAcceptedClauses() throws IOException {
+    writeExport(
+        List.of(
+            exportRow("s1-bn-c01", "bn", "s1", "dev"), exportRow("s1-en-c01", "en", "s1", "dev")),
+        true);
+
+    assertThat(scanner().scanDataset(dataset)).isEmpty();
+  }
+
+  @Test
+  void shouldRequireTheByteOrderMark_andTheDocumentedHeader() throws IOException {
+    writeExport(
+        List.of(
+            exportRow("s1-bn-c01", "bn", "s1", "dev"), exportRow("s1-en-c01", "en", "s1", "dev")),
+        false);
+
+    assertThat(scanner().scanDataset(dataset))
+        .containsExactly("export/clauses.csv: must start with a UTF-8 byte order mark");
+  }
+
+  @Test
+  void shouldRequireTheRowCountToEqualTheAcceptedRows() throws IOException {
+    writeExport(List.of(exportRow("s1-bn-c01", "bn", "s1", "dev")), true);
+
+    assertThat(scanner().scanDataset(dataset))
+        .contains(
+            "export/clauses.csv: has 1 rows but clauses/clauses.jsonl has 2 accepted clause texts",
+            "export/clauses.csv: clause s1-en-c01 is missing");
+  }
+
+  @Test
+  void shouldRejectTheWordNullAndASplitThatIsNotKnown() throws IOException {
+    List<String> bad = exportRow("s1-bn-c01", "bn", "s1", "dev");
+    bad.set(8, "null");
+    List<String> en = exportRow("s1-en-c01", "en", "s1", "dev");
+    en.set(4, "validation");
+    writeExport(List.of(bad, en), true);
+
+    assertThat(scanner().scanDataset(dataset))
+        .contains(
+            "export/clauses.csv: row 2 column risk_kind is the string null",
+            "export/clauses.csv: row 3 has an unknown split validation");
+  }
+
+  @Test
+  void shouldRequireThePairOfATextToStayInOneSplit() throws IOException {
+    writeExport(
+        List.of(
+            exportRow("s1-bn-c01", "bn", "s1", "train"),
+            exportRow("s1-en-c01", "en", "s1", "test")),
+        true);
+
+    assertThat(scanner().scanDataset(dataset))
+        .contains("export/clauses.csv: pair s1 is in more than one split");
+  }
+
+  @Test
+  void shouldFindPiiInTheExportToo() throws IOException {
+    List<String> bn = exportRow("s1-bn-c01", "bn", "s1", "dev");
+    bn.set(6, "Call 01712345678 today");
+    writeExport(List.of(bn, exportRow("s1-en-c01", "en", "s1", "dev")), true);
+
+    assertThat(scanner().scanDataset(dataset))
+        .contains("export/clauses.csv: PII-like value not listed in canaries.yml");
+  }
 }

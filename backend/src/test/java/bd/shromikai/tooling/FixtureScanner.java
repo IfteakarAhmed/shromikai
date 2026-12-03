@@ -170,7 +170,103 @@ public final class FixtureScanner {
     }
     checkManifest(dataset, files, violations);
     checkPlantingTable(dataset.resolve("planting-table.yaml"), violations);
+    checkExport(dataset, violations);
     return violations;
+  }
+
+  /**
+   * The CSV export ({@code export/clauses.csv}): a byte order mark, the documented header, one row
+   * per accepted clause text of {@code clauses/clauses.jsonl}, no cell that is the string null, a
+   * known split, and one split per pair. The PII scan covers the file as any other text file.
+   */
+  private static void checkExport(Path dataset, List<String> violations) throws IOException {
+    Path csv = dataset.resolve("export/clauses.csv");
+    if (!Files.isRegularFile(csv)) {
+      return;
+    }
+    byte[] bytes = Files.readAllBytes(csv);
+    if (!ClauseDatasetExport.hasBom(bytes)) {
+      violations.add("export/clauses.csv: must start with a UTF-8 byte order mark");
+    }
+    List<List<String>> rows;
+    try {
+      rows = ClauseDatasetExport.parseCsv(bytes);
+    } catch (IllegalArgumentException e) {
+      violations.add("export/clauses.csv: is not valid CSV (" + e.getMessage() + ")");
+      return;
+    }
+    if (rows.isEmpty() || !rows.get(0).equals(ClauseDatasetExport.COLUMNS)) {
+      violations.add("export/clauses.csv: header does not match the documented columns");
+      return;
+    }
+    List<List<String>> data = rows.subList(1, rows.size());
+    int splitColumn = ClauseDatasetExport.COLUMNS.indexOf("split");
+    int pairColumn = ClauseDatasetExport.COLUMNS.indexOf("pair_id");
+    Map<String, Set<String>> splitsOfPair = new java.util.TreeMap<>();
+    for (int i = 0; i < data.size(); i++) {
+      List<String> row = data.get(i);
+      int number = i + 2;
+      if (row.size() != ClauseDatasetExport.COLUMNS.size()) {
+        violations.add("export/clauses.csv: row " + number + " has " + row.size() + " fields");
+        continue;
+      }
+      for (int c = 0; c < row.size(); c++) {
+        if (row.get(c).equals("null")) {
+          violations.add(
+              "export/clauses.csv: row "
+                  + number
+                  + " column "
+                  + ClauseDatasetExport.COLUMNS.get(c)
+                  + " is the string null");
+        }
+      }
+      if (!Set.of("train", "dev", "test").contains(row.get(splitColumn))) {
+        violations.add(
+            "export/clauses.csv: row " + number + " has an unknown split " + row.get(splitColumn));
+      }
+      splitsOfPair
+          .computeIfAbsent(row.get(pairColumn), k -> new java.util.TreeSet<>())
+          .add(row.get(splitColumn));
+    }
+    splitsOfPair.forEach(
+        (pair, splits) -> {
+          if (splits.size() > 1) {
+            violations.add("export/clauses.csv: pair " + pair + " is in more than one split");
+          }
+        });
+    Path jsonl = dataset.resolve("clauses/clauses.jsonl");
+    if (Files.isRegularFile(jsonl)) {
+      ObjectMapper json = new ObjectMapper();
+      Set<String> accepted = new java.util.TreeSet<>();
+      for (String line : Files.readAllLines(jsonl, StandardCharsets.UTF_8)) {
+        if (!line.isBlank()) {
+          JsonNode row = json.readTree(line);
+          if ("ACCEPTED".equals(row.path("status").asText())) {
+            accepted.add(row.path("clauseId").asText());
+          }
+        }
+      }
+      Set<String> exported = new java.util.TreeSet<>();
+      data.stream().filter(r -> !r.isEmpty()).forEach(r -> exported.add(r.get(0)));
+      if (data.size() != accepted.size()) {
+        violations.add(
+            "export/clauses.csv: has "
+                + data.size()
+                + " rows but clauses/clauses.jsonl has "
+                + accepted.size()
+                + " accepted clause texts");
+      }
+      for (String id : accepted) {
+        if (!exported.contains(id)) {
+          violations.add("export/clauses.csv: clause " + id + " is missing");
+        }
+      }
+      for (String id : exported) {
+        if (!accepted.contains(id)) {
+          violations.add("export/clauses.csv: clause " + id + " is not an accepted clause text");
+        }
+      }
+    }
   }
 
   private static void checkContractRecord(

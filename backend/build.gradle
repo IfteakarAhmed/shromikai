@@ -333,6 +333,30 @@ tasks.register('datasetAnnotate', JavaExec) {
     standardOutput = System.out
 }
 
+// ./gradlew datasetSplits: writes splits.yaml of the synthetic clause dataset once (by pair, 80/10/10). No model call, no spend.
+tasks.register('datasetSplits', JavaExec) {
+    description = 'Writes splits.yaml of the synthetic clause dataset (no cloud call, no spend; never overwrites).'
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'bd.shromikai.tooling.ClauseDatasetSplits'
+    args repoRoot.absolutePath
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    standardOutput = System.out
+}
+
+// ./gradlew datasetExport: writes export/clauses.csv and export/README.md and updates the manifest. No model call, no spend.
+tasks.register('datasetExport', JavaExec) {
+    description = 'Writes the CSV export of the synthetic clause dataset (no cloud call, no spend).'
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'bd.shromikai.tooling.ClauseDatasetExport'
+    args repoRoot.absolutePath
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    standardOutput = System.out
+}
+
 // scripts/demo-fake-citation.sh: the verifier catches a planted fake section (FR-46). Offline: scripted
 // stand-ins for the models, the statute text from the local corpus. Nothing is spent.
 tasks.register('demoFakeCitation', JavaExec) {
