@@ -252,14 +252,33 @@ public final class EvalResults {
     }
   }
 
-  /** One adversarial citation and the verifier's answer (M-04, M-05). */
+  /**
+   * One adversarial citation and the verifier's answer (M-04, M-05). {@code confidence} is the
+   * support check's confidence (M-34); null when the case never reached the check or the results
+   * were written before the field existed.
+   */
   public record CitationCase(
       String id,
       String cls,
       String actualStatus,
       List<String> reasonCodes,
       @Nullable String supportLabel,
+      @Nullable Double confidence,
       boolean recorded) {
+
+    /**
+     * A case with no recorded support confidence: the form used before the field existed, and for
+     * cases rejected before the support check (which has no score).
+     */
+    public CitationCase(
+        String id,
+        String cls,
+        String actualStatus,
+        List<String> reasonCodes,
+        @Nullable String supportLabel,
+        boolean recorded) {
+      this(id, cls, actualStatus, reasonCodes, supportLabel, null, recorded);
+    }
 
     public boolean fabricated() {
       return !"VALID_CONTROL".equals(cls);

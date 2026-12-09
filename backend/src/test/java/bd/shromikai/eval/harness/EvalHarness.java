@@ -365,6 +365,7 @@ public class EvalHarness {
         verdict.result().status().name(),
         verdict.result().reasonCodes().stream().map(ReasonCode::name).toList(),
         support.label() == null ? null : support.label().name(),
+        support.confidence(),
         recorded);
   }
 
