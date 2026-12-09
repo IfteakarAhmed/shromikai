@@ -283,7 +283,7 @@ def provenance(csv_path, manifest_path, manifest_key, splits_path, data, cfg):
     if splits_path and Path(splits_path).exists():
         m = re.search(r"^seed:\s*(\d+)", Path(splits_path).read_text(encoding="utf-8"), re.M)
         seed = int(m.group(1)) if m else None
-    status = git("status", "--porcelain")
+    status = git("status", "--porcelain", "--", ".", ":(exclude)eval/reports/baselines")
     return {
         "gitSha": git("rev-parse", "--short", "HEAD") or "unknown",
         "gitDirty": bool(status) if status is not None else None,
