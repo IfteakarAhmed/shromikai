@@ -7,6 +7,7 @@ import bd.shromikai.law.LawReadService;
 import bd.shromikai.retrieval.RetrievalService;
 import bd.shromikai.retrieval.eval.RetrievalEvalRunner.Question;
 import bd.shromikai.retrieval.eval.RetrievalEvalRunner.Row;
+import bd.shromikai.retrieval.internal.RetrievalCache;
 import bd.shromikai.shared.ai.EgressGuard;
 import bd.shromikai.shared.ai.EmbeddingPort;
 import bd.shromikai.shared.ai.PromptRegistry;
@@ -57,6 +58,7 @@ class RetrievalEvalRunnerIT {
   }
 
   @Autowired RetrievalService retrieval;
+  @Autowired RetrievalCache embeddingCache;
   @Autowired EmbeddingPort embeddings;
   @Autowired PromptRegistry prompts;
   @Autowired ShromikaiProperties properties;
@@ -75,11 +77,14 @@ class RetrievalEvalRunnerIT {
 
     String key = System.getenv("ANTHROPIC_API_KEY");
     String skipped =
-        key == null || key.isBlank()
-            ? "ANTHROPIC_API_KEY is not set, so no Claude Haiku call was made; the row is not simulated."
-            : null;
+        "1".equals(System.getenv("RETRIEVAL_EVAL_SKIP_REWRITE"))
+            ? "RETRIEVAL_EVAL_SKIP_REWRITE=1, so no Claude Haiku call was made; the row is not simulated."
+            : key == null || key.isBlank()
+                ? "ANTHROPIC_API_KEY is not set, so no Claude Haiku call was made; the row is not simulated."
+                : null;
 
-    RetrievalEvalRunner runner = new RetrievalEvalRunner(retrieval);
+    RetrievalEvalRunner runner =
+        new RetrievalEvalRunner(retrieval::search, embeddingCache::invalidateAll);
     List<Row> rows = runner.run(questions, skipped);
     var context =
         new RetrievalEvalRunner.Context(

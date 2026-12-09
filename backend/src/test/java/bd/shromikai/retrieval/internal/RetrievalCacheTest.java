@@ -74,6 +74,17 @@ class RetrievalCacheTest {
   }
 
   @Test
+  void shouldEmbedAgainAfterTheCacheIsInvalidatedForAColdMeasurement() {
+    RetrievalCache cache = cache();
+    cache.embedding("overtime pay rate");
+
+    cache.invalidateAll();
+    cache.embedding("overtime pay rate");
+
+    assertThat(calls).hasValue(2);
+  }
+
+  @Test
   void shouldTreatQueriesThatNormaliseAlikeAsTheSameQuery() {
     RetrievalCache cache = cache();
 

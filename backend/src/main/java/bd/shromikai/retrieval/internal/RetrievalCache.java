@@ -61,4 +61,12 @@ public class RetrievalCache {
     (computed.get() ? misses : hits).increment();
     return vector.clone();
   }
+
+  /**
+   * Empties the cache. Used by the retrieval evaluation so each method's cold pass pays for its own
+   * embeddings (evaluation.md M-35); the service never calls it.
+   */
+  public void invalidateAll() {
+    embeddings.invalidateAll();
+  }
 }

@@ -82,7 +82,29 @@ public final class RetrievalEvalRunner {
       Summary bengali,
       Summary english,
       int rewritten,
-      double meanMillis) {}
+      List<Double> coldMillis,
+      List<Double> warmMillis) {
+
+    /** Mean of the cold pass (empty embedding cache), or 0 for a skipped row. */
+    public double coldMeanMillis() {
+      return mean(coldMillis);
+    }
+
+    /** Mean of the warm pass (embeddings cached), or 0 when the row has no warm pass. */
+    public double warmMeanMillis() {
+      return mean(warmMillis);
+    }
+
+    private static double mean(List<Double> values) {
+      return values.stream().mapToDouble(Double::doubleValue).average().orElse(0);
+    }
+  }
+
+  /** What the runner calls to search; {@link RetrievalService#search} in production. */
+  @FunctionalInterface
+  public interface Searcher {
+    Retrieval search(String query, SearchOptions options);
+  }
 
   /** Facts that go in the report header. */
   public record Context(
@@ -95,11 +117,22 @@ public final class RetrievalEvalRunner {
       int embeddedSections,
       String rewriteSkippedReason) {}
 
-  private final RetrievalService retrieval;
+  private final Searcher retrieval;
+  private final Runnable clearEmbeddingCache;
   private final ObjectMapper mapper = new ObjectMapper();
 
-  public RetrievalEvalRunner(RetrievalService retrieval) {
+  /**
+   * @param clearEmbeddingCache empties the query-embedding cache, so each method's cold pass pays
+   *     for its own embeddings (M-35)
+   */
+  public RetrievalEvalRunner(Searcher retrieval, Runnable clearEmbeddingCache) {
     this.retrieval = retrieval;
+    this.clearEmbeddingCache = clearEmbeddingCache;
+  }
+
+  /** For the tuning runs, which report no latency. */
+  public RetrievalEvalRunner(RetrievalService service) {
+    this(service::search, () -> {});
   }
 
   public static List<Question> load(Path file) throws IOException {
@@ -128,19 +161,28 @@ public final class RetrievalEvalRunner {
    * @param rewriteSkippedReason non-null to skip the rewrite row (no cloud key), never faked
    */
   public List<Row> run(List<Question> questions, String rewriteSkippedReason) {
+    // Discarded warm-up (M-35): loads the embedding model and warms the JVM and the database before
+    // anything is timed. Its timings and results are not kept. The cache it fills is emptied again
+    // before each method's cold pass.
+    for (Question q : questions) {
+      retrieval.search(q.question(), Strategy.HYBRID_GRAPH.options());
+    }
     List<Row> rows = new ArrayList<>();
     for (Strategy strategy : Strategy.values()) {
       if (strategy == Strategy.HYBRID_GRAPH_REWRITE && rewriteSkippedReason != null) {
         rows.add(skipped(strategy, rewriteSkippedReason));
         continue;
       }
+      // Cold: the embedding cache is empty. Warm: the same questions again with the cache filled.
+      // The rewrite row calls a cloud model on every pass, so it runs once and has no warm figure.
+      clearEmbeddingCache.run();
+      List<Double> cold = new ArrayList<>();
       List<Outcome> outcomes = new ArrayList<>();
       int rewritten = 0;
-      long nanos = 0;
       for (Question q : questions) {
         long start = System.nanoTime();
         Retrieval result = retrieval.search(q.question(), strategy.options());
-        nanos += System.nanoTime() - start;
+        cold.add((System.nanoTime() - start) / 1e6);
         if (result.keywordOnly()) {
           throw new IllegalStateException(
               "the embedding model was unavailable for "
@@ -155,6 +197,14 @@ public final class RetrievalEvalRunner {
                 result.results().stream().map(RetrievalResult::sectionKey).toList(),
                 Set.copyOf(q.expected())));
       }
+      List<Double> warm = new ArrayList<>();
+      if (!strategy.options().rewrite()) {
+        for (Question q : questions) {
+          long start = System.nanoTime();
+          retrieval.search(q.question(), strategy.options());
+          warm.add((System.nanoTime() - start) / 1e6);
+        }
+      }
       rows.add(
           new Row(
               strategy,
@@ -168,7 +218,8 @@ public final class RetrievalEvalRunner {
               RetrievalMetrics.summarise(
                   filter(questions, outcomes, q -> q.language().equals("en"))),
               rewritten,
-              questions.isEmpty() ? 0 : nanos / 1e6 / questions.size()));
+              List.copyOf(cold),
+              List.copyOf(warm)));
     }
     return rows;
   }
@@ -197,7 +248,7 @@ public final class RetrievalEvalRunner {
 
   private static Row skipped(Strategy strategy, String reason) {
     Summary none = RetrievalMetrics.summarise(List.of());
-    return new Row(strategy, reason, List.of(), none, none, none, none, 0, 0);
+    return new Row(strategy, reason, List.of(), none, none, none, none, 0, List.of(), List.of());
   }
 
   private static List<Outcome> filter(
@@ -265,12 +316,12 @@ public final class RetrievalEvalRunner {
 
     md.append("## Ablation (all questions)\n\n");
     md.append(
-        "| Method | hit@5 | MRR@10 | recall@8 | mean ms/query |\n| --- | ---: | ---: | ---: | ---: |\n");
+        "| Method | hit@5 | MRR@10 | recall@8 | cold ms/query | warm ms/query |\n| --- | ---: | ---: | ---: | ---: | ---: |\n");
     for (Row row : rows) {
       if (row.skippedReason() != null) {
         md.append("| ")
             .append(row.strategy().label)
-            .append(" | not run | not run | not run | not run |\n");
+            .append(" | not run | not run | not run | not run | not run |\n");
         continue;
       }
       Summary s = row.all();
@@ -287,11 +338,21 @@ public final class RetrievalEvalRunner {
           .append(" | ")
           .append(fmt(s.recallAt8()))
           .append(" | ")
-          .append(String.format("%.0f", row.meanMillis()))
+          .append(String.format("%.1f", row.coldMeanMillis()))
+          .append(" | ")
+          .append(row.warmMillis().isEmpty() ? "n/a" : String.format("%.1f", row.warmMeanMillis()))
           .append(" |\n");
     }
     md.append(
-        "\nLatency includes query embedding (bge-m3 on local Ollama, cached per normalised query) and SQL; the rewrite row also includes the model call.\n");
+        "\nLatency (M-35), mean over "
+            + questions.size()
+            + " questions per pass, after one discarded warm-up pass (the embedding model, JVM and"
+            + " database are warm). **Cold**: the query-embedding cache was emptied before the method's"
+            + " first pass, so vector methods pay for bge-m3 embeddings (local Ollama) plus SQL."
+            + " **Warm**: the same questions again with the embeddings cached, so it is SQL and fusion"
+            + " only. Text-only methods use no embedding, so cold and warm differ by noise. Compare"
+            + " methods within one column only. The rewrite row runs once (it calls a model on every"
+            + " pass) and has no warm figure. Per-question timings are in `retrieval.json`.\n");
 
     md.append(
         "\n## By question language\n\n| Method | Bangla hit@5 | Bangla MRR@10 | English hit@5 | English MRR@10 |\n| --- | ---: | ---: | ---: | ---: |\n");
@@ -437,9 +498,20 @@ public final class RetrievalEvalRunner {
     root.put("embeddedSections", ctx.embeddedSections());
     root.put("rewriteModel", ctx.rewriteModel());
     root.put("rewritePrompt", ctx.rewritePrompt());
+    ObjectNode protocol = root.putObject("latencyProtocol");
+    protocol.put("warmUpPasses", 1);
+    protocol.put("warmUpMethod", Strategy.HYBRID_GRAPH.name());
+    protocol.put("cold", "query-embedding cache emptied before the method's first timed pass");
+    protocol.put("warm", "same questions again with the embedding cache populated");
+    protocol.put("meanMillisIs", "warm mean; cold mean is coldMeanMillis");
     root.put("questions", questions.size());
     root.put(
         "questionsChecked", questions.stream().filter(q -> q.status().equals("checked")).count());
+    // questionsChecked is 0 while every question is still `draft`: it counts review, not a fault.
+    ObjectNode byStatus = root.putObject("questionsByStatus");
+    Map<String, Long> statuses = new java.util.TreeMap<>();
+    questions.forEach(q -> statuses.merge(q.status(), 1L, Long::sum));
+    statuses.forEach(byStatus::put);
     ArrayNode out = root.putArray("rows");
     for (Row row : rows) {
       ObjectNode n = out.addObject();
@@ -453,7 +525,17 @@ public final class RetrievalEvalRunner {
       n.put("hitAt5", row.all().hitAt5());
       n.put("mrrAt10", row.all().mrrAt10());
       n.put("recallAt8", row.all().recallAt8());
-      n.put("meanMillis", row.meanMillis());
+      // meanMillis is kept for the /docs page and is the warm mean (cold for a row with no warm
+      // pass)
+      n.put("meanMillis", row.warmMillis().isEmpty() ? row.coldMeanMillis() : row.warmMeanMillis());
+      n.put("coldMeanMillis", row.coldMeanMillis());
+      if (!row.warmMillis().isEmpty()) {
+        n.put("warmMeanMillis", row.warmMeanMillis());
+      }
+      ArrayNode cold = n.putArray("coldMillisPerQuestion");
+      row.coldMillis().forEach(cold::add);
+      ArrayNode warm = n.putArray("warmMillisPerQuestion");
+      row.warmMillis().forEach(warm::add);
       n.put("rewritten", row.rewritten());
     }
     return root;
