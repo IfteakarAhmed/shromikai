@@ -1,0 +1,8 @@
+# Synthetic and circular
+# provenance (gitSha etc.): git 4a16dfe | dataset sha256 cdb330680363 | split seed 20261202 | sklearn 1.7.2 | 2026-12-09
+# Dev-tooling output (ADR-0030, evaluation.md M-36). The clauses were written by a model from a specification and the labels come from that specification, so a high score measures how consistently the generator wrote each type, not how well real contracts are classified. The English text is a translation of the Bangla clause from the same call. Not product accuracy; not legal advice (এটা আইনি পরামর্শ নয়).
+fraction,train_pairs,train_clauses,train_accuracy_mean,train_accuracy_sd,dev_accuracy_mean,dev_accuracy_sd,dev_clauses
+0.1,42,822,1.0,0.0,0.998019801980198,0.0,1010
+0.25,103,2006,0.9998338318378198,0.0002878116994963533,0.9976897689768977,0.0005716339298907191,1010
+0.5,206,4000,0.9995860598354916,0.00014197895629534523,0.9983498349834984,0.0015124012194573744,1010
+1.0,412,8042,0.9997513056453619,0.0,0.999009900990099,0.0,1010

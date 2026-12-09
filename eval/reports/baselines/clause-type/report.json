@@ -1,0 +1,609 @@
+{
+  "banner": "Synthetic and circular",
+  "note": "Dev-tooling output (ADR-0030, evaluation.md M-36). The clauses were written by a model from a specification and the labels come from that specification, so a high score measures how consistently the generator wrote each type, not how well real contracts are classified. The English text is a translation of the Bangla clause from the same call. Not product accuracy; not legal advice (এটা আইনি পরামর্শ নয়).",
+  "provenance": {
+    "gitSha": "4a16dfe",
+    "gitDirty": false,
+    "generatedAt": "2026-12-09T14:45:40.659440+00:00",
+    "datasetCsv": "export/clauses.csv",
+    "datasetCsvSha256": "cdb3306803632d2e69c1f99700e285b2d9d15c5548547bec844c2406565f1a09",
+    "manifestChecked": true,
+    "splitSeed": 20261202,
+    "splitRule": "split column of the CSV, by pair_id (splits.yaml)",
+    "pythonVersion": "3.10.14",
+    "libraryVersions": {
+      "scikit-learn": "1.7.2",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.7"
+    },
+    "randomSeeds": {
+      "learningCurveSubsampling": [
+        1,
+        2,
+        3
+      ],
+      "bootstrap": 42,
+      "model": 20261202
+    },
+    "config": {
+      "vectorizer": "TfidfVectorizer(analyzer=char_wb, ngram_range=[2, 5], sublinear_tf=True, min_df=2)",
+      "classifier": "LogisticRegression(C chosen on dev from [1.0, 3.0, 10.0, 30.0], max_iter=300)",
+      "bootstrapResamples": 2000
+    },
+    "counts": {
+      "train": {
+        "clauses": 8042,
+        "pairs": 412,
+        "byLanguage": {
+          "bn": 4021,
+          "en": 4021
+        },
+        "byClassType": {
+          "APPOINTMENT_AND_ROLE": 368,
+          "CONFIDENTIALITY": 382,
+          "DISCIPLINE_AND_MISCONDUCT": 380,
+          "DISPUTE_RESOLUTION": 374,
+          "GENERAL_PROVISIONS": 366,
+          "GOVERNING_LAW": 374,
+          "HEALTH_AND_SAFETY": 370,
+          "INTELLECTUAL_PROPERTY": 372,
+          "LEAVE": 352,
+          "MATERNITY_BENEFIT": 352,
+          "NON_COMPETE": 382,
+          "NOTICE_AND_RESIGNATION": 342,
+          "OTHER": 370,
+          "OVERTIME": 358,
+          "PROBATION": 368,
+          "REST_AND_HOLIDAYS": 338,
+          "SERVICE_BENEFITS": 390,
+          "TERMINATION": 344,
+          "TRANSFER_AND_DEPLOYMENT": 390,
+          "WAGES": 360,
+          "WAGE_PAYMENT_AND_DEDUCTIONS": 358,
+          "WORKING_HOURS": 352
+        }
+      },
+      "dev": {
+        "clauses": 1010,
+        "pairs": 52,
+        "byLanguage": {
+          "bn": 505,
+          "en": 505
+        },
+        "byClassType": {
+          "APPOINTMENT_AND_ROLE": 54,
+          "CONFIDENTIALITY": 46,
+          "DISCIPLINE_AND_MISCONDUCT": 42,
+          "DISPUTE_RESOLUTION": 52,
+          "GENERAL_PROVISIONS": 56,
+          "GOVERNING_LAW": 52,
+          "HEALTH_AND_SAFETY": 52,
+          "INTELLECTUAL_PROPERTY": 52,
+          "LEAVE": 46,
+          "MATERNITY_BENEFIT": 34,
+          "NON_COMPETE": 46,
+          "NOTICE_AND_RESIGNATION": 30,
+          "OTHER": 56,
+          "OVERTIME": 40,
+          "PROBATION": 54,
+          "REST_AND_HOLIDAYS": 44,
+          "SERVICE_BENEFITS": 42,
+          "TERMINATION": 36,
+          "TRANSFER_AND_DEPLOYMENT": 42,
+          "WAGES": 50,
+          "WAGE_PAYMENT_AND_DEDUCTIONS": 50,
+          "WORKING_HOURS": 34
+        }
+      },
+      "test": {
+        "clauses": 992,
+        "pairs": 51,
+        "byLanguage": {
+          "bn": 496,
+          "en": 496
+        },
+        "byClassType": {
+          "APPOINTMENT_AND_ROLE": 48,
+          "CONFIDENTIALITY": 40,
+          "DISCIPLINE_AND_MISCONDUCT": 46,
+          "DISPUTE_RESOLUTION": 42,
+          "GENERAL_PROVISIONS": 42,
+          "GOVERNING_LAW": 42,
+          "HEALTH_AND_SAFETY": 44,
+          "INTELLECTUAL_PROPERTY": 44,
+          "LEAVE": 44,
+          "MATERNITY_BENEFIT": 48,
+          "NON_COMPETE": 40,
+          "NOTICE_AND_RESIGNATION": 40,
+          "OTHER": 42,
+          "OVERTIME": 52,
+          "PROBATION": 48,
+          "REST_AND_HOLIDAYS": 46,
+          "SERVICE_BENEFITS": 36,
+          "TERMINATION": 42,
+          "TRANSFER_AND_DEPLOYMENT": 36,
+          "WAGES": 58,
+          "WAGE_PAYMENT_AND_DEDUCTIONS": 58,
+          "WORKING_HOURS": 54
+        }
+      }
+    },
+    "network": "blocked"
+  },
+  "cSelection": {
+    "chosen": 3.0,
+    "results": [
+      {
+        "C": 1.0,
+        "trainAccuracy": 0.9992539169360856,
+        "devAccuracy": 0.998019801980198
+      },
+      {
+        "C": 3.0,
+        "trainAccuracy": 0.9997513056453619,
+        "devAccuracy": 0.999009900990099
+      },
+      {
+        "C": 10.0,
+        "trainAccuracy": 1.0,
+        "devAccuracy": 0.998019801980198
+      },
+      {
+        "C": 30.0,
+        "trainAccuracy": 1.0,
+        "devAccuracy": 0.999009900990099
+      }
+    ],
+    "selectedOn": "dev accuracy"
+  },
+  "learningCurve": [
+    {
+      "fraction": 0.1,
+      "trainPairs": 42,
+      "trainClauses": 822,
+      "seeds": [
+        {
+          "seed": 1,
+          "trainClauses": 822,
+          "trainAccuracy": 1.0,
+          "devAccuracy": 0.998019801980198
+        },
+        {
+          "seed": 2,
+          "trainClauses": 808,
+          "trainAccuracy": 1.0,
+          "devAccuracy": 0.998019801980198
+        },
+        {
+          "seed": 3,
+          "trainClauses": 820,
+          "trainAccuracy": 1.0,
+          "devAccuracy": 0.998019801980198
+        }
+      ],
+      "trainAccuracyMean": 1.0,
+      "trainAccuracySd": 0.0,
+      "devAccuracyMean": 0.998019801980198,
+      "devAccuracySd": 0.0,
+      "note": ""
+    },
+    {
+      "fraction": 0.25,
+      "trainPairs": 103,
+      "trainClauses": 2006,
+      "seeds": [
+        {
+          "seed": 1,
+          "trainClauses": 2006,
+          "trainAccuracy": 0.9995014955134596,
+          "devAccuracy": 0.998019801980198
+        },
+        {
+          "seed": 2,
+          "trainClauses": 2012,
+          "trainAccuracy": 1.0,
+          "devAccuracy": 0.997029702970297
+        },
+        {
+          "seed": 3,
+          "trainClauses": 2016,
+          "trainAccuracy": 1.0,
+          "devAccuracy": 0.998019801980198
+        }
+      ],
+      "trainAccuracyMean": 0.9998338318378198,
+      "trainAccuracySd": 0.0002878116994963533,
+      "devAccuracyMean": 0.9976897689768977,
+      "devAccuracySd": 0.0005716339298907191,
+      "note": ""
+    },
+    {
+      "fraction": 0.5,
+      "trainPairs": 206,
+      "trainClauses": 4000,
+      "seeds": [
+        {
+          "seed": 1,
+          "trainClauses": 4000,
+          "trainAccuracy": 0.99975,
+          "devAccuracy": 1.0
+        },
+        {
+          "seed": 2,
+          "trainClauses": 4026,
+          "trainAccuracy": 0.9995032290114257,
+          "devAccuracy": 0.998019801980198
+        },
+        {
+          "seed": 3,
+          "trainClauses": 4040,
+          "trainAccuracy": 0.9995049504950495,
+          "devAccuracy": 0.997029702970297
+        }
+      ],
+      "trainAccuracyMean": 0.9995860598354916,
+      "trainAccuracySd": 0.00014197895629534523,
+      "devAccuracyMean": 0.9983498349834984,
+      "devAccuracySd": 0.0015124012194573744,
+      "note": ""
+    },
+    {
+      "fraction": 1.0,
+      "trainPairs": 412,
+      "trainClauses": 8042,
+      "seeds": [
+        {
+          "seed": 1,
+          "trainClauses": 8042,
+          "trainAccuracy": 0.9997513056453619,
+          "devAccuracy": 0.999009900990099
+        },
+        {
+          "seed": 2,
+          "trainClauses": 8042,
+          "trainAccuracy": 0.9997513056453619,
+          "devAccuracy": 0.999009900990099
+        },
+        {
+          "seed": 3,
+          "trainClauses": 8042,
+          "trainAccuracy": 0.9997513056453619,
+          "devAccuracy": 0.999009900990099
+        }
+      ],
+      "trainAccuracyMean": 0.9997513056453619,
+      "trainAccuracySd": 0.0,
+      "devAccuracyMean": 0.999009900990099,
+      "devAccuracySd": 0.0,
+      "note": "all seeds use the same full training set"
+    }
+  ],
+  "test": {
+    "clauses": 992,
+    "pairs": 51,
+    "accuracy": {
+      "value": 1.0,
+      "correct": 992,
+      "n": 992,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "macroF1": {
+      "value": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "macroAuc": {
+      "value": 1.0,
+      "classesScored": 22,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "majorityClassBaseline": {
+      "class": "SERVICE_BENEFITS",
+      "accuracy": 0.036290322580645164,
+      "correct": 36,
+      "n": 992
+    },
+    "ciMethod": "percentile bootstrap over test pairs, 2000 resamples, seed 42; macro F1 and AUC average the classes present in each resample",
+    "perClass": {
+      "APPOINTMENT_AND_ROLE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 48,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "CONFIDENTIALITY": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 40,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "DISCIPLINE_AND_MISCONDUCT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 46,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "DISPUTE_RESOLUTION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 42,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "GENERAL_PROVISIONS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 42,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "GOVERNING_LAW": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 42,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "HEALTH_AND_SAFETY": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 44,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "INTELLECTUAL_PROPERTY": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 44,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "LEAVE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 44,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "MATERNITY_BENEFIT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 48,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "NON_COMPETE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 40,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "NOTICE_AND_RESIGNATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 40,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "OTHER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 42,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "OVERTIME": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 52,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "PROBATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 48,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "REST_AND_HOLIDAYS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 46,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "SERVICE_BENEFITS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 36,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "TERMINATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 42,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "TRANSFER_AND_DEPLOYMENT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 36,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "WAGES": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 58,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "WAGE_PAYMENT_AND_DEDUCTIONS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 58,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      },
+      "WORKING_HOURS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 54,
+        "auc": 1.0,
+        "aucCi95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "byLanguage": {
+      "bn": {
+        "n": 496,
+        "correct": 496,
+        "accuracy": 1.0,
+        "macroF1": 1.0
+      },
+      "en": {
+        "n": 496,
+        "correct": 496,
+        "accuracy": 1.0,
+        "macroF1": 1.0
+      }
+    },
+    "byPlantedRisk": {
+      "true": {
+        "n": 296,
+        "correct": 296,
+        "accuracy": 1.0,
+        "macroF1": 1.0
+      },
+      "false": {
+        "n": 696,
+        "correct": 696,
+        "accuracy": 1.0,
+        "macroF1": 1.0
+      }
+    },
+    "topConfusions": []
+  },
+  "sanity": {
+    "exactDuplicatesWithTrain": {
+      "dev": {
+        "duplicates": 0,
+        "total": 1010
+      },
+      "test": {
+        "duplicates": 0,
+        "total": 992
+      }
+    },
+    "shuffledLabelDevAccuracy": {
+      "value": 0.032673267326732675,
+      "n": 1010,
+      "classes": 22,
+      "chance": 0.045454545454545456,
+      "note": "train labels randomly permuted; should be near chance"
+    }
+  }
+}

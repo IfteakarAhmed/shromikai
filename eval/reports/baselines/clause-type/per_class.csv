@@ -1,0 +1,26 @@
+# Synthetic and circular
+# provenance (gitSha etc.): git 4a16dfe | dataset sha256 cdb330680363 | split seed 20261202 | sklearn 1.7.2 | 2026-12-09
+# Dev-tooling output (ADR-0030, evaluation.md M-36). The clauses were written by a model from a specification and the labels come from that specification, so a high score measures how consistently the generator wrote each type, not how well real contracts are classified. The English text is a translation of the Bangla clause from the same call. Not product accuracy; not legal advice (এটা আইনি পরামর্শ নয়).
+class,precision,recall,f1,support,auc,auc_ci95_low,auc_ci95_high
+APPOINTMENT_AND_ROLE,1.0,1.0,1.0,48,1.0,1.0,1.0
+CONFIDENTIALITY,1.0,1.0,1.0,40,1.0,1.0,1.0
+DISCIPLINE_AND_MISCONDUCT,1.0,1.0,1.0,46,1.0,1.0,1.0
+DISPUTE_RESOLUTION,1.0,1.0,1.0,42,1.0,1.0,1.0
+GENERAL_PROVISIONS,1.0,1.0,1.0,42,1.0,1.0,1.0
+GOVERNING_LAW,1.0,1.0,1.0,42,1.0,1.0,1.0
+HEALTH_AND_SAFETY,1.0,1.0,1.0,44,1.0,1.0,1.0
+INTELLECTUAL_PROPERTY,1.0,1.0,1.0,44,1.0,1.0,1.0
+LEAVE,1.0,1.0,1.0,44,1.0,1.0,1.0
+MATERNITY_BENEFIT,1.0,1.0,1.0,48,1.0,1.0,1.0
+NON_COMPETE,1.0,1.0,1.0,40,1.0,1.0,1.0
+NOTICE_AND_RESIGNATION,1.0,1.0,1.0,40,1.0,1.0,1.0
+OTHER,1.0,1.0,1.0,42,1.0,1.0,1.0
+OVERTIME,1.0,1.0,1.0,52,1.0,1.0,1.0
+PROBATION,1.0,1.0,1.0,48,1.0,1.0,1.0
+REST_AND_HOLIDAYS,1.0,1.0,1.0,46,1.0,1.0,1.0
+SERVICE_BENEFITS,1.0,1.0,1.0,36,1.0,1.0,1.0
+TERMINATION,1.0,1.0,1.0,42,1.0,1.0,1.0
+TRANSFER_AND_DEPLOYMENT,1.0,1.0,1.0,36,1.0,1.0,1.0
+WAGES,1.0,1.0,1.0,58,1.0,1.0,1.0
+WAGE_PAYMENT_AND_DEDUCTIONS,1.0,1.0,1.0,58,1.0,1.0,1.0
+WORKING_HOURS,1.0,1.0,1.0,54,1.0,1.0,1.0
