@@ -96,12 +96,21 @@ springdoc:
   paths-to-match: /api/**
 
 shromikai:
+  gemini:                                 # ADR-0031: data terms of the key's account and its limits
+    data-policy: ${GEMINI_DATA_POLICY:FREE_TIER}   # FREE_TIER: Google may use submitted content
+    requests-per-minute: ${GEMINI_RPM:5}  # the free-tier limits of the chosen model; the client
+    requests-per-day: ${GEMINI_RPD:100}   # paces itself below them (a conservative default)
+    max-pacing-wait: 10s                  # longer waits for a free slot fall back instead
+    cool-down: 60s                        # Gemini is skipped this long after an exhausted 429
+    thinking-level: ${GEMINI_THINKING_LEVEL:}   # empty: provider default
+    thinking-headroom-tokens: 1024        # thinking tokens count against maxOutputTokens
+    claude-fallback-enabled: true         # false only for a Gemini-only evaluation run
   models:
     reasoning: claude-sonnet-5-5
     fast: claude-haiku-5-5
     verifier: ${GEMINI_MODEL:}            # empty: verifier-fallback is used
     verifier-fallback: claude-haiku-5-5
-    judge: ${GEMINI_MODEL:}
+    judge: ${GEMINI_JUDGE_MODEL:}         # empty: no Gemini judge; separate from the verifier (ADR-0031)
     local-pii: qwen2.5:7b-instruct
     embedding: bge-m3
   pricing:                                # US$ per million tokens (architecture §6); prices are

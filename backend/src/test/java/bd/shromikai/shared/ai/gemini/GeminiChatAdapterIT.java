@@ -19,16 +19,20 @@ import bd.shromikai.shared.ai.ModelRefusedException;
 import bd.shromikai.shared.ai.ModelRequestRejectedException;
 import bd.shromikai.shared.ai.ModelRole;
 import bd.shromikai.shared.ai.UpstreamUnavailableException;
+import bd.shromikai.shared.ai.gemini.GeminiPacerTest.MutableClock;
 import bd.shromikai.shared.ai.internal.Backoff;
 import bd.shromikai.shared.ai.internal.FailClosedEgressGuard;
+import bd.shromikai.shared.config.GeminiProperties;
 import bd.shromikai.shared.config.ShromikaiProperties;
 import bd.shromikai.shared.problem.ProblemType;
 import bd.shromikai.testsupport.Requirement;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
+import com.github.tomakehurst.wiremock.stubbing.Scenario;
 import com.github.tomakehurst.wiremock.verification.LoggedRequest;
 import java.time.Duration;
+import java.time.Instant;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -246,5 +250,208 @@ class GeminiChatAdapterIT {
     assertThat(
             mapper.readTree(sent.getBodyAsString()).at("/generationConfig").has("thinkingConfig"))
         .isFalse();
+  }
+
+  @Test
+  void shouldMapModelNotFound_toRejectedRequestWithoutRetry() {
+    gemini.stubFor(
+        post(urlPathEqualTo(PATH))
+            .willReturn(
+                aResponse()
+                    .withStatus(404)
+                    .withBody(
+                        "{\"error\":{\"code\":404,\"status\":\"NOT_FOUND\","
+                            + "\"message\":\"models/gemini-test is not found\"}}")));
+
+    assertThatThrownBy(() -> adapter.call(request()))
+        .isInstanceOfSatisfying(
+            ModelRequestRejectedException.class,
+            e -> {
+              assertThat(e.httpStatus()).isEqualTo(404);
+              assertThat(e.reasonCode()).startsWith("gemini-http-404 NOT_FOUND");
+            });
+    gemini.verify(1, postRequestedFor(urlPathEqualTo(PATH)));
+  }
+
+  @Test
+  void shouldRetryAfter429_andReturnTheLaterAnswer() {
+    gemini.stubFor(
+        post(urlPathEqualTo(PATH))
+            .inScenario("429")
+            .whenScenarioStateIs(Scenario.STARTED)
+            .willReturn(aResponse().withStatus(429))
+            .willSetStateTo("second"));
+    gemini.stubFor(
+        post(urlPathEqualTo(PATH))
+            .inScenario("429")
+            .whenScenarioStateIs("second")
+            .willReturn(okJson(answer("STOP", "{\"echo\":\"late\"}"))));
+
+    ChatResponse response = adapter.call(request());
+
+    assertThat(response.output().get("echo").asText()).isEqualTo("late");
+    gemini.verify(2, postRequestedFor(urlPathEqualTo(PATH)));
+  }
+
+  @Test
+  void shouldBackOffAt500msThenOneSecond_beforeGivingUpOn429() {
+    gemini.stubFor(post(urlPathEqualTo(PATH)).willReturn(aResponse().withStatus(429)));
+    java.util.List<Long> sleeps = new java.util.ArrayList<>();
+    GeminiChatAdapter real =
+        new GeminiChatAdapter(
+            request -> {},
+            new ShromikaiProperties.Provider("gemini-key", gemini.baseUrl()),
+            GeminiProperties.defaults(),
+            mapper,
+            new Backoff(Duration.ofMillis(500), sleeps::add),
+            null);
+
+    assertThatThrownBy(() -> real.call(request()))
+        .isInstanceOfSatisfying(
+            UpstreamUnavailableException.class, e -> assertThat(e.httpStatus()).isEqualTo(429));
+
+    assertThat(sleeps).containsExactly(500L, 1000L);
+    gemini.verify(3, postRequestedFor(urlPathEqualTo(PATH)));
+  }
+
+  @Test
+  void shouldStopCallingGoogle_duringTheCoolDownAfterAnExhausted429() {
+    MutableClock clock = new MutableClock(Instant.parse("2026-12-10T10:00:00Z"));
+    GeminiPacer pacer =
+        new GeminiPacer(
+            100, 100, Duration.ofSeconds(5), Duration.ofSeconds(60), clock, millis -> {});
+    GeminiChatAdapter paced =
+        new GeminiChatAdapter(
+            request -> {},
+            new ShromikaiProperties.Provider("gemini-key", gemini.baseUrl()),
+            GeminiProperties.defaults(),
+            mapper,
+            new Backoff(Duration.ZERO, millis -> {}),
+            pacer);
+    gemini.stubFor(
+        post(urlPathEqualTo(PATH))
+            .willReturn(aResponse().withStatus(429).withHeader("Retry-After", "30")));
+
+    assertThatThrownBy(() -> paced.call(request()))
+        .isInstanceOf(UpstreamUnavailableException.class);
+    gemini.verify(3, postRequestedFor(urlPathEqualTo(PATH)));
+
+    assertThatThrownBy(() -> paced.call(request()))
+        .isInstanceOfSatisfying(
+            UpstreamUnavailableException.class,
+            e -> {
+              assertThat(e.reasonCode()).isEqualTo("gemini-cooling-down");
+              assertThat(e.httpStatus()).isEqualTo(429);
+              assertThat(e.retryAfterSeconds()).isEqualTo(30);
+            });
+    gemini.verify(3, postRequestedFor(urlPathEqualTo(PATH))); // nothing new was sent
+
+    clock.advance(Duration.ofSeconds(31));
+    gemini.stubFor(post(urlPathEqualTo(PATH)).willReturn(okJson(answer("STOP", "{}"))));
+    assertThat(paced.call(request()).output()).isNotNull();
+  }
+
+  @Test
+  void shouldUseTheRetryDelayInTheErrorBody_whenThereIsNoRetryAfterHeader() {
+    MutableClock clock = new MutableClock(Instant.parse("2026-12-10T10:00:00Z"));
+    GeminiPacer pacer =
+        new GeminiPacer(
+            100, 100, Duration.ofSeconds(5), Duration.ofSeconds(60), clock, millis -> {});
+    GeminiChatAdapter paced =
+        new GeminiChatAdapter(
+            request -> {},
+            new ShromikaiProperties.Provider("gemini-key", gemini.baseUrl()),
+            GeminiProperties.defaults(),
+            mapper,
+            new Backoff(Duration.ZERO, millis -> {}),
+            pacer);
+    gemini.stubFor(
+        post(urlPathEqualTo(PATH))
+            .willReturn(
+                aResponse()
+                    .withStatus(429)
+                    .withBody(
+                        "{\"error\":{\"code\":429,\"status\":\"RESOURCE_EXHAUSTED\","
+                            + "\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\","
+                            + "\"retryDelay\":\"34s\"}]}}")));
+
+    assertThatThrownBy(() -> paced.call(request()))
+        .isInstanceOfSatisfying(
+            UpstreamUnavailableException.class,
+            e -> assertThat(e.retryAfterSeconds()).isEqualTo(34));
+    assertThatThrownBy(() -> paced.call(request()))
+        .isInstanceOfSatisfying(
+            UpstreamUnavailableException.class,
+            e -> assertThat(e.retryAfterSeconds()).isEqualTo(34));
+  }
+
+  @Test
+  void shouldNotSendAnything_whenTheDailyLimitIsUsed() {
+    GeminiPacer pacer =
+        new GeminiPacer(
+            100,
+            1,
+            Duration.ofSeconds(5),
+            Duration.ofSeconds(60),
+            new MutableClock(Instant.parse("2026-12-10T10:00:00Z")),
+            millis -> {});
+    GeminiChatAdapter paced =
+        new GeminiChatAdapter(
+            request -> {},
+            new ShromikaiProperties.Provider("gemini-key", gemini.baseUrl()),
+            GeminiProperties.defaults(),
+            mapper,
+            new Backoff(Duration.ZERO, millis -> {}),
+            pacer);
+    gemini.stubFor(post(urlPathEqualTo(PATH)).willReturn(okJson(answer("STOP", "{}"))));
+
+    paced.call(request());
+
+    assertThatThrownBy(() -> paced.call(request()))
+        .isInstanceOfSatisfying(
+            UpstreamUnavailableException.class,
+            e -> assertThat(e.reasonCode()).isEqualTo("gemini-daily-limit"));
+    gemini.verify(1, postRequestedFor(urlPathEqualTo(PATH)));
+  }
+
+  @Test
+  void shouldAddThinkingHeadroomAndLevel_forModelsThatThinkByDefault() throws Exception {
+    gemini.stubFor(post(urlPathEqualTo(PATH)).willReturn(okJson(answer("STOP", "{}"))));
+    GeminiProperties settings =
+        new GeminiProperties(
+            GeminiProperties.DataPolicy.FREE_TIER,
+            5,
+            100,
+            Duration.ofSeconds(10),
+            Duration.ofSeconds(60),
+            "low",
+            512,
+            true);
+    GeminiChatAdapter thinking =
+        new GeminiChatAdapter(
+            request -> {},
+            new ShromikaiProperties.Provider("gemini-key", gemini.baseUrl()),
+            settings,
+            mapper,
+            new Backoff(Duration.ZERO, millis -> {}),
+            null);
+
+    thinking.call(request());
+
+    LoggedRequest sent = gemini.findAll(postRequestedFor(urlPathEqualTo(PATH))).get(0);
+    JsonNode body = mapper.readTree(sent.getBodyAsString());
+    assertThat(body.at("/generationConfig/maxOutputTokens").asInt()).isEqualTo(64 + 512);
+    assertThat(body.at("/generationConfig/thinkingConfig/thinkingLevel").asText()).isEqualTo("low");
+  }
+
+  @Test
+  void shouldReportMaxTokensAsInvalidOutput_notAsAnAnswer() {
+    gemini.stubFor(
+        post(urlPathEqualTo(PATH)).willReturn(okJson(answer("MAX_TOKENS", "{\"label\":\"SUP"))));
+
+    assertThatThrownBy(() -> adapter.call(request()))
+        .isInstanceOfSatisfying(
+            ModelOutputInvalidException.class,
+            e -> assertThat(e.reasonCode()).isEqualTo("gemini-max-tokens"));
   }
 }

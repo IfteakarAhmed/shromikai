@@ -10,6 +10,7 @@ import bd.shromikai.shared.ai.ModelRequestRejectedException;
 import bd.shromikai.shared.ai.ModelTimeoutException;
 import bd.shromikai.shared.ai.TokenUsage;
 import bd.shromikai.shared.ai.UpstreamUnavailableException;
+import bd.shromikai.shared.config.GeminiProperties;
 import bd.shromikai.shared.config.ShromikaiProperties;
 import bd.shromikai.shared.text.OverlapChecker;
 import bd.shromikai.verify.SupportLabel;
@@ -22,13 +23,15 @@ import org.springframework.stereotype.Component;
 
 /**
  * Check (c), the independent support judgement (architecture §7.3, FR-44): Gemini Flash through
- * {@code verify-support} when a Gemini model is configured; on a provider failure, timeout or
- * refusal, or when none is configured, the separate Claude prompt {@code verify-support-claude}
- * (flagged {@code SAME_FAMILY}). Malformed output after the gateway's one repair counts as {@code
- * UNRELATED}. If neither verifier can be reached the result is {@link Unavailable}, which the
- * decision table maps to {@code UNCERTAIN}, never to {@code VERIFIED}. The verifier receives the
- * claim, the quote and statute text only, never a contract clause (R-06, {@code
- * VerifierInputTest}).
+ * {@code verify-support} when a Gemini model is configured ({@code DIFFERENT_FAMILY}); when it
+ * cannot answer (HTTP error after the adapter's retries, a cool-down or daily limit of the free
+ * tier, timeout, refusal, or output that is invalid after the gateway's one repair), the separate
+ * Claude prompt {@code verify-support-claude} (flagged {@code SAME_FAMILY}). If neither verifier
+ * can answer, or the Claude fallback is switched off (evaluation without Anthropic spend) and
+ * Gemini could not, the result is {@link Unavailable}, which the decision table maps to {@code
+ * UNCERTAIN}, never to {@code VERIFIED}. Malformed output of Claude as the only verifier counts as
+ * {@code UNRELATED}. The verifier receives the claim, the quote and statute text only, never a
+ * contract clause (R-06, {@code VerifierInputTest}); the claim passes the egress guard (R-03).
  */
 @Component
 public final class SupportVerifier {
@@ -54,15 +57,23 @@ public final class SupportVerifier {
 
   private final ModelGateway gateway;
   private final ShromikaiProperties.Models models;
+  private final boolean claudeFallback;
 
   @Autowired
-  public SupportVerifier(ModelGateway gateway, ShromikaiProperties properties) {
-    this(gateway, properties.models());
+  public SupportVerifier(
+      ModelGateway gateway, ShromikaiProperties properties, GeminiProperties gemini) {
+    this(gateway, properties.models(), gemini.claudeFallbackEnabled());
   }
 
   public SupportVerifier(ModelGateway gateway, ShromikaiProperties.Models models) {
+    this(gateway, models, true);
+  }
+
+  public SupportVerifier(
+      ModelGateway gateway, ShromikaiProperties.Models models, boolean claudeFallback) {
     this.gateway = gateway;
     this.models = models;
+    this.claudeFallback = claudeFallback;
   }
 
   /**
@@ -92,23 +103,33 @@ public final class SupportVerifier {
             sectionText,
             "translation_text",
             translation == null || translation.isBlank() ? "none" : translation);
+    boolean geminiTried = false;
     if (models.verifierOrNull() != null) {
+      geminiTried = true;
       try {
         return judged(
             gateway.call(PRIMARY, variables, egress), VerifierIndependence.DIFFERENT_FAMILY);
-      } catch (ModelOutputInvalidException e) {
-        return malformed(VerifierIndependence.DIFFERENT_FAMILY, models.verifierOrNull());
-      } catch (UpstreamUnavailableException
+      } catch (ModelOutputInvalidException
+          | UpstreamUnavailableException
           | ModelTimeoutException
           | ModelRefusedException
           | ModelRequestRejectedException e) {
-        // fall through to the Claude prompt
+        // Gemini could not give a usable verdict (a 429 or outage, a closed model, invalid output
+        // even after the gateway's repair): ask the Claude prompt instead. A policy failure such
+        // as an egress block is not caught here and stops the analysis.
+        if (!claudeFallback) {
+          return new Unavailable(TokenUsage.NONE);
+        }
       }
     }
     try {
       return judged(gateway.call(FALLBACK, variables, egress), VerifierIndependence.SAME_FAMILY);
     } catch (ModelOutputInvalidException e) {
-      return malformed(VerifierIndependence.SAME_FAMILY, models.verifierFallback());
+      // Both verifiers failed after Gemini: no verdict, so the finding stays UNCERTAIN. Claude as
+      // the only verifier keeps its documented rule: unusable output counts as UNRELATED.
+      return geminiTried
+          ? new Unavailable(TokenUsage.NONE)
+          : malformed(VerifierIndependence.SAME_FAMILY, models.verifierFallback());
     } catch (UpstreamUnavailableException
         | ModelTimeoutException
         | ModelRefusedException

@@ -59,9 +59,65 @@ class StartupGuardsTest {
         .doesNotThrowAnyException();
   }
 
+  @Test
+  void shouldRefuseToStart_whenProdSendsDataToAGeminiFreeTierKey() {
+    MockEnvironment environment = new MockEnvironment();
+    environment.setActiveProfiles("prod");
+    GeminiProperties free = gemini(GeminiProperties.DataPolicy.FREE_TIER);
+
+    assertThatThrownBy(() -> StartupGuards.check(environment, properties(false, "gemini-x"), free))
+        .isInstanceOf(IllegalStateException.class)
+        .hasMessageContaining("data-policy");
+  }
+
+  @Test
+  void shouldStart_whenProdUsesGeminiOnThePaidTier() {
+    MockEnvironment environment = new MockEnvironment();
+    environment.setActiveProfiles("prod");
+
+    assertThatCode(
+            () ->
+                StartupGuards.check(
+                    environment,
+                    properties(false, "gemini-x"),
+                    gemini(GeminiProperties.DataPolicy.PAID)))
+        .doesNotThrowAnyException();
+  }
+
+  @Test
+  void shouldStart_whenDemoUsesGeminiOnTheFreeTier_orProdHasNoGeminiModel() {
+    MockEnvironment demo = new MockEnvironment();
+    demo.setActiveProfiles("demo");
+    MockEnvironment prod = new MockEnvironment();
+    prod.setActiveProfiles("prod");
+    GeminiProperties free = gemini(GeminiProperties.DataPolicy.FREE_TIER);
+
+    assertThatCode(() -> StartupGuards.check(demo, properties(false, "gemini-x"), free))
+        .doesNotThrowAnyException();
+    assertThatCode(() -> StartupGuards.check(prod, properties(false, ""), free))
+        .doesNotThrowAnyException();
+  }
+
+  private static GeminiProperties gemini(GeminiProperties.DataPolicy policy) {
+    GeminiProperties d = GeminiProperties.defaults();
+    return new GeminiProperties(
+        policy,
+        d.requestsPerMinute(),
+        d.requestsPerDay(),
+        d.maxPacingWait(),
+        d.coolDown(),
+        null,
+        d.thinkingHeadroomTokens(),
+        true);
+  }
+
   static ShromikaiProperties properties(boolean storeContracts) {
+    return properties(storeContracts, "");
+  }
+
+  static ShromikaiProperties properties(boolean storeContracts, String verifier) {
     return new ShromikaiProperties(
-        new ShromikaiProperties.Models("r", "f", "", "vf", null, "l", "e"),
+        new ShromikaiProperties.Models("r", "f", verifier, "vf", null, "l", "e"),
         new ShromikaiProperties.Privacy(storeContracts, false, "role-words.yaml"),
         new ShromikaiProperties.Cors(List.of("http://localhost:5173")),
         new ShromikaiProperties.Ollama("http://localhost:11434", Duration.ofSeconds(1)),

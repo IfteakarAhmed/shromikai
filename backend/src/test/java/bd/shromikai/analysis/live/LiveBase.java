@@ -38,7 +38,7 @@ public abstract class LiveBase {
     registry.add("shromikai.providers.anthropic.api-key", () -> LiveEnv.get("ANTHROPIC_API_KEY"));
     registry.add("shromikai.providers.gemini.api-key", () -> LiveEnv.get("GEMINI_API_KEY"));
     registry.add("shromikai.models.verifier", () -> LiveEnv.get("GEMINI_MODEL"));
-    registry.add("shromikai.models.judge", () -> LiveEnv.get("GEMINI_MODEL"));
+    registry.add("shromikai.models.judge", () -> LiveEnv.get("GEMINI_JUDGE_MODEL"));
     registry.add("shromikai.live.kind", () -> System.getProperty("shromikai.live", ""));
     // Settings the application reads from the environment; the values come from ../.env.
     registry.add("shromikai.auth.jwt-secret", () -> LiveEnv.get("JWT_SECRET"));

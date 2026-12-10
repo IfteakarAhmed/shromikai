@@ -8,7 +8,11 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 
 @Configuration(proxyBeanMethods = false)
-@EnableConfigurationProperties({ShromikaiProperties.class, PricingProperties.class})
+@EnableConfigurationProperties({
+  ShromikaiProperties.class,
+  PricingProperties.class,
+  GeminiProperties.class
+})
 public class SharedConfiguration {
 
   /** The one clock; tests replace it to move time (architecture §4). */
@@ -20,8 +24,9 @@ public class SharedConfiguration {
 
   /** Runs the startup guards as soon as the properties are bound. */
   @Bean
-  StartupGuardMarker startupGuards(Environment environment, ShromikaiProperties properties) {
-    StartupGuards.check(environment, properties);
+  StartupGuardMarker startupGuards(
+      Environment environment, ShromikaiProperties properties, GeminiProperties gemini) {
+    StartupGuards.check(environment, properties, gemini);
     return new StartupGuardMarker();
   }
 

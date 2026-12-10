@@ -61,6 +61,10 @@ class SupportCheckContractTest {
   }
 
   private CitationVerifier verifier(boolean withGemini) {
+    return verifier(withGemini, true);
+  }
+
+  private CitationVerifier verifier(boolean withGemini, boolean claudeFallback) {
     ShromikaiProperties.Models models = VerifyFixtures.models(withGemini ? "gemini-test" : null);
     var geminiAdapter =
         new GeminiChatAdapter(
@@ -74,7 +78,7 @@ class SupportCheckContractTest {
             new ShromikaiProperties.Provider("claude-key", anthropic.baseUrl()),
             mapper);
     ModelGateway gateway = VerifyFixtures.gateway(models, geminiAdapter, claudeAdapter);
-    return VerifyFixtures.verifier(new Corpus(), gateway, models);
+    return VerifyFixtures.verifier(new Corpus(), gateway, models, claudeFallback);
   }
 
   private static String geminiBody(String text) {
@@ -130,27 +134,123 @@ class SupportCheckContractTest {
         .isEqualTo(VerifierIndependence.DIFFERENT_FAMILY);
   }
 
+  private void stubClaude(String verdictJson) {
+    anthropic.stubFor(post(urlEqualTo("/v1/messages")).willReturn(okJson(claudeBody(verdictJson))));
+  }
+
+  private static final String SUPPORTS_JSON =
+      "{\"label\":\"SUPPORTS\",\"confidence\":0.9,\"reason\":\"fallback\"}";
+
   @Test
-  void shouldCountMalformedOutputAsUnrelated() {
+  void shouldFallBackToClaude_whenGeminiOutputIsNotJson() {
     gemini.stubFor(post(urlPathEqualTo(GEMINI_PATH)).willReturn(okJson(geminiBody("not json"))));
+    stubClaude(SUPPORTS_JSON);
 
     Verdict verdict = verify(verifier(true));
 
-    assertThat(verdict.result().status()).isEqualTo(VerificationStatus.REJECTED);
-    assertThat(verdict.result().checks().support().label()).isEqualTo(SupportLabel.UNRELATED);
-    assertThat(verdict.result().reasonCodes()).containsExactly(ReasonCode.SUPPORT_UNRELATED);
+    assertThat(verdict.verified()).isTrue();
+    assertThat(verdict.result().checks().support().independence())
+        .isEqualTo(VerifierIndependence.SAME_FAMILY);
+    assertThat(verdict.result().checks().support().modelId()).isEqualTo("claude-haiku-5-5");
     gemini.verify(2, postRequestedFor(urlPathEqualTo(GEMINI_PATH))); // one call plus one repair
+    anthropic.verify(1, postRequestedFor(urlEqualTo("/v1/messages")));
   }
 
   @Test
-  void shouldCountSchemaInvalidJsonAsUnrelated() {
+  void shouldFallBackToClaude_whenGeminiJsonBreaksTheSchema() {
     gemini.stubFor(
         post(urlPathEqualTo(GEMINI_PATH)).willReturn(okJson(geminiBody("{\"verdict\":\"yes\"}"))));
+    stubClaude(SUPPORTS_JSON);
 
     Verdict verdict = verify(verifier(true));
 
-    assertThat(verdict.result().checks().support().label()).isEqualTo(SupportLabel.UNRELATED);
+    assertThat(verdict.verified()).isTrue();
+    assertThat(verdict.result().checks().support().independence())
+        .isEqualTo(VerifierIndependence.SAME_FAMILY);
+  }
+
+  @Test
+  void shouldBeUncertain_whenGeminiOutputIsInvalidAndClaudeIsDown() {
+    gemini.stubFor(post(urlPathEqualTo(GEMINI_PATH)).willReturn(okJson(geminiBody("not json"))));
+    anthropic.stubFor(post(urlEqualTo("/v1/messages")).willReturn(aResponse().withStatus(500)));
+
+    Verdict verdict = verify(verifier(true));
+
+    assertThat(verdict.result().status()).isEqualTo(VerificationStatus.UNCERTAIN);
+    assertThat(verdict.result().reasonCodes()).containsExactly(ReasonCode.VERIFIER_UNAVAILABLE);
+    assertThat(verdict.citation()).isNull();
+  }
+
+  @Test
+  void shouldBeUncertain_whenBothVerifiersReturnInvalidOutput() {
+    gemini.stubFor(post(urlPathEqualTo(GEMINI_PATH)).willReturn(okJson(geminiBody("not json"))));
+    stubClaude("not a verdict");
+
+    Verdict verdict = verify(verifier(true));
+
+    assertThat(verdict.result().status()).isEqualTo(VerificationStatus.UNCERTAIN);
+    assertThat(verdict.result().reasonCodes()).containsExactly(ReasonCode.VERIFIER_UNAVAILABLE);
+  }
+
+  @Test
+  void shouldCountMalformedClaudeOutputAsUnrelated_whenClaudeIsTheOnlyVerifier() {
+    stubClaude("not a verdict");
+
+    Verdict verdict = verify(verifier(false));
+
     assertThat(verdict.result().status()).isEqualTo(VerificationStatus.REJECTED);
+    assertThat(verdict.result().checks().support().label()).isEqualTo(SupportLabel.UNRELATED);
+    assertThat(verdict.result().checks().support().independence())
+        .isEqualTo(VerifierIndependence.SAME_FAMILY);
+  }
+
+  @ParameterizedTest(name = "Gemini HTTP {0} falls back to Claude")
+  @CsvSource({"403", "404", "408", "429", "500", "503"})
+  void shouldFallBackToClaude_whenGeminiAnswersWithAnError(int status) {
+    gemini.stubFor(post(urlPathEqualTo(GEMINI_PATH)).willReturn(aResponse().withStatus(status)));
+    stubClaude(SUPPORTS_JSON);
+
+    Verdict verdict = verify(verifier(true));
+
+    assertThat(verdict.verified()).isTrue();
+    assertThat(verdict.result().checks().support().independence())
+        .isEqualTo(VerifierIndependence.SAME_FAMILY);
+    assertThat(verdict.result().checks().support().modelId()).isEqualTo("claude-haiku-5-5");
+  }
+
+  @Test
+  void shouldRetryGeminiTwiceOn429_beforeFallingBack() {
+    gemini.stubFor(post(urlPathEqualTo(GEMINI_PATH)).willReturn(aResponse().withStatus(429)));
+    stubClaude(SUPPORTS_JSON);
+
+    verify(verifier(true));
+
+    gemini.verify(3, postRequestedFor(urlPathEqualTo(GEMINI_PATH)));
+  }
+
+  @Test
+  void shouldNeverVerify_whenBothVerifiersAnswer429() {
+    gemini.stubFor(post(urlPathEqualTo(GEMINI_PATH)).willReturn(aResponse().withStatus(429)));
+    anthropic.stubFor(post(urlEqualTo("/v1/messages")).willReturn(aResponse().withStatus(429)));
+
+    Verdict verdict = verify(verifier(true));
+
+    assertThat(verdict.verified()).isFalse();
+    assertThat(verdict.result().status()).isEqualTo(VerificationStatus.UNCERTAIN);
+    assertThat(verdict.result().reasonCodes()).containsExactly(ReasonCode.VERIFIER_UNAVAILABLE);
+    assertThat(verdict.citation()).isNull();
+  }
+
+  @Test
+  void shouldNotTouchClaude_whenTheClaudeFallbackIsSwitchedOff() {
+    gemini.stubFor(post(urlPathEqualTo(GEMINI_PATH)).willReturn(aResponse().withStatus(429)));
+    stubClaude(SUPPORTS_JSON);
+
+    Verdict verdict = verify(verifier(true, false));
+
+    assertThat(verdict.result().status()).isEqualTo(VerificationStatus.UNCERTAIN);
+    assertThat(verdict.result().reasonCodes()).containsExactly(ReasonCode.VERIFIER_UNAVAILABLE);
+    anthropic.verify(0, postRequestedFor(urlEqualTo("/v1/messages")));
   }
 
   @Test

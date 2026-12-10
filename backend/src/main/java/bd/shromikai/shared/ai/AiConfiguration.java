@@ -4,12 +4,15 @@ import bd.shromikai.shared.ai.anthropic.AnthropicChatAdapter;
 import bd.shromikai.shared.ai.fake.FakeChatPort;
 import bd.shromikai.shared.ai.fake.FakeEmbeddingPort;
 import bd.shromikai.shared.ai.gemini.GeminiChatAdapter;
+import bd.shromikai.shared.ai.gemini.GeminiPacer;
 import bd.shromikai.shared.ai.internal.Backoff;
 import bd.shromikai.shared.ai.ollama.OllamaChatAdapter;
 import bd.shromikai.shared.ai.ollama.OllamaEmbeddingAdapter;
+import bd.shromikai.shared.config.GeminiProperties;
 import bd.shromikai.shared.config.ShromikaiProperties;
 import bd.shromikai.shared.json.JsonSchemas;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.Clock;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.context.annotation.Bean;
@@ -38,11 +41,27 @@ public class AiConfiguration {
       return new AnthropicChatAdapter(egressGuard, properties.providers().anthropic(), mapper);
     }
 
+    /** Free-tier request limits are configuration (ADR-0031); one pacer serves every call. */
+    @Bean
+    GeminiPacer geminiPacer(GeminiProperties gemini, Clock clock) {
+      return new GeminiPacer(
+          gemini.requestsPerMinute(),
+          gemini.requestsPerDay(),
+          gemini.maxPacingWait(),
+          gemini.coolDown(),
+          clock,
+          Thread::sleep);
+    }
+
     @Bean
     GeminiChatAdapter geminiChatAdapter(
-        EgressGuard egressGuard, ShromikaiProperties properties, ObjectMapper mapper) {
+        EgressGuard egressGuard,
+        ShromikaiProperties properties,
+        GeminiProperties gemini,
+        GeminiPacer pacer,
+        ObjectMapper mapper) {
       return new GeminiChatAdapter(
-          egressGuard, properties.providers().gemini(), mapper, new Backoff());
+          egressGuard, properties.providers().gemini(), gemini, mapper, new Backoff(), pacer);
     }
 
     @Bean

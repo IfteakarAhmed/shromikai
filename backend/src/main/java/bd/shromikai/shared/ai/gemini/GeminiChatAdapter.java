@@ -12,6 +12,7 @@ import bd.shromikai.shared.ai.TokenUsage;
 import bd.shromikai.shared.ai.UpstreamUnavailableException;
 import bd.shromikai.shared.ai.internal.Backoff;
 import bd.shromikai.shared.ai.internal.RetryAfter;
+import bd.shromikai.shared.config.GeminiProperties;
 import bd.shromikai.shared.config.ShromikaiProperties;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -25,6 +26,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Objects;
 import java.util.Set;
+import org.jspecify.annotations.Nullable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
@@ -35,6 +37,9 @@ import org.springframework.web.client.RestClientResponseException;
 /**
  * Gemini verifier and judge through a {@code RestClient} (ADR-0005): JSON response mode with a
  * response schema, temperature 0, API key in the {@code x-goog-api-key} header (never in the URL).
+ * Every call takes a slot from the {@link GeminiPacer} first (free-tier limits, cool-down after an
+ * exhausted 429; ADR-0031), and retries (2, from 500 ms, only on 408, 429, 5xx and connection
+ * errors) each take a slot too. Only text that passed the egress guard is sent (R-03).
  */
 public final class GeminiChatAdapter implements ChatPort {
 
@@ -43,17 +48,32 @@ public final class GeminiChatAdapter implements ChatPort {
 
   private final EgressGuard egressGuard;
   private final ShromikaiProperties.Provider provider;
+  private final GeminiProperties settings;
   private final ObjectMapper mapper;
   private final Backoff backoff;
+  private final @Nullable GeminiPacer pacer;
   private final HttpClient httpClient;
 
+  /** An adapter without client-side pacing, for tests and tools that count their own calls. */
   public GeminiChatAdapter(
       EgressGuard egressGuard,
       ShromikaiProperties.Provider provider,
       ObjectMapper mapper,
       Backoff backoff) {
+    this(egressGuard, provider, GeminiProperties.defaults(), mapper, backoff, null);
+  }
+
+  public GeminiChatAdapter(
+      EgressGuard egressGuard,
+      ShromikaiProperties.Provider provider,
+      GeminiProperties settings,
+      ObjectMapper mapper,
+      Backoff backoff,
+      @Nullable GeminiPacer pacer) {
     this.egressGuard = Objects.requireNonNull(egressGuard, "an egress guard is required (R-03)");
     this.provider = provider;
+    this.settings = settings;
+    this.pacer = pacer;
     this.mapper = mapper;
     this.backoff = backoff;
     this.httpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
@@ -72,7 +92,20 @@ public final class GeminiChatAdapter implements ChatPort {
           "gemini-not-configured", UpstreamUnavailableException.NOT_CONFIGURED, null);
     }
     ObjectNode body = body(request);
-    JsonNode response = backoff.call(() -> post(request, body));
+    JsonNode response;
+    try {
+      response = backoff.call(() -> post(request, body));
+    } catch (GeminiPacer.Rejected rejected) {
+      throw new UpstreamUnavailableException(
+          rejected.reasonCode(), 429, rejected.retryAfterSeconds());
+    } catch (UpstreamUnavailableException e) {
+      if (e.httpStatus() == 429 && pacer != null) {
+        // The retries did not help: stop calling Google for the delay it named.
+        Integer delay = e.retryAfterSeconds();
+        pacer.coolDown(delay == null ? null : Duration.ofSeconds(delay));
+      }
+      throw e;
+    }
     return toResponse(request, response);
   }
 
@@ -86,12 +119,22 @@ public final class GeminiChatAdapter implements ChatPort {
     config.put("responseMimeType", "application/json");
     config.set("responseJsonSchema", schemaForGemini(request.outputSchema()));
     config.put("temperature", request.temperature() == null ? 0.0 : request.temperature());
-    config.put("maxOutputTokens", request.maxOutputTokens());
+    int maxOutputTokens = request.maxOutputTokens();
     if (request.modelId().startsWith("gemini-2.5")) {
       // 2.5 Flash thinks by default and thinking tokens count against maxOutputTokens; a short
-      // JSON verdict needs none. Later families take other thinking settings and are left alone.
+      // JSON verdict needs none.
       config.putObject("thinkingConfig").put("thinkingBudget", 0);
+    } else {
+      // Later families think by default and cannot be switched off. Their thinking tokens count
+      // against maxOutputTokens, so a short verdict is given headroom instead of being cut off
+      // (the answer itself stays bounded by the schema). The thinking level is configuration.
+      maxOutputTokens += settings.thinkingHeadroomTokens();
+      String level = settings.thinkingLevelOrNull();
+      if (level != null) {
+        config.putObject("thinkingConfig").put("thinkingLevel", level);
+      }
     }
+    config.put("maxOutputTokens", maxOutputTokens);
     return body;
   }
 
@@ -107,6 +150,9 @@ public final class GeminiChatAdapter implements ChatPort {
   }
 
   private JsonNode post(ChatRequest request, ObjectNode body) {
+    if (pacer != null) {
+      pacer.acquire();
+    }
     JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(httpClient);
     factory.setReadTimeout(request.timeout());
     RestClient client =
@@ -127,8 +173,11 @@ public final class GeminiChatAdapter implements ChatPort {
       }
       HttpHeaders headers = e.getResponseHeaders();
       String retryAfter = headers == null ? null : headers.getFirst(HttpHeaders.RETRY_AFTER);
-      throw new UpstreamUnavailableException(
-          "gemini-http-" + status, status, RetryAfter.forStatus(status, retryAfter, Instant.now()));
+      Integer delay = RetryAfter.forStatus(status, retryAfter, Instant.now());
+      if (delay == null && status == 429) {
+        delay = retryDelay(e);
+      }
+      throw new UpstreamUnavailableException("gemini-http-" + status, status, delay);
     } catch (ResourceAccessException e) {
       if (e.getCause() instanceof HttpTimeoutException
           || e.getCause() instanceof SocketTimeoutException) {
@@ -153,6 +202,27 @@ public final class GeminiChatAdapter implements ChatPort {
     } catch (IOException | RuntimeException ignored) {
       return "";
     }
+  }
+
+  /**
+   * The {@code RetryInfo.retryDelay} (for example {@code "34s"}) of a 429 body, rounded up; {@code
+   * null} when the body has none.
+   */
+  private @Nullable Integer retryDelay(RestClientResponseException e) {
+    try {
+      for (JsonNode detail :
+          mapper.readTree(e.getResponseBodyAsString()).path("error").path("details")) {
+        if (detail.path("@type").asText("").endsWith("RetryInfo")) {
+          String delay = detail.path("retryDelay").asText("");
+          if (delay.endsWith("s")) {
+            return (int) Math.ceil(Double.parseDouble(delay.substring(0, delay.length() - 1)));
+          }
+        }
+      }
+    } catch (IOException | RuntimeException ignored) {
+      // No usable delay: the default cool-down applies.
+    }
+    return null;
   }
 
   private ChatResponse toResponse(ChatRequest request, JsonNode response) {
