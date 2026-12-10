@@ -1246,7 +1246,7 @@ public final class ClauseDatasetPilot {
     try (Stream<Path> walk = Files.walk(ds)) {
       for (Path file : walk.filter(Files::isRegularFile).sorted().toList()) {
         String relative = ds.relativize(file).toString().replace('\\', '/');
-        if (!relative.equals("MANIFEST.sha256")) {
+        if (!relative.equals("MANIFEST.sha256") && !relative.endsWith(".DS_Store")) {
           lines.append(sha256(Files.readAllBytes(file))).append("  ").append(relative).append('\n');
         }
       }

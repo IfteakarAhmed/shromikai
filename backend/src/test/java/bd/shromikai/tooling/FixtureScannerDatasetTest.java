@@ -110,7 +110,7 @@ class FixtureScannerDatasetTest {
     try (Stream<Path> walk = Files.walk(dataset)) {
       for (Path file : walk.filter(Files::isRegularFile).sorted().toList()) {
         String relative = dataset.relativize(file).toString().replace('\\', '/');
-        if (!relative.equals("MANIFEST.sha256")) {
+        if (!relative.equals("MANIFEST.sha256") && !relative.endsWith(".DS_Store")) {
           lines.append(hex(Files.readAllBytes(file))).append("  ").append(relative).append('\n');
         }
       }
@@ -174,6 +174,23 @@ class FixtureScannerDatasetTest {
         .contains(
             "MANIFEST.sha256: hash differs for contracts/bn/s1-bn.md",
             "MANIFEST.sha256: does not list extra.txt");
+  }
+
+  @Test
+  void shouldIgnoreFinderMetadataFiles_whetherOrNotTheManifestHashesMatch() throws IOException {
+    write(".DS_Store", "finder metadata, not a fixture\n");
+    write("contracts/.DS_Store", "changed by the Finder later\n");
+
+    assertThat(scanner().scanDataset(dataset)).isEmpty();
+  }
+
+  @Test
+  void shouldNotListFinderMetadataInAFreshManifest() throws IOException {
+    write(".DS_Store", "finder metadata\n");
+    writeManifest();
+
+    assertThat(Files.readString(dataset.resolve("MANIFEST.sha256"))).doesNotContain(".DS_Store");
+    assertThat(scanner().scanDataset(dataset)).isEmpty();
   }
 
   @Test

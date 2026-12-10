@@ -79,7 +79,7 @@ public final class FixtureScanner {
     Set<String> canaries = canaries(fixtures.resolve("canaries.yml"), violations);
     List<Path> files;
     try (Stream<Path> walk = Files.walk(fixtures)) {
-      files = walk.filter(Files::isRegularFile).sorted().toList();
+      files = walk.filter(FixtureScanner::isFixtureFile).sorted().toList();
     }
     try (URLClassLoader loader =
         new URLClassLoader(
@@ -144,7 +144,7 @@ public final class FixtureScanner {
         canaries(testResources.resolve("fixtures").resolve("canaries.yml"), violations);
     List<Path> files;
     try (Stream<Path> walk = Files.walk(dataset)) {
-      files = walk.filter(Files::isRegularFile).sorted().toList();
+      files = walk.filter(FixtureScanner::isFixtureFile).sorted().toList();
     }
     Path readme = dataset.resolve("README.md");
     if (!Files.isRegularFile(readme)
@@ -305,6 +305,14 @@ public final class FixtureScanner {
         violations.add(relative + ": specSha256 does not match specs/" + specId + ".spec.yaml");
       }
     }
+  }
+
+  /**
+   * A regular file the scanner checks. Finder metadata ({@code .DS_Store}) is not a fixture: it
+   * changes whenever a folder is opened, is git-ignored and is never listed in a manifest.
+   */
+  static boolean isFixtureFile(Path file) {
+    return Files.isRegularFile(file) && !file.getFileName().toString().equals(".DS_Store");
   }
 
   private static void checkManifest(Path dataset, List<Path> files, List<String> violations)
