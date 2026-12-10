@@ -510,7 +510,7 @@ class EvaluateRunnerIT {
           "freeCallsUsedTodayPacific",
           new bd.shromikai.testsupport.live.GeminiFreeLedger(EvalWrapping.Run.geminiRequestsPerDay)
               .requestsToday());
-      node.put("minutesAtConfiguredRpm", Math.ceil(planned.size() * 60.0 / 5));
+      node.put("minutesAtFiveRpm", Math.ceil(planned.size() / 5.0));
       var classes = node.putObject("plannedByClass");
       byClass.forEach(classes::put);
       var ids = node.putArray("plannedCases");
