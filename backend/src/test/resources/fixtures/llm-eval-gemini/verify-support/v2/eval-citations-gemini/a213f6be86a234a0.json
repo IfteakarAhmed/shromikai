@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "a213f6be86a234a0d513faad9e000e2590af0fff4f2d5e5d61a2fff311ded1a9",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:14:49.209699Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 1283,
+    "outputTokens" : 477,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.95,
+    "reason" : "The section addresses applications regarding 'কোন শ্রমিকের মজুরী হইতে কোন কর্তন করা হয়' and does not state rules for a clause under review."
+  }
+}

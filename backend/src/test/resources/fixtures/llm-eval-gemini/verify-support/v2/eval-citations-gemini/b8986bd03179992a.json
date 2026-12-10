@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "b8986bd03179992a0f23b28e830b8baf9bd8e609f8f37e8fc471d0fec19ad13c",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:17:51.577694Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 708,
+    "outputTokens" : 459,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "CONTRADICTS",
+    "confidence" : 0.95,
+    "reason" : "The section requires wages to be paid within \"সাত কর্মদিবসের মধ্যে\" after the period ends, contradicting the claim of two months."
+  }
+}

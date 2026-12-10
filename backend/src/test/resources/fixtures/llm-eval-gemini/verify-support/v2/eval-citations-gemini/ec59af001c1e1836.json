@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "ec59af001c1e18368d714845264a873a3ce6df06cf8b3480f56fe72674de9ff7",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:18:00.278377Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 933,
+    "outputTokens" : 355,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "CONTRADICTS",
+    "confidence" : 0.95,
+    "reason" : "The section states an employer terminating without notice must pay wages for the notice period (\"প্রদেয় নোটিশের পরিবর্তে নোটিশ মেয়াদের জন্য মজুরী প্রদান করিয়া\")."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "f883abb9f00400c9ab5726d3cf9136c38209304cbacab903567609924a730b19",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:15:53.833176Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 770,
+    "outputTokens" : 369,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.98,
+    "reason" : "The section text discusses sick leave entitlements such as \"পূর্ণ মজুরীতে চৌদ্দ দিনের পীড়া ছুটি\", rather than wage payment timelines."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "21803d7803bda26952ea9ced3e295869b215e13408f7636d10a7f748c1c30d48",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:16:58.722846Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 659,
+    "outputTokens" : 512,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "CONTRADICTS",
+    "confidence" : 0.95,
+    "reason" : "The section states that factory workers receive one day of weekly holiday (\"কারখানা ও শিল্পের ক্ষেত্রে একদিন ... ছুটি পাইবেন\"), contradicting the claim."
+  }
+}

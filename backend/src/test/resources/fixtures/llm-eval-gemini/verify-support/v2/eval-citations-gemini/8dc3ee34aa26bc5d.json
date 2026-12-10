@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "8dc3ee34aa26bc5d7483e2808b7f22fafc480afb395b78cb81e750b15a16eecb",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:14:45.695933Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 1076,
+    "outputTokens" : 582,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.95,
+    "reason" : "The section text establishes the National Industrial Health and Safety Council and does not mention any clause under review."
+  }
+}

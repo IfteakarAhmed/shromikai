@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "7c715968e18e12cd428046f243a6b308208e1b276cc77d0e9d4dc04d6508a3f4",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:18:52.298530Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 771,
+    "outputTokens" : 546,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "CONTRADICTS",
+    "confidence" : 0.95,
+    "reason" : "The section contradicts the claim by entitling female workers to benefits for \"সন্তান প্রসবের সম্ভাব্য তারিখের অব্যবহিত পূর্ববর্তী\" 60 days."
+  }
+}

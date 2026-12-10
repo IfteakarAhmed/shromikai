@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "1735e0b7ccc33ed11f02ea613c56dd3630257db1bb48bdf06fb3d1c02dbe1686",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:17:57.410863Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 823,
+    "outputTokens" : 906,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "PARTIAL",
+    "confidence" : 0.9,
+    "reason" : "The section allows extra deduction (\"অনধিক আট দিনের মজুরীও যুক্ত করা যাইবে\") only when ten or more workers absent themselves without notice and reasonable cause."
+  }
+}

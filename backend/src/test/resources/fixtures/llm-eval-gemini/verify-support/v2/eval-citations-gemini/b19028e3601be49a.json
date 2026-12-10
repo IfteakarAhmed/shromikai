@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "b19028e3601be49a9b91e88f81435ee99b13572a793266aa44ba422461d97713",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:14:56.980770Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 807,
+    "outputTokens" : 623,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.95,
+    "reason" : "Section 102 regulates weekly working hours, stating \"আটচল্লিশ ঘণ্টার অধিক সময় কাজ করিবেন না\", and does not address employment termination or notice pay."
+  }
+}

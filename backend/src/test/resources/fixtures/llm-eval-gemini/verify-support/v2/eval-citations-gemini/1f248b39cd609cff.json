@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "1f248b39cd609cff5aa98764897b4bbdf5be7674a00d987249ffdc0b5bd295e8",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:15:48.692336Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 729,
+    "outputTokens" : 535,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.95,
+    "reason" : "The section covers double-rate pay for \"অধিকাল কাজের জন্য\" (overtime work) and does not state a limit of 48 work hours in a week."
+  }
+}

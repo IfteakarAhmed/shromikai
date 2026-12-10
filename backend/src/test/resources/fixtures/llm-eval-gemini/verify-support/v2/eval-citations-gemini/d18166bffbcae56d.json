@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "d18166bffbcae56d2768ae8ed458990cdeb5560e5fe82c9bc775fe575100b40d",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:16:43.990793Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 719,
+    "outputTokens" : 349,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.95,
+    "reason" : "Section 121 addresses responsibility for wage payment (\"সকল মজুরী পরিশোধ করিবার জন্য দায়ী থাকিবেন\") rather than termination of employment without notice."
+  }
+}

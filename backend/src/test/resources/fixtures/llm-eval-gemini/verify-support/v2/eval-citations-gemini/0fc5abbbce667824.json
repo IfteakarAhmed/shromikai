@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "0fc5abbbce667824928f8dc8331c8d345e1ad538cf68fc10dcf8a6440f53031e",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:14:50.906938Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 647,
+    "outputTokens" : 167,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.99,
+    "reason" : "The section deals with daily working hours for adult workers, not contract enforcement restrictions."
+  }
+}

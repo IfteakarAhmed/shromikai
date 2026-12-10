@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "87e83fff429bbf606f9276a3caef28064a30181a6a9b48da06568760bbfe633d",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:17:48.450264Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 654,
+    "outputTokens" : 380,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "CONTRADICTS",
+    "confidence" : 0.95,
+    "reason" : "The section explicitly states that workers are entitled to \"দশ দিনের নৈমিত্তিক ছুটি\" with \"পূর্ণ মজুরীতে\", contradicting five unpaid days."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "8b200c5c5117b3a58ff2548d04b4ad2d30dbcbe8308911198520594aee5d3994",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:15:56.268362Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 674,
+    "outputTokens" : 413,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 1.0,
+    "reason" : "Section 118 concerns festival leave and compensatory wages for festival work, not weekly work hour limits."
+  }
+}

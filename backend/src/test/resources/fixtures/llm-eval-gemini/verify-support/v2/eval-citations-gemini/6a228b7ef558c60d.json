@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "6a228b7ef558c60d1f1f338b5cd53047fe6f84e7044283dc9f9f7f8bfc4139c9",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:16:55.688282Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 768,
+    "outputTokens" : 702,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "CONTRADICTS",
+    "confidence" : 0.95,
+    "reason" : "The section contradicts the claim by stating a worker shall not be compelled to work over 6 hours without rest (\"দৈনিক ছয় ঘণ্টার অধিক কাজ করিতে বাধ্য থাকিবেন না\")."
+  }
+}

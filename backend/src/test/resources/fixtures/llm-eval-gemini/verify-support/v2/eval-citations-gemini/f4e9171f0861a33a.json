@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "f4e9171f0861a33a19808fccc29ecdd88d9bbd1cf11d15dfe54b67fd7b7f67bc",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:15:44.734069Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 666,
+    "outputTokens" : 609,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.95,
+    "reason" : "The section covers weekly holidays (\"প্রতি সপ্তাহে ... ছুটি পাইবেন\") rather than annual casual leave."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "3077d8cc95e4c4943e61e44aa776f5ea259582f965c3a31cd0b9864dc31de67c",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:15:51.487979Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 665,
+    "outputTokens" : 414,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.99,
+    "reason" : "The section discusses \"দশ দিনের নৈমিত্তিক ছুটি\" (ten days of casual leave) rather than termination of employment or notice pay."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "reason" : "gemini-http-429",
+  "evaluated" : 51,
+  "total" : 72,
+  "pending" : 21,
+  "haltedAt" : "2026-12-10T05:19:41.618954Z",
+  "resumeNotBefore" : "2026-12-10T08:00:00Z",
+  "pendingIds" : [ "ac-052", "ac-053", "ac-054", "ac-055", "ac-056", "ac-057", "ac-058", "ac-059", "ac-060", "ac-061", "ac-062", "ac-063", "ac-064", "ac-065", "ac-066", "ac-067", "ac-068", "ac-069", "ac-070", "ac-071", "ac-072" ]
+}

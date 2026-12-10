@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "13e4092dc1d5843ef5d1f0d6beb388d8755985a52fdf88f360bf376948283c76",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:16:49.210777Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 720,
+    "outputTokens" : 510,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.95,
+    "reason" : "The section deals with the timeframe for payment of wages (\"মজুরী পরিশোধ করিতে হইবে\") and does not address daily working hours or rest breaks."
+  }
+}

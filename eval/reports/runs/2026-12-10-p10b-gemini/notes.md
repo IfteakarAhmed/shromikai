@@ -1,0 +1,4 @@
+- 2026-12-10T05:14:21.401861Z citations-gemini dry run: 42 planned call(s) {CONTRADICTED_CLAIM=10, MISQUOTE=2, UNRELATED_CLAIM=10, VALID_CONTROL=20}
+- 2026-12-10T05:14:30.082496Z at-rest scan after step citations-gemini: 0 hit(s) []
+- 2026-12-10T05:19:41.664103Z citations-gemini: 51 scored now, 51 scored in all of 72; INCOMPLETE (gemini-http-429); 22 live call(s) {CONTRADICTED_CLAIM->REJECTED=8, CONTRADICTED_CLAIM->UNCERTAIN=1, MISQUOTE->REJECTED=15, NONEXISTENT_SECTION->REJECTED=14, NOT_CURRENT->REJECTED=3, UNRELATED_CLAIM->REJECTED=10}
+- 2026-12-10T05:19:51.067780Z at-rest scan after step citations-gemini: 0 hit(s) []

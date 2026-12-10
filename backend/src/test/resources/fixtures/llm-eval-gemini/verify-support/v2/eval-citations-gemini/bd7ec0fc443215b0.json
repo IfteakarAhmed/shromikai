@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "bd7ec0fc443215b02b54e3722d35ecd4e6ce61e9a6acfb4c4e25098f9b45c8c8",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:14:53.397483Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 764,
+    "outputTokens" : 348,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "UNRELATED",
+    "confidence" : 0.95,
+    "reason" : "Section 101 regulates daily work hours and rest intervals like \"দৈনিক ছয় ঘণ্টার অধিক কাজ\", not festival holidays."
+  }
+}
