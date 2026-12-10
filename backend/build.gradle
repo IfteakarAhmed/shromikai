@@ -264,6 +264,11 @@ toolTask('promptLint', 'bd.shromikai.tooling.PromptLint',
         new File(repoRoot, 'docs').absolutePath,
 ])
 
+toolTask('heldoutSheet', 'bd.shromikai.tooling.HeldoutSheet',
+        'Writes the printable lawyer review sheet from the frozen clause-aware sets (no model call, no spend).', [
+        repoRoot.absolutePath,
+])
+
 toolTask('checkFixtures', 'bd.shromikai.tooling.FixtureScanner',
         'Checks test fixtures for provenance, schema validity and PII outside canaries.yml (R-02).', [
         file('src/test/resources').absolutePath,

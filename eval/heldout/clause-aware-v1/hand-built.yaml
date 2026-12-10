@@ -1,0 +1,70 @@
+# Hand-built items of the clause-aware evaluation (ADR-0033): the opposite kind of the dataset items.
+# The dataset's abstain items are all vague (AMBIGUITY) clauses and its verify items are all numeric
+# limits, so a check could pass by learning the kind of clause. These six break that link:
+# three numeric clauses with no section that governs their subject (abstain) and three vague
+# clauses whose subject a section does govern (verify).
+#
+# HAND-BUILT AND UNREVIEWED. The clause texts were drafted by Claude (the same model family as the
+# system under test). The labels are drafts: "no section governs this subject" is a legal
+# judgement that only a lawyer can confirm, so these six count in no reported number as reviewed
+# until a person has read them (docs/heldout: lawyer review sheet). Section keys and quotes of the
+# verify items come from planting-table.yaml (verbatim corpus text); the section of an abstain item
+# is the top result of the local search, as for the dataset items.
+authoredBy: "Claude (draft, 2026-12-10)"
+reviewedBy: null
+items:
+  - id: hb-a-1
+    kind: ABSTAIN
+    clauseType: WAGE_PAYMENT_AND_DEDUCTIONS
+    plantedRisk: "numeric amount, no governing limit expected"
+    facts: []
+    clauseText: >-
+      On the first day of work the Employee shall pay a security deposit of BDT 20,000 to the
+      Employer. The deposit is forfeited in full if the Employee leaves within 24 months and is
+      otherwise returned without interest within 90 days after the last working day.
+  - id: hb-a-2
+    kind: ABSTAIN
+    clauseType: SERVICE_BENEFITS
+    plantedRisk: "numeric amount withdrawable at will, no governing limit expected"
+    facts: []
+    clauseText: >-
+      The Employee receives a monthly mobile and internet allowance of BDT 1,500. The Employer may
+      reduce, suspend or withdraw the allowance at any time by notice by email, and the amount is
+      not part of the wage for any purpose.
+  - id: hb-a-3
+    kind: ABSTAIN
+    clauseType: APPOINTMENT_AND_ROLE
+    plantedRisk: "fixed term stated in months, no governing limit expected"
+    facts:
+      - { parameter: CONTRACT_DURATION, value: 36, unit: MONTHS }
+    clauseText: >-
+      The Employee is appointed for a fixed term of 36 months from the start date. The Employer may
+      extend the term for further periods of 36 months on the same conditions, and the Employee
+      shall not refuse an extension.
+  - id: hb-v-1
+    kind: VERIFY
+    clauseType: WORKING_HOURS
+    plantedRisk: "vague hours, subject governed by a section"
+    plantingRow: PT01
+    facts: []
+    clauseText: >-
+      The Employee shall work the hours that the business reasonably needs from time to time. The
+      daily schedule is set by the supervisor and may change without notice.
+  - id: hb-v-2
+    kind: VERIFY
+    clauseType: LEAVE
+    plantedRisk: "vague casual leave, subject governed by a section"
+    plantingRow: PT06
+    facts: []
+    clauseText: >-
+      The Employee may take casual leave when operations allow and when the supervisor agrees. The
+      Employer decides how much casual leave is reasonable in each year.
+  - id: hb-v-3
+    kind: VERIFY
+    clauseType: WAGE_PAYMENT_AND_DEDUCTIONS
+    plantedRisk: "vague payment time, subject governed by a section"
+    plantingRow: PT09
+    facts: []
+    clauseText: >-
+      Wages are paid promptly after the end of the pay period, subject to the Employer's payroll
+      processing. The Employer will tell the Employee when payment is expected.

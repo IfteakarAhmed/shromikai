@@ -1,0 +1,12 @@
+{
+  "abstainSectionRule" : "top-1 SEARCH hit, vector+text, no rewrite, no graph, no topic map",
+  "corpusRelease" : "2026.11.11-1",
+  "dataset" : "eval/datasets/synthetic-clauses-v1",
+  "devItems" : 30,
+  "handBuiltItems" : 6,
+  "perClassPerSet" : 15,
+  "runRule" : "dev for iteration; test once per prompt version (evaluation.md)",
+  "seed" : 20261210,
+  "testItems" : 36,
+  "version" : "clause-aware-v1"
+}
