@@ -1,0 +1,3135 @@
+{
+  "syn-en-01" : {
+    "status" : "ANALYSED",
+    "failure" : null,
+    "refusals" : [ ],
+    "clauses" : [ {
+      "id" : "c1",
+      "label" : "",
+      "type" : "APPOINTMENT_AND_ROLE",
+      "retrieved" : [ {
+        "key" : "BLA-2006:195@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 9,
+        "fusedScore" : 0.06130094278991803
+      }, {
+        "key" : "BLA-2006:348@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 3,
+        "textRank" : null,
+        "fusedScore" : 0.04713064713064713
+      }, {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 1,
+        "textRank" : 19,
+        "fusedScore" : 0.045180702729116604
+      }, {
+        "key" : "BLA-2006:332@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 6,
+        "textRank" : null,
+        "fusedScore" : 0.04456964190903192
+      }, {
+        "key" : "BLA-2006:317@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 5,
+        "textRank" : null,
+        "fusedScore" : 0.04437621202327085
+      }, {
+        "key" : "BLA-2006:214@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.043991463178717854
+      }, {
+        "key" : "BLA-2006:264@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 7,
+        "textRank" : null,
+        "fusedScore" : 0.041611016258327645
+      }, {
+        "key" : "BLA-2006:175@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 12,
+        "textRank" : null,
+        "fusedScore" : 0.04056029713924451
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:187@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:202@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:211@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:5@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:6@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c2",
+      "label" : "1.",
+      "type" : "APPOINTMENT_AND_ROLE",
+      "retrieved" : [ {
+        "key" : "BLA-2006:317@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 15,
+        "fusedScore" : 0.06224925083729949
+      }, {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 4,
+        "fusedScore" : 0.06071236559139785
+      }, {
+        "key" : "BLA-2006:195@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 4,
+        "textRank" : 13,
+        "fusedScore" : 0.059234344422700584
+      }, {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 5,
+        "textRank" : 1,
+        "fusedScore" : 0.04670343114189457
+      }, {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.04259207275993712
+      }, {
+        "key" : "BLA-2006:111@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 5,
+        "textRank" : null,
+        "fusedScore" : 0.04188514188514189
+      }, {
+        "key" : "BLA-2006:1@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 3,
+        "textRank" : 18,
+        "fusedScore" : 0.04168054168054168
+      }, {
+        "key" : "BLA-2006:27@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 6,
+        "textRank" : null,
+        "fusedScore" : 0.04148554148554148
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:187@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:202@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:211@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:5@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:6@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c3",
+      "label" : "2.",
+      "type" : "PROBATION",
+      "retrieved" : [ {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 9,
+        "textRank" : 1,
+        "fusedScore" : 0.0730135465211094
+      }, {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 8,
+        "fusedScore" : 0.06184452999562108
+      }, {
+        "key" : "CA-1872:21@amend-1973",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 1,
+        "textRank" : 1,
+        "fusedScore" : 0.04891591750396616
+      }, {
+        "key" : "BLA-2006:27@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 1,
+        "textRank" : 3,
+        "fusedScore" : 0.04765107388058208
+      }, {
+        "key" : "BLA-2006:50@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 2,
+        "textRank" : 9,
+        "fusedScore" : 0.04490750016696721
+      }, {
+        "key" : "BLA-2006:47@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 10,
+        "textRank" : 2,
+        "fusedScore" : 0.04449925358603232
+      }, {
+        "key" : "BLA-2006:24@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 7,
+        "textRank" : 18,
+        "fusedScore" : 0.042451768307782356
+      }, {
+        "key" : "CA-1872:10@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 13,
+        "textRank" : 10,
+        "fusedScore" : 0.04187323331158947
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:23@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:4@amend-2026",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c4",
+      "label" : "3.",
+      "type" : "WAGES",
+      "retrieved" : [ {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 1,
+        "fusedScore" : 0.06326483491110599
+      }, {
+        "key" : "CA-1872:21@amend-1973",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 3,
+        "textRank" : 2,
+        "fusedScore" : 0.06201996927803379
+      }, {
+        "key" : "BLA-2006:140@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 3,
+        "textRank" : null,
+        "fusedScore" : 0.04688263125763126
+      }, {
+        "key" : "CA-1872:1@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 4,
+        "textRank" : 3,
+        "fusedScore" : 0.045582522915269395
+      }, {
+        "key" : "BLA-2006:289@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.0452122777796662
+      }, {
+        "key" : "BLA-2006:140A@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.03200204813108039
+      }, {
+        "key" : "BLA-2006:149@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.03177805800756621
+      }, {
+        "key" : "CA-1872:10@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : null,
+        "textRank" : 4,
+        "fusedScore" : 0.03125
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:139@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:142@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:120@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:148@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c5",
+      "label" : "4.",
+      "type" : "WAGE_PAYMENT_AND_DEDUCTIONS",
+      "retrieved" : [ {
+        "key" : "BLA-2006:132@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 1,
+        "fusedScore" : 0.06505334374186834
+      }, {
+        "key" : "BLA-2006:135@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 12,
+        "fusedScore" : 0.05883218317017065
+      }, {
+        "key" : "CA-1872:21@amend-1973",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 11,
+        "textRank" : 2,
+        "fusedScore" : 0.046342571558382555
+      }, {
+        "key" : "BLA-2006:125@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 2,
+        "textRank" : 8,
+        "fusedScore" : 0.04512062889671997
+      }, {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 19,
+        "textRank" : 1,
+        "fusedScore" : 0.04492468634406796
+      }, {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 3,
+        "textRank" : null,
+        "fusedScore" : 0.04441552599447336
+      }, {
+        "key" : "BLA-2006:136@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 9,
+        "textRank" : 5,
+        "fusedScore" : 0.04253559685590506
+      }, {
+        "key" : "BLA-2006:23@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 4,
+        "textRank" : 13,
+        "fusedScore" : 0.04214414295749912
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:5@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:25@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:121@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:123@amend-2013",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:126@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:127@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c6",
+      "label" : "5.",
+      "type" : "WORKING_HOURS",
+      "retrieved" : [ {
+        "key" : "BLA-2006:108@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 5,
+        "fusedScore" : 0.06225600767277055
+      }, {
+        "key" : "BLA-2006:106@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 3,
+        "textRank" : 10,
+        "fusedScore" : 0.05887667887667888
+      }, {
+        "key" : "BLA-2006:111@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 12,
+        "textRank" : 4,
+        "fusedScore" : 0.05590277777777777
+      }, {
+        "key" : "BLA-2006:105@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.04643902077700826
+      }, {
+        "key" : "BLA-2006:102@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.04559979182930003
+      }, {
+        "key" : "BLA-2006:101@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 4,
+        "textRank" : null,
+        "fusedScore" : 0.044634880176581876
+      }, {
+        "key" : "BLA-2006:317@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 5,
+        "textRank" : 12,
+        "fusedScore" : 0.043979386626445446
+      }, {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 12,
+        "textRank" : 1,
+        "fusedScore" : 0.04379584502535322
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:103@amend-2018",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:100@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:337@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c7",
+      "label" : "6.",
+      "type" : "LEAVE",
+      "retrieved" : [ {
+        "key" : "BLA-2006:119@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 2,
+        "textRank" : 6,
+        "fusedScore" : 0.06253817866721093
+      }, {
+        "key" : "BLA-2006:117@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 1,
+        "fusedScore" : 0.06237322114967206
+      }, {
+        "key" : "BLA-2006:11@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 1,
+        "textRank" : 13,
+        "fusedScore" : 0.060422955112878304
+      }, {
+        "key" : "BLA-2006:104@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 14,
+        "textRank" : 4,
+        "fusedScore" : 0.054779539154539154
+      }, {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 16,
+        "textRank" : 1,
+        "fusedScore" : 0.045680369617857444
+      }, {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 5,
+        "textRank" : null,
+        "fusedScore" : 0.043961876050057316
+      }, {
+        "key" : "BLA-2006:46@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 1,
+        "textRank" : 17,
+        "fusedScore" : 0.043269344498852697
+      }, {
+        "key" : "BLA-2006:318A@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 6,
+        "textRank" : null,
+        "fusedScore" : 0.04312491108265756
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:103@amend-2018",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:115@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:116@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:118@amend-2026",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c8",
+      "label" : "7.",
+      "type" : "TERMINATION",
+      "retrieved" : [ {
+        "key" : "BLA-2006:27@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 2,
+        "textRank" : 6,
+        "fusedScore" : 0.0635386119257087
+      }, {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 1,
+        "textRank" : 11,
+        "fusedScore" : 0.06274440816117104
+      }, {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 13,
+        "textRank" : 1,
+        "fusedScore" : 0.04622110501800164
+      }, {
+        "key" : "BLA-2006:24@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 4,
+        "textRank" : 10,
+        "fusedScore" : 0.04529532967032967
+      }, {
+        "key" : "CA-1872:21@amend-1973",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 14,
+        "textRank" : 2,
+        "fusedScore" : 0.04526754577157803
+      }, {
+        "key" : "BLA-2006:12@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 16,
+        "textRank" : 3,
+        "fusedScore" : 0.04201792359687097
+      }, {
+        "key" : "BLA-2006:50@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 10,
+        "textRank" : 12,
+        "fusedScore" : 0.040832831022704436
+      }, {
+        "key" : "CA-1872:133@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 6,
+        "textRank" : 1,
+        "fusedScore" : 0.031544957774465976
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:23@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:16@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:20@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:22@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c9",
+      "label" : "8.",
+      "type" : "NON_COMPETE",
+      "retrieved" : [ {
+        "key" : "BLA-2006:117@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 7,
+        "textRank" : 1,
+        "fusedScore" : 0.0454033227995327
+      }, {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 18,
+        "textRank" : 1,
+        "fusedScore" : 0.045342987701528156
+      }, {
+        "key" : "BLA-2006:1@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 2,
+        "textRank" : 12,
+        "fusedScore" : 0.04335125448028674
+      }, {
+        "key" : "BLA-2006:45@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 10,
+        "textRank" : 17,
+        "fusedScore" : 0.04097135740971357
+      }, {
+        "key" : "BLA-2006:61A@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 17,
+        "textRank" : 10,
+        "fusedScore" : 0.04025974025974026
+      }, {
+        "key" : "BLA-2006:341@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.03278688524590164
+      }, {
+        "key" : "BLA-2006:195@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.03177805800756621
+      }, {
+        "key" : "BLA-2006:196A@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 3,
+        "textRank" : null,
+        "fusedScore" : 0.03149801587301587
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:187@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:202@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:211@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "CA-1872:27@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c10",
+      "label" : "9.",
+      "type" : "DISPUTE_RESOLUTION",
+      "retrieved" : [ {
+        "key" : "BLA-2006:210@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 6,
+        "textRank" : 1,
+        "fusedScore" : 0.061703687933196125
+      }, {
+        "key" : "BLA-2006:348C@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 1,
+        "textRank" : 14,
+        "fusedScore" : 0.05919388313137096
+      }, {
+        "key" : "BLA-2006:214@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 13,
+        "textRank" : 1,
+        "fusedScore" : 0.056938919606783975
+      }, {
+        "key" : "BLA-2006:132@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 14,
+        "textRank" : 8,
+        "fusedScore" : 0.05370640885346768
+      }, {
+        "key" : "BLA-2006:213@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.04622110501800164
+      }, {
+        "key" : "BLA-2006:226@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 1,
+        "textRank" : 7,
+        "fusedScore" : 0.04560453004299347
+      }, {
+        "key" : "BLA-2006:195@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 3,
+        "textRank" : null,
+        "fusedScore" : 0.045504271360285405
+      }, {
+        "key" : "CA-1872:28@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 10,
+        "textRank" : 2,
+        "fusedScore" : 0.04512062889671998
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:187@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:202@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:211@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:33@amend-2013",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c11",
+      "label" : "10.",
+      "type" : "GENERAL_PROVISIONS",
+      "retrieved" : null
+    } ],
+    "findings" : [ {
+      "id" : "f1",
+      "clauseIds" : [ "c3" ],
+      "clauseLabels" : [ "2." ],
+      "clauseType" : "PROBATION",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:26@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f2",
+      "clauseIds" : [ "c5" ],
+      "clauseLabels" : [ "4." ],
+      "clauseType" : "WAGE_PAYMENT_AND_DEDUCTIONS",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:127@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f3",
+      "clauseIds" : [ "c6" ],
+      "clauseLabels" : [ "5." ],
+      "clauseType" : "OVERTIME",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:108@amend-2018",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f4",
+      "clauseIds" : [ "c8" ],
+      "clauseLabels" : [ "7." ],
+      "clauseType" : "TERMINATION",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:26@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f5",
+      "clauseIds" : [ "c6" ],
+      "clauseLabels" : [ "5." ],
+      "clauseType" : "WORKING_HOURS",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "RULE_ENGINE",
+      "citations" : [ {
+        "key" : "BLA-2006:100@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f6",
+      "clauseIds" : [ "c3" ],
+      "clauseLabels" : [ "2." ],
+      "clauseType" : "PROBATION",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:4@amend-2026",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f7",
+      "clauseIds" : [ "c4" ],
+      "clauseLabels" : [ "3." ],
+      "clauseType" : "WAGES",
+      "kind" : "AMBIGUITY",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:148@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f8",
+      "clauseIds" : [ "c7" ],
+      "clauseLabels" : [ "6." ],
+      "clauseType" : "LEAVE",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:118@amend-2026",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f9",
+      "clauseIds" : [ "c9", "c8" ],
+      "clauseLabels" : [ "8.", "7." ],
+      "clauseType" : "NON_COMPETE",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "CA-1872:27@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f10",
+      "clauseIds" : [ "c10" ],
+      "clauseLabels" : [ "9." ],
+      "clauseType" : "DISPUTE_RESOLUTION",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:214@amend-2013",
+        "origin" : "?"
+      }, {
+        "key" : "BLA-2006:213@amend-2026",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f11",
+      "clauseIds" : [ "c10" ],
+      "clauseLabels" : [ "9." ],
+      "clauseType" : "DISPUTE_RESOLUTION",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:210@original",
+        "origin" : "?"
+      }, {
+        "key" : "BLA-2006:348C@amend-2026",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f12",
+      "clauseIds" : [ "c2" ],
+      "clauseLabels" : [ "1." ],
+      "clauseType" : "TRANSFER_AND_DEPLOYMENT",
+      "kind" : "AMBIGUITY",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f13",
+      "clauseIds" : [ "c10" ],
+      "clauseLabels" : [ "9." ],
+      "clauseType" : "DISPUTE_RESOLUTION",
+      "kind" : "INTERACTION",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:132@amend-2026",
+        "origin" : "?"
+      }, {
+        "key" : "BLA-2006:33@amend-2013",
+        "origin" : "?"
+      } ]
+    } ]
+  },
+  "syn-bn-02" : {
+    "status" : "ANALYSED",
+    "failure" : null,
+    "refusals" : [ ],
+    "clauses" : [ {
+      "id" : "c1",
+      "label" : "",
+      "type" : "APPOINTMENT_AND_ROLE",
+      "retrieved" : [ {
+        "key" : "BLA-2006:195@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.04534011967810716
+      }, {
+        "key" : "BLA-2006:214@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 5,
+        "textRank" : null,
+        "fusedScore" : 0.045028884159318945
+      }, {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 7,
+        "textRank" : 1,
+        "fusedScore" : 0.0448323292707927
+      }, {
+        "key" : "BLA-2006:317@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.04467667047105209
+      }, {
+        "key" : "BLA-2006:5@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 5,
+        "textRank" : 5,
+        "fusedScore" : 0.04446786090621707
+      }, {
+        "key" : "CA-1872:10@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 1,
+        "textRank" : 4,
+        "fusedScore" : 0.032018442622950824
+      }, {
+        "key" : "BLA-2006:31@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.0315136476426799
+      }, {
+        "key" : "BLA-2006:1@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 4,
+        "textRank" : 4,
+        "fusedScore" : 0.03125
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:187@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:202@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:211@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:6@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c2",
+      "label" : "১.",
+      "type" : "APPOINTMENT_AND_ROLE",
+      "retrieved" : [ {
+        "key" : "BLA-2006:317@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 2,
+        "fusedScore" : 0.07942802229059501
+      }, {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 6,
+        "fusedScore" : 0.06277856328259554
+      }, {
+        "key" : "BLA-2006:1@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 7,
+        "textRank" : 15,
+        "fusedScore" : 0.054930114718017314
+      }, {
+        "key" : "BLA-2006:318A@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.04689826302729529
+      }, {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 7,
+        "textRank" : null,
+        "fusedScore" : 0.04147248987131851
+      }, {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 4,
+        "textRank" : 1,
+        "fusedScore" : 0.032018442622950824
+      }, {
+        "key" : "CA-1872:10@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 1,
+        "textRank" : 6,
+        "fusedScore" : 0.031544957774465976
+      }, {
+        "key" : "BLA-2006:319@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : null,
+        "textRank" : 3,
+        "fusedScore" : 0.03125763125763126
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:5@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:6@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c3",
+      "label" : "২.",
+      "type" : "WAGES",
+      "retrieved" : [ {
+        "key" : "BLA-2006:132@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 2,
+        "textRank" : 1,
+        "fusedScore" : 0.07776448777008706
+      }, {
+        "key" : "BLA-2006:122@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 4,
+        "textRank" : 15,
+        "fusedScore" : 0.058628663003663005
+      }, {
+        "key" : "BLA-2006:123@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 1,
+        "textRank" : 12,
+        "fusedScore" : 0.05793297987187022
+      }, {
+        "key" : "BLA-2006:119@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.046943815757279184
+      }, {
+        "key" : "BLA-2006:152@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 1,
+        "textRank" : 4,
+        "fusedScore" : 0.04553195613646434
+      }, {
+        "key" : "BLA-2006:154@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 7,
+        "textRank" : 3,
+        "fusedScore" : 0.045084103293058515
+      }, {
+        "key" : "BLA-2006:135@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 6,
+        "textRank" : 10,
+        "fusedScore" : 0.04372294372294372
+      }, {
+        "key" : "BLA-2006:121@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 13,
+        "textRank" : 7,
+        "fusedScore" : 0.04311675689450307
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:5@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:120@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:148@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:149@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:140@amend-2013",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c4",
+      "label" : "৩.",
+      "type" : "WORKING_HOURS",
+      "retrieved" : [ {
+        "key" : "BLA-2006:101@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 2,
+        "textRank" : 7,
+        "fusedScore" : 0.07571781066060344
+      }, {
+        "key" : "BLA-2006:111@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 4,
+        "textRank" : 2,
+        "fusedScore" : 0.07387026032823996
+      }, {
+        "key" : "BLA-2006:41@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 4,
+        "textRank" : 3,
+        "fusedScore" : 0.06158851361057244
+      }, {
+        "key" : "BLA-2006:105@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.04813947436898257
+      }, {
+        "key" : "BLA-2006:100@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 1,
+        "textRank" : 6,
+        "fusedScore" : 0.047169957774465976
+      }, {
+        "key" : "BLA-2006:102@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 5,
+        "textRank" : 14,
+        "fusedScore" : 0.04382350203245726
+      }, {
+        "key" : "BLA-2006:43@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 11,
+        "textRank" : 9,
+        "fusedScore" : 0.04266176770769545
+      }, {
+        "key" : "BLA-2006:9@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 16,
+        "textRank" : 6,
+        "fusedScore" : 0.04146730462519936
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:103@amend-2018",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:337@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:108@amend-2018",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c5",
+      "label" : "৪.",
+      "type" : "REST_AND_HOLIDAYS",
+      "retrieved" : [ {
+        "key" : "BLA-2006:104@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 4,
+        "fusedScore" : 0.07964549075403121
+      }, {
+        "key" : "BLA-2006:10@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 4,
+        "textRank" : 2,
+        "fusedScore" : 0.07666745217148443
+      }, {
+        "key" : "BLA-2006:117@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 4,
+        "textRank" : 1,
+        "fusedScore" : 0.07655198737094282
+      }, {
+        "key" : "BLA-2006:103@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 1,
+        "textRank" : 7,
+        "fusedScore" : 0.07557347414237235
+      }, {
+        "key" : "BLA-2006:119@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 3,
+        "textRank" : 6,
+        "fusedScore" : 0.07518592635262805
+      }, {
+        "key" : "BLA-2006:118@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 2,
+        "textRank" : 8,
+        "fusedScore" : 0.07174568839849181
+      }, {
+        "key" : "BLA-2006:116@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 8,
+        "textRank" : 3,
+        "fusedScore" : 0.058491284347298396
+      }, {
+        "key" : "BLA-2006:27@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.0452122777796662
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:101@amend-2013",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c6",
+      "label" : "৫.",
+      "type" : "MATERNITY_BENEFIT",
+      "retrieved" : [ {
+        "key" : "BLA-2006:119@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 2,
+        "textRank" : 6,
+        "fusedScore" : 0.07593866706769933
+      }, {
+        "key" : "BLA-2006:11@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 4,
+        "textRank" : 8,
+        "fusedScore" : 0.07412001022748405
+      }, {
+        "key" : "BLA-2006:117@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 3,
+        "textRank" : 1,
+        "fusedScore" : 0.07390920171765729
+      }, {
+        "key" : "BLA-2006:104@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 8,
+        "textRank" : 3,
+        "fusedScore" : 0.05902441104646987
+      }, {
+        "key" : "BLA-2006:46@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 4,
+        "textRank" : 16,
+        "fusedScore" : 0.05709230462519936
+      }, {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 6,
+        "textRank" : 1,
+        "fusedScore" : 0.04583067206018025
+      }, {
+        "key" : "BLA-2006:47@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 11,
+        "textRank" : 10,
+        "fusedScore" : 0.04206885146495411
+      }, {
+        "key" : "BLA-2006:116@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 19,
+        "textRank" : 3,
+        "fusedScore" : 0.04135175654162995
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:103@amend-2018",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:48@amend-2026",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:50@amend-2026",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c7",
+      "label" : "৬.",
+      "type" : "OTHER",
+      "retrieved" : null
+    }, {
+      "id" : "c8",
+      "label" : "৭.",
+      "type" : "TERMINATION",
+      "retrieved" : [ {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 2,
+        "fusedScore" : 0.07990913839671111
+      }, {
+        "key" : "BLA-2006:23@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 1,
+        "textRank" : 8,
+        "fusedScore" : 0.07645110093217615
+      }, {
+        "key" : "BLA-2006:27@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 2,
+        "textRank" : 1,
+        "fusedScore" : 0.06329170565024611
+      }, {
+        "key" : "BLA-2006:20@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 2,
+        "textRank" : 3,
+        "fusedScore" : 0.06236781762728467
+      }, {
+        "key" : "BLA-2006:30@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 9,
+        "textRank" : 10,
+        "fusedScore" : 0.05639751552795031
+      }, {
+        "key" : "BLA-2006:151@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 7,
+        "textRank" : 2,
+        "fusedScore" : 0.04620592054390803
+      }, {
+        "key" : "BLA-2006:157@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 5,
+        "textRank" : 3,
+        "fusedScore" : 0.044590964590964594
+      }, {
+        "key" : "BLA-2006:12@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 6,
+        "textRank" : 8,
+        "fusedScore" : 0.044563279857397504
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:24@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:16@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:150@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:22@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c9",
+      "label" : "৮.",
+      "type" : "DISPUTE_RESOLUTION",
+      "retrieved" : [ {
+        "key" : "BLA-2006:348C@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 5,
+        "fusedScore" : 0.06072760308614354
+      }, {
+        "key" : "BLA-2006:210@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 10,
+        "textRank" : 1,
+        "fusedScore" : 0.06032170268024313
+      }, {
+        "key" : "BLA-2006:214@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 5,
+        "textRank" : 3,
+        "fusedScore" : 0.06010777654613271
+      }, {
+        "key" : "BLA-2006:238@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 5,
+        "textRank" : 10,
+        "fusedScore" : 0.05997335997335997
+      }, {
+        "key" : "BLA-2006:216@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 5,
+        "textRank" : 1,
+        "fusedScore" : 0.05996944176774091
+      }, {
+        "key" : "BLA-2006:147@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 2,
+        "textRank" : 14,
+        "fusedScore" : 0.059801275930308186
+      }, {
+        "key" : "BLA-2006:211@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 10,
+        "textRank" : 5,
+        "fusedScore" : 0.058335358335358335
+      }, {
+        "key" : "BLA-2006:226@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 4,
+        "textRank" : 7,
+        "fusedScore" : 0.04504312675751677
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:145@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:33@amend-2013",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "CA-1872:28@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    } ],
+    "findings" : [ {
+      "id" : "f1",
+      "clauseIds" : [ "c6" ],
+      "clauseLabels" : [ "৫." ],
+      "clauseType" : "MATERNITY_BENEFIT",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "RULE_ENGINE",
+      "citations" : [ {
+        "key" : "BLA-2006:47@amend-2026",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f2",
+      "clauseIds" : [ "c6" ],
+      "clauseLabels" : [ "৫." ],
+      "clauseType" : "MATERNITY_BENEFIT",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:46@amend-2026",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f3",
+      "clauseIds" : [ "c6" ],
+      "clauseLabels" : [ "৫." ],
+      "clauseType" : "LEAVE",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:116@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f4",
+      "clauseIds" : [ "c8" ],
+      "clauseLabels" : [ "৭." ],
+      "clauseType" : "TERMINATION",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:26@original",
+        "origin" : "?"
+      }, {
+        "key" : "BLA-2006:30@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f5",
+      "clauseIds" : [ "c4" ],
+      "clauseLabels" : [ "৩." ],
+      "clauseType" : "WORKING_HOURS",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "RULE_ENGINE",
+      "citations" : [ {
+        "key" : "BLA-2006:100@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f6",
+      "clauseIds" : [ "c5" ],
+      "clauseLabels" : [ "৪." ],
+      "clauseType" : "REST_AND_HOLIDAYS",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "RULE_ENGINE",
+      "citations" : [ {
+        "key" : "BLA-2006:103@amend-2018",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f7",
+      "clauseIds" : [ "c9" ],
+      "clauseLabels" : [ "৮." ],
+      "clauseType" : "DISPUTE_RESOLUTION",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "CA-1872:28@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f8",
+      "clauseIds" : [ "c3" ],
+      "clauseLabels" : [ "২." ],
+      "clauseType" : "WAGES",
+      "kind" : "AMBIGUITY",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:149@original",
+        "origin" : "?"
+      }, {
+        "key" : "BLA-2006:148@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f9",
+      "clauseIds" : [ "c3" ],
+      "clauseLabels" : [ "২." ],
+      "clauseType" : "WAGE_PAYMENT_AND_DEDUCTIONS",
+      "kind" : "OMISSION",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:123@amend-2013",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f10",
+      "clauseIds" : [ "c7" ],
+      "clauseLabels" : [ "৬." ],
+      "clauseType" : "WAGE_PAYMENT_AND_DEDUCTIONS",
+      "kind" : "AMBIGUITY",
+      "verification" : "UNCERTAIN",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ ]
+    }, {
+      "id" : "f11",
+      "clauseIds" : [ "c2" ],
+      "clauseLabels" : [ "১." ],
+      "clauseType" : "APPOINTMENT_AND_ROLE",
+      "kind" : "AMBIGUITY",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "?"
+      } ]
+    } ]
+  },
+  "syn-bn-01" : {
+    "status" : "ANALYSED",
+    "failure" : null,
+    "refusals" : [ ],
+    "clauses" : [ {
+      "id" : "c1",
+      "label" : "",
+      "type" : "APPOINTMENT_AND_ROLE",
+      "retrieved" : [ {
+        "key" : "BLA-2006:353@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 6,
+        "textRank" : 1,
+        "fusedScore" : 0.06216674365571889
+      }, {
+        "key" : "BLA-2006:317@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 7,
+        "fusedScore" : 0.06159053592852341
+      }, {
+        "key" : "CA-1872:21@amend-1973",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 3,
+        "textRank" : 1,
+        "fusedScore" : 0.047891458495966696
+      }, {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.04722835723395651
+      }, {
+        "key" : "CA-1872:1@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 2,
+        "textRank" : 13,
+        "fusedScore" : 0.04570067826806669
+      }, {
+        "key" : "CA-1872:10@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 1,
+        "textRank" : 10,
+        "fusedScore" : 0.04419267042217862
+      }, {
+        "key" : "BLA-2006:214@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.043790702896923425
+      }, {
+        "key" : "BLA-2006:195@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 7,
+        "textRank" : null,
+        "fusedScore" : 0.04219810040705563
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:187@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:202@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:211@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:5@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:6@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c2",
+      "label" : "১.",
+      "type" : "TRANSFER_AND_DEPLOYMENT",
+      "retrieved" : [ {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 5,
+        "fusedScore" : 0.06059232003078345
+      }, {
+        "key" : "BLA-2006:23@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 14,
+        "textRank" : 18,
+        "fusedScore" : 0.05232558751546093
+      }, {
+        "key" : "BLA-2006:195@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 2,
+        "textRank" : 3,
+        "fusedScore" : 0.048131080389144903
+      }, {
+        "key" : "BLA-2006:31@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.04787506400409626
+      }, {
+        "key" : "BLA-2006:317@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.047072599531615925
+      }, {
+        "key" : "BLA-2006:1@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 5,
+        "textRank" : 13,
+        "fusedScore" : 0.04423476067311684
+      }, {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 4,
+        "textRank" : null,
+        "fusedScore" : 0.04327564836003051
+      }, {
+        "key" : "BLA-2006:336@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 4,
+        "textRank" : 12,
+        "fusedScore" : 0.04267178362573099
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:24@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:187@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:202@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c3",
+      "label" : "২.",
+      "type" : "PROBATION",
+      "retrieved" : [ {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 9,
+        "fusedScore" : 0.06264022850420374
+      }, {
+        "key" : "BLA-2006:27@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 3,
+        "fusedScore" : 0.06209254586863695
+      }, {
+        "key" : "BLA-2006:4@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 1,
+        "textRank" : 1,
+        "fusedScore" : 0.04841188524590165
+      }, {
+        "key" : "BLA-2006:47@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 11,
+        "textRank" : 2,
+        "fusedScore" : 0.042713539300318036
+      }, {
+        "key" : "BLA-2006:33@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 11,
+        "textRank" : 10,
+        "fusedScore" : 0.04135723431498079
+      }, {
+        "key" : "CA-1872:21@amend-1973",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 1,
+        "textRank" : 1,
+        "fusedScore" : 0.03278688524590164
+      }, {
+        "key" : "BLA-2006:280@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.03200204813108039
+      }, {
+        "key" : "BLA-2006:111@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 5,
+        "textRank" : null,
+        "fusedScore" : 0.030309988518943745
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:23@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:100@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:101@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c4",
+      "label" : "৩.",
+      "type" : "WAGES",
+      "retrieved" : [ {
+        "key" : "BLA-2006:132@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 10,
+        "fusedScore" : 0.061514071519670796
+      }, {
+        "key" : "BLA-2006:14@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 7,
+        "textRank" : 2,
+        "fusedScore" : 0.06076391243464639
+      }, {
+        "key" : "BLA-2006:119@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 3,
+        "textRank" : null,
+        "fusedScore" : 0.046897546897546896
+      }, {
+        "key" : "BLA-2006:152@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 1,
+        "textRank" : 3,
+        "fusedScore" : 0.0467592121191551
+      }, {
+        "key" : "BLA-2006:108@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.045342987701528156
+      }, {
+        "key" : "BLA-2006:117@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 4,
+        "textRank" : null,
+        "fusedScore" : 0.04529532967032967
+      }, {
+        "key" : "BLA-2006:154@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 7,
+        "textRank" : 1,
+        "fusedScore" : 0.045017445894265484
+      }, {
+        "key" : "BLA-2006:27@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 17,
+        "textRank" : 3,
+        "fusedScore" : 0.044011544011544015
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:19@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:20@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:22@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:120@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:148@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:149@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:140@amend-2013",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c5",
+      "label" : "৪.",
+      "type" : "WAGE_PAYMENT_AND_DEDUCTIONS",
+      "retrieved" : [ {
+        "key" : "BLA-2006:132@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 1,
+        "fusedScore" : 0.07780275611778657
+      }, {
+        "key" : "BLA-2006:125@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 1,
+        "fusedScore" : 0.07149683385537431
+      }, {
+        "key" : "BLA-2006:135@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 4,
+        "textRank" : 10,
+        "fusedScore" : 0.05810209804588899
+      }, {
+        "key" : "BLA-2006:131@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 5,
+        "textRank" : 4,
+        "fusedScore" : 0.05732996170496171
+      }, {
+        "key" : "BLA-2006:123@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 1,
+        "textRank" : 17,
+        "fusedScore" : 0.04550948786802833
+      }, {
+        "key" : "BLA-2006:30@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 3,
+        "textRank" : 12,
+        "fusedScore" : 0.04538690476190476
+      }, {
+        "key" : "BLA-2006:27@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 9,
+        "textRank" : 5,
+        "fusedScore" : 0.045028884159318945
+      }, {
+        "key" : "BLA-2006:14@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 18,
+        "textRank" : 3,
+        "fusedScore" : 0.04456654456654456
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:25@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:5@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:19@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:126@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:127@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c6",
+      "label" : "৫.",
+      "type" : "OVERTIME",
+      "retrieved" : [ {
+        "key" : "BLA-2006:117@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 5,
+        "textRank" : 1,
+        "fusedScore" : 0.06089410325264371
+      }, {
+        "key" : "BLA-2006:119@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 5,
+        "fusedScore" : 0.0608372777796662
+      }, {
+        "key" : "BLA-2006:102@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 2,
+        "textRank" : 12,
+        "fusedScore" : 0.0598952901547572
+      }, {
+        "key" : "BLA-2006:101@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 3,
+        "textRank" : 8,
+        "fusedScore" : 0.05800427136028541
+      }, {
+        "key" : "BLA-2006:27@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 7,
+        "textRank" : 7,
+        "fusedScore" : 0.05643525331091024
+      }, {
+        "key" : "BLA-2006:108@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 1,
+        "textRank" : 11,
+        "fusedScore" : 0.046871392288155164
+      }, {
+        "key" : "BLA-2006:100@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 1,
+        "textRank" : 7,
+        "fusedScore" : 0.04560453004299347
+      }, {
+        "key" : "BLA-2006:105@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.04430363543266769
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c7",
+      "label" : "৬.",
+      "type" : "LEAVE",
+      "retrieved" : [ {
+        "key" : "BLA-2006:117@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 1,
+        "fusedScore" : 0.07954609736505674
+      }, {
+        "key" : "BLA-2006:119@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 6,
+        "fusedScore" : 0.07636791300097752
+      }, {
+        "key" : "BLA-2006:104@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 8,
+        "textRank" : 4,
+        "fusedScore" : 0.07491413371368615
+      }, {
+        "key" : "BLA-2006:118@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 2,
+        "textRank" : 8,
+        "fusedScore" : 0.07420582562897554
+      }, {
+        "key" : "BLA-2006:10@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 3,
+        "textRank" : 2,
+        "fusedScore" : 0.0739473944514267
+      }, {
+        "key" : "BLA-2006:11@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 1,
+        "textRank" : 13,
+        "fusedScore" : 0.07325982532379233
+      }, {
+        "key" : "BLA-2006:103@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 4,
+        "textRank" : 7,
+        "fusedScore" : 0.06022070280465803
+      }, {
+        "key" : "BLA-2006:115@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 9,
+        "textRank" : 5,
+        "fusedScore" : 0.05604911036941857
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:116@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c8",
+      "label" : "৭.",
+      "type" : "NOTICE_AND_RESIGNATION",
+      "retrieved" : [ {
+        "key" : "BLA-2006:27@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 1,
+        "textRank" : 1,
+        "fusedScore" : 0.07975083211497186
+      }, {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 1,
+        "textRank" : 5,
+        "fusedScore" : 0.07870547927297496
+      }, {
+        "key" : "BLA-2006:23@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 1,
+        "textRank" : 4,
+        "fusedScore" : 0.07390497200948021
+      }, {
+        "key" : "BLA-2006:20@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 4,
+        "textRank" : 1,
+        "fusedScore" : 0.061217078599080404
+      }, {
+        "key" : "BLA-2006:47@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 14,
+        "textRank" : 6,
+        "fusedScore" : 0.057149877149877154
+      }, {
+        "key" : "BLA-2006:12@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 7,
+        "textRank" : 8,
+        "fusedScore" : 0.056487780361097945
+      }, {
+        "key" : "BLA-2006:50@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 6,
+        "textRank" : 15,
+        "fusedScore" : 0.05447640966628309
+      }, {
+        "key" : "BLA-2006:211@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 17,
+        "textRank" : 20,
+        "fusedScore" : 0.05048701298701298
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:24@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:16@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:210@original",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:28@amend-2018",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "CA-1872:74@amend-1973",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c9",
+      "label" : "৮.",
+      "type" : "NON_COMPETE",
+      "retrieved" : [ {
+        "key" : "BLA-2006:117@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 6,
+        "textRank" : 1,
+        "fusedScore" : 0.04625084012740715
+      }, {
+        "key" : "BLA-2006:26@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 3,
+        "textRank" : 6,
+        "fusedScore" : 0.04531024531024531
+      }, {
+        "key" : "BLA-2006:196A@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 1,
+        "textRank" : null,
+        "fusedScore" : 0.032266458495966696
+      }, {
+        "key" : "BLA-2006:195@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 2,
+        "textRank" : null,
+        "fusedScore" : 0.03225806451612903
+      }, {
+        "key" : "BLA-2006:4@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : null,
+        "textRank" : 3,
+        "fusedScore" : 0.03125763125763126
+      }, {
+        "key" : "BLA-2006:196@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 4,
+        "textRank" : null,
+        "fusedScore" : 0.03125
+      }, {
+        "key" : "BLA-2006:1@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 1,
+        "textRank" : 11,
+        "fusedScore" : 0.03047794966520434
+      }, {
+        "key" : "BLA-2006:228@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 5,
+        "textRank" : null,
+        "fusedScore" : 0.030309988518943745
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:187@amend-2013",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:202@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:211@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "CA-1872:27@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c10",
+      "label" : "৯.",
+      "type" : "DISPUTE_RESOLUTION",
+      "retrieved" : [ {
+        "key" : "BLA-2006:216@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 1,
+        "vectorRank" : 2,
+        "textRank" : 1,
+        "fusedScore" : 0.0741572497247454
+      }, {
+        "key" : "BLA-2006:214@amend-2013",
+        "origin" : "SEARCH",
+        "searchPosition" : 2,
+        "vectorRank" : 2,
+        "textRank" : 3,
+        "fusedScore" : 0.060960381464413724
+      }, {
+        "key" : "BLA-2006:218@amend-2018",
+        "origin" : "SEARCH",
+        "searchPosition" : 3,
+        "vectorRank" : 4,
+        "textRank" : 6,
+        "fusedScore" : 0.05896789891168986
+      }, {
+        "key" : "BLA-2006:211@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 4,
+        "vectorRank" : 11,
+        "textRank" : 6,
+        "fusedScore" : 0.056141042056535015
+      }, {
+        "key" : "BLA-2006:132@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 5,
+        "vectorRank" : 7,
+        "textRank" : 18,
+        "fusedScore" : 0.05357921928817451
+      }, {
+        "key" : "BLA-2006:210@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 6,
+        "vectorRank" : 1,
+        "textRank" : 2,
+        "fusedScore" : 0.04839549075403121
+      }, {
+        "key" : "BLA-2006:348C@amend-2026",
+        "origin" : "SEARCH",
+        "searchPosition" : 7,
+        "vectorRank" : 1,
+        "textRank" : 5,
+        "fusedScore" : 0.047907090265630725
+      }, {
+        "key" : "BLA-2006:224@original",
+        "origin" : "SEARCH",
+        "searchPosition" : 8,
+        "vectorRank" : 3,
+        "textRank" : 7,
+        "fusedScore" : 0.045504271360285405
+      }, {
+        "key" : "BLA-2006:2@amend-2026",
+        "origin" : "GRAPH",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "BLA-2006:33@amend-2013",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      }, {
+        "key" : "CA-1872:28@original",
+        "origin" : "TOPIC_MAP",
+        "searchPosition" : null,
+        "vectorRank" : null,
+        "textRank" : null,
+        "fusedScore" : 0.0
+      } ]
+    }, {
+      "id" : "c11",
+      "label" : "১০.",
+      "type" : "GENERAL_PROVISIONS",
+      "retrieved" : null
+    } ],
+    "findings" : [ {
+      "id" : "f1",
+      "clauseIds" : [ "c3" ],
+      "clauseLabels" : [ "২." ],
+      "clauseType" : "PROBATION",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:26@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f2",
+      "clauseIds" : [ "c5" ],
+      "clauseLabels" : [ "৪." ],
+      "clauseType" : "WAGE_PAYMENT_AND_DEDUCTIONS",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:125@amend-2013",
+        "origin" : "?"
+      }, {
+        "key" : "BLA-2006:127@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f3",
+      "clauseIds" : [ "c6", "c4" ],
+      "clauseLabels" : [ "৫.", "৩." ],
+      "clauseType" : "OVERTIME",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:102@original",
+        "origin" : "?"
+      }, {
+        "key" : "BLA-2006:120@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f4",
+      "clauseIds" : [ "c8" ],
+      "clauseLabels" : [ "৭." ],
+      "clauseType" : "NOTICE_AND_RESIGNATION",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:20@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f5",
+      "clauseIds" : [ "c6" ],
+      "clauseLabels" : [ "৫." ],
+      "clauseType" : "WORKING_HOURS",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "RULE_ENGINE",
+      "citations" : [ {
+        "key" : "BLA-2006:100@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f6",
+      "clauseIds" : [ "c6" ],
+      "clauseLabels" : [ "৫." ],
+      "clauseType" : "REST_AND_HOLIDAYS",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "RULE_ENGINE",
+      "citations" : [ {
+        "key" : "BLA-2006:103@amend-2018",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f7",
+      "clauseIds" : [ "c7" ],
+      "clauseLabels" : [ "৬." ],
+      "clauseType" : "LEAVE",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:118@amend-2026",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f8",
+      "clauseIds" : [ "c9" ],
+      "clauseLabels" : [ "৮." ],
+      "clauseType" : "NON_COMPETE",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "CA-1872:27@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f9",
+      "clauseIds" : [ "c10" ],
+      "clauseLabels" : [ "৯." ],
+      "clauseType" : "DISPUTE_RESOLUTION",
+      "kind" : "CONFLICT",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:214@amend-2013",
+        "origin" : "?"
+      }, {
+        "key" : "CA-1872:28@original",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f10",
+      "clauseIds" : [ "c2" ],
+      "clauseLabels" : [ "১." ],
+      "clauseType" : "TRANSFER_AND_DEPLOYMENT",
+      "kind" : "AMBIGUITY",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:3@amend-2026",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f11",
+      "clauseIds" : [ "c3", "c2" ],
+      "clauseLabels" : [ "২.", "১." ],
+      "clauseType" : "PROBATION",
+      "kind" : "INTERACTION",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:33@amend-2013",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f12",
+      "clauseIds" : [ "c10" ],
+      "clauseLabels" : [ "৯." ],
+      "clauseType" : "DISPUTE_RESOLUTION",
+      "kind" : "AMBIGUITY",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "BLA-2006:33@amend-2013",
+        "origin" : "?"
+      } ]
+    }, {
+      "id" : "f13",
+      "clauseIds" : [ "c10", "c11" ],
+      "clauseLabels" : [ "৯.", "১০." ],
+      "clauseType" : "GENERAL_PROVISIONS",
+      "kind" : "INTERACTION",
+      "verification" : "VERIFIED",
+      "source" : "LLM_ANALYSIS",
+      "citations" : [ {
+        "key" : "CA-1872:28@original",
+        "origin" : "?"
+      } ]
+    } ]
+  }
+}

@@ -1,0 +1,29 @@
+== M-11 cases (replay)
+syn-en-02 G9 TRANSFER_AND_DEPLOYMENT f11 VERIFIED ['BLA-2006:3@amend-2026'] - [('BLA-2006:3@amend-2026', 'LLM', ('SEARCH', 2, 1, 6))]
+syn-en-01 G2 WAGES f7 VERIFIED ['BLA-2006:148@original'] DEMOTED [('BLA-2006:148@original', 'LLM', ('TOPIC_MAP', None, None, None))]
+syn-en-01 G10 TRANSFER_AND_DEPLOYMENT f12 VERIFIED ['BLA-2006:3@amend-2026'] - [('BLA-2006:3@amend-2026', 'LLM', ('SEARCH', 2, 2, 4))]
+syn-bn-02 G6 WAGE_PAYMENT_AND_DEDUCTIONS f10 UNCERTAIN [] - []
+syn-bn-02 G8 APPOINTMENT_AND_ROLE f11 VERIFIED ['BLA-2006:3@amend-2026'] - [('BLA-2006:3@amend-2026', 'LLM', ('SEARCH', 2, 2, 6))]
+syn-bn-01 G9 TRANSFER_AND_DEPLOYMENT f10 VERIFIED ['BLA-2006:3@amend-2026'] - [('BLA-2006:3@amend-2026', 'LLM', ('SEARCH', 1, 1, 5))]
+verified empty-key matched: 5 demoted: 1
+M-11 over all: 1 of 6 -> 2 of 6
+M-11 excl. 148 wage case (en-01 G2): 1 of 5 -> 1 of 5
+== VERIFIED CONFLICT findings
+count 36 rule-engine 10 llm 26
+demoted 9
+   syn-en-02 f8 PROBATION matched gold: True [('BLA-2006:4@amend-2026', 'LLM', ('TOPIC_MAP', None, None, None))]
+   syn-en-02 f9 NON_COMPETE matched gold: True [('CA-1872:27@original', 'LLM', ('TOPIC_MAP', None, None, None))]
+   syn-en-01 f2 WAGE_PAYMENT_AND_DEDUCTIONS matched gold: False [('BLA-2006:127@original', 'LLM', ('TOPIC_MAP', None, None, None))]
+   syn-en-01 f6 PROBATION matched gold: True [('BLA-2006:4@amend-2026', 'LLM', ('TOPIC_MAP', None, None, None))]
+   syn-en-01 f8 LEAVE matched gold: True [('BLA-2006:118@amend-2026', 'LLM', ('TOPIC_MAP', None, None, None))]
+   syn-en-01 f9 NON_COMPETE matched gold: True [('CA-1872:27@original', 'LLM', ('TOPIC_MAP', None, None, None))]
+   syn-bn-02 f3 LEAVE matched gold: True [('BLA-2006:116@original', 'LLM', ('SEARCH', 8, 19, 3))]
+   syn-bn-02 f7 DISPUTE_RESOLUTION matched gold: True [('CA-1872:28@original', 'LLM', ('TOPIC_MAP', None, None, None))]
+   syn-bn-01 f8 NON_COMPETE matched gold: True [('CA-1872:27@original', 'LLM', ('TOPIC_MAP', None, None, None))]
+== all VERIFIED findings by kind: Counter({'CONFLICT': 36, 'AMBIGUITY': 7, 'INTERACTION': 4, 'OMISSION': 2}) demoted by kind: Counter({'CONFLICT': 9, 'AMBIGUITY': 3, 'OMISSION': 1, 'INTERACTION': 1})
+== detail of the 5 verified empty-key cases
+syn-en-02 G9 [('BLA-2006:3@amend-2026', 'LLM', ('SEARCH', 2, 1, 6))]
+syn-en-01 G2 [('BLA-2006:148@original', 'LLM', ('TOPIC_MAP', None, None, None))]
+syn-en-01 G10 [('BLA-2006:3@amend-2026', 'LLM', ('SEARCH', 2, 2, 4))]
+syn-bn-02 G8 [('BLA-2006:3@amend-2026', 'LLM', ('SEARCH', 2, 2, 6))]
+syn-bn-01 G9 [('BLA-2006:3@amend-2026', 'LLM', ('SEARCH', 1, 1, 5))]

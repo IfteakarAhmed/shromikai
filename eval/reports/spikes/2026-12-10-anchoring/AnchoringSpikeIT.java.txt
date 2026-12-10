@@ -1,0 +1,210 @@
+package bd.shromikai.spike;
+
+import bd.shromikai.analysis.AnalysisJob;
+import bd.shromikai.analysis.AnalysisPipeline;
+import bd.shromikai.analysis.AnalysisRequest;
+import bd.shromikai.analysis.AnalysisService;
+import bd.shromikai.analysis.AnalysisSubject;
+import bd.shromikai.analysis.CandidateSource;
+import bd.shromikai.analysis.Clause;
+import bd.shromikai.analysis.Finding;
+import bd.shromikai.analysis.SampleContract;
+import bd.shromikai.analysis.Side;
+import bd.shromikai.analysis.live.LiveBase;
+import bd.shromikai.eval.harness.EvalWrapping;
+import bd.shromikai.retrieval.Retrieval;
+import bd.shromikai.retrieval.RetrievalResult;
+import bd.shromikai.shared.ai.EgressContext;
+import bd.shromikai.testsupport.SyntheticContracts;
+import bd.shromikai.verify.ClaimedCitation;
+import bd.shromikai.verify.VerifiedCitation;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.BeansException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.config.BeanPostProcessor;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Import;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+
+/**
+ * Step 0 of the clause-anchoring plan: a READ-ONLY replay. Live calls are off (EvalWrapping.Run
+ * .liveAllowed = false), the cloud API keys are blank, and the test task blocks external hosts, so
+ * a missing recording fails and can never reach a model. The only writes go to the scratchpad file
+ * named by -Dspike.out. Nothing contract-derived is written: labels, section keys, origins, ranks.
+ */
+@Tag("it")
+@SpringBootTest
+@ActiveProfiles("dev")
+@Import({EvalWrapping.class, AnchoringSpikeIT.Capturing.class})
+class AnchoringSpikeIT {
+
+  static final Map<String, List<Map<String, Object>>> RETRIEVALS = new ConcurrentHashMap<>();
+
+  @TestConfiguration
+  static class Capturing {
+    @Bean
+    static BeanPostProcessor captureCandidateSource() {
+      return new BeanPostProcessor() {
+        @Override
+        public Object postProcessAfterInitialization(Object bean, String name)
+            throws BeansException {
+          if (!(bean instanceof CandidateSource source)) {
+            return bean;
+          }
+          return (CandidateSource)
+              (query, type, egress) -> {
+                Retrieval r = source.search(query, type, egress);
+                List<Map<String, Object>> rows = new ArrayList<>();
+                int searchPos = 0;
+                for (RetrievalResult x : r.results()) {
+                  Map<String, Object> row = new LinkedHashMap<>();
+                  row.put("key", x.sectionKey());
+                  row.put("origin", x.origin().name());
+                  row.put("searchPosition", x.origin().name().equals("SEARCH") ? ++searchPos : null);
+                  row.put("vectorRank", x.vectorRank());
+                  row.put("textRank", x.textRank());
+                  row.put("fusedScore", x.fusedScore());
+                  rows.add(row);
+                }
+                RETRIEVALS.put(sha(query), rows);
+                return r;
+              };
+        }
+      };
+    }
+  }
+
+  @DynamicPropertySource
+  static void properties(DynamicPropertyRegistry registry) {
+    LiveBase.live(registry);
+    registry.add("shromikai.budget.daily-usd", () -> "100000");
+    registry.add("shromikai.providers.anthropic.api-key", () -> "");
+    registry.add("shromikai.providers.gemini.api-key", () -> "");
+  }
+
+  @Autowired AnalysisService analyses;
+  @Autowired AnalysisPipeline pipeline;
+  @Autowired SampleContract sample;
+
+  static String sha(String s) {
+    try {
+      return HexFormat.of()
+          .formatHex(MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8)));
+    } catch (Exception e) {
+      throw new IllegalStateException(e);
+    }
+  }
+
+  @Test
+  void replay() throws Exception {
+    java.util.Properties conf = new java.util.Properties();
+    try (var in = Files.newInputStream(Path.of("/private/tmp/claude-501/s/167056603693/scratchpad/spike.conf"))) {
+      conf.load(in);
+    } catch (java.io.IOException e) {
+      return;
+    }
+    String out = conf.getProperty("out", "");
+    if (out.isBlank()) {
+      return;
+    }
+    String only = conf.getProperty("contracts", "syn-en-02,syn-en-01,syn-bn-02,syn-bn-01");
+    Map<String, Object> all = new LinkedHashMap<>();
+    for (String contract : only.split(",")) {
+      boolean demo = contract.equals(SampleContract.ID);
+      EvalWrapping.Run.refusals.clear();
+      EvalWrapping.Run.currentContract = contract;
+      EvalWrapping.Run.piiStandIn = demo ? Set.of(contract) : Set.of();
+      EvalWrapping.Run.demoCase = demo ? SampleContract.ID + "-worker" : null;
+      EvalWrapping.Run.purpose = "eval:spike-readonly";
+      EvalWrapping.Run.caseId = "eval-" + contract + "-worker";
+      EvalWrapping.Run.liveAllowed = false;
+      EvalWrapping.Run.stepCapMicros = 0;
+      EvalWrapping.Run.maxLiveCalls = 0;
+      RETRIEVALS.clear();
+      String text = demo ? sample.text() : SyntheticContracts.text(contract);
+      AnalysisSubject subject = AnalysisSubject.dev();
+      AnalysisRequest request = AnalysisRequest.of(Side.WORKER);
+      AnalysisJob job = analyses.open(subject, request);
+      analyses.executeText(job, text);
+      Map<String, Object> c = new LinkedHashMap<>();
+      c.put("status", job.status().name());
+      c.put("failure", job.failure() == null ? null : job.failure().type().code());
+      if (job.status() == AnalysisJob.Status.CLASSIFIED
+          || job.status() == AnalysisJob.Status.ANALYSED) {
+        pipeline.run(job, request, subject);
+        c.put("status", job.status().name());
+        c.put("failure", job.failure() == null ? null : job.failure().type().code());
+      }
+      c.put("refusals", new ArrayList<>(EvalWrapping.Run.refusals));
+      Map<String, Clause> byHash = new HashMap<>();
+      Map<String, String> labelOf = new HashMap<>();
+      List<Map<String, Object>> clauses = new ArrayList<>();
+      for (Clause cl : job.clauses()) {
+        String h = sha(cl.text().reveal());
+        byHash.put(cl.id(), cl);
+        labelOf.put(cl.id(), cl.label() == null ? "" : cl.label().strip());
+        Map<String, Object> row = new LinkedHashMap<>();
+        row.put("id", cl.id());
+        row.put("label", labelOf.get(cl.id()));
+        row.put("type", cl.type() == null ? null : cl.type().name());
+        row.put("retrieved", RETRIEVALS.get(h));
+        clauses.add(row);
+      }
+      c.put("clauses", clauses);
+      List<Map<String, Object>> findings = new ArrayList<>();
+      if (job.outcome() != null) {
+        for (Finding f : job.outcome().findings()) {
+          Map<String, Object> row = new LinkedHashMap<>();
+          row.put("id", f.id());
+          row.put("clauseIds", f.clauseIds());
+          row.put("clauseLabels", f.clauseIds().stream().map(i -> labelOf.getOrDefault(i, i)).toList());
+          row.put("clauseType", f.clauseType());
+          row.put("kind", f.kind().name());
+          row.put("verification", f.verification().name());
+          row.put("source", f.source().name());
+          Set<String> claimOrigins = new LinkedHashSet<>();
+          List<Map<String, Object>> cites = new ArrayList<>();
+          for (VerifiedCitation v : f.citations()) {
+            Map<String, Object> cite = new LinkedHashMap<>();
+            cite.put("key", v.sectionKey());
+            String origin = "?";
+            for (ClaimedCitation claim : f.claims()) {
+              if (claim.sectionKey().equals(v.sectionKey())) {
+                origin = claim.origin().name();
+              }
+            }
+            cite.put("origin", origin);
+            cites.add(cite);
+          }
+          row.put("citations", cites);
+          findings.add(row);
+        }
+      }
+      c.put("findings", findings);
+      all.put(contract, c);
+    }
+    new ObjectMapper()
+        .enable(SerializationFeature.INDENT_OUTPUT)
+        .writeValue(Path.of(out).toFile(), all);
+  }
+}
