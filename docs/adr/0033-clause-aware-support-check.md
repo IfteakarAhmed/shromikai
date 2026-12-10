@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed (implemented behind a switch that is off; not evaluated; not accepted until the owner accepts a held-out result) |
+| Status | Proposed (implemented behind a switch that is off; not evaluated; gate A to D frozen on 2026-12-10; accepted only if the gate passes and the owner accepts the result) |
 | Date | 2026-12-10 |
 | Deciders | Project owner (approved scope and design choices 1 to 4 on 2026-12-10), Claude (author) |
 | Related | AGENTS.md R-01, R-04, R-05, R-06, R-07, R-10, R-12 and §9 items 4 and 5; PRD FR-44, FR-45, FR-47; architecture §7.3 and §7.4; evaluation M-05, M-06, M-11, M-31; ADR-0002, ADR-0004, ADR-0019, ADR-0031, ADR-0032; `docs/known-gaps.md` |
@@ -76,13 +76,24 @@ text only (R-06, `VerifierInputTest`). The question therefore has to be answered
 * **Not tuned on.** Neither the 72 citation cases nor the 63 recorded real claims (the 50 `VERIFIED`
   LLM-origin citations and the 13 `SUPPORT_PARTIAL`) may be used to change a prompt, a threshold or
   a rule. They are run once, to report effects.
-* **Guards (pre-registered).** M-05 stays 16 of 20 (the 72-case replay and a request-equality test);
-  M-06 stays 29 of 36 with no lost match; no `UNCERTAIN` or `REJECTED` result becomes more permissive
-  (`GovernsDecisionTableTest`). If a guard fails: stop and report; no tuning.
-* **Proposed acceptance gate (for the owner to confirm or change before the held-out run).** On the
-  held-out set at least 14 of 18 abstain items not `VERIFIED` and at most 1 of 18 verify items
-  demoted; on the 63 recorded claims, counts of demoted claims by gold class are reported next to the
-  guards. These numbers are proposals, not results.
+* **Pre-registered gate (owner, frozen 2026-12-10 before any run; the numbers do not change
+  afterwards, a change needs a new ADR version with an explanation).**
+  * **A. Held-out set:** at least 14 of 18 abstain items not `VERIFIED`, and at most 1 of 18 verify
+    items demoted. The abstain items are mostly clearly unrelated sections, so A tests a weaker
+    property than B; report A with counts and say so.
+  * **B. The 63 recorded real claims:** at least 3 of the 4 `BLA-2006:3` cases demoted. These cases
+    motivated the design, so B is reported as target cases, not as held-out evidence.
+  * **C. The same 63:** zero lost M-06 matches (29 of 36 stays), and no `UNCERTAIN` or `REJECTED`
+    claim becomes more permissive (`GovernsDecisionTableTest` holds this by construction; the run
+    confirms it).
+  * **D. The 72 citation cases:** M-05, M-04 and M-31 unchanged by the replay guard
+    (`CitationReplayGuardIT`, 16 of 20).
+  * **Pass means A and B and C and D.** If any fails, a negative result is recorded in this ADR
+    (Status `Rejected`, numbers in a results section) and `clause-aware` stays `false`. No tuning on
+    the 63 claims or the 72 cases, to reach the gate or after missing it. D already holds today (the
+    guard passes on the unchanged v2 path); it must hold again after any change.
+  * M-06 and M-11 figures are verifier-level and ignore the repair loop; each is reported with its
+    count. M-11 is reported over 6 and over 5 (the unadjudicated `BLA-2006:148` wage label excluded).
 * **Expectation, stated now.** v3 may stop the three transfer findings shown on `BLA-2006:3`. The
   role case is listed under `APPOINTMENT_AND_ROLE` and the wage case under `WAGES`, so a clause-type
   glossary may call the section related-but-governing; the best realistic M-11 is 4 of 6 (or 4 of 5
