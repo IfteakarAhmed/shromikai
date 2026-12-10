@@ -117,7 +117,15 @@ time).
   answered in 3.4 s with a schema-valid `SUPPORTS` verdict (578 input tokens, 359 output tokens
   including thinking, finish reason `STOP`). The thinking tokens alone exceed the prompt's 250-token
   output cap, which is why decision 7's headroom is needed. This is a smoke check, not an
-  evaluation. Then, after the owner's approval, the 72-case verifier evaluation with Gemini (M-05 and
-  M-31 next to the Haiku numbers, with counts). No threshold is tuned on those cases; a change would
-  need its own ADR and a held-out set. The results are recorded under `eval/reports/` and in
-  `docs/known-gaps.md` once they exist; until then cross-family verification is **not** claimed.
+  evaluation.
+- 72-case verifier evaluation, after the owner's approval (2026-12-10, `gemini-3.6-flash`, Claude
+  fallback off, Anthropic key blank, free-tier ledger only; step `citations-gemini`, run folder
+  `eval/reports/runs/2026-12-10-p10b-gemini`). The plan was 42 model calls (the cases that reach the
+  support check). **The run is incomplete:** 51 of 72 cases were scored, then the 22nd model call
+  failed with HTTP 429 after its retries, although the pacer held 5 requests per minute. The
+  evaluation stopped and was not retried the same day. The 21 cases not scored (all 20 valid controls
+  and one more) are neither correct nor wrong, so M-05 and M-31 recall are not measured. On the 51
+  scored cases every fabricated citation was not VERIFIED (51 of 51), no call was UNCERTAIN because
+  of a verifier failure, and the mean latency was 3167 ms per call (21 calls). The run may resume
+  after 2026-12-10T08:00:00Z (midnight Pacific). No threshold or prompt was tuned. Until the run
+  completes and `docs/known-gaps.md` is updated, cross-family verification is **not** claimed.
