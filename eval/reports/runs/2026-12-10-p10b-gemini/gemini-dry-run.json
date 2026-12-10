@@ -1,15 +1,13 @@
 {
   "model" : "gemini-3.6-flash",
-  "plannedCalls" : 42,
+  "plannedCalls" : 21,
   "limit" : 90,
-  "alreadyScored" : 0,
-  "freeCallsUsedTodayPacific" : 2,
-  "minutesAtFiveRpm" : 9.0,
+  "alreadyScored" : 51,
+  "freeCallsUsedTodayPacific" : 0,
+  "minutesAtFiveRpm" : 5.0,
   "plannedByClass" : {
-    "CONTRADICTED_CLAIM" : 10,
-    "MISQUOTE" : 2,
-    "UNRELATED_CLAIM" : 10,
+    "CONTRADICTED_CLAIM" : 1,
     "VALID_CONTROL" : 20
   },
-  "plannedCases" : [ "ac-018", "ac-032", "ac-033", "ac-034", "ac-035", "ac-036", "ac-037", "ac-038", "ac-039", "ac-040", "ac-041", "ac-042", "ac-043", "ac-044", "ac-045", "ac-046", "ac-047", "ac-048", "ac-049", "ac-050", "ac-051", "ac-052", "ac-053", "ac-054", "ac-055", "ac-056", "ac-057", "ac-058", "ac-059", "ac-060", "ac-061", "ac-062", "ac-063", "ac-064", "ac-065", "ac-066", "ac-067", "ac-068", "ac-069", "ac-070", "ac-071", "ac-072" ]
+  "plannedCases" : [ "ac-052", "ac-053", "ac-054", "ac-055", "ac-056", "ac-057", "ac-058", "ac-059", "ac-060", "ac-061", "ac-062", "ac-063", "ac-064", "ac-065", "ac-066", "ac-067", "ac-068", "ac-069", "ac-070", "ac-071", "ac-072" ]
 }

@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "513d8aabca955fac18e908da7e6852504c96bdc8ce61b1c41b4b25cbd113d60f",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:41:09.448082Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 747,
+    "outputTokens" : 731,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.95,
+    "reason" : "Section 28(1) states that a worker in an establishment takes normal retirement upon reaching 60 ('৬০ (ষাট)') years of age."
+  }
+}

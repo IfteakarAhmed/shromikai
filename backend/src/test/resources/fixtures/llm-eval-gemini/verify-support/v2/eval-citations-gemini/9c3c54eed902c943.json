@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "9c3c54eed902c9438108a2a1d5a937852d3ba5e1b33000acaddc8cb0d91f32c4",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:42:56.970438Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 651,
+    "outputTokens" : 820,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.95,
+    "reason" : "The section text explicitly allows any employer or worker (\"কোন মালিক অথবা কোন শ্রমিক\") to apply to the Labour Court to enforce guaranteed rights."
+  }
+}

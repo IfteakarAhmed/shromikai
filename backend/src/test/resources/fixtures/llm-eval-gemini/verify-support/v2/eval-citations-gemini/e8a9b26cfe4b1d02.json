@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "e8a9b26cfe4b1d027cd078009277c16059f9742994940c71cd287cfda0b1b3bc",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:37:04.202997Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 775,
+    "outputTokens" : 535,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.95,
+    "reason" : "Section 101(a) explicitly provides that no worker shall work \"দৈনিক ছয় ঘণ্টার অধিক কাজ করিতে বাধ্য থাকিবেন না\" without a one-hour break."
+  }
+}

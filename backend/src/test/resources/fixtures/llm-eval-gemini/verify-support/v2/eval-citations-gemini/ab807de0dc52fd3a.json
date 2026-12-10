@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "ab807de0dc52fd3aad283d88b41a26c636afe9249f2fa623aa427d51d33b77fb",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:38:56.358035Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 655,
+    "outputTokens" : 856,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "PARTIAL",
+    "confidence" : 0.9,
+    "reason" : "The section grants ten days casual leave with full wages but excludes tea garden workers (\"চা-বাগানের অধীনে নিযুক্ত কোন শ্রমিকের ক্ষেত্রে প্রযোজ্য হইবে না\")."
+  }
+}

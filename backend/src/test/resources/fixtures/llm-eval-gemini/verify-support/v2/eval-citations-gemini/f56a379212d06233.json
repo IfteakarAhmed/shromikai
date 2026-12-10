@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "f56a379212d06233ccb79a2832d9afdcfb8654f62a67360d8fd863de582cba87",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:40:09.215409Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 823,
+    "outputTokens" : 722,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "CONTRADICTS",
+    "confidence" : 0.9,
+    "reason" : "The proviso allows adding up to 8 days' wages (\"অনধিক আট দিনের মজুরীও যুক্ত করা যাইবে\"), contradicting the claim that it may never exceed."
+  }
+}

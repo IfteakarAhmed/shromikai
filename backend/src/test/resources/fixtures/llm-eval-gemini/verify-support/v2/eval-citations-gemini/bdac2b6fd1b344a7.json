@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "bdac2b6fd1b344a714402d9f78b8aa60d79ca17228f70034d55ecc6c994dcdf5",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:36:54.854117Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 595,
+    "outputTokens" : 438,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "CONTRADICTS",
+    "confidence" : 0.95,
+    "reason" : "The section explicitly prohibits employment without an appointment letter by stating \"কোন মালিক নিয়োগপত্র প্রদান না করিয়া\"."
+  }
+}

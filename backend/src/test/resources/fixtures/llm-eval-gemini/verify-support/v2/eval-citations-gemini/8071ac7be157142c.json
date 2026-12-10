@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "8071ac7be157142c10ba401cad012eb1f67f055d2efcd8e4e9ac07f29e353de9",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:43:07.617356Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 766,
+    "outputTokens" : 519,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.98,
+    "reason" : "The section explicitly states that an agreement restricting enforcement of contract rights in ordinary tribunals \"is void to that extent.\""
+  }
+}

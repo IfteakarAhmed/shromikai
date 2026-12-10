@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "65dfeae5afd4a1462d065a76ba91b5050fdc9f2f91afd24fc2682cb423f823f0",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:39:59.510289Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 712,
+    "outputTokens" : 406,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.95,
+    "reason" : "Section 123(1) mandates paying wages within \"সাত কর্মদিবসের মধ্যে\" (seven working days) after the end of the wage period."
+  }
+}

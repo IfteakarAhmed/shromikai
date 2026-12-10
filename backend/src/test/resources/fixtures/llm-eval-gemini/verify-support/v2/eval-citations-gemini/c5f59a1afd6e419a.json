@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "c5f59a1afd6e419a7c32b50932fa85e821b58cbd424d8d72ee10c8c124e44b5e",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:42:07.101757Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 625,
+    "outputTokens" : 423,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.95,
+    "reason" : "Section 187 explicitly states that \"কোন ট্রেড ইউনিয়নের সভাপতি\" and other officers cannot be transferred between districts without consent."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "6bb66b4914f08bd2abc8af676f331c7077319a8ca3b4b4f0dab4954a37dcfc81",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:38:05.558883Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 739,
+    "outputTokens" : 843,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "PARTIAL",
+    "confidence" : 0.9,
+    "reason" : "The section provides double overtime pay but excludes piece-rate workers stating 'উপ-ধারা (১) এর বিধান প্রযোজ্য হইবে না'."
+  }
+}

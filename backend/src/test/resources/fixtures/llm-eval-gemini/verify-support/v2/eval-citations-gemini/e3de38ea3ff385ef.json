@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "e3de38ea3ff385efc52384e362437c2b65eaed5b64665359605e4945799b38ea",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:43:00.447145Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 735,
+    "outputTokens" : 455,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.98,
+    "reason" : "The section text directly states that any agreement restrained from \"exercising a lawful profession, trade or business\" is to that extent void."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "2bc2ffd766b5888eb64c501060b03b9dd76f89c3b7e2aba56a7fc4a74081d590",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:42:01.424574Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 595,
+    "outputTokens" : 776,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.95,
+    "reason" : "The section explicitly states \"কোন মালিক নিয়োগপত্র প্রদান না করিয়া কোন শ্রমিককে নিয়োগ\"."
+  }
+}

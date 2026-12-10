@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "50cb232358bfb58826d1672f35673c5a011e1d43598425d75ab2103152cf2405",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:37:54.255028Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 803,
+    "outputTokens" : 444,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.95,
+    "reason" : "Section 102(1) states \"কোন প্রাপ্তবয়স্ক শ্রমিক... সপ্তাহে আটচল্লিশ ঘণ্টার অধিক সময় কাজ করিবেন না\"."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "d3493f79ed87a548c7d84d2b036206c79f00bd1037609b4bb430c58963c3e5ed",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:41:55.903936Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 782,
+    "outputTokens" : 646,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "PARTIAL",
+    "confidence" : 0.95,
+    "reason" : "The section provides 60 days maternity benefit before and after delivery but subject to conditions like \"অন্যুন ছয় মাস কাজ করিয়া থাকেন\"."
+  }
+}

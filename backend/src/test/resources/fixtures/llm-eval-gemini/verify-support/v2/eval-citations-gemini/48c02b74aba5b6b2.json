@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "48c02b74aba5b6b2137ea405a787def40ef4b11ed7f6217c8508e4466ac32772",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:39:55.647408Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 711,
+    "outputTokens" : 480,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.95,
+    "reason" : "Section 121 explicitly states that \"প্রত্যেক মালিক তৎকর্তৃক নিযুক্ত প্রত্যেক শ্রমিককে... মজুরী পরিশোধ করিবার জন্য দায়ী থাকিবেন\"."
+  }
+}

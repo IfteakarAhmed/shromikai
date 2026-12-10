@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "9d3e71f534739ea979422e96638e13c35cf922ff121a752fee7fdc7da1046552",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:40:53.561304Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 704,
+    "outputTokens" : 388,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.95,
+    "reason" : "Section 149(1) expressly prohibits employers from paying wages below the declared minimum rate, stating \"কম হারে কোন মজুরী প্রদান করিতে পারিবেন না\"."
+  }
+}

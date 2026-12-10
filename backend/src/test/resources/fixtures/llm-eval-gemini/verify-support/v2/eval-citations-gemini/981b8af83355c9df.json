@@ -1,0 +1,22 @@
+{
+  "fixtureVersion" : 1,
+  "promptId" : "verify-support",
+  "promptVersion" : 2,
+  "caseId" : "eval-citations-gemini",
+  "modelId" : "gemini-3.6-flash",
+  "requestSha256" : "981b8af83355c9dff0ff5d1c422456c26e9ff15f5d00482d1ee0226c9912c9d0",
+  "provenance" : "synthetic",
+  "source" : "recorded from a live call",
+  "recordedAt" : "2026-12-10T05:41:00.846330Z",
+  "stopReason" : "STOP",
+  "usage" : {
+    "inputTokens" : 940,
+    "outputTokens" : 651,
+    "cacheReadTokens" : 0
+  },
+  "response" : {
+    "label" : "SUPPORTS",
+    "confidence" : 0.95,
+    "reason" : "Subsection (3) permits ending employment without notice by paying wages \"নোটিশের পরিবর্তে নোটিশ মেয়াদের জন্য\"."
+  }
+}
