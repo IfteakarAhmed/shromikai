@@ -95,7 +95,7 @@ TMPDIR="$GOT_TMP" gotenberg --api-port=3000 --api-bind-ip=127.0.0.1 \
 PIDS+=($!)
 
 # ---- backend: recorded model answers, seeded judge accounts, no API keys ------------------------
-unset ANTHROPIC_API_KEY GEMINI_API_KEY GEMINI_MODEL
+unset ANTHROPIC_API_KEY GEMINI_API_KEY GEMINI_MODEL GEMINI_JUDGE_MODEL
 export SPRING_PROFILES_ACTIVE="demo,fake-models,local-embeddings"
 export SHROMIKAI_FAKE_MODELS_DEFAULT_CASE="syn-en-02-worker"
 export DB_URL="jdbc:postgresql://127.0.0.1:5432/shromikai" DB_USER=shromikai

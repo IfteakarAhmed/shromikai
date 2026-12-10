@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Accepted |
+| Status | Accepted. Decision 1 stays the behaviour whenever `GEMINI_MODEL` is empty; the Gemini path is revived, for synthetic data on the free tier, by [ADR-0031](0031-gemini-free-tier-cross-family-verifier.md) |
 | Date | 2026-11-11 |
 | Deciders | Backend/Data Engineer (TODO: name), Team Leader (TODO: name) |
 | Related | ADR-0002, ADR-0005, ADR-0015; PRD FR-44; architecture §6, §7.6, §18.6 C43; evaluation M-04, M-05 |
