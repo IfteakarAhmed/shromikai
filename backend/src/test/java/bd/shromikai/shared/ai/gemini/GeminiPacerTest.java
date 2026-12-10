@@ -66,6 +66,7 @@ class GeminiPacerTest {
     pacer.acquire();
 
     assertThat(pacer.totalWaitMillis()).isEqualTo(60_000L);
+    assertThat(pacer.requestsPerMinute()).isEqualTo(1);
   }
 
   @Test

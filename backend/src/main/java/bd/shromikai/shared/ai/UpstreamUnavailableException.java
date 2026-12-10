@@ -10,11 +10,26 @@ public final class UpstreamUnavailableException extends ModelException {
   public static final int NOT_CONFIGURED = -1;
 
   private final int httpStatus;
+  private final @Nullable UpstreamDiagnostic diagnostic;
 
   public UpstreamUnavailableException(
       String reasonCode, int httpStatus, @Nullable Integer retryAfterSeconds) {
+    this(reasonCode, httpStatus, retryAfterSeconds, null);
+  }
+
+  public UpstreamUnavailableException(
+      String reasonCode,
+      int httpStatus,
+      @Nullable Integer retryAfterSeconds,
+      @Nullable UpstreamDiagnostic diagnostic) {
     super(ProblemType.UPSTREAM_UNAVAILABLE, reasonCode, retryAfterSeconds);
     this.httpStatus = httpStatus;
+    this.diagnostic = diagnostic;
+  }
+
+  /** Identifiers describing the refusal, for ledgers and run records; never sent to clients. */
+  public @Nullable UpstreamDiagnostic diagnostic() {
+    return diagnostic;
   }
 
   /**

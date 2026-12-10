@@ -4,6 +4,7 @@ import bd.shromikai.shared.ai.ChatPort;
 import bd.shromikai.shared.ai.ChatRequest;
 import bd.shromikai.shared.ai.ChatResponse;
 import bd.shromikai.shared.ai.ModelException;
+import bd.shromikai.shared.ai.UpstreamUnavailableException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.IntSupplier;
 
@@ -72,7 +73,8 @@ public final class GeminiFreeTierPort implements ChatPort {
           Math.max(0, requestCounter.getAsInt() - before),
           0,
           0,
-          0);
+          0,
+          e instanceof UpstreamUnavailableException u ? u.diagnostic() : null);
       throw e;
     }
   }

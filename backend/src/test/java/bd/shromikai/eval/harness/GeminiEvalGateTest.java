@@ -9,6 +9,7 @@ import bd.shromikai.shared.ai.ChatRequest;
 import bd.shromikai.shared.ai.ChatResponse;
 import bd.shromikai.shared.ai.ModelRole;
 import bd.shromikai.shared.ai.TokenUsage;
+import bd.shromikai.shared.ai.UpstreamDiagnostic;
 import bd.shromikai.shared.ai.UpstreamUnavailableException;
 import bd.shromikai.testsupport.Requirement;
 import bd.shromikai.testsupport.TestGateways;
@@ -163,6 +164,34 @@ class GeminiEvalGateTest {
     assertThatThrownBy(() -> gate.call(request())).isInstanceOf(UpstreamUnavailableException.class);
 
     assertThat(state.haltReason).isEqualTo("gemini-http-429");
+  }
+
+  @Test
+  void shouldKeepTheQuotaDiagnosticOfTheStoppingCall() {
+    state.liveAllowed = true;
+    state.maxLiveCalls = 5;
+    var diagnostic =
+        new UpstreamDiagnostic(
+            429,
+            "RESOURCE_EXHAUSTED",
+            12,
+            java.util.List.of(
+                new UpstreamDiagnostic.Violation("metric", "quota-id", "3", "gemini-3.6-flash")));
+    ChatPort quota =
+        new ChatPort() {
+          public String provider() {
+            return "gemini";
+          }
+
+          public ChatResponse call(ChatRequest r) {
+            throw new UpstreamUnavailableException("gemini-http-429", 429, 12, diagnostic);
+          }
+        };
+    GeminiEvalGate gate = gate(quota, 100);
+
+    assertThatThrownBy(() -> gate.call(request())).isInstanceOf(UpstreamUnavailableException.class);
+
+    assertThat(state.haltDiagnostic).isEqualTo(diagnostic);
   }
 
   @Test

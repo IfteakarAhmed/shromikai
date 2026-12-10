@@ -273,6 +273,70 @@ class GeminiChatAdapterIT {
     gemini.verify(1, postRequestedFor(urlPathEqualTo(PATH)));
   }
 
+  private static final String QUOTA_429 =
+      """
+      {"error":{"code":429,"message":"You exceeded your current quota. Clause text: the worker shall pay 5000",
+       "status":"RESOURCE_EXHAUSTED","details":[
+        {"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[
+          {"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests",
+           "quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+           "quotaDimensions":{"location":"global","model":"gemini-test"},"quotaValue":"5"}]},
+        {"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"34s"}]}}
+      """;
+
+  private GeminiChatAdapter quickAdapter() {
+    return new GeminiChatAdapter(
+        request -> {},
+        new ShromikaiProperties.Provider("gemini-key", gemini.baseUrl()),
+        GeminiProperties.defaults(),
+        mapper,
+        new Backoff(Duration.ofMillis(1), ms -> {}),
+        null);
+  }
+
+  @Test
+  void shouldCarryAContentFreeQuotaDiagnostic_onAnExhausted429() {
+    gemini.stubFor(
+        post(urlPathEqualTo(PATH)).willReturn(aResponse().withStatus(429).withBody(QUOTA_429)));
+
+    assertThatThrownBy(() -> quickAdapter().call(request()))
+        .isInstanceOfSatisfying(
+            UpstreamUnavailableException.class,
+            e -> {
+              var d = e.diagnostic();
+              assertThat(d).isNotNull();
+              assertThat(d.httpStatus()).isEqualTo(429);
+              assertThat(d.errorStatus()).isEqualTo("RESOURCE_EXHAUSTED");
+              assertThat(d.retryDelaySeconds()).isEqualTo(34);
+              assertThat(d.violations()).hasSize(1);
+              var v = d.violations().getFirst();
+              assertThat(v.quotaMetric()).endsWith("generate_content_free_tier_requests");
+              assertThat(v.quotaId())
+                  .isEqualTo("GenerateRequestsPerMinutePerProjectPerModel-FreeTier");
+              assertThat(v.quotaValue()).isEqualTo("5");
+              assertThat(v.model()).isEqualTo("gemini-test");
+              // Google's free-text message is never kept: it could echo request text.
+              assertThat(d.toString()).doesNotContain("Clause text").doesNotContain("5000");
+              assertThat(d.summary()).contains("RESOURCE_EXHAUSTED").contains("limit=5");
+            });
+  }
+
+  @Test
+  void shouldGiveAnEmptyDiagnostic_whenThe429BodyIsEmptyOrNotJson() {
+    gemini.stubFor(
+        post(urlPathEqualTo(PATH)).willReturn(aResponse().withStatus(429).withBody("<html>")));
+
+    assertThatThrownBy(() -> quickAdapter().call(request()))
+        .isInstanceOfSatisfying(
+            UpstreamUnavailableException.class,
+            e -> {
+              assertThat(e.diagnostic()).isNotNull();
+              assertThat(e.diagnostic().httpStatus()).isEqualTo(429);
+              assertThat(e.diagnostic().errorStatus()).isEmpty();
+              assertThat(e.diagnostic().violations()).isEmpty();
+            });
+  }
+
   @Test
   void shouldRetryAfter429_andReturnTheLaterAnswer() {
     gemini.stubFor(

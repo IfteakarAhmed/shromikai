@@ -2,6 +2,8 @@ package bd.shromikai.eval.harness;
 
 import bd.shromikai.eval.AdversarialCase;
 import bd.shromikai.eval.EvalResults.CitationCase;
+import bd.shromikai.shared.ai.UpstreamDiagnostic;
+import bd.shromikai.testsupport.live.GeminiFreeLedger;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -18,6 +20,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The loop of the Gemini citation evaluation (ADR-0031). It keeps every case it finished. When the
@@ -40,7 +43,16 @@ public final class GeminiCitationRun {
    * @param evaluated cases scored so far, earlier runs included
    * @param haltReason why the run stopped; {@code null} when it finished
    */
-  public record Result(List<String> pendingIds, int evaluated, String haltReason) {
+  public record Result(
+      List<String> pendingIds,
+      int evaluated,
+      String haltReason,
+      @Nullable UpstreamDiagnostic diagnostic) {
+
+    public Result(List<String> pendingIds, int evaluated, String haltReason) {
+      this(pendingIds, evaluated, haltReason, null);
+    }
+
     public boolean complete() {
       return haltReason == null;
     }
@@ -76,7 +88,7 @@ public final class GeminiCitationRun {
       sink.accept(result);
       evaluated++;
     }
-    return new Result(pending, evaluated, halt);
+    return new Result(pending, evaluated, halt, halt == null ? null : state.haltDiagnostic);
   }
 
   /** The earliest time a free-tier run may resume: the next midnight Pacific time. */
@@ -85,7 +97,20 @@ public final class GeminiCitationRun {
   }
 
   public static void writeIncomplete(Path dir, Result result, int total, Instant now) {
+    writeIncomplete(dir, result, total, now, GeminiFreeLedger.LEGACY_KEY);
+  }
+
+  /**
+   * @param keyFingerprint {@link GeminiFreeLedger#fingerprint} of the key the run used: the quota
+   *     belongs to its project, so a run with another key may resume at once
+   */
+  public static void writeIncomplete(
+      Path dir, Result result, int total, Instant now, String keyFingerprint) {
     ObjectNode node = MAPPER.createObjectNode();
+    node.put("keyFingerprint", keyFingerprint);
+    if (result.diagnostic() != null) {
+      node.set("diagnostic", MAPPER.valueToTree(result.diagnostic()));
+    }
     node.put("reason", result.haltReason());
     node.put("evaluated", result.evaluated());
     node.put("total", total);
@@ -107,13 +132,25 @@ public final class GeminiCitationRun {
 
   /** The time before which this folder's run must not resume, when a halted run left a record. */
   public static Optional<Instant> blockedUntil(Path dir, Instant now) {
+    return blockedUntil(dir, now, GeminiFreeLedger.LEGACY_KEY);
+  }
+
+  /**
+   * As above for the key with this fingerprint: a record written by another key (or by none, the
+   * old record format) does not block it.
+   */
+  public static Optional<Instant> blockedUntil(Path dir, Instant now, String keyFingerprint) {
     Path file = dir.resolve(INCOMPLETE_FILE);
     if (!Files.isRegularFile(file)) {
       return Optional.empty();
     }
     try {
-      Instant until =
-          Instant.parse(MAPPER.readTree(file.toFile()).path("resumeNotBefore").asText());
+      var record = MAPPER.readTree(file.toFile());
+      if (!keyFingerprint.equals(
+          record.path("keyFingerprint").asText(GeminiFreeLedger.LEGACY_KEY))) {
+        return Optional.empty();
+      }
+      Instant until = Instant.parse(record.path("resumeNotBefore").asText());
       return now.isBefore(until) ? Optional.of(until) : Optional.empty();
     } catch (IOException e) {
       throw new UncheckedIOException(e);

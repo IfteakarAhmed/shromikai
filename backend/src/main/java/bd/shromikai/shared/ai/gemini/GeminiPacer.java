@@ -141,6 +141,11 @@ public final class GeminiPacer {
   }
 
   /** Calls accepted so far on the current Pacific day. */
+  /** The per-minute limit this pacer enforces. */
+  public int requestsPerMinute() {
+    return requestsPerMinute;
+  }
+
   public int usedToday() {
     lock.lock();
     try {

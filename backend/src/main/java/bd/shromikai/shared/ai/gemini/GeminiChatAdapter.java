@@ -9,6 +9,7 @@ import bd.shromikai.shared.ai.ModelRefusedException;
 import bd.shromikai.shared.ai.ModelRequestRejectedException;
 import bd.shromikai.shared.ai.ModelTimeoutException;
 import bd.shromikai.shared.ai.TokenUsage;
+import bd.shromikai.shared.ai.UpstreamDiagnostic;
 import bd.shromikai.shared.ai.UpstreamUnavailableException;
 import bd.shromikai.shared.ai.internal.Backoff;
 import bd.shromikai.shared.ai.internal.RetryAfter;
@@ -177,7 +178,8 @@ public final class GeminiChatAdapter implements ChatPort {
       if (delay == null && status == 429) {
         delay = retryDelay(e);
       }
-      throw new UpstreamUnavailableException("gemini-http-" + status, status, delay);
+      throw new UpstreamUnavailableException(
+          "gemini-http-" + status, status, delay, diagnose(e, status, delay));
     } catch (ResourceAccessException e) {
       if (e.getCause() instanceof HttpTimeoutException
           || e.getCause() instanceof SocketTimeoutException) {
@@ -202,6 +204,45 @@ public final class GeminiChatAdapter implements ChatPort {
     } catch (IOException | RuntimeException ignored) {
       return "";
     }
+  }
+
+  private static final java.util.regex.Pattern IDENTIFIER =
+      java.util.regex.Pattern.compile("[A-Za-z0-9_.:/\\-]{0,200}");
+
+  /** Keeps a value only if it looks like an identifier, so no free text can get through. */
+  private static String identifier(JsonNode node) {
+    String text = node.asText("");
+    return IDENTIFIER.matcher(text).matches() ? text : "";
+  }
+
+  /**
+   * The provider's error status and, for a quota error, the violated quota with its limit, as
+   * identifiers only (ADR-0031). The message text is never read, so nothing from the request can
+   * end up in it.
+   */
+  private UpstreamDiagnostic diagnose(
+      RestClientResponseException e, int status, @Nullable Integer retryDelay) {
+    String errorStatus = "";
+    java.util.List<UpstreamDiagnostic.Violation> violations = new java.util.ArrayList<>();
+    try {
+      JsonNode error = mapper.readTree(e.getResponseBodyAsString()).path("error");
+      errorStatus = identifier(error.path("status"));
+      for (JsonNode detail : error.path("details")) {
+        if (detail.path("@type").asText("").endsWith("QuotaFailure")) {
+          for (JsonNode v : detail.path("violations")) {
+            violations.add(
+                new UpstreamDiagnostic.Violation(
+                    identifier(v.path("quotaMetric")),
+                    identifier(v.path("quotaId")),
+                    identifier(v.path("quotaValue")),
+                    identifier(v.path("quotaDimensions").path("model"))));
+          }
+        }
+      }
+    } catch (IOException | RuntimeException ignored) {
+      // An unreadable body leaves the status only.
+    }
+    return new UpstreamDiagnostic(status, errorStatus, retryDelay, violations);
   }
 
   /**

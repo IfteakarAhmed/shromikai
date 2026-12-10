@@ -459,13 +459,21 @@ class EvaluateRunnerIT {
       throw new IllegalStateException("This step calls Gemini: run with -PliveOk=eval");
     }
     Instant now = Instant.now();
+    String fingerprint =
+        bd.shromikai.testsupport.live.GeminiFreeLedger.fingerprint(LiveEnv.get("GEMINI_API_KEY"));
     if (!dry) {
-      var blocked = GeminiCitationRun.blockedUntil(runDir(), now);
+      var blocked = GeminiCitationRun.blockedUntil(runDir(), now, fingerprint);
       if (blocked.isPresent()) {
         throw new IllegalStateException(
             "The last run of this folder stopped on the free-tier limit; no retry before "
                 + blocked.get());
       }
+    }
+    if (!dry && Files.isRegularFile(runDir().resolve("incomplete.json"))) {
+      // The record of the earlier stop stays, whatever this invocation does to incomplete.json.
+      Files.copy(
+          runDir().resolve("incomplete.json"),
+          runDir().resolve("incomplete-before-" + now.toString().replace(':', '-') + ".json"));
     }
     CloudCapture.activate();
     EvalWrapping.Run.purpose = "eval:citations-gemini";
@@ -575,13 +583,23 @@ class EvaluateRunnerIT {
         });
     var latencies = node.withArray("latenciesMs");
     state.latenciesMs.forEach(latencies::add);
+    var invocation = node.withArray("invocations").addObject();
+    invocation.put("at", now.toString());
+    invocation.put("keyFingerprint", fingerprint);
+    invocation.put("requestsPerMinute", geminiPacer.requestsPerMinute());
+    invocation.put("liveCalls", state.liveCalls.get());
+    invocation.put("scoredNow", results.size());
+    invocation.put("pacerWaitMs", geminiPacer.totalWaitMillis() - waitedBefore);
+    invocation.put("halted", result.haltReason());
+    if (result.diagnostic() != null) {
+      invocation.set("diagnostic", JSON.valueToTree(result.diagnostic()));
+    }
     node.put("liveCallsThisInvocation", state.liveCalls.get());
-    node.put("pacerWaitMsThisInvocation", geminiPacer.totalWaitMillis() - waitedBefore);
     Files.writeString(meta, JSON.writeValueAsString(node) + "\n", StandardCharsets.UTF_8);
     if (result.complete()) {
       GeminiCitationRun.clearIncomplete(runDir());
     } else {
-      GeminiCitationRun.writeIncomplete(runDir(), result, cases.size(), Instant.now());
+      GeminiCitationRun.writeIncomplete(runDir(), result, cases.size(), Instant.now(), fingerprint);
     }
     writeGeminiComparison(cases.size(), result);
     Map<String, Long> byStatus = new TreeMap<>();
@@ -589,11 +607,17 @@ class EvaluateRunnerIT {
     note(
         String.format(
             Locale.ROOT,
-            "citations-gemini: %d scored now, %d scored in all of %d%s; %d live call(s) %s",
+            "citations-gemini (key %s): %d scored now, %d scored in all of %d%s; %d live call(s) %s",
+            fingerprint,
             results.size(),
             result.evaluated(),
             cases.size(),
-            result.complete() ? "" : "; INCOMPLETE (" + result.haltReason() + ")",
+            result.complete()
+                ? ""
+                : "; INCOMPLETE ("
+                    + result.haltReason()
+                    + (result.diagnostic() == null ? "" : ": " + result.diagnostic().summary())
+                    + ")",
             state.liveCalls.get(),
             byStatus));
   }

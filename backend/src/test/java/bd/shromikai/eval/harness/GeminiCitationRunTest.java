@@ -122,4 +122,55 @@ class GeminiCitationRunTest {
     assertThat(GeminiCitationRun.blockedUntil(dir, Instant.parse("2026-12-11T08:00:01Z")))
         .isEmpty();
   }
+
+  @Test
+  void shouldWriteTheQuotaDiagnosticAndKeyFingerprintIntoTheIncompleteRecord() throws Exception {
+    Instant now = Instant.parse("2026-12-10T11:00:00Z");
+    var diagnostic =
+        new bd.shromikai.shared.ai.UpstreamDiagnostic(
+            429,
+            "RESOURCE_EXHAUSTED",
+            12,
+            List.of(
+                new bd.shromikai.shared.ai.UpstreamDiagnostic.Violation(
+                    "generate_content_free_tier_requests",
+                    "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+                    "3",
+                    "gemini-3.6-flash")));
+    var result = new GeminiCitationRun.Result(List.of("adv-9"), 8, "gemini-http-429", diagnostic);
+
+    GeminiCitationRun.writeIncomplete(dir, result, 72, now, "bbbb2222");
+
+    String json = Files.readString(dir.resolve("incomplete.json"));
+    assertThat(json)
+        .contains("\"keyFingerprint\" : \"bbbb2222\"")
+        .contains("RESOURCE_EXHAUSTED")
+        .contains("GenerateRequestsPerMinutePerProjectPerModel-FreeTier")
+        .contains("\"quotaValue\" : \"3\"");
+  }
+
+  @Test
+  void shouldAllowAResumeWithAnotherKey_butNotWithTheSameKey() throws Exception {
+    Instant halted = Instant.parse("2026-12-10T11:00:00Z");
+    GeminiCitationRun.writeIncomplete(
+        dir,
+        new GeminiCitationRun.Result(List.of("adv-9"), 8, "gemini-http-429"),
+        72,
+        halted,
+        "aaaa1111");
+    Instant soon = Instant.parse("2026-12-10T12:00:00Z");
+
+    assertThat(GeminiCitationRun.blockedUntil(dir, soon, "aaaa1111")).isPresent();
+    assertThat(GeminiCitationRun.blockedUntil(dir, soon, "bbbb2222")).isEmpty();
+  }
+
+  @Test
+  void shouldTreatARecordWithoutAFingerprintAsTheOldKey() throws Exception {
+    Instant halted = Instant.parse("2026-12-10T11:00:00Z");
+    GeminiCitationRun.writeIncomplete(
+        dir, new GeminiCitationRun.Result(List.of("adv-9"), 8, "gemini-http-429"), 72, halted);
+    Instant soon = Instant.parse("2026-12-10T12:00:00Z");
+
+    assertThat(GeminiCitationRun.blockedUntil(dir, soon, "bbbb2222")).isEmpty();
+  }
 }

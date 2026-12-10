@@ -60,6 +60,7 @@ public final class GeminiEvalGate implements ChatPort {
       throw new UpstreamUnavailableException("gemini-daily-limit", 429, null);
     } catch (UpstreamUnavailableException e) {
       if (e.httpStatus() == 429) {
+        state.haltDiagnostic = e.diagnostic();
         state.haltReason = e.reasonCode();
       }
       throw e;

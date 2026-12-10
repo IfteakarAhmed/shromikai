@@ -25,6 +25,9 @@ public final class GeminiEvalState {
   /** Why the run must stop (a 429, the daily limit or the call limit); {@code null} while fine. */
   public volatile @Nullable String haltReason;
 
+  /** Why the stopping call was refused (identifiers only), when it was a provider refusal. */
+  public volatile bd.shromikai.shared.ai.@Nullable UpstreamDiagnostic haltDiagnostic;
+
   /** Case IDs that would make a model call (dry run). */
   public final List<String> planned = new CopyOnWriteArrayList<>();
 
