@@ -78,7 +78,13 @@ time).
    level are confirmed only by the live smoke call.
 8. **Accounting.** Free-tier calls cost US$0 and are recorded in their own ledger
    (`.live-spend/gemini-free-ledger.json`: call count, requests, tokens, outcome). The dollar ledger
-   (`LiveSpendLedger`, US$3.30 cap, eval cap US$1.45) is never written for them.
+   (`LiveSpendLedger`, US$3.30 cap, eval cap US$1.45) is never written for them. A refused call
+   keeps a content-free diagnostic (HTTP status, `error.status`, quota ID and metric, the limit,
+   the model, the retry delay; never Google's message text). Each entry carries a fingerprint of the
+   key (the first 8 hex characters of the SHA-256 of the whole key, never the key), and only entries
+   of the current key count against the daily limit, because the quota belongs to the key's
+   project; the evaluation's `incomplete.json` records the same fingerprint, so a resume with
+   another key is not blocked by the old key's reset time.
 
 ## Consequences
 
@@ -120,12 +126,19 @@ time).
   evaluation.
 - 72-case verifier evaluation, after the owner's approval (2026-12-10, `gemini-3.6-flash`, Claude
   fallback off, Anthropic key blank, free-tier ledger only; step `citations-gemini`, run folder
-  `eval/reports/runs/2026-12-10-p10b-gemini`). The plan was 42 model calls (the cases that reach the
-  support check). **The run is incomplete:** 51 of 72 cases were scored, then the 22nd model call
-  failed with HTTP 429 after its retries, although the pacer held 5 requests per minute. The
-  evaluation stopped and was not retried the same day. The 21 cases not scored (all 20 valid controls
-  and one more) are neither correct nor wrong, so M-05 and M-31 recall are not measured. On the 51
-  scored cases every fabricated citation was not VERIFIED (51 of 51), no call was UNCERTAIN because
-  of a verifier failure, and the mean latency was 3167 ms per call (21 calls). The run may resume
-  after 2026-12-10T08:00:00Z (midnight Pacific). No threshold or prompt was tuned. Until the run
-  completes and `docs/known-gaps.md` is updated, cross-family verification is **not** claimed.
+  `eval/reports/runs/2026-12-10-p10b-gemini`; no threshold or prompt tuned). The plan was 42 model
+  calls (the cases that reach the support check). **It ran in two parts on two keys.** The first key
+  scored 51 cases (21 answered calls) and stopped on HTTP 429 at its 22nd call with the pacer at 5
+  requests per minute; its 429 body was not logged, so the quota that was hit is unknown (the
+  diagnostics of decision 8 were added afterwards). The owner then replaced the key with another
+  team member's (a fresh project); the ledger and the resume guard now record a key fingerprint, so
+  a new key counts from zero. The run resumed at 3 requests per minute: 21 calls, no 429. The 51
+  cases of part one come from recordings made with the first key, the other 21 from the second key;
+  the model and the prompts are the same.
+  Result: M-05 0.750 (15 of 20), M-31 precision 1.000 (15 of 15) and recall 0.750 (15 of 20),
+  fabricated citations not VERIFIED 52 of 52, next to Haiku 0.800 (16 of 20), 1.000 (16 of 16),
+  0.800 and 52 of 52. One valid control was UNCERTAIN because the call failed
+  (`gemini-max-tokens`); mean latency 3652 ms per call (41 calls; 3167 ms on the first key, 4162
+  ms on the second). Both verifiers are below the 0.90 target on valid controls. Cross-family
+  verification is measured, but it is **not** claimed for any recorded or demo result, which remain
+  same-family until an operator enables `GEMINI_MODEL` and a result is recorded with it.
