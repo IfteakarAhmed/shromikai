@@ -112,7 +112,12 @@ time).
   failure kind, `UNCERTAIN` when both fail, Claude switched off), `GeminiEgressGuardIT`
   (`PRIVACY_BLOCK`), `StartupGuardsTest`, `AnalysisResultsTest`, `WhySheet.test.tsx`.
 - Live, free tier, opt-in: `GeminiFreeTierSmokeIT` (`-PliveOk=gemini-smoke`, at most three HTTP
-  requests) and, after the owner's approval, the 72-case verifier evaluation with Gemini (M-05 and
+  requests). Run on 2026-12-10 with the fictional statute sentence: `gemini-3.7-flash` did not
+  answer within the prompt's 15 s timeout (one request, `gemini-timeout`); `gemini-3.6-flash`
+  answered in 3.4 s with a schema-valid `SUPPORTS` verdict (578 input tokens, 359 output tokens
+  including thinking, finish reason `STOP`). The thinking tokens alone exceed the prompt's 250-token
+  output cap, which is why decision 7's headroom is needed. This is a smoke check, not an
+  evaluation. Then, after the owner's approval, the 72-case verifier evaluation with Gemini (M-05 and
   M-31 next to the Haiku numbers, with counts). No threshold is tuned on those cases; a change would
   need its own ADR and a held-out set. The results are recorded under `eval/reports/` and in
   `docs/known-gaps.md` once they exist; until then cross-family verification is **not** claimed.
