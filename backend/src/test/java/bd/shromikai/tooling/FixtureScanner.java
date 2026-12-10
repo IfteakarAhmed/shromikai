@@ -46,7 +46,7 @@ public final class FixtureScanner {
       Set.of(".json", ".yml", ".yaml", ".txt", ".md", ".html", ".csv", ".jsonl", ".xml");
   private static final Pattern LLM_PATH =
       Pattern.compile(
-          "llm(?:-eval)?/([a-z0-9-]+)/v([1-9][0-9]*)/(?:([A-Za-z0-9._-]+)/([0-9a-f]{16})|([A-Za-z0-9._-]+))\\.json");
+          "llm(?:-eval(?:-gemini)?)?/([a-z0-9-]+)/v([1-9][0-9]*)/(?:([A-Za-z0-9._-]+)/([0-9a-f]{16})|([A-Za-z0-9._-]+))\\.json");
 
   private final Path testResources;
   private final Path mainResources;
@@ -92,7 +92,10 @@ public final class FixtureScanner {
             || relative.endsWith("/.gitkeep")) {
           continue;
         }
-        boolean model = relative.startsWith("llm/") || relative.startsWith("llm-eval/");
+        boolean model =
+            relative.startsWith("llm/")
+                || relative.startsWith("llm-eval/")
+                || relative.startsWith("llm-eval-gemini/");
         if (model) {
           checkLlmFixture(relative, file, schemas, canaries, violations);
         } else if (relative.startsWith("documents/") && !relative.endsWith(".meta.yml")) {
