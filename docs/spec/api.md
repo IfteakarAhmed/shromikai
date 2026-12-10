@@ -749,6 +749,7 @@ A `citationChip` may reference only a `VerifiedCitation` present in the result
         "promptVersions": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } },
         "models": { "type": "object", "additionalProperties": { "type": "string" }, "description": "role → model ID actually used, including refusal fallbacks" },
         "verifierIndependence": { "enum": ["DIFFERENT_FAMILY", "SAME_FAMILY", "MIXED", "NONE"] },
+        "verifierDataPolicy": { "enum": ["FREE_TIER", "PAID", "NOT_APPLICABLE"], "description": "Data terms of the Gemini account that checks citations (ADR-0031): FREE_TIER means Google may use submitted content, so only synthetic contracts are acceptable; NOT_APPLICABLE when no Gemini model is configured. Absent in results recorded before ADR-0031." },
         "recorded": { "type": "boolean", "description": "true in the fake-models profile; the UI then shows 'recorded'" }
       }
     },

@@ -3,6 +3,8 @@ package bd.shromikai.analysis;
 import bd.shromikai.memo.MemoComposer;
 import bd.shromikai.memo.MemoInput;
 import bd.shromikai.memo.RedlineDiff;
+import bd.shromikai.shared.config.GeminiProperties;
+import bd.shromikai.shared.config.ShromikaiProperties;
 import bd.shromikai.shared.problem.ProblemException;
 import bd.shromikai.shared.problem.ProblemType;
 import bd.shromikai.verify.SignedResultCodec;
@@ -19,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.UnaryOperator;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 
@@ -32,6 +35,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class AnalysisResults {
 
+  /** Provenance value when no Gemini model took part, so no data policy applies. */
+  static final String NOT_APPLICABLE = "NOT_APPLICABLE";
+
   private final JobStore jobs;
   private final MemoComposer composer;
   private final SignedResultCodec codec;
@@ -40,7 +46,9 @@ public class AnalysisResults {
   private final boolean recorded;
   private final AnalysisRunStore runs;
   private final bd.shromikai.trace.AnalysisTraceStore traces;
+  private final String verifierDataPolicy;
 
+  /** Without a Gemini verifier: the provenance says the data policy does not apply. */
   public AnalysisResults(
       JobStore jobs,
       MemoComposer composer,
@@ -50,6 +58,68 @@ public class AnalysisResults {
       Environment environment,
       AnalysisRunStore runs,
       bd.shromikai.trace.AnalysisTraceStore traces) {
+    this(jobs, composer, codec, mapper, clock, environment, runs, traces, NOT_APPLICABLE);
+  }
+
+  @Autowired
+  public AnalysisResults(
+      JobStore jobs,
+      MemoComposer composer,
+      SignedResultCodec codec,
+      ObjectMapper mapper,
+      Clock clock,
+      Environment environment,
+      AnalysisRunStore runs,
+      bd.shromikai.trace.AnalysisTraceStore traces,
+      ShromikaiProperties properties,
+      GeminiProperties gemini) {
+    this(
+        jobs,
+        composer,
+        codec,
+        mapper,
+        clock,
+        environment,
+        runs,
+        traces,
+        properties.models(),
+        gemini);
+  }
+
+  public AnalysisResults(
+      JobStore jobs,
+      MemoComposer composer,
+      SignedResultCodec codec,
+      ObjectMapper mapper,
+      Clock clock,
+      Environment environment,
+      AnalysisRunStore runs,
+      bd.shromikai.trace.AnalysisTraceStore traces,
+      ShromikaiProperties.Models models,
+      GeminiProperties gemini) {
+    this(
+        jobs,
+        composer,
+        codec,
+        mapper,
+        clock,
+        environment,
+        runs,
+        traces,
+        models.verifierOrNull() == null ? NOT_APPLICABLE : gemini.dataPolicy().name());
+  }
+
+  private AnalysisResults(
+      JobStore jobs,
+      MemoComposer composer,
+      SignedResultCodec codec,
+      ObjectMapper mapper,
+      Clock clock,
+      Environment environment,
+      AnalysisRunStore runs,
+      bd.shromikai.trace.AnalysisTraceStore traces,
+      String verifierDataPolicy) {
+    this.verifierDataPolicy = verifierDataPolicy;
     this.jobs = jobs;
     this.composer = composer;
     this.codec = codec;
@@ -305,6 +375,7 @@ public class AnalysisResults {
     provenance.set("promptVersions", mapper.valueToTree(outcome.promptVersions()));
     provenance.set("models", mapper.valueToTree(outcome.models()));
     provenance.put("verifierIndependence", outcome.verifierIndependence());
+    provenance.put("verifierDataPolicy", verifierDataPolicy);
     provenance.put("recorded", recorded);
     result.put("costUsd", outcome.costUsdMicros() / 1_000_000.0);
 

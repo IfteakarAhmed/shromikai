@@ -326,8 +326,8 @@
     "methodCorpus": "Law corpus",
     "methodIndependence": "Verifier",
     "independence": {
-      "DIFFERENT_FAMILY": "A verifier from a different model family",
-      "SAME_FAMILY": "A verifier from the same model family",
+      "DIFFERENT_FAMILY": "Cross-family check: a verifier from a different model family",
+      "SAME_FAMILY": "Same-family check: a verifier from the same model family",
       "MIXED": "A mix of verifiers",
       "NONE": "There was no verifier"
     },
@@ -459,6 +459,7 @@
       "ERROR": "Error"
     },
     "similarity": "Match score {{value}}",
+    "verifierDataNotice": "Citation checking used a free-tier Google Gemini account. Google may use the text sent to it (redacted clauses and statute text) to improve its products. This is acceptable only for synthetic demo and evaluation contracts; do not use a real contract with this setup.",
     "verifiedBy": "Checked by: {{model}}",
     "support": {
       "SUPPORTS": "Supports",

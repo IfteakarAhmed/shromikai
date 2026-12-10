@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import bd.shromikai.privacy.PiiType;
 import bd.shromikai.shared.Hashing;
+import bd.shromikai.shared.config.GeminiProperties;
+import bd.shromikai.shared.config.ShromikaiProperties;
 import bd.shromikai.shared.json.JsonSchemas;
 import bd.shromikai.shared.problem.ProblemException;
 import bd.shromikai.shared.problem.ProblemType;
@@ -212,5 +214,58 @@ class AnalysisResultsTest {
         .isInstanceOfSatisfying(
             ProblemException.class,
             p -> assertThat(p.type()).isEqualTo(ProblemType.ANALYSIS_EXPIRED));
+  }
+
+  private AnalysisResults resultsWith(String verifierModel, GeminiProperties.DataPolicy policy) {
+    GeminiProperties defaults = GeminiProperties.defaults();
+    GeminiProperties gemini =
+        new GeminiProperties(
+            policy,
+            defaults.requestsPerMinute(),
+            defaults.requestsPerDay(),
+            defaults.maxPacingWait(),
+            defaults.coolDown(),
+            null,
+            defaults.thinkingHeadroomTokens(),
+            true);
+    return new AnalysisResults(
+        harness.jobs,
+        new bd.shromikai.memo.MemoComposer(MAPPER),
+        codec,
+        MAPPER,
+        clock,
+        new MockEnvironment(),
+        harness.runs,
+        harness.traces,
+        new ShromikaiProperties.Models(
+            "claude-sonnet-5-5",
+            "claude-haiku-5-5",
+            verifierModel,
+            "claude-haiku-5-5",
+            null,
+            "qwen2.5:7b-instruct",
+            "bge-m3"),
+        gemini);
+  }
+
+  @Test
+  void theProvenanceNamesTheDataPolicyOfTheGeminiAccount_whenAGeminiVerifierIsConfigured() {
+    ObjectNode free =
+        resultsWith("gemini-x", GeminiProperties.DataPolicy.FREE_TIER).resultFor(job.id(), OWNER);
+    ObjectNode paid =
+        resultsWith("gemini-x", GeminiProperties.DataPolicy.PAID).resultFor(job.id(), OWNER);
+
+    assertThat(free.at("/provenance/verifierDataPolicy").asText()).isEqualTo("FREE_TIER");
+    assertThat(paid.at("/provenance/verifierDataPolicy").asText()).isEqualTo("PAID");
+  }
+
+  @Test
+  void theProvenanceSaysNotApplicable_whenNoGeminiVerifierIsConfigured() {
+    ObjectNode none =
+        resultsWith(null, GeminiProperties.DataPolicy.FREE_TIER).resultFor(job.id(), OWNER);
+    ObjectNode legacy = results.resultFor(job.id(), OWNER);
+
+    assertThat(none.at("/provenance/verifierDataPolicy").asText()).isEqualTo("NOT_APPLICABLE");
+    assertThat(legacy.at("/provenance/verifierDataPolicy").asText()).isEqualTo("NOT_APPLICABLE");
   }
 }

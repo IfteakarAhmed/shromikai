@@ -10,6 +10,7 @@ import { formatNumber } from '../../lib/format'
 import { groupCitations } from '../../lib/citations'
 import { retrievedCount, verdictsFor } from '../../lib/trace'
 import type { Language } from '../../i18n'
+import { VerifierDataNotice } from './VerifierDataNotice'
 
 interface WhySheetProps {
   finding: RiskFinding | null
@@ -143,6 +144,9 @@ export function WhySheet({ finding, result, onClose }: WhySheetProps) {
               <h3 id="why-checks" className="font-semibold">
                 {t('why.checksTitle')}
               </h3>
+              <div className="mt-2">
+                <VerifierDataNotice provenance={result.provenance} />
+              </div>
               <ul className="mt-2 space-y-3">
                 {groupCitations(finding.citations).map((group) => {
                   const { checks } = group.primary.verification
@@ -212,6 +216,11 @@ export function WhySheet({ finding, result, onClose }: WhySheetProps) {
             <p className="mt-1 text-sm text-muted-foreground">
               {t(`results.independence.${result.provenance.verifierIndependence}`)}
             </p>
+            {finding.verificationStatus !== 'VERIFIED' && (
+              <div className="mt-2">
+                <VerifierDataNotice provenance={result.provenance} />
+              </div>
+            )}
             {result.provenance.recorded && (
               <p className="mt-1 text-sm text-muted-foreground">
                 {t('results.recordedNote', { label: t('common.recorded') })}

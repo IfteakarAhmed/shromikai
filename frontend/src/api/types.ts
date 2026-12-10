@@ -615,6 +615,11 @@ export interface components {
         }
         /** @description true in the fake-models profile; the UI then shows 'recorded' */
         recorded: boolean
+        /**
+         * @description Data terms of the Gemini account that checks citations (ADR-0031): FREE_TIER means Google may use submitted content, so only synthetic contracts are acceptable; NOT_APPLICABLE when no Gemini model is configured. Absent in results recorded before ADR-0031.
+         * @enum {string}
+         */
+        verifierDataPolicy?: 'FREE_TIER' | 'PAID' | 'NOT_APPLICABLE'
         /** @enum {string} */
         verifierIndependence: 'DIFFERENT_FAMILY' | 'SAME_FAMILY' | 'MIXED' | 'NONE'
       }

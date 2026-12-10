@@ -30,6 +30,7 @@ import { CitationSheet } from './CitationSheet'
 import { DutiesView } from './DutiesView'
 import { MemoView } from './MemoView'
 import { RedlineView } from './RedlineView'
+import { VerifierDataNotice } from './VerifierDataNotice'
 import { WhySheet } from './WhySheet'
 
 const SEVERITIES: readonly Severity[] = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW']
@@ -354,6 +355,9 @@ export function ResultsView({ result }: ResultsViewProps) {
               <dt className="text-muted-foreground">{t('results.methodIndependence')}</dt>
               <dd>{t(`results.independence.${result.provenance.verifierIndependence}`)}</dd>
             </dl>
+            <div className="mt-4">
+              <VerifierDataNotice provenance={result.provenance} />
+            </div>
             {result.provenance.recorded && (
               <p className="mt-4 text-muted-foreground">
                 {t('results.recordedNote', { label: t('common.recorded') })}
