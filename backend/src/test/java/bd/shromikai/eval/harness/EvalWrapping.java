@@ -6,6 +6,7 @@ import bd.shromikai.shared.ai.ChatResponse;
 import bd.shromikai.shared.ai.CostCalculator;
 import bd.shromikai.shared.ai.TokenUsage;
 import bd.shromikai.shared.ai.fake.FakeChatPort;
+import bd.shromikai.shared.ai.gemini.GeminiPacer;
 import bd.shromikai.shared.config.PricingProperties;
 import bd.shromikai.testsupport.AnalysisHarness;
 import bd.shromikai.testsupport.live.LiveSpendLedger;
@@ -48,6 +49,10 @@ public class EvalWrapping implements BeanPostProcessor, EnvironmentAware {
   /** The eval recordings: separate from the demo recordings, which are only read. */
   public static final Path EVAL_FIXTURES = Path.of("src/test/resources/fixtures/llm-eval");
 
+  /** Recordings of the Gemini free-tier citation run (ADR-0031); the Haiku ones stay untouched. */
+  public static final Path GEMINI_EVAL_FIXTURES =
+      Path.of("src/test/resources/fixtures/llm-eval-gemini");
+
   public static final Path DEMO_FIXTURES = Path.of("src/test/resources/fixtures/llm");
 
   /** Per-call timeout of the local PII model in evaluation runs only. */
@@ -72,6 +77,16 @@ public class EvalWrapping implements BeanPostProcessor, EnvironmentAware {
     public static volatile long stepStartMicros = 0;
     public static volatile int maxLiveCalls = 0;
     public static volatile boolean liveAllowed = false;
+
+    /**
+     * Set only by the Gemini free-tier citation step (ADR-0031): Gemini calls then go through the
+     * {@link GeminiEvalGate}, the free ledger and their own recordings, never the dollar ledger.
+     */
+    public static volatile @Nullable GeminiEvalState gemini = null;
+
+    public static volatile @Nullable GeminiPacer geminiPacer = null;
+    public static volatile int geminiRequestsPerDay = 100;
+    public static volatile @Nullable String geminiCaseId = null;
 
     /**
      * Messages of the calls this wrapper refused (prompt ID and amounts only, never contract text),
@@ -107,7 +122,11 @@ public class EvalWrapping implements BeanPostProcessor, EnvironmentAware {
     ChatPort capped = new SpendCap(port, new LiveSpendLedger(), cost);
     ChatPort recorded = new CaseRecorder(capped);
     ChatPort demo = new DemoReplay(recorded);
-    return new Capture(demo, cost);
+    ChatPort usual = new Capture(demo, cost);
+    if (!port.provider().equals("gemini")) {
+      return usual;
+    }
+    return new GeminiSwitch(port, usual, cost);
   }
 
   // ------------------------------------------------------------------ the wrappers
@@ -150,6 +169,57 @@ public class EvalWrapping implements BeanPostProcessor, EnvironmentAware {
               r.effort(),
               r.egressContext());
       return delegate.call(longer);
+    }
+  }
+
+  /**
+   * Gemini calls: the usual chain, or, when the free-tier citation step set {@link Run#gemini}, the
+   * chain replay of its own recordings, then the {@link GeminiEvalGate} over the free-tier port.
+   * Spend never reaches the dollar ledger on that path.
+   */
+  static final class GeminiSwitch implements ChatPort {
+    private final ChatPort raw;
+    private final ChatPort usual;
+    private final CostCalculator cost;
+    private ChatPort free;
+    private GeminiEvalState freeFor;
+
+    GeminiSwitch(ChatPort raw, ChatPort usual, CostCalculator cost) {
+      this.raw = raw;
+      this.usual = usual;
+      this.cost = cost;
+    }
+
+    @Override
+    public String provider() {
+      return "gemini";
+    }
+
+    private synchronized ChatPort freeChain(GeminiEvalState state) {
+      if (free == null || freeFor != state) {
+        freeFor = state;
+        var ledger = new bd.shromikai.testsupport.live.GeminiFreeLedger(Run.geminiRequestsPerDay);
+        var pacer = Run.geminiPacer;
+        var port =
+            new bd.shromikai.testsupport.live.GeminiFreeTierPort(
+                raw,
+                ledger,
+                "eval:citations-gemini",
+                state.maxLiveCalls,
+                () -> pacer == null ? 0 : pacer.usedToday());
+        ChatPort gate =
+            new GeminiEvalGate(port, state, pacer == null ? () -> 0L : pacer::totalWaitMillis);
+        String caseId = Run.geminiCaseId == null ? "eval-citations-gemini" : Run.geminiCaseId;
+        ChatPort recorded = new RecordingChatPort(gate, GEMINI_EVAL_FIXTURES, caseId, true);
+        free = new Capture(recorded, cost);
+      }
+      return free;
+    }
+
+    @Override
+    public ChatResponse call(ChatRequest request) {
+      GeminiEvalState state = Run.gemini;
+      return state == null ? usual.call(request) : freeChain(state).call(request);
     }
   }
 

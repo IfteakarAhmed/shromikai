@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.locks.ReentrantLock;
 import org.jspecify.annotations.Nullable;
 
@@ -56,6 +57,7 @@ public final class GeminiPacer {
   /** Start times of accepted calls, oldest first; a start may lie in the near future. */
   private final List<Instant> scheduled = new ArrayList<>();
 
+  private final AtomicLong waitedMillis = new AtomicLong();
   private Instant coolDownUntil = Instant.MIN;
   private LocalDate day = LocalDate.MIN;
   private int usedToday;
@@ -108,6 +110,7 @@ public final class GeminiPacer {
     if (!wait.isNegative() && !wait.isZero()) {
       try {
         sleeper.sleep(wait.toMillis());
+        waitedMillis.addAndGet(wait.toMillis());
       } catch (InterruptedException e) {
         Thread.currentThread().interrupt();
         throw new Rejected("gemini-interrupted", 1);
@@ -130,6 +133,11 @@ public final class GeminiPacer {
     } finally {
       lock.unlock();
     }
+  }
+
+  /** Milliseconds spent waiting for minute slots so far, so a caller can time a call without it. */
+  public long totalWaitMillis() {
+    return waitedMillis.get();
   }
 
   /** Calls accepted so far on the current Pacific day. */

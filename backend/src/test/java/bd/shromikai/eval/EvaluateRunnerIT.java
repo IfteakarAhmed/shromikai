@@ -14,6 +14,8 @@ import bd.shromikai.eval.harness.AtRestScanner;
 import bd.shromikai.eval.harness.CloudCapture;
 import bd.shromikai.eval.harness.EvalHarness;
 import bd.shromikai.eval.harness.EvalWrapping;
+import bd.shromikai.eval.harness.GeminiCitationRun;
+import bd.shromikai.eval.harness.GeminiEvalState;
 import bd.shromikai.ingest.IntakeService;
 import bd.shromikai.law.LawReadService;
 import bd.shromikai.privacy.PlaceholderMap;
@@ -88,13 +90,26 @@ class EvaluateRunnerIT {
   private static final Path CITATIONS = REPO.resolve("eval/citations");
   private static final long SEED = 42;
 
+  /** The Gemini model the free-tier citation step pins (smoke result, ADR-0031). */
+  private static final java.util.function.Supplier<String> GEMINI_MODEL =
+      () -> {
+        String m = System.getProperty("shromikai.eval.geminiModel", "");
+        return m.isBlank() ? "gemini-3.6-flash" : m;
+      };
+
+  /** The plan may not exceed this many model calls (user's condition, ADR-0031). */
+  private static final int GEMINI_PLAN_LIMIT = 90;
+
+  private static final Path HAIKU_RUN = REPORTS.resolve("runs/2026-11-17-p10a");
+
   /** Paths the runner itself writes; any other change makes the tree dirty. */
   private static final List<String> RUNNER_OUTPUTS =
       List.of(
           "eval/reports/",
           "eval/citations/adversarial.jsonl",
           "eval/labels/export/",
-          "backend/src/test/resources/fixtures/llm-eval/");
+          "backend/src/test/resources/fixtures/llm-eval/",
+          "backend/src/test/resources/fixtures/llm-eval-gemini/");
 
   private static final ObjectMapper JSON =
       new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
@@ -106,6 +121,7 @@ class EvaluateRunnerIT {
   @Autowired JdbcClient jdbc;
   @Autowired SampleContract sample;
   @Autowired RoleWordAllowlist roleWords;
+  @Autowired bd.shromikai.shared.ai.gemini.GeminiPacer geminiPacer;
 
   @DynamicPropertySource
   static void properties(DynamicPropertyRegistry registry) {
@@ -113,6 +129,15 @@ class EvaluateRunnerIT {
     // The product's daily budget counts replayed recordings at their original price (known gap);
     // the spend caps of EvalWrapping are the real limit here.
     registry.add("shromikai.budget.daily-usd", () -> "100000");
+    if (STEP.equals("citations-gemini")) {
+      // ADR-0031: the support check runs on one pinned Gemini model, free tier only. The Claude
+      // fallback is off and the Anthropic key is blank, so no call can reach Anthropic.
+      registry.add("shromikai.models.verifier", GEMINI_MODEL::get);
+      registry.add("shromikai.providers.anthropic.api-key", () -> "");
+      registry.add("shromikai.gemini.claude-fallback-enabled", () -> "false");
+      registry.add("shromikai.gemini.data-policy", () -> "FREE_TIER");
+      registry.add("shromikai.gemini.max-pacing-wait", () -> "PT3M");
+    }
   }
 
   @BeforeAll
@@ -153,6 +178,7 @@ class EvaluateRunnerIT {
     switch (STEP) {
       case "local" -> local(documents);
       case "citations" -> citations();
+      case "citations-gemini" -> citationsGemini();
       case "contracts" -> contracts(documents);
       case "report" -> report();
       default -> throw new IllegalArgumentException("Unknown step " + STEP);
@@ -418,6 +444,203 @@ class EvaluateRunnerIT {
             byStatus,
             spent / 1e6,
             new LiveSpendLedger().spentOn(LiveSpendLedger.EVAL_PREFIX) / 1e6));
+  }
+
+  /**
+   * The 72 adversarial citations with the support check on one pinned Gemini model, free tier only
+   * (ADR-0031). {@code -Pdry=true} plans the calls and sends none; a live run aborts when the plan
+   * is over {@link #GEMINI_PLAN_LIMIT}, keeps what it finished when a 429 or the daily limit stops
+   * it, and resumes only after the free quota resets. Nothing here touches the dollar ledger or the
+   * Haiku recordings and results.
+   */
+  private void citationsGemini() throws IOException {
+    boolean dry = Boolean.getBoolean("shromikai.eval.dry");
+    if (!dry && !LiveEnv.optedIn("eval")) {
+      throw new IllegalStateException("This step calls Gemini: run with -PliveOk=eval");
+    }
+    Instant now = Instant.now();
+    if (!dry) {
+      var blocked = GeminiCitationRun.blockedUntil(runDir(), now);
+      if (blocked.isPresent()) {
+        throw new IllegalStateException(
+            "The last run of this folder stopped on the free-tier limit; no retry before "
+                + blocked.get());
+      }
+    }
+    CloudCapture.activate();
+    EvalWrapping.Run.purpose = "eval:citations-gemini";
+    EvalWrapping.Run.caseId = "eval-citations-gemini";
+    EvalWrapping.Run.geminiCaseId = "eval-citations-gemini";
+    // Anthropic stays off: any call to it is refused (and the key is blank).
+    EvalWrapping.Run.liveAllowed = false;
+    EvalWrapping.Run.geminiPacer = geminiPacer;
+    EvalWrapping.Run.geminiRequestsPerDay =
+        Integer.parseInt(System.getenv().getOrDefault("GEMINI_RPD", "100"));
+    GeminiEvalState state = new GeminiEvalState();
+    state.dryRun = dry;
+    state.liveAllowed = !dry;
+    state.maxLiveCalls = GEMINI_PLAN_LIMIT;
+    EvalWrapping.Run.gemini = state;
+
+    ObjectMapper mapper = new ObjectMapper();
+    List<AdversarialCase> cases = new ArrayList<>();
+    for (String l : Files.readAllLines(CITATIONS.resolve("adversarial.jsonl"))) {
+      if (!l.isBlank()) {
+        cases.add(mapper.readValue(l, AdversarialCase.class));
+      }
+    }
+    Set<String> done = new LinkedHashSet<>();
+    EvalResults.read(runDir()).citations().forEach(c -> done.add(c.id()));
+
+    if (dry) {
+      GeminiCitationRun.run(cases, done, state, harness::verify, c -> {});
+      List<String> planned = List.copyOf(state.planned);
+      Map<String, Long> byClass = new TreeMap<>();
+      for (AdversarialCase c : cases) {
+        if (planned.contains(c.id())) {
+          byClass.merge(c.cls(), 1L, Long::sum);
+        }
+      }
+      var node = JSON.createObjectNode();
+      node.put("model", GEMINI_MODEL.get());
+      node.put("plannedCalls", planned.size());
+      node.put("limit", GEMINI_PLAN_LIMIT);
+      node.put("alreadyScored", done.size());
+      node.put(
+          "freeCallsUsedTodayPacific",
+          new bd.shromikai.testsupport.live.GeminiFreeLedger(EvalWrapping.Run.geminiRequestsPerDay)
+              .requestsToday());
+      node.put("minutesAtConfiguredRpm", Math.ceil(planned.size() * 60.0 / 5));
+      var classes = node.putObject("plannedByClass");
+      byClass.forEach(classes::put);
+      var ids = node.putArray("plannedCases");
+      planned.forEach(ids::add);
+      Files.writeString(
+          runDir().resolve("gemini-dry-run.json"),
+          JSON.writeValueAsString(node) + "\n",
+          StandardCharsets.UTF_8);
+      note("citations-gemini dry run: " + planned.size() + " planned call(s) " + byClass);
+      if (planned.size() > GEMINI_PLAN_LIMIT) {
+        throw new IllegalStateException(
+            "The plan needs " + planned.size() + " calls, over the limit of " + GEMINI_PLAN_LIMIT);
+      }
+      return;
+    }
+
+    // The same plan, checked first: a live run over the limit is never started.
+    EvalWrapping.Run.gemini = null;
+    GeminiEvalState probe = new GeminiEvalState();
+    probe.dryRun = true;
+    EvalWrapping.Run.gemini = probe;
+    GeminiCitationRun.run(cases, done, probe, harness::verify, c -> {});
+    if (probe.planned.size() > GEMINI_PLAN_LIMIT) {
+      throw new IllegalStateException(
+          "The plan needs "
+              + probe.planned.size()
+              + " calls, over the limit of "
+              + GEMINI_PLAN_LIMIT);
+    }
+    EvalWrapping.Run.gemini = state;
+    state.maxLiveCalls = Math.min(GEMINI_PLAN_LIMIT, probe.planned.size() * 2);
+
+    long waitedBefore = geminiPacer.totalWaitMillis();
+    List<CitationCase> results = new ArrayList<>();
+    var result =
+        GeminiCitationRun.run(
+            cases,
+            done,
+            state,
+            harness::verify,
+            c -> {
+              results.add(c);
+              EvalResults.append(runDir(), List.of(), List.of(c), List.of());
+            });
+    // Pinned model ID as the API reported it, latency per answered call, merged across resumes.
+    Path meta = runDir().resolve("gemini-run.json");
+    var node =
+        Files.isRegularFile(meta)
+            ? (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(meta.toFile())
+            : JSON.createObjectNode();
+    node.put("configuredModel", GEMINI_MODEL.get());
+    var observed = node.withArray("observedModelIds");
+    state.modelIds.forEach(
+        id -> {
+          boolean known = false;
+          for (var n : observed) {
+            known |= n.asText().equals(id);
+          }
+          if (!known) {
+            observed.add(id);
+          }
+        });
+    var latencies = node.withArray("latenciesMs");
+    state.latenciesMs.forEach(latencies::add);
+    node.put("liveCallsThisInvocation", state.liveCalls.get());
+    node.put("pacerWaitMsThisInvocation", geminiPacer.totalWaitMillis() - waitedBefore);
+    Files.writeString(meta, JSON.writeValueAsString(node) + "\n", StandardCharsets.UTF_8);
+    if (result.complete()) {
+      GeminiCitationRun.clearIncomplete(runDir());
+    } else {
+      GeminiCitationRun.writeIncomplete(runDir(), result, cases.size(), Instant.now());
+    }
+    writeGeminiComparison(cases.size(), result);
+    Map<String, Long> byStatus = new TreeMap<>();
+    results.forEach(r -> byStatus.merge(r.cls() + "->" + r.actualStatus(), 1L, Long::sum));
+    note(
+        String.format(
+            Locale.ROOT,
+            "citations-gemini: %d scored now, %d scored in all of %d%s; %d live call(s) %s",
+            results.size(),
+            result.evaluated(),
+            cases.size(),
+            result.complete() ? "" : "; INCOMPLETE (" + result.haltReason() + ")",
+            state.liveCalls.get(),
+            byStatus));
+  }
+
+  /** Writes the Haiku and Gemini results side by side into the run folder. */
+  private void writeGeminiComparison(int total, GeminiCitationRun.Result result)
+      throws IOException {
+    ObjectMapper mapper = new ObjectMapper();
+    List<CitationCase> haiku = EvalResults.read(HAIKU_RUN).citations();
+    List<CitationCase> gemini = EvalResults.read(runDir()).citations();
+    var meta = mapper.readTree(runDir().resolve("gemini-run.json").toFile());
+    List<Long> lat = new ArrayList<>();
+    meta.path("latenciesMs").forEach(n -> lat.add(n.asLong()));
+    java.util.Collections.sort(lat);
+    CitationComparison.Latency latency =
+        lat.isEmpty()
+            ? null
+            : new CitationComparison.Latency(
+                lat.size(),
+                lat.stream().mapToLong(Long::longValue).average().orElse(0),
+                lat.get(lat.size() / 2),
+                lat.getLast());
+    List<String> observed = new ArrayList<>();
+    meta.path("observedModelIds").forEach(n -> observed.add(n.asText()));
+    String pinned =
+        observed.isEmpty() ? meta.path("configuredModel").asText() : String.join(", ", observed);
+    CitationComparison.Incomplete incomplete = null;
+    if (!result.complete()) {
+      incomplete =
+          new CitationComparison.Incomplete(
+              result.evaluated(),
+              total,
+              result.haltReason(),
+              GeminiCitationRun.resumeNotBefore(Instant.now()).toString());
+    }
+    // Only the cases the Gemini run scored are compared on the Haiku side too.
+    Set<String> scored = new LinkedHashSet<>();
+    gemini.forEach(c -> scored.add(c.id()));
+    List<CitationCase> haikuSame = haiku.stream().filter(c -> scored.contains(c.id())).toList();
+    String md =
+        CitationComparison.markdown(
+            new CitationComparison.Side(
+                "Claude Haiku (same family)", "claude-haiku-5-5", haikuSame),
+            new CitationComparison.Side("Gemini (cross-family)", pinned, gemini),
+            latency,
+            incomplete);
+    Files.writeString(runDir().resolve("citation-comparison.md"), md, StandardCharsets.UTF_8);
   }
 
   private void contracts(List<String> documents) throws IOException {

@@ -58,6 +58,17 @@ class GeminiPacerTest {
   }
 
   @Test
+  void shouldReportTheTimeSpentWaitingForSlots() {
+    GeminiPacer pacer = pacer(1, 100, Duration.ofSeconds(90));
+    pacer.acquire();
+    assertThat(pacer.totalWaitMillis()).isZero();
+
+    pacer.acquire();
+
+    assertThat(pacer.totalWaitMillis()).isEqualTo(60_000L);
+  }
+
+  @Test
   void shouldRejectInsteadOfWaiting_whenTheWaitExceedsTheMaximum() {
     GeminiPacer pacer = pacer(1, 100, Duration.ofSeconds(10));
     pacer.acquire();
