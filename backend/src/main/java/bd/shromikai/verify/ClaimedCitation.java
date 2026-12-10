@@ -14,6 +14,8 @@ import org.jspecify.annotations.Nullable;
  *
  * @param actCode the act the caller says the section belongs to
  * @param provenance required for {@code RULE} and {@code MAPPING}, absent otherwise
+ * @param clauseContext clause type and typed facts for the clause-aware support check, or {@code
+ *     null} (ADR-0033)
  */
 public record ClaimedCitation(
     UUID citationId,
@@ -25,7 +27,34 @@ public record ClaimedCitation(
     String claimLanguage,
     CitationOrigin origin,
     @Nullable String ruleId,
-    @Nullable Provenance provenance) {
+    @Nullable Provenance provenance,
+    @Nullable ClauseContext clauseContext) {
+
+  /** A claim without clause context, as every claim was before ADR-0033. */
+  public ClaimedCitation(
+      UUID citationId,
+      String sectionKey,
+      String actCode,
+      String sectionNo,
+      String quote,
+      SensitiveText claim,
+      String claimLanguage,
+      CitationOrigin origin,
+      @Nullable String ruleId,
+      @Nullable Provenance provenance) {
+    this(
+        citationId,
+        sectionKey,
+        actCode,
+        sectionNo,
+        quote,
+        claim,
+        claimLanguage,
+        origin,
+        ruleId,
+        provenance,
+        null);
+  }
 
   public ClaimedCitation {
     Objects.requireNonNull(citationId, "citationId");
@@ -60,7 +89,24 @@ public record ClaimedCitation(
         claimLanguage,
         origin,
         ruleId,
-        provenance);
+        provenance,
+        null);
+  }
+
+  /** The same claim with the type and typed facts of the clause it is cited for (ADR-0033). */
+  public ClaimedCitation withClauseContext(@Nullable ClauseContext context) {
+    return new ClaimedCitation(
+        citationId,
+        sectionKey,
+        actCode,
+        sectionNo,
+        quote,
+        claim,
+        claimLanguage,
+        origin,
+        ruleId,
+        provenance,
+        context);
   }
 
   /** An LLM citation: needs the candidate set and the support model. */

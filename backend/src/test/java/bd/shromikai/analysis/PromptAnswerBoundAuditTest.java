@@ -158,6 +158,15 @@ class PromptAnswerBoundAuditTest {
     return obj().put("label", "CONTRADICTS").put("confidence", 0.95).put("reason", "x".repeat(200));
   }
 
+  /** Clause-aware v3 (ADR-0033): the same answer plus the longest "governs" value. */
+  private static JsonNode verifyClauseAware() {
+    return obj()
+        .put("label", "CONTRADICTS")
+        .put("confidence", 0.95)
+        .put("governs", "DOES_NOT_GOVERN")
+        .put("reason", "x".repeat(200));
+  }
+
   /** The caller sends at most ten clauses per call (ClauseClassifier.MAX_PER_BATCH). */
   private static JsonNode classify(int clauses) {
     ObjectNode out = obj();
@@ -233,7 +242,7 @@ class PromptAnswerBoundAuditTest {
         Map.entry("counter-offer", counterOffer()),
         Map.entry("risk-citation-repair", repair()),
         Map.entry("verify-support", verify()),
-        Map.entry("verify-support-claude", verify()),
+        Map.entry("verify-support-claude", verifyClauseAware()),
         Map.entry("clause-classify", classify(ClauseClassifier.MAX_PER_BATCH)),
         // Bounded by the prompt text (three queries of twelve words), not by the schema; the
         // margin is thin (254 of 255 tokens) only in this synthetic worst case.

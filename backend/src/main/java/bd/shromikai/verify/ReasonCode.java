@@ -16,5 +16,7 @@ public enum ReasonCode {
   SUPPORT_LOW_CONFIDENCE,
   SUPPORT_CONTRADICTS,
   SUPPORT_UNRELATED,
-  VERIFIER_UNAVAILABLE
+  VERIFIER_UNAVAILABLE,
+  /** The section supports the claim but does not govern the clause it is cited for (ADR-0033). */
+  SUBJECT_NOT_GOVERNED
 }

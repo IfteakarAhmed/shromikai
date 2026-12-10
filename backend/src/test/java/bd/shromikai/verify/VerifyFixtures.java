@@ -152,10 +152,19 @@ public final class VerifyFixtures {
       ModelGateway gateway,
       ShromikaiProperties.Models models,
       boolean claudeFallback) {
+    return verifier(corpus, gateway, models, claudeFallback, false);
+  }
+
+  public static CitationVerifier verifier(
+      SectionLookupPort corpus,
+      ModelGateway gateway,
+      ShromikaiProperties.Models models,
+      boolean claudeFallback,
+      boolean clauseAware) {
     return new CitationVerifier(
         corpus,
         new SupportVerifier(gateway, models, claudeFallback),
-        VerifyProperties.defaults(),
+        VerifyProperties.defaults().withClauseAware(clauseAware),
         Clock.fixed(Instant.parse("2026-11-16T10:00:00Z"), java.time.ZoneOffset.UTC));
   }
 

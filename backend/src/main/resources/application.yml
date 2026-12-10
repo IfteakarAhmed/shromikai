@@ -147,6 +147,7 @@ shromikai:
     support-min-confidence: 0.70
     corrective-attempts: 1
     parallelism: 8
+    clause-aware: false                   # ADR-0033: clause-aware support check (verify-support-claude v3); off until its evaluation is accepted
   budget:
     per-analysis-usd: 1.00                # budget-exceeded above this (architecture §5.3)
     per-analysis-tokens: 400000           # total input + output tokens of one analysis

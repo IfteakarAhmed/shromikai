@@ -85,6 +85,16 @@ public class ModelGateway {
     return call(registry.latest(promptId), variables, context);
   }
 
+  /**
+   * Calls one given version of a prompt. A caller whose request must not change when a newer
+   * version is released (ADR-0033: the recorded citation cases replay by request hash) pins its
+   * version here instead of taking the latest.
+   */
+  public Result call(
+      String promptId, int version, Map<String, ?> variables, @Nullable EgressContext context) {
+    return call(registry.get(promptId, version), variables, context);
+  }
+
   public Result call(Prompt prompt, Map<String, ?> variables) {
     return call(prompt, variables, null);
   }

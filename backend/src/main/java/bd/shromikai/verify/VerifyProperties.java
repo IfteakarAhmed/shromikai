@@ -18,9 +18,22 @@ public record VerifyProperties(
     @DecimalMin("0.5") @DecimalMax("1.0") double quoteSimilarityThreshold,
     @DecimalMin("0.0") @DecimalMax("1.0") double supportMinConfidence,
     @Min(0) int correctiveAttempts,
-    @Min(1) int parallelism) {
+    @Min(1) int parallelism,
+    boolean clauseAware) {
 
   public static VerifyProperties defaults() {
-    return new VerifyProperties(20, 300, 0.92, 0.70, 1, 8);
+    return new VerifyProperties(20, 300, 0.92, 0.70, 1, 8, false);
+  }
+
+  /** The same thresholds with the clause-aware support check on or off (ADR-0033). */
+  public VerifyProperties withClauseAware(boolean value) {
+    return new VerifyProperties(
+        quoteMinChars,
+        quoteMaxChars,
+        quoteSimilarityThreshold,
+        supportMinConfidence,
+        correctiveAttempts,
+        parallelism,
+        value);
   }
 }

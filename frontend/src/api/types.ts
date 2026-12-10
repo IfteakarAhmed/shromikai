@@ -1246,6 +1246,7 @@ export interface components {
       | 'SUPPORT_CONTRADICTS'
       | 'SUPPORT_UNRELATED'
       | 'VERIFIER_UNAVAILABLE'
+      | 'SUBJECT_NOT_GOVERNED'
     Redline: {
       /** @enum {string} */
       action: 'REPLACE' | 'INSERT' | 'DELETE'

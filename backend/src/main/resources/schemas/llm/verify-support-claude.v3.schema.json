@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:shromikai:schema:llm:verify-support-claude:3",
+  "title": "verify-support-claude output (clause-aware)",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "enum": [
+        "SUPPORTS",
+        "PARTIAL",
+        "CONTRADICTS",
+        "UNRELATED"
+      ]
+    },
+    "confidence": {
+      "type": "number"
+    },
+    "governs": {
+      "type": "string",
+      "enum": [
+        "GOVERNS",
+        "RELATED_ONLY",
+        "DOES_NOT_GOVERN"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "label",
+    "confidence",
+    "governs",
+    "reason"
+  ],
+  "additionalProperties": false
+}

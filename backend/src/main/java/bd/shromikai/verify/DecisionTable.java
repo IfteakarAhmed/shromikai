@@ -1,5 +1,6 @@
 package bd.shromikai.verify;
 
+import java.util.ArrayList;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
@@ -15,6 +16,7 @@ import org.jspecify.annotations.Nullable;
  * PASS      PASS    SUPPORTS, confidence &gt;= 0.70          VERIFIED
  * PASS      PASS    RULE_PROVENANCE or HUMAN              VERIFIED
  * PASS      PASS    PARTIAL, or SUPPORTS below 0.70       UNCERTAIN
+ * PASS      PASS    SUPPORTS but governs is not GOVERNS   UNCERTAIN (ADR-0033)
  * PASS      PASS    verifier unavailable after fallback   UNCERTAIN
  * PASS      PASS    CONTRADICTS or UNRELATED              REJECTED
  * </pre>
@@ -30,7 +32,14 @@ public final class DecisionTable {
     record Skipped() implements SupportInput {}
 
     /** An independent model judged the claim; malformed output is passed as UNRELATED. */
-    record Judged(SupportLabel label, double confidence) implements SupportInput {}
+    record Judged(SupportLabel label, double confidence, @Nullable Governs governs)
+        implements SupportInput {
+
+      /** A judgement without a {@code governs} answer: the table of ADR-0002, unchanged. */
+      public Judged(SupportLabel label, double confidence) {
+        this(label, confidence, null);
+      }
+    }
 
     /** A reviewed rule or mapping row ({@code RULE_PROVENANCE}) or a human reviewer. */
     record Provenance(boolean human) implements SupportInput {}
@@ -77,11 +86,19 @@ public final class DecisionTable {
 
   private static Decision judged(SupportInput.Judged judged, double minConfidence) {
     return switch (judged.label()) {
-      case SUPPORTS ->
-          judged.confidence() >= minConfidence
-              ? new Decision(VerificationStatus.VERIFIED, List.of())
-              : new Decision(
-                  VerificationStatus.UNCERTAIN, List.of(ReasonCode.SUPPORT_LOW_CONFIDENCE));
+      case SUPPORTS -> {
+        // A governs answer can only demote (ADR-0033); without one the table is that of ADR-0002.
+        List<ReasonCode> reasons = new ArrayList<>();
+        if (judged.confidence() < minConfidence) {
+          reasons.add(ReasonCode.SUPPORT_LOW_CONFIDENCE);
+        }
+        if (judged.governs() != null && judged.governs() != Governs.GOVERNS) {
+          reasons.add(ReasonCode.SUBJECT_NOT_GOVERNED);
+        }
+        yield reasons.isEmpty()
+            ? new Decision(VerificationStatus.VERIFIED, List.of())
+            : new Decision(VerificationStatus.UNCERTAIN, List.copyOf(reasons));
+      }
       case PARTIAL ->
           new Decision(VerificationStatus.UNCERTAIN, List.of(ReasonCode.SUPPORT_PARTIAL));
       case CONTRADICTS ->

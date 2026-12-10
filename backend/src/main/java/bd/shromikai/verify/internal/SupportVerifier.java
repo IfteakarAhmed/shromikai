@@ -13,9 +13,15 @@ import bd.shromikai.shared.ai.UpstreamUnavailableException;
 import bd.shromikai.shared.config.GeminiProperties;
 import bd.shromikai.shared.config.ShromikaiProperties;
 import bd.shromikai.shared.text.OverlapChecker;
+import bd.shromikai.verify.ClauseContext;
+import bd.shromikai.verify.FactView;
+import bd.shromikai.verify.Governs;
 import bd.shromikai.verify.SupportLabel;
 import bd.shromikai.verify.VerifierIndependence;
 import com.fasterxml.jackson.databind.JsonNode;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,13 +37,21 @@ import org.springframework.stereotype.Component;
  * Gemini could not, the result is {@link Unavailable}, which the decision table maps to {@code
  * UNCERTAIN}, never to {@code VERIFIED}. Malformed output of Claude as the only verifier counts as
  * {@code UNRELATED}. The verifier receives the claim, the quote and statute text only, never a
- * contract clause (R-06, {@code VerifierInputTest}); the claim passes the egress guard (R-03).
+ * contract clause (R-06, {@code VerifierInputTest}); the claim passes the egress guard (R-03). With
+ * a clause context (type and typed facts, ADR-0033) the Claude prompt v3 runs instead and also says
+ * whether the section governs the clause.
  */
 @Component
 public final class SupportVerifier {
 
   static final String PRIMARY = "verify-support";
   static final String FALLBACK = "verify-support-claude";
+
+  /** The version without clause context, pinned so that a newer version never changes it. */
+  static final int FALLBACK_NO_CONTEXT_VERSION = 2;
+
+  /** The clause-aware version (ADR-0033); Claude only, used when a clause context exists. */
+  static final int CLAUSE_AWARE_VERSION = 3;
 
   /** The result of the support check. */
   public sealed interface Outcome {}
@@ -49,8 +63,20 @@ public final class SupportVerifier {
       String reason,
       VerifierIndependence independence,
       String modelId,
-      TokenUsage usage)
-      implements Outcome {}
+      TokenUsage usage,
+      @Nullable Governs governs)
+      implements Outcome {
+
+    public Judged(
+        SupportLabel label,
+        double confidence,
+        String reason,
+        VerifierIndependence independence,
+        String modelId,
+        TokenUsage usage) {
+      this(label, confidence, reason, independence, modelId, usage, null);
+    }
+  }
 
   /** No verifier could be reached. */
   public record Unavailable(TokenUsage usage) implements Outcome {}
@@ -90,8 +116,27 @@ public final class SupportVerifier {
       String quote,
       EgressContext egress,
       OverlapChecker document) {
+    return verify(claim, sectionText, translation, quote, egress, document, null);
+  }
+
+  /**
+   * As above; with a {@code clause} the clause-aware prompt v3 runs on Claude only and also answers
+   * whether the section governs the clause (ADR-0033). The context is a clause type and typed
+   * facts, never clause text. Without one the request is that of prompt v2, unchanged.
+   */
+  public Outcome verify(
+      SensitiveText claim,
+      String sectionText,
+      @Nullable String translation,
+      String quote,
+      EgressContext egress,
+      OverlapChecker document,
+      @Nullable ClauseContext clause) {
     if (document.overlaps(claim.reveal())) {
       return new Unavailable(TokenUsage.NONE);
+    }
+    if (clause != null) {
+      return clauseAware(claim, sectionText, translation, quote, egress, clause);
     }
     Map<String, String> variables =
         Map.of(
@@ -123,7 +168,9 @@ public final class SupportVerifier {
       }
     }
     try {
-      return judged(gateway.call(FALLBACK, variables, egress), VerifierIndependence.SAME_FAMILY);
+      return judged(
+          gateway.call(FALLBACK, FALLBACK_NO_CONTEXT_VERSION, variables, egress),
+          VerifierIndependence.SAME_FAMILY);
     } catch (ModelOutputInvalidException e) {
       // Both verifiers failed after Gemini: no verdict, so the finding stays UNCERTAIN. Claude as
       // the only verifier keeps its documented rule: unusable output counts as UNRELATED.
@@ -141,6 +188,47 @@ public final class SupportVerifier {
     }
   }
 
+  /**
+   * Prompt v3 of the Claude verifier. No Gemini mirror exists (ADR-0033), so Gemini is not asked
+   * even when configured. Any failure leaves the citation {@code UNCERTAIN}; falling back to the
+   * clause-blind prompt would be more permissive.
+   */
+  private Outcome clauseAware(
+      SensitiveText claim,
+      String sectionText,
+      @Nullable String translation,
+      String quote,
+      EgressContext egress,
+      ClauseContext clause) {
+    List<Map<String, Object>> facts = new ArrayList<>();
+    for (FactView fact : clause.facts()) {
+      Map<String, Object> item = new LinkedHashMap<>();
+      item.put("parameter", fact.parameter());
+      item.put("value", fact.value());
+      item.put("unit", fact.unit());
+      facts.add(item);
+    }
+    Map<String, Object> variables = new LinkedHashMap<>();
+    variables.put("claim", claim.reveal());
+    variables.put("quote", quote);
+    variables.put("section_text", sectionText);
+    variables.put(
+        "translation_text", translation == null || translation.isBlank() ? "none" : translation);
+    variables.put("clause_type", clause.clauseType());
+    variables.put("clause_facts", facts);
+    try {
+      return judged(
+          gateway.call(FALLBACK, CLAUSE_AWARE_VERSION, variables, egress),
+          VerifierIndependence.SAME_FAMILY);
+    } catch (ModelOutputInvalidException
+        | UpstreamUnavailableException
+        | ModelTimeoutException
+        | ModelRefusedException
+        | ModelRequestRejectedException e) {
+      return new Unavailable(TokenUsage.NONE);
+    }
+  }
+
   private static Judged judged(ModelGateway.Result result, VerifierIndependence independence) {
     JsonNode out = result.output();
     SupportLabel label = SupportLabel.valueOf(out.path("label").asText());
@@ -149,7 +237,10 @@ public final class SupportVerifier {
     if (reason.length() > 200) {
       reason = reason.substring(0, 200);
     }
-    return new Judged(label, confidence, reason, independence, result.modelId(), result.usage());
+    Governs governs =
+        out.hasNonNull("governs") ? Governs.valueOf(out.path("governs").asText()) : null;
+    return new Judged(
+        label, confidence, reason, independence, result.modelId(), result.usage(), governs);
   }
 
   private static Judged malformed(VerifierIndependence independence, @Nullable String modelId) {

@@ -165,8 +165,37 @@ class PromptGoldenTest {
             + "\n</user>\n";
 
     assertThat(actual).isEqualTo(Golden.expect("prompts/" + id + ".v2.txt", actual));
-    assertThat(registry.latest(id).version()).isEqualTo(2);
+    // verify-support-claude has a clause-aware v3 (ADR-0033); its v2 golden above is unchanged.
+    assertThat(registry.latest(id).version()).isEqualTo(id.equals("verify-support-claude") ? 3 : 2);
     assertThat(prompt.maxOutputTokens()).isEqualTo(id.equals("risk-citation-repair") ? 600 : 250);
+  }
+
+  @Test
+  void shouldRenderTheGoldenPromptOfTheClauseAwareV3() {
+    Prompt prompt = registry.get("verify-support-claude", 3);
+    PromptRenderer.Rendered rendered =
+        renderer.render(
+            prompt,
+            Map.of(
+                "claim", "An employer must give written notice before dismissal.",
+                "quote", "shall give a worker written notice",
+                "section_text", "An employer shall give a worker written notice of dismissal.",
+                "translation_text", "none",
+                "clause_type", "TERMINATION",
+                "clause_facts",
+                    List.of(om("parameter", "NOTICE_BY_EMPLOYER", "value", 7.0, "unit", "DAYS"))));
+    String actual =
+        "<system>\n"
+            + rendered.system()
+            + "\n</system>\n<user>\n"
+            + rendered.user().reveal()
+            + "\n</user>\n";
+
+    assertThat(actual).isEqualTo(Golden.expect("prompts/verify-support-claude.v3.txt", actual));
+    assertThat(prompt.maxOutputTokens()).isEqualTo(300);
+    assertThat(registry.get("verify-support-claude", 2).maxOutputTokens())
+        .as("v2 is kept as it was")
+        .isEqualTo(250);
   }
 
   @Test

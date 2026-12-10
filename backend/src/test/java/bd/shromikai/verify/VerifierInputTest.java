@@ -53,10 +53,31 @@ class VerifierInputTest {
     PromptRegistry registry = new PromptRegistry(TestGateways.MAPPER);
 
     for (String id : List.of("verify-support", "verify-support-claude")) {
-      assertThat(registry.latest(id).variables())
-          .extracting(v -> v.name())
-          .containsExactlyInAnyOrder("claim", "quote", "section_text", "translation_text");
+      for (int version : new int[] {1, 2}) {
+        assertThat(registry.get(id, version).variables())
+            .extracting(v -> v.name())
+            .containsExactlyInAnyOrder("claim", "quote", "section_text", "translation_text");
+      }
     }
+  }
+
+  /**
+   * Version 3 (ADR-0033) adds two variables, both derived data: a clause type and typed facts.
+   * Neither is untrusted contract text, and no variable could carry a clause.
+   */
+  @Test
+  void shouldGiveTheClauseAwareVersionOnlyTypeAndTypedFacts() {
+    PromptRegistry registry = new PromptRegistry(TestGateways.MAPPER);
+
+    var variables = registry.get("verify-support-claude", 3).variables();
+
+    assertThat(variables)
+        .extracting(v -> v.name())
+        .containsExactlyInAnyOrder(
+            "claim", "quote", "section_text", "translation_text", "clause_type", "clause_facts");
+    assertThat(variables.stream().filter(v -> v.untrusted()))
+        .extracting(v -> v.name())
+        .containsExactlyInAnyOrder("claim", "quote");
   }
 
   @Test

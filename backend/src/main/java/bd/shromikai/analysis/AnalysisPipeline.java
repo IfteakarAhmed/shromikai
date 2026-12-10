@@ -17,6 +17,7 @@ import bd.shromikai.shared.problem.ProblemException;
 import bd.shromikai.shared.problem.ProblemType;
 import bd.shromikai.shared.text.OverlapChecker;
 import bd.shromikai.trace.AnalysisTraceStore;
+import bd.shromikai.verify.ClauseContext;
 import bd.shromikai.verify.VerificationContext;
 import bd.shromikai.verify.VerifiedCitation;
 import bd.shromikai.verify.VerifierIndependence;
@@ -315,7 +316,7 @@ public class AnalysisPipeline {
             1,
             d.session.egress(),
             new OverlapChecker(clauses.stream().map(c -> c.text().reveal()).toList()));
-    List<Finding> toVerify = findings;
+    List<Finding> toVerify = withClauseContexts(findings, factsByClause);
     FindingVerifier.Round verified =
         step(Stage.VERIFY, d, () -> verifier.verify(toVerify, context));
     findings = verified.findings();
@@ -537,6 +538,26 @@ public class AnalysisPipeline {
   }
 
   // ------------------------------------------------------------------ helpers
+
+  /**
+   * Gives every model-written claim the type and typed facts of its finding's clauses (ADR-0033).
+   * Data only: whether a clause-aware check uses it is decided by {@code shromikai.verify.clause-
+   * aware} (off by default), so the claims verify exactly as before until it is switched on.
+   */
+  private static List<Finding> withClauseContexts(
+      List<Finding> findings, Map<String, List<ClauseFact>> factsByClause) {
+    List<Finding> out = new ArrayList<>();
+    for (Finding finding : findings) {
+      if (finding.claims().isEmpty()) {
+        out.add(finding);
+        continue;
+      }
+      ClauseContext context =
+          ClauseContexts.of(finding.clauseType(), finding.clauseIds(), factsByClause);
+      out.add(finding.withClaims(ClauseContexts.attach(finding.claims(), context)));
+    }
+    return out;
+  }
 
   private List<PlaybookEvaluator.Deviation> playbookDeviations(
       JobData d, Map<String, Clause> byId, Map<String, List<ClauseFact>> factsByClause) {

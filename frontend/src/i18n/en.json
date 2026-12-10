@@ -433,6 +433,7 @@
     "SUPPORT_CONTRADICTS": "The section says the opposite of the claim",
     "SUPPORT_UNRELATED": "The section has nothing to do with the claim",
     "VERIFIER_UNAVAILABLE": "The verifier model was not available then",
+    "SUBJECT_NOT_GOVERNED": "The section backs the statement but does not govern this clause",
     "unknown": "The check was not completed"
   },
   "why": {

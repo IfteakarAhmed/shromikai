@@ -208,6 +208,8 @@ public class CorrectiveLoop {
             c.path("quote").asText(),
             SensitiveText.of(c.path("claim").asText()),
             request.outputLanguage());
+    // The repaired claim is about the same clause, so it keeps the clause context (ADR-0033).
+    repaired = repaired.withClauseContext(ClauseContexts.inherited(finding.claims()));
     // Attempt 2 may cite only what the agent was shown.
     VerificationContext second = context.forAttempt(2, Set.copyOf(keys));
     Verdict verdict = verifier.verify(repaired, second);

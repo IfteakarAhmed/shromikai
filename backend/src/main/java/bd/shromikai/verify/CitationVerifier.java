@@ -131,11 +131,14 @@ public class CitationVerifier {
                 section.translation() == null ? null : section.translation().text(),
                 claim.quote(),
                 context.egress(),
-                context.document());
+                context.document(),
+                properties.clauseAware() ? claim.clauseContext() : null);
         if (outcome instanceof Judged judged) {
-          input = new SupportInput.Judged(judged.label(), judged.confidence());
+          input = new SupportInput.Judged(judged.label(), judged.confidence(), judged.governs());
           boolean pass =
-              judged.label() == SupportLabel.SUPPORTS && judged.confidence() >= minConfidence();
+              judged.label() == SupportLabel.SUPPORTS
+                  && judged.confidence() >= minConfidence()
+                  && (judged.governs() == null || judged.governs() == Governs.GOVERNS);
           supportResult =
               new Support(
                   pass ? CheckOutcome.PASS : CheckOutcome.FAIL,
