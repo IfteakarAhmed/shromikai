@@ -89,6 +89,17 @@ class ProblemDetailsIT {
   }
 
   @Test
+  void shouldCarryTheLimitAndLength_whenTheTextIsTooLong() throws Exception {
+    ResponseEntity<String> response =
+        exchange(HttpMethod.GET, "/api/v1/test-probe/text-too-long", null, null);
+
+    JsonNode problem = assertProblem(response, 422, "text-too-long");
+    assertThat(problem.get("maxCharacters").asInt()).isEqualTo(5_000);
+    assertThat(problem.get("characters").asInt()).isEqualTo(5_001);
+    assertThat(problem.get("title").asText()).isNotBlank();
+  }
+
+  @Test
   void shouldSetRetryAfter_whenProblemCarriesIt() throws Exception {
     ResponseEntity<String> response =
         exchange(HttpMethod.GET, "/api/v1/test-probe/problem/UPSTREAM_UNAVAILABLE", null, null);

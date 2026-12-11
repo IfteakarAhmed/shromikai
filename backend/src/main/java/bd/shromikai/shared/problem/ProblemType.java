@@ -42,6 +42,11 @@ public enum ProblemType {
   UNSUPPORTED_MEDIA_TYPE(
       "unsupported-media-type", 415, "এই ধরনের ফাইল গ্রহণযোগ্য নয়", "File type not supported"),
   TOO_MANY_PAGES("too-many-pages", 422, "পৃষ্ঠা সংখ্যা বেশি", "Too many pages"),
+  TEXT_TOO_LONG(
+      "text-too-long",
+      422,
+      "চুক্তির লেখা এই সার্ভারের সীমার চেয়ে বড়",
+      "Contract text is too long"),
   UNREADABLE_DOCUMENT(
       "unreadable-document", 422, "কিছু পৃষ্ঠা পড়া যায়নি", "Some pages could not be read"),
   NOT_AN_EMPLOYMENT_CONTRACT(

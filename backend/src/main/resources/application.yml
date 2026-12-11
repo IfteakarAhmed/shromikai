@@ -112,7 +112,7 @@ shromikai:
     verifier-fallback: claude-haiku-5-5
     judge: ${GEMINI_JUDGE_MODEL:}         # empty: no Gemini judge; separate from the verifier (ADR-0031)
     local-pii: qwen2.5:7b-instruct
-    local-pii-timeout: 90s                # call timeout of the LOCAL_PII role; at least the prompt's own (ADR-0034)
+    local-pii-timeout: 120s               # call timeout of the LOCAL_PII role; at least the prompt's own (ADR-0034)
     embedding: bge-m3
   pricing:                                # US$ per million tokens (architecture §6); prices are
                                           # configuration, never code. Team model reference 2026-11-03.
@@ -224,6 +224,7 @@ shromikai:
     ocr-parallel: 4
     raster-dpi: 200
     max-concurrent: 4                     # uploads read at the same time, service-wide; more get capacity-exhausted
+    max-text-characters: 60000            # longest accepted contract text; demo and prod set 5000 (ADR-0034)
     tesseract-command: [tesseract, stdin, stdout, -l, ben+eng, tsv]   # stdin/stdout only, no temp files
   analysis:
     hard-timeout: 150s                    # analysis-timeout (architecture §5.3, ADR-0016; was 120s)
@@ -330,6 +331,9 @@ spring:
   config:
     activate:
       on-profile: demo
+shromikai:
+  intake:
+    max-text-characters: 5000             # the size the evaluation contracts cover; a CPU-only host redacts it in about 25 to 100 s (ADR-0034)
 
 ---
 # Real deployment. Refuses to start together with demo (StartupGuards).
@@ -340,6 +344,8 @@ spring:
 shromikai:
   auth:
     hsts: true
+  intake:
+    max-text-characters: 5000             # as in demo (ADR-0034)
 management:
   endpoints:
     web:

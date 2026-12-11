@@ -34,6 +34,13 @@ class ProblemProbeController {
     throw new ProblemException(ProblemType.valueOf(code), null, 30);
   }
 
+  @GetMapping("/text-too-long")
+  String textTooLong() {
+    throw new ProblemException(ProblemType.TEXT_TOO_LONG, "Text is too long.")
+        .with("maxCharacters", 5_000)
+        .with("characters", 5_001);
+  }
+
   @GetMapping("/boom")
   String boom() {
     throw new IllegalStateException("secret contract text that must not leak");

@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Accepted for items 1 to 5. **Open: the input and time limits for demo and prod (item 6), owner to choose.** |
+| Status | **Proposed.** The decisions below were taken by the owner on 11 Dec 2026 (items 1 to 7) and are recorded here; the ADR becomes Accepted when the owner accepts it. |
 | Date | 2026-12-11 |
-| Deciders | Project owner (task and the pre-registered rule), Claude (author) |
+| Deciders | Project owner (the pre-registered rule; the 120 s timeout, the 5,000-character limit, the realistic warm-up chunk), Claude (author) |
 | Related | ADR-0003, ADR-0014, ADR-0025; rules R-03, R-05, R-07; FR-04, FR-29, FR-31; `eval/reports/pii-model-benchmark.md`, `eval/reports/pii-timeout-followup.md`, `docs/health-checks.md` |
 
 ## Context
@@ -29,15 +29,26 @@ Nothing leaked in any failure: a chunk that fails twice stops the analysis befor
    `eval/reports/pii-timeout-followup.md`: 0 failed runs of 15 for both, median 23,233 ms for 2
    against 30,900 ms for 1 (n = 15 each).
 2. **The call timeout of the `LOCAL_PII` role is a setting**: `shromikai.models.local-pii-timeout`,
-   default 90 s. The effective timeout is the larger of it and the prompt's `timeout_seconds`, and
-   only for that role (option A). `pii-extract` v1 is unchanged (R-05: no new version, `LOCK`
-   untouched); the front-matter value becomes a floor, which `docs/prompts/pii-extract.md` says.
-   Fail-closed is unchanged: a timeout is a failed call, one retry, then
-   `local-model-unavailable`.
+   **default 120 s** (it was 90 s in the first version of this ADR and in the follow-up run). The
+   owner raised it because one 2-in-flight call took 88.6 s, 98 % of 90 s: with 120 s that call
+   would have used 74 % of the timeout, a margin of about 31 s. The effective timeout is the larger
+   of it and the prompt's `timeout_seconds`, and only for that role (option A). `pii-extract` v1 is
+   unchanged (R-05: no new version, `LOCK` untouched); the front-matter value becomes a floor, which
+   `docs/prompts/pii-extract.md` says. Fail-closed is unchanged: a timeout is a failed call, one
+   retry, then `local-model-unavailable`; a chunk that fails twice therefore costs up to 2 × 120 s =
+   240 s before the analysis stops. The 120 s value has no measurement of its own: the follow-up run
+   used 90 s, and no call took longer than 89 s.
 3. **Start-up warm-up** (`LocalModelWarmup`, profiles `demo` and `prod`, never `fake-models` or
-   `test`): when the application is ready it sends one tiny `pii-extract` request and one bge-m3
-   request, retrying a failed one (12 attempts, 10 s apart). Measured warm-up on this Mac: 40 to 41 s,
-   one attempt.
+   `test`): when the application is ready it sends one `pii-extract` request and one bge-m3
+   request, retrying a failed one (12 attempts, 10 s apart). The first version sent a tiny text
+   ("warm-up") and the first pass after it was still about twice as slow as the third (median 46.0 s
+   and 49.0 s against 22.4 s and 20.8 s). **The warm-up now sends a realistic chunk**: 1,306
+   characters of fully synthetic Bangla employment-contract wording (generic duties; no names, no
+   numbers, no statute, no legal limit, nothing from a real contract) stored as
+   `backend/src/main/resources/warmup/pii-extract-chunk-bn.txt`, which is one chunk of the real
+   chunker. `WarmupChunkTest` checks its size, that the deterministic PII detector finds nothing in
+   it, that it has no digits, and that the chat warm-up sends exactly it. Readiness semantics are
+   unchanged. The effect on the first pass is measured below.
 4. **Readiness**: the indicator `localModelWarmup` is the only member besides `readinessState` of the
    readiness group, `GET /actuator/health/readiness` (`503` until both models answered). It is kept
    out of the liveness group `/actuator/health`; `ReadinessEndpointIT` found that it had leaked
@@ -47,6 +58,26 @@ Nothing leaked in any failure: a chunk that fails twice stops the analysis befor
    (`shromikai.ollama.keep-alive`). Ollama 0.40.16 rejects the bare `"-1"` with HTTP 400 ("missing
    unit in duration"); `"-1m"` was checked against a live container (expiry in the year 2319), and
    `OllamaKeepAliveTest` pins the string.
+
+6. **Input limit for demo and prod (option 1 of the owner's choice)**:
+   `shromikai.intake.max-text-characters`, default 60,000 (today's limit, unchanged in `dev`,
+   `test` and the default profile), **5,000 in `demo` and `prod`**, the size the evaluation contracts
+   cover (the five synthetic contracts have 1,328 to 2,002 characters). The check is in
+   `IntakeService` and counts Unicode code points after NFC normalisation, for pasted text, a text
+   file, and the text read from a PDF or images. A longer text is refused with the new problem type
+   **`text-too-long`** (`422`, api.md §7, bn and en titles), whose document carries `maxCharacters`
+   and `characters` (also in the final `failed` event of the progress stream), so a client can
+   explain the reason with the real numbers. The frontend shows `problems.text-too-long` (bn and en)
+   with those numbers and says the limit comes from this server's own hardware; no other frontend
+   change, and the client-side check of 60,000 characters in `upload.ts` stays as it is. A text
+   within the API's own maximum (60,000) but over the configured limit is refused; for a PDF or
+   images it is refused after reading; a text over 60,000 is still refused with the old
+   `validation-failed`. 5,000 characters are 4 chunks: about 49 s at the median and 177 s at the
+   maximum measured chunk time with 2 in flight (generated table in the report).
+7. **Not decided: option 2 (per-chunk progress events and a REDACT deadline)** is kept as a possible
+   follow-up in `docs/known-gaps.md`. Until it is built REDACT has no overall deadline (the 150 s
+   hard timeout starts after it), which the 5,000-character limit bounds but does not remove: four
+   chunks that each fail twice would take 4 × 240 s / 2 in flight = 480 s before the analysis stops.
 
 No change to the model, the prompt files, `docker-compose.yml` (its `OLLAMA_NUM_PARALLEL=4` and
 `OLLAMA_KEEP_ALIVE=30m` are untouched; the setting above sends the keep-alive per request) or
@@ -74,20 +105,21 @@ Caveats, all from the same report:
   is real but not a strong one.
 - **The slowest successful call of the 2-in-flight run took 89 s, 98 % of the 90 s timeout**
   (68 % for one in flight). A slower host would fail closed more often with 2 in flight. Setting
-  `local-model-parallelism` to 1 is one value; I recommend the owner decide with this in view.
+  `local-model-parallelism` to 1 is one value; The owner kept the default 2 (the pre-registered rule); the 120 s timeout is the answer to this tail.
 - No container was OOM-killed or swapped; host swap grew during the runs (see the report).
 - The model answers differed between passes for 2 of 5 contracts at 2 in flight, none at 1.
   Recall was the same in every pass of both runs (36 of 36 end to end).
 
-## Open: the worst case for long inputs (item 6)
+## The worst case for long inputs (decided: item 6)
 
-The intake accepts text of up to 60,000 characters; the real chunker cuts it into **46 chunks**.
+The intake accepted text of up to 60,000 characters; the real chunker cuts it into **46 chunks**.
 **REDACT is not bounded by the 150 s hard timeout**: the deadline is created when the pipeline starts
 (`AnalysisPipeline`), after INTAKE, REDACT and CLASSIFY (`AnalysisService.execute`), and no step
 timeout is applied to REDACT (the key `redact` of `step-timeouts` is read only inside the pipeline).
 Only the per-call timeout and the number of chunks limit it. The architecture's planning budget for
 REDACT is 6 s; the other stages' planning budgets sum to about 86 s (§5.3). Estimated REDACT time
-(generated table in the report; waves × measured per-chunk time, median and maximum):
+(generated table in `eval/reports/pii-timeout-followup.md`; waves × measured per-chunk time, median
+and maximum; measured with the 90 s timeout):
 
 | Input (characters) | Chunks | 1 in flight | 2 in flight |
 | --- | --- | --- | --- |
@@ -100,26 +132,31 @@ REDACT is 6 s; the other stages' planning budgets sum to about 86 s (§5.3). Est
 | 60,000 | 46 | 939 s (2,737 s) | 569 s (2,038 s) |
 
 The estimates come from nine full-size calls per configuration and are not a measurement of a long
-run. A job is kept in memory for a limited time (30 minutes, `job-sweep-interval`), and the
-synchronous API returns after `sync-wait` (45 s) with a job to poll. Options, fail-closed stays in
-all of them (a failed or late REDACT ends the analysis before any cloud call):
+run. A job is kept in memory for a limited time (30 minutes), and the synchronous API returns after
+`sync-wait` (45 s) with a job to poll. The owner was offered three options (a lower input limit, a
+REDACT deadline with progress events, both) and **chose option 1**, with the limit at 5,000
+characters; the trade-offs that were put to the owner:
 
 | Option | What changes | Good | Bad |
 | --- | --- | --- | --- |
-| **1. Lower input limit in demo and prod** | New setting for the maximum text length (today the constant `IntakeService.MAX_TEXT` = 60,000, which also has to apply to text extracted from files); bn and en message for a refused input | Smallest change; predictable wait; no new API or UI; for example 10,000 characters is about 99 s at the median with 2 in flight | Long contracts are refused; the maximum case (354 s at 10,000) is still long; the limit has to be set for this hardware |
-| **2. A REDACT deadline plus chunk progress events** | Apply a configured step timeout to REDACT (the `redact` key exists but is not wired to it) that fails closed with a clear error; add "chunk i of n" events to the job's SSE and polling data (`api.md` §4.2, bn and en strings, frontend) | Long contracts are still analysed; the user sees movement; an overrun ends cleanly instead of running for ever | More code across analysis, API and frontend; users may wait many minutes; proxies and the 30-minute job retention must allow it; the deadline has to scale with the chunk count or it is either too tight for long inputs or too loose for short ones |
-| **3. Both** | A limit (for example 20,000 characters, 16 chunks, 198 s at the median) and a REDACT deadline sized for it, with progress events | Bounded and visible | Both costs above |
+| **1. Lower input limit in demo and prod (chosen)** | A setting for the maximum text length and the `text-too-long` problem | Smallest change; predictable wait; no new API or UI | Long contracts are refused; the maximum case is still long (177 s at 5,000 characters); the limit is tuned to this hardware |
+| 2. A REDACT deadline plus chunk progress events (not chosen; follow-up in known-gaps) | A step timeout for REDACT that fails closed; "chunk i of n" events in the job's SSE and polling data; bn and en strings; frontend | Long contracts are still analysed; the user sees movement | More code across analysis, API and frontend; long waits; the deadline has to scale with the chunk count |
+| 3. Both | | Bounded and visible | Both costs |
 
-A larger `hard-timeout` alone does **not** help: it does not apply to REDACT. It would matter only
-if the later stages need more than 150 s, which this work did not measure. **Not decided here; the
-owner chooses.** The real fix for time is faster inference (more cores or a GPU); the Azure VM's
-per-chunk time is not measured and must not be inferred from this Mac.
+A larger `hard-timeout` alone does **not** help: it does not apply to REDACT. The real fix for time
+is faster inference (more cores or a GPU); the Azure VM's per-chunk time is not measured and must not
+be inferred from this Mac.
 
 ## Consequences
 
 - Availability on CPU-only hosts improves (no failed run at 90 s in the follow-up run; 1 of 15 at
   30 s before), at the price of a longer wait before a failure becomes visible: a failing chunk can
-  take 2 × 90 s.
+  take 2 × 120 s = 240 s.
+- Demo and prod refuse contracts over 5,000 characters (about two to three pages of text); a user
+  with a longer contract has to send the relevant clauses. `dev` and `test` keep 60,000.
+- **Tail risk of 2 chunks in flight stays** (the owner kept the default 2): the slowest call took
+  98 % of the 90 s timeout in the follow-up run; 120 s gives a margin, but a slower host can still
+  fail closed more often, and one value (`local-model-parallelism: 1`) reverts it.
 - Readiness and liveness are separate; a deployment must probe readiness for start-up order and
   liveness for restarts (`docs/health-checks.md`).
 - Memory: 7b and bge-m3 both stay loaded (kernel peak 7.7 to 10.2 GiB in the runs, anonymous peak

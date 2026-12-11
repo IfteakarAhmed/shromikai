@@ -1,10 +1,13 @@
 package bd.shromikai.ingest;
 
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
 import java.time.Duration;
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.ConstructorBinding;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.validation.annotation.Validated;
 
 /**
@@ -25,7 +28,42 @@ public record IntakeProperties(
     @Min(1) int ocrParallel,
     @Min(1) int rasterDpi,
     @Min(1) int maxConcurrent,
-    @NotEmpty List<String> tesseractCommand) {
+    @NotEmpty List<String> tesseractCommand,
+    @DefaultValue("60000") @Min(200) @Max(IntakeService.MAX_TEXT) int maxTextCharacters) {
+
+  /** Largest accepted contract text when no limit is configured (the API's own maximum). */
+  public static final int DEFAULT_MAX_TEXT = 60_000;
+
+  @ConstructorBinding
+  public IntakeProperties {}
+
+  /** Without a text limit of its own: the default 60,000 characters. */
+  public IntakeProperties(
+      long maxBytes,
+      int maxPages,
+      long maxPixels,
+      int maxImageSide,
+      Duration pdfTimeout,
+      Duration ocrTimeout,
+      double minOcrConfidence,
+      int ocrParallel,
+      int rasterDpi,
+      int maxConcurrent,
+      List<String> tesseractCommand) {
+    this(
+        maxBytes,
+        maxPages,
+        maxPixels,
+        maxImageSide,
+        pdfTimeout,
+        ocrTimeout,
+        minOcrConfidence,
+        ocrParallel,
+        rasterDpi,
+        maxConcurrent,
+        tesseractCommand,
+        DEFAULT_MAX_TEXT);
+  }
 
   public static IntakeProperties defaults() {
     return new IntakeProperties(

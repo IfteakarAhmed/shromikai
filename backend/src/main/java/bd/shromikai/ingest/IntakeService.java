@@ -18,6 +18,7 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.TreeMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -46,7 +47,7 @@ public final class IntakeService {
   static final double LOW_CONFIDENCE = 80.0;
 
   static final int MIN_TEXT = 200;
-  static final int MAX_TEXT = 60_000;
+  public static final int MAX_TEXT = 60_000;
 
   static {
     ImageIO.setUseCache(false); // no ImageIO disk cache (R-02)
@@ -72,6 +73,7 @@ public final class IntakeService {
           ProblemType.VALIDATION_FAILED,
           "Text must be between " + MIN_TEXT + " and " + MAX_TEXT + " characters.");
     }
+    requireWithinLimit(length);
     List<String> lines = Arrays.asList(clean.split("\\R", -1));
     List<Paragrapher.Line> all = new ArrayList<>();
     lines.forEach(l -> all.add(new Paragrapher.Line(1, l)));
@@ -365,7 +367,28 @@ public final class IntakeService {
       throw new ProblemException(
           ProblemType.UNSUPPORTED_MEDIA_TYPE, "No readable text was found in the document.");
     }
+    requireWithinLimit(all.codePointCount(0, all.length()) - out.size());
     return new IntakeResult(kind, pageCount, Paragrapher.language(all.toString()), out, quality);
+  }
+
+  /**
+   * The text limit of this deployment ({@code shromikai.intake.max-text-characters}, ADR-0034): the
+   * local model needs minutes for a long contract on a CPU-only host. The detail names the limit
+   * and the length, never the text; the client explains the reason in the reader's language.
+   */
+  private void requireWithinLimit(int characters) {
+    int limit = props.maxTextCharacters();
+    if (characters > limit) {
+      throw new ProblemException(
+              ProblemType.TEXT_TOO_LONG,
+              String.format(
+                  Locale.ROOT,
+                  "This server reads contracts of up to %,d characters; the text has %,d.",
+                  limit,
+                  characters))
+          .with("maxCharacters", limit)
+          .with("characters", characters);
+    }
   }
 
   private static int nonWhitespace(String text) {

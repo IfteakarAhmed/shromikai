@@ -46,6 +46,7 @@ public class GlobalProblemHandler extends ResponseEntityExceptionHandler {
           .log("Request failed");
     }
     ProblemDetail problem = ProblemFactory.build(e.type(), e.detail(), request);
+    e.properties().forEach(problem::setProperty);
     if (!e.pages().isEmpty()) {
       problem.setProperty("pages", e.pages());
     }

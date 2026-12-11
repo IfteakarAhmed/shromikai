@@ -1208,12 +1208,22 @@ export interface components {
     }
     /** @description RFC 9457 problem document (api.md §5.14) */
     Problem: {
+      /**
+       * Format: int32
+       * @description text-too-long only: the length of the text that was sent
+       */
+      characters?: number
       /** @description Stable machine code; equals the last segment of type */
       code: string
       detail?: string | null
       errors?: components['schemas']['ProblemError'][]
       /** @description Request path template plus request ID */
       instance: string
+      /**
+       * Format: int32
+       * @description text-too-long only: the longest text this server accepts
+       */
+      maxCharacters?: number
       /** @description unreadable-document only */
       pages?: number[]
       /** Format: int32 */

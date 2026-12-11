@@ -122,6 +122,7 @@ public final class AnalysisEvents {
             failure.type().title(english ? java.util.Locale.ENGLISH : java.util.Locale.of("bn")));
         data.put("status", failure.type().status());
         data.put("code", failure.type().code());
+        failure.properties().forEach((name, value) -> data.set(name, mapper.valueToTree(value)));
         events.add(new Event(events.size() + 1, "failed", data));
       }
     }

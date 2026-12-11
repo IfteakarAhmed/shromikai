@@ -1,6 +1,8 @@
 package bd.shromikai.shared.problem;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -12,6 +14,7 @@ public class ProblemException extends RuntimeException {
   private final ProblemType type;
   private final @Nullable Integer retryAfterSeconds;
   private final List<Integer> pages;
+  private final Map<String, Object> properties = new LinkedHashMap<>();
 
   public ProblemException(ProblemType type) {
     this(type, null, null);
@@ -41,6 +44,20 @@ public class ProblemException extends RuntimeException {
   /** One-based page numbers the problem refers to; empty for most problems. */
   public List<Integer> pages() {
     return pages;
+  }
+
+  /**
+   * Adds an extension member to the problem document (RFC 9457 §3.2), for example the limit that
+   * was exceeded. Values must be numbers or short codes, never contract text or PII.
+   */
+  public ProblemException with(String name, Object value) {
+    properties.put(name, value);
+    return this;
+  }
+
+  /** Extension members added with {@link #with}; empty for most problems. */
+  public Map<String, Object> properties() {
+    return java.util.Collections.unmodifiableMap(properties);
   }
 
   public ProblemType type() {

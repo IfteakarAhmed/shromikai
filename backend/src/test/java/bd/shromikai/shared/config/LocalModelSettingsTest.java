@@ -63,7 +63,7 @@ class LocalModelSettingsTest {
   }
 
   @Test
-  void shouldDefaultTheLocalPiiTimeoutToNinetySecondsAndBindAnother() {
+  void shouldDefaultTheLocalPiiTimeoutToTwoMinutesAndBindAnother() {
     Map<String, String> base =
         Map.of(
             "m.reasoning", "r",
@@ -73,7 +73,7 @@ class LocalModelSettingsTest {
             "m.embedding", "e");
 
     assertThat(bind("m", ShromikaiProperties.Models.class, base).localPiiTimeout())
-        .isEqualTo(java.time.Duration.ofSeconds(90));
+        .isEqualTo(java.time.Duration.ofSeconds(120));
     assertThat(
             bind(
                     "m",

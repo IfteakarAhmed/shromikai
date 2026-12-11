@@ -41,12 +41,12 @@ public record ShromikaiProperties(
       @Nullable String judge,
       @NotBlank String localPii,
       @NotBlank String embedding,
-      @DefaultValue("90s") @NotNull Duration localPiiTimeout) {
+      @DefaultValue("120s") @NotNull Duration localPiiTimeout) {
 
     @ConstructorBinding
     public Models {}
 
-    /** With the default call timeout of the local PII role (90 s, ADR-0034). */
+    /** With the default call timeout of the local PII role (120 s, ADR-0034). */
     public Models(
         String reasoning,
         String fast,
@@ -63,7 +63,7 @@ public record ShromikaiProperties(
           judge,
           localPii,
           embedding,
-          Duration.ofSeconds(90));
+          Duration.ofSeconds(120));
     }
 
     public @Nullable String verifierOrNull() {

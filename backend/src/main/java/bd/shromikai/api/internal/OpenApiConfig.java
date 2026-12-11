@@ -263,7 +263,17 @@ public class OpenApiConfig {
                 "pages",
                 new ArraySchema()
                     .items(new IntegerSchema().minimum(BigDecimal.ONE))
-                    .description("unreadable-document only"));
+                    .description("unreadable-document only"))
+            .addProperty(
+                "maxCharacters",
+                new IntegerSchema()
+                    .minimum(BigDecimal.ONE)
+                    .description("text-too-long only: the longest text this server accepts"))
+            .addProperty(
+                "characters",
+                new IntegerSchema()
+                    .minimum(BigDecimal.ONE)
+                    .description("text-too-long only: the length of the text that was sent"));
     problem.setRequired(List.of("code", "instance", "status", "title", "traceId", "type"));
     openApi.getComponents().addSchemas("ProblemError", error);
     openApi.getComponents().addSchemas("Problem", problem);

@@ -47,6 +47,8 @@ class OpenApiSnapshotIT {
         .extracting(JsonNode::asText)
         .containsExactlyInAnyOrder("type", "title", "status", "instance", "code", "traceId");
     assertThat(problem.at("/properties/detail/nullable").asBoolean()).isTrue();
+    assertThat(problem.at("/properties/maxCharacters/type").asText()).isEqualTo("integer");
+    assertThat(problem.at("/properties/characters/type").asText()).isEqualTo("integer");
     assertThat(problem.at("/properties/errors/items/$ref").asText())
         .isEqualTo("#/components/schemas/ProblemError");
     // OpenAPI 3.0 ignores siblings of $ref, so a nullable object is allOf [$ref] + nullable.

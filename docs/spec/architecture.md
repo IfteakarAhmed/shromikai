@@ -206,7 +206,7 @@ each state can produce are:
 | State | Problem codes on failure (§5.4) |
 | --- | --- |
 | any state | `analysis-timeout` (step timeout or 120 s wall time), `budget-exceeded`, `instance-lost`, `internal-error` |
-| `INTAKE` | `payload-too-large`, `unsupported-media-type`, `too-many-pages` (normally caught by the API before the job starts) |
+| `INTAKE` | `payload-too-large`, `unsupported-media-type`, `too-many-pages`, `text-too-long` (normally caught by the API before the job starts) |
 | `OCR` | `unreadable-document` |
 | `REDACT` | `local-model-unavailable`, `privacy-guard-blocked` |
 | `CLASSIFY` | `not-an-employment-contract`, `model-output-invalid`, `model-refused`, `upstream-unavailable`, `privacy-guard-blocked` |
@@ -681,7 +681,7 @@ characters before the match. Bilingual keyword lists live in `privacy/internal/k
 
 ### 10.3 Local entity extraction
 
-- Chunks of ≤ 1,500 characters with 200-character overlap; by default 2 chunks in flight (`shromikai.privacy.local-model-parallelism`, 1 to 8, ADR-0034; four in flight made 5 of 15 benchmark runs time out on a CPU-only host at the 30 s timeout). The call timeout of the local role is `shromikai.models.local-pii-timeout` (90 s), the larger of it and the prompt's own. A timeout is a failed call: one retry, then the analysis stops before any cloud call.
+- Chunks of ≤ 1,500 characters with 200-character overlap; by default 2 chunks in flight (`shromikai.privacy.local-model-parallelism`, 1 to 8, ADR-0034; four in flight made 5 of 15 benchmark runs time out on a CPU-only host at the 30 s timeout). The call timeout of the local role is `shromikai.models.local-pii-timeout` (120 s), the larger of it and the prompt's own. A timeout is a failed call: one retry, then the analysis stops before any cloud call.
 - `pii-extract` returns `{persons: [], organisations: [], addresses: [], employee_ids: []}`. The redactor replaces every exact occurrence of each returned string in the whole document; strings that do not occur are ignored.
 - Monetary amounts, percentages, durations and employment dates are kept, because the analysis needs them and they do not identify a person once names, identifiers, contacts, addresses and organisations are removed (ADR-0003).
 

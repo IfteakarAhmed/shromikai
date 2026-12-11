@@ -26,7 +26,7 @@ Finds names, organisations, addresses and employee IDs that regular expressions 
 
 One schema repair attempt through `ModelGateway`. Ollama unreachable, a timeout or an invalid answer: the chunk is retried once, and a second failure fails the analysis with `local-model-unavailable` (FR-31). Nothing is sent to the cloud.
 
-Timeout: `v1` declares `timeout_seconds: 30`. For the `LOCAL_PII` role the effective call timeout is the larger of that value and `shromikai.models.local-pii-timeout` (default 90 s, ADR-0034), because a CPU-only host needs more than 30 s for a chunk and 80 to 145 s to load the model; the released `v1` file is unchanged (R-05). The extractor sends `shromikai.privacy.local-model-parallelism` chunks (default 2) at once, and at start-up in `demo` and `prod` one warm-up call loads the model (`LocalModelWarmup`).
+Timeout: `v1` declares `timeout_seconds: 30`. For the `LOCAL_PII` role the effective call timeout is the larger of that value and `shromikai.models.local-pii-timeout` (default 120 s, ADR-0034), because a CPU-only host needs more than 30 s for a chunk and 80 to 145 s to load the model; the released `v1` file is unchanged (R-05). The extractor sends `shromikai.privacy.local-model-parallelism` chunks (default 2) at once, and at start-up in `demo` and `prod` one warm-up call with a synthetic Bangla chunk of about 1,300 characters (`warmup/pii-extract-chunk-bn.txt`, no personal data) loads the model (`LocalModelWarmup`). The text accepted by the intake is limited to 5,000 characters in `demo` and `prod` (`shromikai.intake.max-text-characters`, `text-too-long`).
 
 ## Safety
 

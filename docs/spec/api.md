@@ -129,7 +129,7 @@ Demo accounts receive `403` `demo-account-restricted` on password change and del
 | E-43 | `POST /api/v1/admin/laws/retrieval-smoke` | none | `200` `{ hitAt5, mrrAt10, recallAt8, questions, corpusRelease }` from `RetrievalSmokeService` (architecture §8.6); smoke numbers only, never written to `eval/reports/` | `503` (`smoke-questions` resource missing or empty) | FR-84 |
 | E-44 | `POST /api/v1/admin/review-items` | `{ kind: CORPUS_CHANGE, sourceUrl, storedSha256, newSha256, ingestRunId }` | `201` `ReviewItem` | `400` | FR-84 |
 | E-45 | `GET /api/v1/dev/analyses/{id}/redacted` (profile `dev` only, admin) | none | `200` `{ clauses: [{ id, label, type, confidence, redactedText, flags }], trace: [{ stage, durationMs, outcome, promptId, promptVersion, modelId, detail }] }` | `404` outside `dev` | FR-33 |
-| E-45a | `POST /api/v1/dev/analyses` (profile `dev` only, admin; ADR-0014) | multipart `file` (one PDF, one text file or 1 to 15 images) or JSON `{ text }` | `201` `{ analysisId, status: CLASSIFIED, stage }` | `404` outside `dev`; `413`, `415`, `422` (`too-many-pages`, `unreadable-document` with `pages[]`, `not-an-employment-contract`), `502`/`503` as problem documents (`local-model-unavailable`, `privacy-guard-blocked`, `model-output-invalid`) | FR-24, FR-33 |
+| E-45a | `POST /api/v1/dev/analyses` (profile `dev` only, admin; ADR-0014) | multipart `file` (one PDF, one text file or 1 to 15 images) or JSON `{ text }` | `201` `{ analysisId, status: CLASSIFIED, stage }` | `404` outside `dev`; `413`, `415`, `422` (`too-many-pages`, `text-too-long` with `maxCharacters` and `characters`, `unreadable-document` with `pages[]`, `not-an-employment-contract`), `502`/`503` as problem documents (`local-model-unavailable`, `privacy-guard-blocked`, `model-output-invalid`) | FR-24, FR-33 |
 | E-45b | `GET /api/v1/dev/analyses/{id}/findings` (profile `dev` only, admin; ADR-0015). `POST /api/v1/dev/analyses` also accepts `?full=true&side=WORKER\|EMPLOYER` to run the P6 pipeline to the end of `COMPOSE` (status `ANALYSED`) | none | `200` `{ status, findings: [RiskFinding without re-identification], redlines, warnings, reviewItems (integer: review items opened), verifierIndependence (string: `DIFFERENT_FAMILY`, `SAME_FAMILY`, `MIXED` or `NONE`), trace }`; citations are `VerifiedCitation` only | `404` outside `dev` | FR-47, FR-48 |
 
 **Schema files (P9).** The response schemas of §5 and the objects below exist as JSON Schema 2020-12 files under `backend/src/main/resources/schemas/api/{name}.v1.schema.json` (`$id` `urn:shromikai:schema:{name}:1`). They are the single source: `ApiSchemasContractIT` and `ReviewApiSchemasIT` validate real responses against them, and `OpenApiConfig` converts them to OpenAPI 3.0 components (`AnalysisResult`, `CompareResult`, `ReviewItem`, `UsageReport` and so on), so `/v3/api-docs` and the generated frontend types carry the real shapes. Where a schema file and this document differ, the file is what the API returns; change both in the same commit.
@@ -865,7 +865,9 @@ and `claimReduced` is `true`.
       }
     },
     "retryAfterSeconds": { "type": ["integer", "null"], "minimum": 0 },
-    "pages": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "description": "unreadable-document only" }
+    "pages": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "description": "unreadable-document only" },
+    "maxCharacters": { "type": "integer", "minimum": 1, "description": "text-too-long only: the longest text this server accepts" },
+    "characters": { "type": "integer", "minimum": 1, "description": "text-too-long only: the length of the text that was sent" }
   }
 }
 ```
@@ -994,6 +996,7 @@ All errors use `application/problem+json` per RFC 9457 with the `Problem` schema
 | `payload-too-large` | 413 | File is too large | ফাইলটি অনেক বড় | Over 10 MB |
 | `unsupported-media-type` | 415 | File type not supported | এই ধরনের ফাইল গ্রহণযোগ্য নয় | Not PDF, JPEG, PNG or text by magic bytes |
 | `too-many-pages` | 422 | Too many pages | পৃষ্ঠা সংখ্যা বেশি | Over 15 pages or images |
+| `text-too-long` | 422 | Contract text is too long | চুক্তির লেখা এই সার্ভারের সীমার চেয়ে বড় | Text (pasted, a text file, or read from a PDF or images) longer than `shromikai.intake.max-text-characters`: 5,000 in `demo` and `prod`, 60,000 elsewhere (ADR-0034). `maxCharacters` and `characters` set; the client explains the hardware limit in the reader's language (R-11) |
 | `unreadable-document` | 422 | Some pages could not be read | কিছু পৃষ্ঠা পড়া যায়নি | OCR confidence below 60; `pages[]` set |
 | `not-an-employment-contract` | 422 | This does not look like an employment contract | এটি চাকরির চুক্তি বলে মনে হচ্ছে না | FR-33 |
 | `citation-not-verifiable` | 422 | Citation failed existence or quote check | উদ্ধৃতি যাচাই করা যায়নি | Review decision |
