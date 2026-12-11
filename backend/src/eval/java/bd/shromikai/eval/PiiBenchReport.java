@@ -142,6 +142,7 @@ public final class PiiBenchReport {
     quality(md, out, runs, gold);
     perContract(md, runs);
     byPassTiming(md, runs);
+    firstPass(md, out, runs);
     environment(md, out, runs, dir);
     failures(md, runs, dir);
     worstCase(md, out, runs, root);
@@ -401,6 +402,54 @@ public final class PiiBenchReport {
         md.append(" ").append(f(Stats.nearestRank(ms, 0.5))).append(" |");
       }
       md.append("\n");
+    }
+    md.append("\n");
+  }
+
+  /**
+   * The first pass against all later passes, pooled: after a warm-up that prepared the model for a
+   * full-size request the first pass should not be the slow one (ADR-0034).
+   */
+  private static void firstPass(StringBuilder md, ObjectNode out, List<Run> runs) {
+    md.append("## First pass compared with later passes\n\n");
+    md.append(
+        "Median ms per contract in pass 1 and in all later passes pooled (completed runs only, "
+            + "shown only for configurations without failed runs). A ratio well above 1 means the "
+            + "first request after the warm-up was still slow.\n\n"
+            + "| Configuration | Median ms, pass 1 | Median ms, later passes | Ratio | n (pass 1 / later) |\n"
+            + "|---|---|---|---|---|\n");
+    ArrayNode rows = out.putArray("firstPass");
+    for (Run r : runs) {
+      if (failedRuns(r) > 0 || r.node.path("passes").asInt() < 2) {
+        md.append("| `")
+            .append(r.label)
+            .append("` | n/a | n/a | n/a | has failed runs or one pass |\n");
+        continue;
+      }
+      List<Double> first = new ArrayList<>();
+      List<Double> later = new ArrayList<>();
+      for (JsonNode c : r.node.path("contracts")) {
+        for (int pass = 0; pass < c.path("ms").size(); pass++) {
+          (pass == 0 ? first : later).add(c.path("ms").get(pass).asDouble());
+        }
+      }
+      double a = Stats.nearestRank(first, 0.5);
+      double b = Stats.nearestRank(later, 0.5);
+      md.append(
+          String.format(
+              Locale.ROOT,
+              "| `%s` | %s | %s | %.1f × | %d / %d |%n",
+              r.label,
+              f(a),
+              f(b),
+              a / b,
+              first.size(),
+              later.size()));
+      ObjectNode row = rows.addObject();
+      row.put("label", r.label);
+      row.put("medianFirstMs", a);
+      row.put("medianLaterMs", b);
+      row.put("ratio", a / b);
     }
     md.append("\n");
   }

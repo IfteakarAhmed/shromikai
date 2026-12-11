@@ -138,7 +138,7 @@ public final class PiiBenchmark {
     result.put("warmUpMs", warmMs);
     result.put("warmUpAttempts", warmAttempts);
     result.put("warmUpReady", warmReady);
-    result.put("localPiiTimeoutSeconds", 90);
+    result.put("localPiiTimeoutSeconds", models("unused").localPiiTimeout().toSeconds());
     result.put("keepAlive", OllamaKeepAlive.FOREVER);
     result.put("loadAverageBefore", loadBefore);
     result.put("cpus", Runtime.getRuntime().availableProcessors());
@@ -260,10 +260,15 @@ public final class PiiBenchmark {
             }
           }
         };
-    ShromikaiProperties.Models models =
-        new ShromikaiProperties.Models("unused", "unused", null, "unused", null, model, "bge-m3");
+    ShromikaiProperties.Models models = models(model);
     return new ModelGateway(
         new PromptRegistry(JSON), new PromptRenderer(JSON), List.of(recording), models);
+  }
+
+  /** The settings the deployment uses for the local role, with the default call timeout. */
+  private static ShromikaiProperties.Models models(String model) {
+    return new ShromikaiProperties.Models(
+        "unused", "unused", null, "unused", null, model, "bge-m3");
   }
 
   /** Reads a Docker container's cgroup memory counters on a background thread. */

@@ -69,6 +69,33 @@ class PiiBenchReportTest {
     assertThat(Files.exists(root.resolve("eval/reports/pii-model-benchmark.json"))).isTrue();
   }
 
+  @Test
+  void shouldCompareTheFirstPassWithTheLaterPasses(@TempDir Path tmp) throws Exception {
+    Path root = tmp.resolve("repo");
+    Path contracts = Files.createDirectories(root.resolve("eval/contracts/synthetic"));
+    Files.createDirectories(root.resolve("eval/reports"));
+    Files.createDirectories(root.resolve("backend/src/main/resources"));
+    Files.writeString(
+        root.resolve("backend/src/main/resources/application.yml"),
+        "shromikai:\n  analysis:\n    hard-timeout: 150s\n");
+    for (String id : PiiBenchmark.IDS) {
+      Files.copy(
+          Path.of("..", "eval", "contracts", "synthetic", id + ".entities.yaml"),
+          contracts.resolve(id + ".entities.yaml"));
+    }
+    Path runs = Files.createDirectories(tmp.resolve("runs"));
+    // pass 1 took 60,000 ms, passes 2 and 3 took 30,000 ms each: the first pass is twice as slow
+    Files.writeString(
+        runs.resolve("warm.json"),
+        timed("warm", 2, "60000,30000,30000", "", 1500).replace("\"passes\":1", "\"passes\":3"));
+
+    PiiBenchReport.main(new String[] {"dir=" + runs, "root=" + root, "out=first", "title=First"});
+
+    String md = Files.readString(root.resolve("eval/reports/first.md"), StandardCharsets.UTF_8);
+    assertThat(md).contains("## First pass compared with later passes");
+    assertThat(md).contains("| `warm` | 60000 | 30000 | 2.0 × |");
+  }
+
   private static String timed(String label, int parallel, String ms, String failed, int chars) {
     return """
         {"label":"%s","model":"m7","ollama":"x","serverParallel":"2","clientParallel":%d,"passes":1,
