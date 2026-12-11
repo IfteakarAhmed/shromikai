@@ -156,11 +156,11 @@ class BanglaRoleWordsFailClosedTest {
   }
 
   @Test
-  void shouldStillBlockWhenALongerPersonValueContainsARoleWordAndAnInflectedFormSurvives() {
-    // The syn-bn-03 path (ADR-0025, known gap): the model returns one longer person value that
-    // contains a role word. The allowlist matches whole values only, so the value is kept and the
-    // redactor redacts every name part, the role word included. Its inflected form is not replaced,
-    // still contains a protected value, and the guard must keep blocking (fail closed, no leak).
+  void shouldKeepTheRoleWordOfALongerPersonValueSoItsInflectedFormsDoNotMakeTheGuardBlock() {
+    // The syn-bn-03 path (ADR-0025 addendum). The model returns one longer person value that
+    // contains a role word. The whole value is redacted, role word included; the role word is not
+    // redacted on its own as a name part, so "কর্মচারীর" does not contain a protected value and the
+    // guard passes. Before the addendum this test pinned the opposite (the guard blocked).
     String model =
         "{\"status\":\"OK\",\"reason\":\"NONE\",\"persons\":[\"কর্মচারী রহিম নমুনা সরকার\"],"
             + "\"organisations\":[],\"addresses\":[],\"employee_ids\":[]}";
@@ -176,11 +176,66 @@ class BanglaRoleWordsFailClosedTest {
                         "কর্মচারীর ছুটি মালিকের অনুমতি নিয়ে হবে।"),
                     map));
 
-    // The lone word was redacted as a name part, so it is a protected value of the job; the
-    // inflected form is not replaced and still contains it.
-    assertThat(redacted).doesNotContain("রহিম", "নমুনা").contains("কর্মচারীর");
-    assertThat(map.protectedValues()).contains("কর্মচারী");
-    assertThatThrownBy(() -> guard.check(cloudRequest(redacted, map)))
+    assertThat(redacted).doesNotContain("রহিম", "নমুনা", "সরকার");
+    assertThat(redacted).contains("[PERSON_1]", "এখানে কর্মচারী নোটিশ", "কর্মচারীর");
+    assertThat(map.protectedValues()).containsExactly("কর্মচারী রহিম নমুনা সরকার");
+    assertThatCode(() -> guard.check(cloudRequest(redacted, map))).doesNotThrowAnyException();
+    assertThatThrownBy(
+            () -> guard.check(cloudRequest(redacted + " কর্মচারী রহিম নমুনা সরকার", map)))
+        .isInstanceOf(EgressBlockedException.class);
+  }
+
+  @Test
+  void shouldRedactANameThatCoincidesWithARoleWordAsAWholeValueEverywhere() {
+    // "মালিক" is also a real surname. As part of a person value the whole value is redacted in
+    // every place it occurs; only the lone word, which cannot be told from the role, stays.
+    String model =
+        "{\"status\":\"OK\",\"reason\":\"NONE\",\"persons\":[\"রহিম মালিক\",\"মালিক রহিম নমুনা\"],"
+            + "\"organisations\":[],\"addresses\":[],\"employee_ids\":[]}";
+    PlaceholderMap map = new PlaceholderMap("job-7");
+
+    String redacted =
+        text(
+            shield(model)
+                .redact(
+                    List.of(
+                        "চুক্তি রহিম মালিক এবং মালিক রহিম নমুনা-এর মধ্যে।",
+                        "রহিম মালিক স্বাক্ষর করবেন; মালিকের অনুমতি লাগবে।"),
+                    map));
+
+    assertThat(redacted).doesNotContain("রহিম", "নমুনা").contains("মালিকের অনুমতি");
+    assertThat(map.protectedValues()).contains("রহিম মালিক", "মালিক রহিম নমুনা");
+    assertThat(map.protectedValues()).doesNotContain("মালিক");
+    assertThatCode(() -> guard.check(cloudRequest(redacted, map))).doesNotThrowAnyException();
+    assertThatThrownBy(() -> guard.check(cloudRequest(redacted + " রহিম মালিক", map)))
+        .isInstanceOf(EgressBlockedException.class);
+  }
+
+  @Test
+  void shouldRedactAnEnglishNameThatContainsARoleWordAndKeepTheLoneRoleWord() {
+    String model =
+        "{\"status\":\"OK\",\"reason\":\"NONE\",\"persons\":[\"Rahim Employer Sarkar\"],"
+            + "\"organisations\":[\"Sample Works Ltd.\"],\"addresses\":[],\"employee_ids\":[]}";
+    PlaceholderMap map = new PlaceholderMap("job-8");
+
+    String redacted =
+        text(
+            shield(model)
+                .redact(
+                    List.of(
+                        "This agreement is between Sample Works Ltd. (the Employer) and Rahim"
+                            + " Employer Sarkar (the Employee).",
+                        "The Employer shall pay wages; Rahim Employer Sarkar shall sign.",
+                        "Sarkar reports to the employer."),
+                    map));
+
+    assertThat(redacted).doesNotContain("Rahim", "Sample Works").doesNotContain("Rahim Employer");
+    assertThat(redacted).contains("(the Employer)", "The Employer shall pay", "the employer.");
+    // a real name part that is not a role word is still redacted on its own
+    assertThat(redacted).contains("[PERSON_2] reports to");
+    assertThat(redacted).doesNotContain("Sarkar");
+    assertThatCode(() -> guard.check(cloudRequest(redacted, map))).doesNotThrowAnyException();
+    assertThatThrownBy(() -> guard.check(cloudRequest(redacted + " Rahim Employer Sarkar", map)))
         .isInstanceOf(EgressBlockedException.class);
   }
 }

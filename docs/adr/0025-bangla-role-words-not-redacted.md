@@ -92,3 +92,40 @@ file validation, no invented identifier of the five synthetic contracts is on th
 evaluation step on all five contracts (`./gradlew evaluate -Pstep=local`: PII recall 36 of 36; role
 words kept in four of five contracts, not in `syn-bn-03`; no cloud call) and the live run of
 `syn-bn-01` recorded in `eval/reports/` (the egress guard let its 48 cloud calls through).
+
+## Addendum (2026-12-11): role words are also excluded as standalone name parts
+
+| Field | Value |
+| --- | --- |
+| Status | Accepted (owner asked for the fix on 11 Dec 2026, superseding "fix after submission" above) |
+| Rules | R-03 holds; R-09 criterion 6 (a redaction rule changes), recorded here |
+
+**What happened.** On `syn-bn-03` the local model returns a longer person value that contains role
+words and punctuation, for example `স্বাক্ষর: কর্মচারী: সাদিয়া ডামি আহমেদ` (real answer of
+qwen2.5:7b-instruct, recorded in `fixtures/pii-extract/qwen2.5-7b-instruct/syn-bn-03.json`).
+`Redactor` also redacted each name part on its own, so `কর্মচারী` and `স্বাক্ষর` became protected
+values; their inflected forms (`কর্মচারীর`, `কর্মচারীকে`) survived, contained a protected value and
+made the egress guard block the analysis (`known-value-found`). Reproduced by the failing test
+`ModelAnswerReplayTest` before the change.
+
+**Decision.** When `Redactor` builds the standalone needles for the parts of a person value, a part
+that is itself a role word of `data/privacy/role-words.yaml` (whole token, after NFC, edge
+punctuation and case folding) is skipped. The **whole value is still always redacted, role word
+included**, wherever it occurs, so no part of a real name leaves the machine through this path. The
+word list and its draft status are unchanged (`reviewed_by: null`).
+
+**Consequence and residual risk.** A lone occurrence of a word that is both a role word and a real
+surname (for example `মালিক`) is no longer redacted on its own when it appears only as part of a
+longer person value; the full name is. This is the trade-off the original decision named as the
+reason not to do it; the owner has now accepted it. Pinned by tests: a name that coincides with a
+role word (`রহিম মালিক`) is redacted as a whole value everywhere, and an English name containing a
+role word (`Rahim Employer Sarkar`) likewise, while the non-role part (`Sarkar`) is still redacted
+on its own. The earlier observation stands: a lone name part is not itself a protected value of the
+guard.
+
+**Verification.** `ModelAnswerReplayTest` replays the five contracts with real 7b answers: every gold
+value is gone from the redacted text, the guard does not block it, the guard still blocks each gold
+value that is added back, and the redacted text of `syn-bn-01`, `syn-bn-02`, `syn-en-01` and
+`syn-en-02` is byte-identical to golden files made before the change. `BanglaRoleWordsFailClosedTest`
+has the rewritten `syn-bn-03` mechanism test (it previously pinned the block). Not confirmed by a
+live cloud run (no cloud call was made for this change).

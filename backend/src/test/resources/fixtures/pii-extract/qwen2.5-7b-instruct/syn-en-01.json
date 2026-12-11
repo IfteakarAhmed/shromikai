@@ -1,0 +1,19 @@
+{
+  "status": "OK",
+  "reason": "NONE",
+  "persons": [
+    "Ms. Tania Sample Rahman",
+    "Imran Sample Khan",
+    "Tania Sample Rahman",
+    "Laila Sample Begum"
+  ],
+  "organisations": [
+    "Sample Knitwear Ltd."
+  ],
+  "addresses": [
+    "Plot 4, Fictional EPZ, Fakeville"
+  ],
+  "employee_ids": [
+    "ZQXJ-CANARY-3A4B5C6D"
+  ]
+}

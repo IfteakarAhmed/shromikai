@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
@@ -27,9 +28,17 @@ public final class Redactor {
   static final int MIN_ENTITY_LENGTH = 3;
 
   private final PiiDetector detector;
+  private final RoleWordAllowlist roleWords;
 
+  /** With the repository's role-word list (tests that run from {@code backend/}). */
   public Redactor(PiiDetector detector) {
+    this(detector, RoleWordAllowlist.bundled());
+  }
+
+  @Autowired
+  public Redactor(PiiDetector detector, RoleWordAllowlist roleWords) {
     this.detector = detector;
+    this.roleWords = roleWords;
   }
 
   /** Redacted paragraphs, in the order given. */
@@ -64,10 +73,15 @@ public final class Redactor {
 
   /**
    * Every entity string plus, for persons, each name part on its own (a surname alone is still
-   * PII). Matching is case-insensitive, on NFC text, and only at word boundaries, so "Ali" does not
-   * match inside "Alibaba".
+   * PII), except a part that is itself a generic role word (ADR-0025, addendum): in "কর্মচারী রহিম
+   * নমুনা সরকার" the word "কর্মচারী" is not a name, and redacting it wherever it stands alone would
+   * make its inflected forms ("কর্মচারীর") contain a protected value that the whole-word matcher
+   * cannot replace, so the egress guard would block the analysis. The whole value is always still
+   * redacted, role word included, so no part of a real name leaves the machine. Matching is
+   * case-insensitive, on NFC text, and only at word boundaries, so "Ali" does not match inside
+   * "Alibaba".
    */
-  private static List<Needle> needles(LocalEntities entities) {
+  private List<Needle> needles(LocalEntities entities) {
     Map<PiiType, List<String>> byType = new LinkedHashMap<>();
     byType.put(PiiType.PERSON, entities.persons());
     byType.put(PiiType.ORG, entities.organisations());
@@ -85,7 +99,10 @@ public final class Redactor {
             candidates.add(value);
             if (type == PiiType.PERSON) {
               for (String part : value.strip().split("\\s+")) {
-                candidates.add(part.replaceAll("^[\\p{P}]+|[\\p{P}]+$", ""));
+                String bare = part.replaceAll("^[\\p{P}]+|[\\p{P}]+$", "");
+                if (!roleWords.isRoleWord(bare)) {
+                  candidates.add(bare);
+                }
               }
             }
             for (String candidate : candidates) {

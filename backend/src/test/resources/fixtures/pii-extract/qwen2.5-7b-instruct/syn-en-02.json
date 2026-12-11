@@ -1,0 +1,20 @@
+{
+  "status": "OK",
+  "reason": "NONE",
+  "persons": [
+    "Mr. Karim Demo Hossain",
+    "Nasrin Demo Akter",
+    "Karim Demo Hossain",
+    "Faruk Demo Mia"
+  ],
+  "organisations": [
+    "Demo Guard Services",
+    "Company"
+  ],
+  "addresses": [
+    "House 9, Road 2, Mockpara"
+  ],
+  "employee_ids": [
+    "NID No: 98765432109876543"
+  ]
+}

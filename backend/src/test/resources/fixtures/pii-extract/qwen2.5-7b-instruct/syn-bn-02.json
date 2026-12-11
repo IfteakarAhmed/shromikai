@@ -1,0 +1,16 @@
+{
+  "status": "OK",
+  "reason": "NONE",
+  "persons": [
+    "নমুনা সুপারশপ",
+    "সালমা নকল চৌধুরী",
+    "আবদুল নকল মিয়া"
+  ],
+  "organisations": [],
+  "addresses": [
+    "দোকান ৭, কাল্পনিক বাজার, নকলগঞ্জ"
+  ],
+  "employee_ids": [
+    "ZQXJ-CANARY-5E6F7A8B"
+  ]
+}
