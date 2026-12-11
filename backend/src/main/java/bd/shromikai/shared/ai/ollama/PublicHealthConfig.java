@@ -14,12 +14,14 @@ import org.springframework.context.annotation.Configuration;
 /**
  * Keeps local-model state out of the public {@code /actuator/health} (liveness, FR-04). Ollama is
  * reported in the {@code dependencies} group ({@code /actuator/health/dependencies}) instead; an
- * unreachable Ollama must not take the app's public health DOWN.
+ * unreachable Ollama must not take the app's public health DOWN. The model warm-up ({@code
+ * localModelWarmup}, ADR-0034) belongs to the readiness group only: a warming model must not make
+ * liveness fail, or a platform would restart the application in a loop.
  */
 @Configuration(proxyBeanMethods = false)
 class PublicHealthConfig {
 
-  private static final Set<String> DEPENDENCY_ONLY = Set.of("ollama");
+  private static final Set<String> DEPENDENCY_ONLY = Set.of("ollama", "localModelWarmup");
 
   @Bean
   static BeanPostProcessor primaryHealthGroupWithoutDependencies() {

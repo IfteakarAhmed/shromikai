@@ -65,14 +65,16 @@ public class AiConfiguration {
     }
 
     @Bean
-    OllamaChatAdapter ollamaChatAdapter(ChatModel ollamaChatModel, ObjectMapper mapper) {
-      return new OllamaChatAdapter(ollamaChatModel, mapper);
+    OllamaChatAdapter ollamaChatAdapter(
+        ChatModel ollamaChatModel, ObjectMapper mapper, ShromikaiProperties properties) {
+      return new OllamaChatAdapter(ollamaChatModel, mapper, properties.ollama().keepAlive());
     }
 
     @Bean
     OllamaEmbeddingAdapter ollamaEmbeddingAdapter(
         EmbeddingModel embeddingModel, ShromikaiProperties properties) {
-      return new OllamaEmbeddingAdapter(embeddingModel, properties.models().embedding());
+      return new OllamaEmbeddingAdapter(
+          embeddingModel, properties.models().embedding(), properties.ollama().keepAlive());
     }
   }
 
@@ -88,7 +90,8 @@ public class AiConfiguration {
     @Bean
     OllamaEmbeddingAdapter ollamaEmbeddingAdapter(
         EmbeddingModel embeddingModel, ShromikaiProperties properties) {
-      return new OllamaEmbeddingAdapter(embeddingModel, properties.models().embedding());
+      return new OllamaEmbeddingAdapter(
+          embeddingModel, properties.models().embedding(), properties.ollama().keepAlive());
     }
   }
 

@@ -19,6 +19,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import org.jspecify.annotations.Nullable;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.metadata.Usage;
@@ -37,6 +38,7 @@ public final class OllamaChatAdapter implements ChatPort {
 
   private final ChatModel chatModel;
   private final ObjectMapper mapper;
+  private final @Nullable String keepAlive;
   private final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
 
   /**
@@ -45,6 +47,12 @@ public final class OllamaChatAdapter implements ChatPort {
    */
   public static OllamaChatAdapter forServer(
       String baseUrl, String defaultModel, ObjectMapper mapper) {
+    return forServer(baseUrl, defaultModel, mapper, null);
+  }
+
+  /** As above, asking Ollama to keep the model loaded as long as {@code keepAlive} says. */
+  public static OllamaChatAdapter forServer(
+      String baseUrl, String defaultModel, ObjectMapper mapper, @Nullable String keepAlive) {
     ChatModel model =
         org.springframework.ai.ollama.OllamaChatModel.builder()
             .ollamaApi(
@@ -61,12 +69,18 @@ public final class OllamaChatAdapter implements ChatPort {
             .retryTemplate(
                 org.springframework.retry.support.RetryTemplate.builder().maxAttempts(1).build())
             .build();
-    return new OllamaChatAdapter(model, mapper);
+    return new OllamaChatAdapter(model, mapper, keepAlive);
   }
 
   public OllamaChatAdapter(ChatModel chatModel, ObjectMapper mapper) {
+    this(chatModel, mapper, null);
+  }
+
+  /** {@code keepAlive}: how long Ollama keeps the model loaded, see {@link OllamaKeepAlive}. */
+  public OllamaChatAdapter(ChatModel chatModel, ObjectMapper mapper, @Nullable String keepAlive) {
     this.chatModel = chatModel;
     this.mapper = mapper;
+    this.keepAlive = keepAlive;
   }
 
   @Override
@@ -82,6 +96,7 @@ public final class OllamaChatAdapter implements ChatPort {
             .format(mapper.convertValue(request.outputSchema(), MAP))
             .temperature(request.temperature() == null ? 0.0 : request.temperature())
             .numPredict(request.maxOutputTokens())
+            .keepAlive(keepAlive)
             .build();
     Prompt prompt =
         new Prompt(

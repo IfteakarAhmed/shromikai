@@ -169,6 +169,7 @@ shromikai:
   ollama:
     base-url: ${OLLAMA_URL:http://localhost:11434}
     health-timeout: 2s
+    keep-alive: -1m                       # models stay loaded; the bare -1 is rejected by Ollama (ADR-0034)
   auth:
     jwt-secret: ${JWT_SECRET:}            # at least 32 bytes (StartupGuards); never committed
     issuer: shromikai
@@ -354,6 +355,23 @@ spring:
   config:
     activate:
       on-profile: mcp
+
+---
+# Model warm-up and readiness (ADR-0034): demo and prod load qwen2.5:7b-instruct and bge-m3 at
+# start-up (LocalModelWarmup, never with fake-models). GET /actuator/health/readiness answers 503
+# until both models answered, then 200; /actuator/health (liveness) is unchanged.
+spring:
+  config:
+    activate:
+      on-profile: "(demo | prod) & !fake-models & !test"
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,localModelWarmup
 
 ---
 # Ollama exists only outside fake-models (OllamaHealthIndicator); keep it visible in the group.

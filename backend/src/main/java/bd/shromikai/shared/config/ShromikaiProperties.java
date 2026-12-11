@@ -102,7 +102,22 @@ public record ShromikaiProperties(
 
   public record Cors(@NotEmpty List<String> allowedOrigins) {}
 
-  public record Ollama(@NotBlank String baseUrl, @NotNull Duration healthTimeout) {}
+  /**
+   * The local Ollama server. {@code keepAlive} is sent with every chat and embedding request; the
+   * default "-1m" keeps the models loaded for ever (the bare "-1" is rejected by Ollama, ADR-0034).
+   */
+  public record Ollama(
+      @NotBlank String baseUrl,
+      @NotNull Duration healthTimeout,
+      @DefaultValue("-1m") @NotBlank String keepAlive) {
+
+    @ConstructorBinding
+    public Ollama {}
+
+    public Ollama(String baseUrl, Duration healthTimeout) {
+      this(baseUrl, healthTimeout, "-1m");
+    }
+  }
 
   public record Providers(@Valid @NotNull Provider anthropic, @Valid @NotNull Provider gemini) {}
 

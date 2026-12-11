@@ -3,6 +3,7 @@ package bd.shromikai.shared.ai.ollama;
 import bd.shromikai.shared.ai.EmbeddingPort;
 import bd.shromikai.shared.ai.LocalModelUnavailableException;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 import org.springframework.ai.embedding.Embedding;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.embedding.EmbeddingRequest;
@@ -15,10 +16,30 @@ public final class OllamaEmbeddingAdapter implements EmbeddingPort {
 
   private final EmbeddingModel embeddingModel;
   private final String modelId;
+  private final @Nullable String keepAlive;
 
   public OllamaEmbeddingAdapter(EmbeddingModel embeddingModel, String modelId) {
+    this(embeddingModel, modelId, null);
+  }
+
+  /** {@code keepAlive}: how long Ollama keeps the model loaded, see {@link OllamaKeepAlive}. */
+  public OllamaEmbeddingAdapter(
+      EmbeddingModel embeddingModel, String modelId, @Nullable String keepAlive) {
     this.embeddingModel = embeddingModel;
     this.modelId = modelId;
+    this.keepAlive = keepAlive;
+  }
+
+  /** An adapter on a given Ollama server without Spring (tests, the model benchmark). */
+  public static OllamaEmbeddingAdapter forServer(
+      String baseUrl, String modelId, @Nullable String keepAlive) {
+    EmbeddingModel model =
+        org.springframework.ai.ollama.OllamaEmbeddingModel.builder()
+            .ollamaApi(
+                org.springframework.ai.ollama.api.OllamaApi.builder().baseUrl(baseUrl).build())
+            .defaultOptions(OllamaEmbeddingOptions.builder().model(modelId).build())
+            .build();
+    return new OllamaEmbeddingAdapter(model, modelId, keepAlive);
   }
 
   @Override
@@ -39,7 +60,9 @@ public final class OllamaEmbeddingAdapter implements EmbeddingPort {
     try {
       return embeddingModel
           .call(
-              new EmbeddingRequest(texts, OllamaEmbeddingOptions.builder().model(modelId).build()))
+              new EmbeddingRequest(
+                  texts,
+                  OllamaEmbeddingOptions.builder().model(modelId).keepAlive(keepAlive).build()))
           .getResults()
           .stream()
           .map(Embedding::getOutput)
