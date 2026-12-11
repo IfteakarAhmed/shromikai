@@ -234,7 +234,7 @@ public class ModelGateway {
     return latencyMs;
   }
 
-  private static ChatRequest request(
+  private ChatRequest request(
       Prompt prompt,
       String modelId,
       String system,
@@ -249,10 +249,23 @@ public class ModelGateway {
         user,
         prompt.outputSchema(),
         prompt.maxOutputTokens(),
-        Duration.ofSeconds(prompt.timeoutSeconds()),
+        timeoutOf(prompt),
         prompt.temperature(),
         prompt.effort(),
         context);
+  }
+
+  /**
+   * The call timeout of a prompt: its own {@code timeout_seconds}, and for the {@code LOCAL_PII}
+   * role at least the configured {@code local-pii-timeout} (ADR-0034). A timeout is still a failure
+   * of the call: the local extractor retries once and then stops the analysis (R-03).
+   */
+  Duration timeoutOf(Prompt prompt) {
+    Duration own = Duration.ofSeconds(prompt.timeoutSeconds());
+    if (prompt.role() == ModelRole.LOCAL_PII && models.localPiiTimeout().compareTo(own) > 0) {
+      return models.localPiiTimeout();
+    }
+    return own;
   }
 
   /** The model that serves the latest version of a prompt, for accounting a failed call. */

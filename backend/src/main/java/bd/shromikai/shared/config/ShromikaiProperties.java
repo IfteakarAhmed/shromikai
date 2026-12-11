@@ -28,7 +28,11 @@ public record ShromikaiProperties(
     @Valid @NotNull Auth auth,
     @Valid @NotNull Quotas quotas) {
 
-  /** Model ID per model role (ADR-0005). Verifier and judge are empty without a Gemini model. */
+  /**
+   * Model ID per model role (ADR-0005). Verifier and judge are empty without a Gemini model. {@code
+   * localPiiTimeout} is the call timeout of the {@code LOCAL_PII} role: the effective timeout of
+   * such a call is the larger of this value and the prompt's {@code timeout_seconds} (ADR-0034).
+   */
   public record Models(
       @NotBlank String reasoning,
       @NotBlank String fast,
@@ -36,7 +40,31 @@ public record ShromikaiProperties(
       @NotBlank String verifierFallback,
       @Nullable String judge,
       @NotBlank String localPii,
-      @NotBlank String embedding) {
+      @NotBlank String embedding,
+      @DefaultValue("90s") @NotNull Duration localPiiTimeout) {
+
+    @ConstructorBinding
+    public Models {}
+
+    /** With the default call timeout of the local PII role (90 s, ADR-0034). */
+    public Models(
+        String reasoning,
+        String fast,
+        @Nullable String verifier,
+        String verifierFallback,
+        @Nullable String judge,
+        String localPii,
+        String embedding) {
+      this(
+          reasoning,
+          fast,
+          verifier,
+          verifierFallback,
+          judge,
+          localPii,
+          embedding,
+          Duration.ofSeconds(90));
+    }
 
     public @Nullable String verifierOrNull() {
       return blankToNull(verifier);

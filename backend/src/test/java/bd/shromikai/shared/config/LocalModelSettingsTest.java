@@ -61,4 +61,29 @@ class LocalModelSettingsTest {
         .hasSize(1);
     assertThat(VALIDATOR.validate(new ShromikaiProperties.Privacy(false, false, "x", 8))).isEmpty();
   }
+
+  @Test
+  void shouldDefaultTheLocalPiiTimeoutToNinetySecondsAndBindAnother() {
+    Map<String, String> base =
+        Map.of(
+            "m.reasoning", "r",
+            "m.fast", "f",
+            "m.verifier-fallback", "vf",
+            "m.local-pii", "l",
+            "m.embedding", "e");
+
+    assertThat(bind("m", ShromikaiProperties.Models.class, base).localPiiTimeout())
+        .isEqualTo(java.time.Duration.ofSeconds(90));
+    assertThat(
+            bind(
+                    "m",
+                    ShromikaiProperties.Models.class,
+                    new java.util.HashMap<>(base) {
+                      {
+                        put("m.local-pii-timeout", "2m");
+                      }
+                    })
+                .localPiiTimeout())
+        .isEqualTo(java.time.Duration.ofMinutes(2));
+  }
 }

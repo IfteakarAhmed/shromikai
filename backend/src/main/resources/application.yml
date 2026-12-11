@@ -112,6 +112,7 @@ shromikai:
     verifier-fallback: claude-haiku-5-5
     judge: ${GEMINI_JUDGE_MODEL:}         # empty: no Gemini judge; separate from the verifier (ADR-0031)
     local-pii: qwen2.5:7b-instruct
+    local-pii-timeout: 90s                # call timeout of the LOCAL_PII role; at least the prompt's own (ADR-0034)
     embedding: bge-m3
   pricing:                                # US$ per million tokens (architecture §6); prices are
                                           # configuration, never code. Team model reference 2026-11-03.
