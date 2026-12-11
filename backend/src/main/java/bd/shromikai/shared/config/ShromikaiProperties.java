@@ -83,20 +83,20 @@ public record ShromikaiProperties(
    * Privacy switches. {@code storeContracts} must stay false (R-02); startup fails otherwise.
    * {@code roleWordsFile} is the data file of generic role words the local-model step does not
    * treat as names (ADR-0025). {@code localModelParallelism} is the number of contract chunks the
-   * local PII extractor sends to Ollama at once (default 1, ADR-0034).
+   * local PII extractor sends to Ollama at once (default 2, ADR-0034).
    */
   public record Privacy(
       boolean storeContracts,
       boolean redactMoney,
       @NotBlank String roleWordsFile,
-      @DefaultValue("1") @Min(1) @Max(8) int localModelParallelism) {
+      @DefaultValue("2") @Min(1) @Max(8) int localModelParallelism) {
 
     @ConstructorBinding
     public Privacy {}
 
-    /** With the default of one chunk in flight at a time (ADR-0034). */
+    /** With the default of two chunks in flight at a time (ADR-0034). */
     public Privacy(boolean storeContracts, boolean redactMoney, String roleWordsFile) {
-      this(storeContracts, redactMoney, roleWordsFile, 1);
+      this(storeContracts, redactMoney, roleWordsFile, 2);
     }
   }
 

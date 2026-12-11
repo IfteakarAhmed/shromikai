@@ -50,13 +50,13 @@ class LocalEntityExtractorParallelismTest {
   }
 
   @Test
-  void shouldSendOneChunkAtATimeByDefault() {
+  void shouldSendTwoChunksAtATimeByDefault() {
     Probe probe = new Probe();
 
     new LocalEntityExtractor(gateway(probe.chatPort())).extract(TEXT);
 
     assertThat(LocalEntityExtractor.chunks(TEXT).size()).isGreaterThanOrEqualTo(6);
-    assertThat(probe.max.get()).isEqualTo(1);
+    assertThat(probe.max.get()).isEqualTo(2);
   }
 
   @Test

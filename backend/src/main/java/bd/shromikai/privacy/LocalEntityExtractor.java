@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Local named-entity extraction with {@code pii-extract} on qwen2.5:7b-instruct (FR-29, FR-31,
- * architecture §10.3). Chunks of at most 1,500 characters overlap by 200; by default one at a time
+ * architecture §10.3). Chunks of at most 1,500 characters overlap by 200; by default two at a time
  * (setting {@code shromikai.privacy.local-model-parallelism}, ADR-0034). Each chunk gets two
  * attempts. A second failure throws {@link LocalModelUnavailableException}, so the analysis stops
  * before any cloud call (R-03). Strings that are only a generic role word (data file {@code
@@ -31,11 +31,11 @@ public final class LocalEntityExtractor {
   static final int OVERLAP = 200;
 
   /**
-   * Chunks sent to Ollama at once when nothing is configured: one (ADR-0034; the benchmark of 11
-   * Dec 2026 had 5 of 15 runs time out with four in flight and 1 of 15 with one, on a CPU-only
-   * host).
+   * Chunks sent to Ollama at once when nothing is configured: two (ADR-0034). On a CPU-only host,
+   * four in flight made 5 of 15 benchmark runs time out at 30 s; at the 90 s timeout one and two
+   * had no failed run and two had the lower median, the pre-registered rule.
    */
-  public static final int DEFAULT_PARALLEL = 1;
+  public static final int DEFAULT_PARALLEL = 2;
 
   static final String PROMPT = "pii-extract";
 

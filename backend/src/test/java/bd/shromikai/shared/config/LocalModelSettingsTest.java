@@ -28,16 +28,16 @@ class LocalModelSettingsTest {
   }
 
   @Test
-  void shouldDefaultToOneChunkInFlight() {
+  void shouldDefaultToTwoChunksInFlight() {
     ShromikaiProperties.Privacy privacy =
         bind(
             "shromikai.privacy",
             ShromikaiProperties.Privacy.class,
             Map.of("shromikai.privacy.role-words-file", "role-words.yaml"));
 
-    assertThat(privacy.localModelParallelism()).isEqualTo(1);
+    assertThat(privacy.localModelParallelism()).isEqualTo(2);
     assertThat(new ShromikaiProperties.Privacy(false, false, "x").localModelParallelism())
-        .isEqualTo(1);
+        .isEqualTo(2);
   }
 
   @Test
@@ -48,9 +48,9 @@ class LocalModelSettingsTest {
             ShromikaiProperties.Privacy.class,
             Map.of(
                 "shromikai.privacy.role-words-file", "role-words.yaml",
-                "shromikai.privacy.local-model-parallelism", "2"));
+                "shromikai.privacy.local-model-parallelism", "3"));
 
-    assertThat(privacy.localModelParallelism()).isEqualTo(2);
+    assertThat(privacy.localModelParallelism()).isEqualTo(3);
   }
 
   @Test
