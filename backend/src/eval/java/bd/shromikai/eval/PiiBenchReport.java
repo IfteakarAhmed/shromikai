@@ -141,6 +141,7 @@ public final class PiiBenchReport {
     timing(md, out, runs);
     quality(md, out, runs, gold);
     perContract(md, runs);
+    byPassTiming(md, runs);
     environment(md, out, runs, dir);
     failures(md, runs, dir);
     worstCase(md, out, runs, root);
@@ -404,6 +405,43 @@ public final class PiiBenchReport {
     md.append("\n");
   }
 
+  /** Median and maximum ms per contract for each pass: the first pass is often the slow one. */
+  private static void byPassTiming(StringBuilder md, List<Run> runs) {
+    md.append("## Time by pass\n\n");
+    md.append(
+            "Median and maximum ms per contract within each pass (5 contracts per pass). Shown only for ")
+        .append(
+            "configurations without failed runs, where the position in the result list is the pass. ")
+        .append(
+            "A first pass slower than the later ones means the warm-up did not fully prepare the model for ")
+        .append(
+            "a full-size request.\n\n| Configuration | Pass | Median ms | Max ms | n |\n|---|---|---|---|---|\n");
+    for (Run r : runs) {
+      if (failedRuns(r) > 0) {
+        md.append("| `").append(r.label).append("` | n/a | n/a | n/a | has failed runs |\n");
+        continue;
+      }
+      for (int pass = 0; pass < r.node.path("passes").asInt(); pass++) {
+        List<Double> ms = new ArrayList<>();
+        for (JsonNode c : r.node.path("contracts")) {
+          if (c.path("ms").size() > pass) {
+            ms.add(c.path("ms").get(pass).asDouble());
+          }
+        }
+        md.append(
+            String.format(
+                Locale.ROOT,
+                "| `%s` | %d | %s | %s | %d |%n",
+                r.label,
+                pass + 1,
+                f(Stats.nearestRank(ms, 0.5)),
+                f(Stats.nearestRank(ms, 1.0)),
+                ms.size()));
+      }
+    }
+    md.append("\n");
+  }
+
   /** Machine, Docker VM, power, thermal, swap and OOM state per configuration (env files). */
   private static void environment(StringBuilder md, ObjectNode out, List<Run> runs, Path dir)
       throws IOException {
@@ -623,16 +661,21 @@ public final class PiiBenchReport {
                 + "chunker (`LocalEntityExtractor.chunks`: 1,500 characters, 200 overlap) cuts 60,000 characters "
                 + "into **%d chunks**. Per-chunk time is measured per call in these runs, for calls with at "
                 + "least 90 %% of the longest call's text (the full-size chunks). Waves = ceil(chunks / chunks "
-                + "in flight). Estimated time = waves × per-chunk time; compared with the whole-analysis "
-                + "hard timeout of %s s (`shromikai.analysis.hard-timeout`, `application.yml`). Per-chunk time "
+                + "in flight). Estimated time = waves × per-chunk time. **The hard timeout of %s s "
+                + "(`shromikai.analysis.hard-timeout`) does not limit REDACT**: its clock starts when the "
+                + "pipeline starts, after INTAKE, REDACT and CLASSIFY (`AnalysisService.execute`, "
+                + "`AnalysisPipeline`), and no step timeout is applied to REDACT. It is used here only as a "
+                + "yardstick for the time the rest of the analysis is allowed. Per-chunk time "
                 + "under load grows with the chunks in flight, so each configuration uses its own "
                 + "measurement. These are estimates from measured calls, not a measurement of a 60,000-character run.\n\n",
             chunks,
             f(hardSeconds)));
     md.append(
-        "| Configuration | Chunks in flight | Full-size calls (n) | Median ms per chunk | Max ms per chunk | Waves | Estimate with median | Estimate with max | Over the hard timeout? | Largest input that fits at the median (chunks, about characters) |\n");
+        "| Configuration | Chunks in flight | Full-size calls (n) | Median ms per chunk | Max ms per chunk | Waves | Estimate with median | Estimate with max | Over the yardstick? | Largest input that fits at the median (chunks, about characters) |\n");
     md.append("|---|---|---|---|---|---|---|---|---|---|\n");
     ArrayNode arr = out.putArray("worstCase");
+    List<String> slowest = new ArrayList<>();
+    List<Object[]> perConfig = new ArrayList<>();
     for (Run r : runs) {
       List<long[]> calls = new ArrayList<>();
       long maxChars = 0;
@@ -649,6 +692,18 @@ public final class PiiBenchReport {
       if (calls.isEmpty()) {
         continue;
       }
+      double slowestMs = calls.stream().mapToLong(c -> c[1]).max().orElse(0);
+      int timeoutSeconds = r.node.path("localPiiTimeoutSeconds").asInt(0);
+      if (timeoutSeconds > 0) {
+        slowest.add(
+            String.format(
+                Locale.ROOT,
+                "- `%s`: the slowest successful call took %s s, %.0f %% of the %d s call timeout.",
+                r.label,
+                f(slowestMs / 1000.0),
+                slowestMs / (timeoutSeconds * 10.0),
+                timeoutSeconds));
+      }
       List<Double> full = new ArrayList<>();
       for (long[] call : calls) {
         if (call[0] >= 0.9 * maxChars) {
@@ -659,6 +714,7 @@ public final class PiiBenchReport {
       long waves = (chunks + p - 1) / p;
       double med = Stats.nearestRank(full, 0.5);
       double max = Stats.nearestRank(full, 1.0);
+      perConfig.add(new Object[] {r.label, p, med, max});
       double estMed = waves * med / 1000.0;
       double estMax = waves * max / 1000.0;
       long fitChunks = Math.max(0, (long) Math.floor(hardSeconds / (med / 1000.0))) * p;
@@ -687,16 +743,49 @@ public final class PiiBenchReport {
       o.put("estimateMaxSeconds", estMax);
       o.put("hardTimeoutSeconds", hardSeconds);
     }
+    md.append("\n### Estimated REDACT time by input size\n\n");
+    md.append(
+            "Chunks from the real chunker for an input of that many characters; time = waves × measured ")
+        .append(
+            "per-chunk time of the configuration (median, and maximum in brackets); `>` marks an ")
+        .append(
+            "estimate above the 150 s yardstick (the hard timeout does not apply to REDACT).\n\n| Input (characters) | Chunks |");
+    for (Object[] c : perConfig) {
+      md.append(" `").append(c[0]).append("` (").append(c[1]).append(" in flight) |");
+    }
+    md.append("\n|---|---|");
+    perConfig.forEach(c -> md.append("---|"));
+    md.append("\n");
+    for (int chars : new int[] {2_000, 5_000, 10_000, 15_000, 20_000, 30_000, 60_000}) {
+      int n = bd.shromikai.privacy.LocalEntityExtractor.chunks("a".repeat(chars)).size();
+      md.append(String.format(Locale.ROOT, "| %,d | %d |", chars, n));
+      for (Object[] c : perConfig) {
+        int p = (Integer) c[1];
+        long w = (n + p - 1) / p;
+        double m = w * (Double) c[2] / 1000.0;
+        double x = w * (Double) c[3] / 1000.0;
+        md.append(
+            String.format(
+                Locale.ROOT,
+                " %s%s s (%s%s s) |",
+                m > hardSeconds ? "> " : "",
+                f(m),
+                x > hardSeconds ? "> " : "",
+                f(x)));
+      }
+      md.append("\n");
+    }
+    md.append("\n").append(String.join("\n", slowest)).append(slowest.isEmpty() ? "" : "\n");
     md.append(
             "\nA single chunk that keeps failing takes two attempts of the call timeout before the ")
         .append(
             "analysis stops, so the worst case of one chunk alone is twice `local-pii-timeout` ")
         .append(
-            "(2 × 90 s = 180 s), which is also above the hard timeout. Reaching the hard timeout ")
-        .append("ends the analysis; nothing has been sent to the cloud at that point (R-03). ")
+            "(2 × 90 s = 180 s). REDACT has no overall deadline: it ends when every chunk answered ")
         .append(
-            "The hard timeout covers the whole analysis, not only REDACT, so the real room for ")
-        .append("REDACT is smaller than the figure above.\n\n");
+            "or one chunk failed twice, and either way nothing has been sent to the cloud while it ")
+        .append("runs (R-03). The time the user waits is REDACT plus the pipeline (up to the hard ")
+        .append("timeout), and an analysis job is kept in memory for a limited time.\n\n");
   }
 
   private static double hardTimeoutSeconds(Path root) throws IOException {
