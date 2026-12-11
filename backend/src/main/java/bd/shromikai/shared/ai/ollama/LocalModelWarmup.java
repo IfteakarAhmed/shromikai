@@ -16,18 +16,20 @@ import org.springframework.stereotype.Component;
 
 /**
  * Loads the local models before the first user request (ADR-0034). When the application is ready it
- * sends one tiny {@code pii-extract} request and one embedding request, so qwen2.5:7b-instruct and
- * bge-m3 are in memory (the load took 80 to 145 s on a CPU-only host, longer than the call
- * timeout). It is the health component {@code localModelWarmup} of the readiness group: out of
- * service while warming, {@code UP} when both models answered, {@code DOWN} if they never did (then
- * every analysis would fail closed anyway, R-03). Only in {@code demo} and {@code prod}, and never
- * with {@code fake-models} or {@code test}, where nothing calls Ollama. The warm-up texts are fixed
- * and contain no contract text (R-02).
+ * sends one {@code pii-extract} request with a synthetic chunk of the real chunk size and one
+ * embedding request, so qwen2.5:7b-instruct and bge-m3 are in memory (the load took 80 to 145 s on
+ * a CPU-only host, longer than the call timeout). It is the health component {@code
+ * localModelWarmup} of the readiness group: out of service while warming, {@code UP} when both
+ * models answered, {@code DOWN} if they never did (then every analysis would fail closed anyway,
+ * R-03). Only in {@code demo} and {@code prod}, and never with {@code fake-models} or {@code test},
+ * where nothing calls Ollama. The warm-up texts are fixed, synthetic and contain no contract text
+ * (R-02).
  */
 @Component
 @Profile("(demo | prod) & !fake-models & !test")
 public final class LocalModelWarmup implements HealthIndicator {
 
+  private static final String PROMPT = "pii-extract";
   static final int DEFAULT_ATTEMPTS = 12;
   static final Duration DEFAULT_RETRY_DELAY = Duration.ofSeconds(10);
 
@@ -48,7 +50,7 @@ public final class LocalModelWarmup implements HealthIndicator {
   @Autowired
   public LocalModelWarmup(ModelGateway gateway, EmbeddingPort embeddings) {
     this(
-        () -> gateway.call("pii-extract", Map.of("text", "warm-up")),
+        () -> warmChat(gateway),
         () -> embeddings.embed(List.of("warm-up")),
         DEFAULT_RETRY_DELAY,
         DEFAULT_ATTEMPTS,
@@ -66,6 +68,43 @@ public final class LocalModelWarmup implements HealthIndicator {
     this.retryDelay = retryDelay;
     this.maxAttempts = maxAttempts;
     this.sleeper = sleeper;
+  }
+
+  /**
+   * The chat warm-up: one {@code pii-extract} request with {@link #chunk()}, a chunk of the size
+   * the extractor really sends, so the model is prepared for a full-size request.
+   */
+  static void warmChat(ModelGateway gateway) {
+    gateway.call(PROMPT, Map.of("text", chunk()));
+  }
+
+  /**
+   * The text of the chat warm-up: about 1,300 characters of generic, synthetic Bangla
+   * employment-contract wording from {@code warmup/pii-extract-chunk-bn.txt}: team-authored, no
+   * personal data, no statute or legal limit, nothing from a real contract (R-02, R-10).
+   */
+  static String chunk() {
+    return Chunk.TEXT;
+  }
+
+  private static final class Chunk {
+    static final String TEXT = read();
+
+    private static String read() {
+      try (java.io.InputStream in =
+          LocalModelWarmup.class.getResourceAsStream("/warmup/pii-extract-chunk-bn.txt")) {
+        if (in == null) {
+          throw new java.io.UncheckedIOException(
+              new java.io.FileNotFoundException("warmup/pii-extract-chunk-bn.txt"));
+        }
+        return java.text.Normalizer.normalize(
+                new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8),
+                java.text.Normalizer.Form.NFC)
+            .strip();
+      } catch (java.io.IOException e) {
+        throw new java.io.UncheckedIOException(e);
+      }
+    }
   }
 
   /** Starts the warm-up in the background; the server already answers (liveness stays UP). */
