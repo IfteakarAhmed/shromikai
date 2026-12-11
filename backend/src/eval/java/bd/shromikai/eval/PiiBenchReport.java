@@ -38,7 +38,8 @@ public final class PiiBenchReport {
 
   private PiiBenchReport() {}
 
-  private record Run(String label, JsonNode node, Scores scores, List<Double> allMs) {}
+  private record Run(
+      String label, JsonNode node, Scores scores, List<Double> allMs, List<Scores> byPass) {}
 
   public static void main(String[] argv) throws Exception {
     Map<String, String> args = new HashMap<>();
@@ -64,7 +65,11 @@ public final class PiiBenchReport {
 
     List<Run> runs = new ArrayList<>();
     try (Stream<Path> files = Files.list(dir)) {
-      for (Path f : files.filter(p -> p.toString().endsWith(".json")).sorted().toList()) {
+      for (Path f :
+          files
+              .filter(p -> p.toString().endsWith(".json") && !p.toString().endsWith(".env.json"))
+              .sorted()
+              .toList()) {
         JsonNode node = JSON.readTree(f.toFile());
         List<Contract> contracts = new ArrayList<>();
         List<Double> ms = new ArrayList<>();
@@ -85,12 +90,29 @@ public final class PiiBenchReport {
             }
           }
         }
+        List<Scores> byPass = new ArrayList<>();
+        for (int pass = 0; pass < node.path("passes").asInt(); pass++) {
+          List<Contract> ofPass = new ArrayList<>();
+          for (JsonNode c : node.path("contracts")) {
+            JsonNode redacted = c.path("redacted").path(pass);
+            if (!redacted.isMissingNode() && !redacted.isNull()) {
+              ofPass.add(
+                  PiiBenchmark.contract(
+                      c.path("id").asText(),
+                      gold.get(c.path("id").asText()),
+                      c.path("answers").path(pass),
+                      redacted.asText()));
+            }
+          }
+          byPass.add(PiiBenchMetrics.score(ofPass, roleWords::isRoleWord));
+        }
         runs.add(
             new Run(
                 node.path("label").asText(),
                 node,
                 PiiBenchMetrics.score(contracts, roleWords::isRoleWord),
-                ms));
+                ms,
+                byPass));
       }
     }
     runs.sort(Comparator.comparing(Run::label));
@@ -227,9 +249,10 @@ public final class PiiBenchReport {
   private static void quality(
       StringBuilder md, ObjectNode out, List<Run> runs, Map<String, List<Gold>> gold) {
     md.append("## Recall and precision\n\n");
-    md.append("Quality is scored on pass 1 of each configuration (later passes are checked for ")
+    md.append(
+            "Quality is scored, per contract, on its first completed pass (the other passes are shown ")
         .append(
-            "agreement below). **End-to-end recall**: a gold value counts as recalled if it no ")
+            "under stability below). **End-to-end recall**: a gold value counts as recalled if it no ")
         .append(
             "longer occurs in the redacted text (all PII types, deterministic detectors included). ")
         .append("**Extraction recall**: the model returned exactly that string, as the right kind ")
@@ -269,6 +292,7 @@ public final class PiiBenchReport {
       }
       md.append("\n");
     }
+    byPass(md, runs);
     Run a = find(runs, "7b-seq");
     Run b = find(runs, "3b-seq");
     if (a != null && b != null) {
@@ -294,6 +318,30 @@ public final class PiiBenchReport {
       }
       md.append("\n");
     }
+  }
+
+  private static void byPass(StringBuilder md, List<Run> runs) {
+    md.append("### Stability across passes\n\n");
+    md.append(
+            "The model runs at temperature 0, yet answers can differ between passes (see the checks ")
+        .append("below), and with them recall. Every pass, end-to-end recall over all types and ")
+        .append(
+            "extraction recall over the model kinds, completed contracts only (a failed contract has ")
+        .append(
+            "no redaction to score).\n\n| Configuration | Pass | End-to-end recall | Extraction recall |\n|---|---|---|---|\n");
+    for (Run r : runs) {
+      for (int p = 0; p < r.byPass.size(); p++) {
+        md.append(
+            String.format(
+                Locale.ROOT,
+                "| `%s` | %d | %s | %s |%n",
+                r.label,
+                p + 1,
+                r.byPass.get(p).endToEndOverall().format(),
+                r.byPass.get(p).extractionRecallOverall().format()));
+      }
+    }
+    md.append("\n");
   }
 
   private static Counts counts(String metric, Scores s, String type) {
@@ -369,10 +417,11 @@ public final class PiiBenchReport {
       md.append(
           String.format(
               Locale.ROOT,
-              "| `%s` | %d CPUs, %.1f GiB | %s | %s | oom=%s, oom_kill=%s | %s | %s → %s | %s → %s | %s → %s | %s |%n",
+              "| `%s` | %d CPUs, %.1f GiB (%d B) | %s | %s | oom=%s, oom_kill=%s | %s | %s → %s | %s → %s | %s → %s | %s |%n",
               r.label,
               e.path("dockerVm").path("cpus").asInt(),
               e.path("dockerVm").path("memTotalBytes").asLong() / 1073741824.0,
+              e.path("dockerVm").path("memTotalBytes").asLong(),
               e.path("volumeMount").asText(),
               e.path("containerState").asText(),
               oom,
@@ -528,6 +577,10 @@ public final class PiiBenchReport {
               total,
               r.scores.roleWordFalsePositives()));
     }
+    md.append(
+            "- Median and maximum times count completed runs only. Failed runs were the slow ones (they hit the 30 s call timeout twice), so the medians of configurations with failed runs understate what a user would wait.\n")
+        .append(
+            "- `Load avg before` is the 1-minute load average when the run started; it still contains the previous configuration's CPU use, so it is not a measure of what else was running.\n");
     md.append(
             "- Temperature is 0, so repeated passes are expected to agree; a disagreement would be reported above.\n")
         .append(

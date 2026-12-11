@@ -1,0 +1,201 @@
+{
+  "label" : "7b-par2",
+  "model" : "qwen2.5:7b-instruct",
+  "ollama" : "http://localhost:11435",
+  "serverParallel" : "2",
+  "clientParallel" : 2,
+  "passes" : 3,
+  "startedAt" : "2026-12-11T06:47:41.490813Z",
+  "warmUpMs" : 109308,
+  "warmUpAttempts" : 4,
+  "loadAverageBefore" : 19.216796875,
+  "cpus" : 8,
+  "contracts" : [ {
+    "id" : "syn-bn-01",
+    "chunks" : 2,
+    "ms" : [ 58196 ],
+    "failedMs" : [ 60025, 60018 ],
+    "failureKinds" : [ "ModelTimeoutException: ollama-timeout", "ModelTimeoutException: ollama-timeout" ],
+    "answers" : [ [ ], [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "রহিম", "নমুনা সরকার", "মোছাঃ নমুনা বেগম", "করিমা", "নমুনা খাতুন" ],
+      "organisations" : [ ],
+      "addresses" : [ ],
+      "employee_ids" : [ ]
+    }, {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "মালিক", "মোছাঃ নমুনা বেগম" ],
+      "organisations" : [ "উদাহরণ গার্মেন্টস লিমিটেড" ],
+      "addresses" : [ "প্লট ১২, কাল্পনিক শিল্প এলাকা, কাল্পনিকপুর" ],
+      "employee_ids" : [ "ZQXJ-CANARY-1A2B3C4D" ]
+    } ], [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "রহিম", "নমুনা সরকার", "মোছাঃ নমুনা বেগম", "করিমা", "নমুনা খাতুন" ],
+      "organisations" : [ ],
+      "addresses" : [ ],
+      "employee_ids" : [ ]
+    } ] ],
+    "redacted" : [ null, "[সিনথেটিক [PERSON_1]: কাল্পনিক নাম ও সংখ্যা, প্রকৃত চুক্তি নয়। ShromikAI পরীক্ষার জন্য দলের লেখা।]\nনিয়োগপত্র ও চাকরির চুক্তি\nএই চুক্তি ২০২৬ সালের ১ জানুয়ারি তারিখে [ORG_1] (ঠিকানা: [ADDRESS_1]), অতঃপর \"মালিক\", এবং [PERSON_2] (জাতীয় পরিচয়পত্র নং [NID_1], মোবাইল [PHONE_1], ইমেইল [EMAIL_1]), অতঃপর \"শ্রমিক\"-এর মধ্যে সম্পাদিত হলো।\n১. নিয়োগ ও পদ\n(ক) মালিক শ্রমিককে সেলাই অপারেটর পদে নিয়োগ দিলেন এবং শ্রমিক কর্মস্থল হিসেবে কাল্পনিকপুর কারখানা মেনে নিলেন।\n(খ) মালিক প্রয়োজনে যেকোনো সময় শ্রমিককে অন্য যেকোনো কাজে বা অন্য কারখানায় বদলি করতে পারবেন। [EMPLOYEE_ID_1]\n২. শিক্ষানবিশকাল শ্রমিকের শিক্ষানবিশকাল ১২ মাস হবে। এই সময়ে মালিক কোনো কারণ বা নোটিশ ছাড়াই চাকরি শেষ করতে পারবেন।\n৩. মজুরি শ্রমিকের মাসিক মোট মজুরি ১৫,০০০ টাকা। মজুরির কোনো বার্ষিক বৃদ্ধি নিশ্চিত নয়।\n৪. মজুরি পরিশোধ ও কর্তন মজুরি পরবর্তী মাসের ২০ তারিখের মধ্যে পরিশোধ করা হবে। মালিক যেকোনো ক্ষতির জন্য যেকোনো পরিমাণ টাকা মজুরি থেকে কেটে নিতে পারবেন।\n৫. কর্মঘণ্টা ও অতিরিক্ত সময় শ্রমিক দৈনিক ১২ ঘণ্টা কাজ করবেন এবং সপ্তাহে সাত দিন কাজ করতে বাধ্য থাকবেন। অতিরিক্ত সময়ের জন্য আলাদা কোনো মজুরি দেওয়া হবে না। [EMPLOYEE_ID_1]\n৬. ছুটি শ্রমিক বছরে মাত্র ৫ দিন ছুটি পাবেন। ছুটি মালিকের অনুমতিসাপেক্ষে।\n৭. নোটিশ ও চাকরি অবসান মালিক ১ দিনের নোটিশে বা নোটিশ ছাড়াই শ্রমিককে ছাঁটাই করতে পারবেন। শ্রমিক চাকরি ছাড়তে চাইলে ৯০ দিনের নোটিশ দেবেন, নতুবা তিন মাসের মজুরি ক্ষতিপূরণ দেবেন।\n৮. গোপনীয়তা ও প্রতিযোগিতা নিষেধ চাকরি শেষ হওয়ার পর ৫ বছর শ্রমিক বাংলাদেশের কোনো গার্মেন্টস প্রতিষ্ঠানে কাজ করতে পারবেন না। [EMPLOYEE_ID_1]\n৯. বিরোধ নিষ্পত্তি সকল বিরোধ কেবল মালিকের নির্ধারিত সালিশকারীর মাধ্যমে নিষ্পত্তি হবে এবং শ্রমিক আদালতে যাওয়ার অধিকার ত্যাগ করলেন।\n১০. সাধারণ শর্ত এই চুক্তির কোনো অংশ অবৈধ হলেও বাকি অংশ বলবৎ থাকবে।\nস্বাক্ষর: মালিকের পক্ষে [PERSON_3] [PERSON_4]; শ্রমিক: [PERSON_2]। সাক্ষী: [PERSON_5] [PERSON_6]।", null ],
+    "failed" : 2,
+    "failure" : "LocalModelUnavailableException"
+  }, {
+    "id" : "syn-bn-02",
+    "chunks" : 1,
+    "ms" : [ 18402, 20647 ],
+    "failedMs" : [ 60013 ],
+    "failureKinds" : [ "ModelTimeoutException: ollama-timeout" ],
+    "answers" : [ [ ], [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "নমুনা সুপারশপ", "সালমা নকল চৌধুরী", "আবদুল নকল মিয়া" ],
+      "organisations" : [ ],
+      "addresses" : [ "দোকান ৭, কাল্পনিক বাজার, নকলগঞ্জ" ],
+      "employee_ids" : [ "ZQXJ-CANARY-5E6F7A8B" ]
+    } ], [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "নমুনা সুপারশপ", "সালমা নকল চৌধুরী", "আবদুল নকল মিয়া" ],
+      "organisations" : [ ],
+      "addresses" : [ "দোকান ৭, কাল্পনিক বাজার, নকলগঞ্জ" ],
+      "employee_ids" : [ "ZQXJ-CANARY-5E6F7A8B" ]
+    } ] ],
+    "redacted" : [ null, "[সিনথেটিক [PERSON_1]: কাল্পনিক নাম ও সংখ্যা, প্রকৃত চুক্তি নয়। ShromikAI পরীক্ষার জন্য দলের লেখা।]\nবিক্রয় সহকারী নিয়োগের চুক্তিপত্র\nএই চুক্তি ২০২৬ সালের ১৫ ফেব্রুয়ারি তারিখে [PERSON_2] (ঠিকানা: [ADDRESS_1]), অতঃপর \"নিয়োগকর্তা\", এবং জনাব [PERSON_3] (জাতীয় পরিচয়পত্র নং [NID_1], মোবাইল [PHONE_1]), অতঃপর \"কর্মচারী\"-এর মধ্যে সম্পাদিত হলো।\n১. নিয়োগ নিয়োগকর্তা কর্মচারীকে বিক্রয় সহকারী পদে নিয়োগ দিলেন। কর্মচারী নিয়োগকর্তার সকল নির্দেশ বিনা প্রশ্নে মানবেন।\n২. মজুরি মাসিক বেতন ১২,০০০ টাকা। এর মধ্যে সব ভাতা অন্তর্ভুক্ত।\n৩. কর্মঘণ্টা কর্মচারী প্রতিদিন সকাল ৮টা থেকে রাত ১০টা পর্যন্ত দোকানে থাকবেন। [EMPLOYEE_ID_1]\n৪. সাপ্তাহিক ছুটি সপ্তাহে কোনো নির্দিষ্ট ছুটির দিন থাকবে না; ছুটি নিয়োগকর্তার সুবিধামতো দেওয়া হবে।\n৫. অসুস্থতা ও মাতৃত্বকালীন ছুটি অসুস্থতার কারণে অনুপস্থিত থাকলে সেই দিনগুলোর বেতন কাটা হবে। নারী কর্মচারীর জন্য কোনো মাতৃত্বকালীন ছুটি নেই।\n৬. জামানত কর্মচারী যোগদানের সময় ২০,০০০ টাকা জামানত দেবেন, যা চাকরি ছাড়লে ফেরত দেওয়া হবে না। [EMPLOYEE_ID_1]\n৭. চাকরি অবসান নিয়োগকর্তা যেকোনো সময় কোনো কারণ না দেখিয়ে চাকরি শেষ করতে পারবেন এবং কোনো পাওনা পরিশোধ বাধ্যতামূলক নয়।\n৮. বিরোধ নিষ্পত্তি এই চুক্তি সংক্রান্ত সকল বিরোধ কেবল নিয়োগকর্তার পছন্দের স্থানে নিষ্পত্তি হবে। [EMPLOYEE_ID_1]\nস্বাক্ষর: নিয়োগকর্তার পক্ষে [PERSON_4]; কর্মচারী: [PERSON_3]।", "[সিনথেটিক [PERSON_1]: কাল্পনিক নাম ও সংখ্যা, প্রকৃত চুক্তি নয়। ShromikAI পরীক্ষার জন্য দলের লেখা।]\nবিক্রয় সহকারী নিয়োগের চুক্তিপত্র\nএই চুক্তি ২০২৬ সালের ১৫ ফেব্রুয়ারি তারিখে [PERSON_2] (ঠিকানা: [ADDRESS_1]), অতঃপর \"নিয়োগকর্তা\", এবং জনাব [PERSON_3] (জাতীয় পরিচয়পত্র নং [NID_1], মোবাইল [PHONE_1]), অতঃপর \"কর্মচারী\"-এর মধ্যে সম্পাদিত হলো।\n১. নিয়োগ নিয়োগকর্তা কর্মচারীকে বিক্রয় সহকারী পদে নিয়োগ দিলেন। কর্মচারী নিয়োগকর্তার সকল নির্দেশ বিনা প্রশ্নে মানবেন।\n২. মজুরি মাসিক বেতন ১২,০০০ টাকা। এর মধ্যে সব ভাতা অন্তর্ভুক্ত।\n৩. কর্মঘণ্টা কর্মচারী প্রতিদিন সকাল ৮টা থেকে রাত ১০টা পর্যন্ত দোকানে থাকবেন। [EMPLOYEE_ID_1]\n৪. সাপ্তাহিক ছুটি সপ্তাহে কোনো নির্দিষ্ট ছুটির দিন থাকবে না; ছুটি নিয়োগকর্তার সুবিধামতো দেওয়া হবে।\n৫. অসুস্থতা ও মাতৃত্বকালীন ছুটি অসুস্থতার কারণে অনুপস্থিত থাকলে সেই দিনগুলোর বেতন কাটা হবে। নারী কর্মচারীর জন্য কোনো মাতৃত্বকালীন ছুটি নেই।\n৬. জামানত কর্মচারী যোগদানের সময় ২০,০০০ টাকা জামানত দেবেন, যা চাকরি ছাড়লে ফেরত দেওয়া হবে না। [EMPLOYEE_ID_1]\n৭. চাকরি অবসান নিয়োগকর্তা যেকোনো সময় কোনো কারণ না দেখিয়ে চাকরি শেষ করতে পারবেন এবং কোনো পাওনা পরিশোধ বাধ্যতামূলক নয়।\n৮. বিরোধ নিষ্পত্তি এই চুক্তি সংক্রান্ত সকল বিরোধ কেবল নিয়োগকর্তার পছন্দের স্থানে নিষ্পত্তি হবে। [EMPLOYEE_ID_1]\nস্বাক্ষর: নিয়োগকর্তার পক্ষে [PERSON_4]; কর্মচারী: [PERSON_3]।" ],
+    "failed" : 1,
+    "failure" : "LocalModelUnavailableException"
+  }, {
+    "id" : "syn-bn-03",
+    "chunks" : 1,
+    "ms" : [ 20493, 22998 ],
+    "failedMs" : [ 60016 ],
+    "failureKinds" : [ "ModelTimeoutException: ollama-timeout" ],
+    "answers" : [ [ ], [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "সাদিয়া ডামি আহমেদ", "স্বাক্ষর: কর্মচারী: সাদিয়া ডামি আহমেদ" ],
+      "organisations" : [ "ডেমো টেক সলিউশনস" ],
+      "addresses" : [ "বাড়ি ৩, সড়ক ৫, ডামিনগর" ],
+      "employee_ids" : [ "ZQXJ-CANARY-9C0D1E2F" ]
+    } ], [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "সাদিয়া ডামি আহমেদ", "স্বাক্ষর: কর্মচারী: সাদিয়া ডামি আহমেদ" ],
+      "organisations" : [ "ডেমো টেক সলিউশনস" ],
+      "addresses" : [ "বাড়ি ৩, সড়ক ৫, ডামিনগর" ],
+      "employee_ids" : [ "ZQXJ-CANARY-9C0D1E2F" ]
+    } ] ],
+    "redacted" : [ null, "[সিনথেটিক নমুনা: কাল্পনিক নাম ও সংখ্যা, প্রকৃত চুক্তি নয়। ShromikAI পরীক্ষার জন্য দলের লেখা।]\nপ্রযুক্তি সহায়তা কর্মকর্তা নিয়োগের চুক্তি\nএই চুক্তি ২০২৬ সালের ১০ মার্চ তারিখে [ORG_1] (ঠিকানা: [ADDRESS_1]) এবং মিস [PERSON_1] (পাসপোর্ট নং [PASSPORT_1], জন্ম তারিখ: [DOB_1], ইমেইল [EMAIL_1]) এর মধ্যে সম্পাদিত হলো।\n১) নিয়োগ ও দায়িত্ব [PERSON_1] প্রযুক্তি সহায়তা কর্মকর্তা হিসেবে কাজ করবেন এবং কোম্পানি যেকোনো সময় দায়িত্ব বদলাতে পারবে।\n২) মজুরি ও বোনাস মাসিক মজুরি ৩৫,০০০ টাকা। বোনাস সম্পূর্ণ কোম্পানির ইচ্ছাধীন। [EMPLOYEE_ID_1]\n৩) কর্মঘণ্টা কর্মঘণ্টা সপ্তাহে ৬০ ঘণ্টা, এর অতিরিক্ত কাজের জন্য আলাদা মজুরি নেই।\n৪) শিক্ষানবিশকাল প্রথম ৬ মাস শিক্ষানবিশকাল; এই সময়ে কোনো ছুটি প্রাপ্য নয়।\n৫) বিদায় ও নোটিশ কোম্পানি ৭ দিনের নোটিশে চাকরি শেষ করতে পারবে; কর্মচারীকে ৬০ দিনের নোটিশ দিতে হবে। [EMPLOYEE_ID_1]\n৬) বুদ্ধিবৃত্তিক সম্পদ কর্মচারীর তৈরি সকল কাজ, এমনকি অফিস সময়ের বাইরে ও ব্যক্তিগত যন্ত্রে করা কাজও, কোম্পানির সম্পত্তি হবে।\n৭) গোপনীয়তা কর্মচারী চিরকাল কোম্পানির সকল তথ্য গোপন রাখবেন। [EMPLOYEE_ID_1]\n৮) প্রতিযোগিতা নিষেধ চাকরি ছাড়ার পর ৩ বছর কোনো প্রযুক্তি প্রতিষ্ঠানে কাজ করা যাবে না।\n৯) প্রযোজ্য আইন ও বিরোধ বিরোধ ঢাকার একটি বেসরকারি সালিশে নিষ্পত্তি হবে এবং খরচ কর্মচারী বহন করবেন।\nস্বাক্ষর: কোম্পানির পক্ষে ডেমো পরিচালক; কর্মচারী: [PERSON_1]।", "[সিনথেটিক নমুনা: কাল্পনিক নাম ও সংখ্যা, প্রকৃত চুক্তি নয়। ShromikAI পরীক্ষার জন্য দলের লেখা।]\nপ্রযুক্তি সহায়তা কর্মকর্তা নিয়োগের চুক্তি\nএই চুক্তি ২০২৬ সালের ১০ মার্চ তারিখে [ORG_1] (ঠিকানা: [ADDRESS_1]) এবং মিস [PERSON_1] (পাসপোর্ট নং [PASSPORT_1], জন্ম তারিখ: [DOB_1], ইমেইল [EMAIL_1]) এর মধ্যে সম্পাদিত হলো।\n১) নিয়োগ ও দায়িত্ব [PERSON_1] প্রযুক্তি সহায়তা কর্মকর্তা হিসেবে কাজ করবেন এবং কোম্পানি যেকোনো সময় দায়িত্ব বদলাতে পারবে।\n২) মজুরি ও বোনাস মাসিক মজুরি ৩৫,০০০ টাকা। বোনাস সম্পূর্ণ কোম্পানির ইচ্ছাধীন। [EMPLOYEE_ID_1]\n৩) কর্মঘণ্টা কর্মঘণ্টা সপ্তাহে ৬০ ঘণ্টা, এর অতিরিক্ত কাজের জন্য আলাদা মজুরি নেই।\n৪) শিক্ষানবিশকাল প্রথম ৬ মাস শিক্ষানবিশকাল; এই সময়ে কোনো ছুটি প্রাপ্য নয়।\n৫) বিদায় ও নোটিশ কোম্পানি ৭ দিনের নোটিশে চাকরি শেষ করতে পারবে; কর্মচারীকে ৬০ দিনের নোটিশ দিতে হবে। [EMPLOYEE_ID_1]\n৬) বুদ্ধিবৃত্তিক সম্পদ কর্মচারীর তৈরি সকল কাজ, এমনকি অফিস সময়ের বাইরে ও ব্যক্তিগত যন্ত্রে করা কাজও, কোম্পানির সম্পত্তি হবে।\n৭) গোপনীয়তা কর্মচারী চিরকাল কোম্পানির সকল তথ্য গোপন রাখবেন। [EMPLOYEE_ID_1]\n৮) প্রতিযোগিতা নিষেধ চাকরি ছাড়ার পর ৩ বছর কোনো প্রযুক্তি প্রতিষ্ঠানে কাজ করা যাবে না।\n৯) প্রযোজ্য আইন ও বিরোধ বিরোধ ঢাকার একটি বেসরকারি সালিশে নিষ্পত্তি হবে এবং খরচ কর্মচারী বহন করবেন।\nস্বাক্ষর: কোম্পানির পক্ষে ডেমো পরিচালক; কর্মচারী: [PERSON_1]।" ],
+    "failed" : 1,
+    "failure" : "LocalModelUnavailableException"
+  }, {
+    "id" : "syn-en-01",
+    "chunks" : 2,
+    "ms" : [ 45189, 16310, 18712 ],
+    "failedMs" : [ ],
+    "failureKinds" : [ ],
+    "answers" : [ [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Imran Sample Khan", "Tania Sample Rahman", "Laila Sample Begum" ],
+      "organisations" : [ ],
+      "addresses" : [ ],
+      "employee_ids" : [ "ZQXJ-CANARY-3A4B5C6D" ]
+    }, {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Ms. Tania Sample Rahman" ],
+      "organisations" : [ "Sample Knitwear Ltd." ],
+      "addresses" : [ "Plot 4, Fictional EPZ, Fakeville" ],
+      "employee_ids" : [ "ZQXJ-CANARY-3A4B5C6D" ]
+    } ], [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Imran Sample Khan", "Tania Sample Rahman", "Laila Sample Begum" ],
+      "organisations" : [ ],
+      "addresses" : [ ],
+      "employee_ids" : [ "ZQXJ-CANARY-3A4B5C6D" ]
+    }, {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Ms. Tania Sample Rahman" ],
+      "organisations" : [ "Sample Knitwear Ltd." ],
+      "addresses" : [ "Plot 4, Fictional EPZ, Fakeville" ],
+      "employee_ids" : [ "ZQXJ-CANARY-3A4B5C6D" ]
+    } ], [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Imran Sample Khan", "Tania Sample Rahman", "Laila Sample Begum" ],
+      "organisations" : [ ],
+      "addresses" : [ ],
+      "employee_ids" : [ ]
+    }, {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Ms. Tania Sample Rahman" ],
+      "organisations" : [ "Sample Knitwear Ltd." ],
+      "addresses" : [ "Plot 4, Fictional EPZ, Fakeville" ],
+      "employee_ids" : [ "ZQXJ-CANARY-3A4B5C6D" ]
+    } ] ],
+    "redacted" : [ "[SYNTHETIC [PERSON_1]: invented names and numbers, not a real contract. Written by the team for ShromikAI tests.]\nEMPLOYMENT AGREEMENT\nThis agreement is made on 1 April 2026 between [ORG_1] (address: [ADDRESS_1]), the \"Employer\", and [PERSON_2] (NID No: [NID_1], mobile [PHONE_1], email [EMAIL_1]), the \"Worker\".\n1. Appointment and duties\n(a) The Employer appoints the Worker as a quality inspector at the Fakeville factory.\n(b) The Worker agrees to perform any other duty or work at any location that the Employer directs from time to time.\n2. Probation The Worker serves a probation period of 12 months. During probation the Employer may end the employment at any moment without notice or reason. [EMPLOYEE_ID_1]\n3. Wages The monthly gross wage is BDT 16,000. The Employer may reduce the wage at its sole discretion.\n4. Payment and deductions Wages are paid by the 25th day of the following month. The Employer may deduct any amount from wages for any loss, as it decides.\n5. Working hours and overtime\n(a) The Worker works 11 hours a day, six days a week.\n(b) Overtime is not paid separately; the wage already includes all extra hours. [EMPLOYEE_ID_1]\n6. Leave\ni. The Worker gets 6 days of paid leave per year.\nii. Maternity leave is not provided under this agreement.\n7. Termination and notice The Employer may terminate with 24 hours' notice. The Worker must give 90 days' notice or forfeit all unpaid wages.\n8. Confidentiality and non-compete For 4 years after leaving, the Worker may not work for any garment or knitwear business in Bangladesh. [EMPLOYEE_ID_1]\n9. Dispute resolution All disputes go only to an arbitrator chosen by the Employer, and the Worker waives the right to go to any court or labour tribunal.\n10. General If any part of this agreement is invalid, the rest remains in force.\nSigned for the Employer by [PERSON_3]; the Worker: [PERSON_4]. Witness: [PERSON_5].", "[SYNTHETIC [PERSON_1]: invented names and numbers, not a real contract. Written by the team for ShromikAI tests.]\nEMPLOYMENT AGREEMENT\nThis agreement is made on 1 April 2026 between [ORG_1] (address: [ADDRESS_1]), the \"Employer\", and [PERSON_2] (NID No: [NID_1], mobile [PHONE_1], email [EMAIL_1]), the \"Worker\".\n1. Appointment and duties\n(a) The Employer appoints the Worker as a quality inspector at the Fakeville factory.\n(b) The Worker agrees to perform any other duty or work at any location that the Employer directs from time to time.\n2. Probation The Worker serves a probation period of 12 months. During probation the Employer may end the employment at any moment without notice or reason. [EMPLOYEE_ID_1]\n3. Wages The monthly gross wage is BDT 16,000. The Employer may reduce the wage at its sole discretion.\n4. Payment and deductions Wages are paid by the 25th day of the following month. The Employer may deduct any amount from wages for any loss, as it decides.\n5. Working hours and overtime\n(a) The Worker works 11 hours a day, six days a week.\n(b) Overtime is not paid separately; the wage already includes all extra hours. [EMPLOYEE_ID_1]\n6. Leave\ni. The Worker gets 6 days of paid leave per year.\nii. Maternity leave is not provided under this agreement.\n7. Termination and notice The Employer may terminate with 24 hours' notice. The Worker must give 90 days' notice or forfeit all unpaid wages.\n8. Confidentiality and non-compete For 4 years after leaving, the Worker may not work for any garment or knitwear business in Bangladesh. [EMPLOYEE_ID_1]\n9. Dispute resolution All disputes go only to an arbitrator chosen by the Employer, and the Worker waives the right to go to any court or labour tribunal.\n10. General If any part of this agreement is invalid, the rest remains in force.\nSigned for the Employer by [PERSON_3]; the Worker: [PERSON_4]. Witness: [PERSON_5].", "[SYNTHETIC [PERSON_1]: invented names and numbers, not a real contract. Written by the team for ShromikAI tests.]\nEMPLOYMENT AGREEMENT\nThis agreement is made on 1 April 2026 between [ORG_1] (address: [ADDRESS_1]), the \"Employer\", and [PERSON_2] (NID No: [NID_1], mobile [PHONE_1], email [EMAIL_1]), the \"Worker\".\n1. Appointment and duties\n(a) The Employer appoints the Worker as a quality inspector at the Fakeville factory.\n(b) The Worker agrees to perform any other duty or work at any location that the Employer directs from time to time.\n2. Probation The Worker serves a probation period of 12 months. During probation the Employer may end the employment at any moment without notice or reason. [EMPLOYEE_ID_1]\n3. Wages The monthly gross wage is BDT 16,000. The Employer may reduce the wage at its sole discretion.\n4. Payment and deductions Wages are paid by the 25th day of the following month. The Employer may deduct any amount from wages for any loss, as it decides.\n5. Working hours and overtime\n(a) The Worker works 11 hours a day, six days a week.\n(b) Overtime is not paid separately; the wage already includes all extra hours. [EMPLOYEE_ID_1]\n6. Leave\ni. The Worker gets 6 days of paid leave per year.\nii. Maternity leave is not provided under this agreement.\n7. Termination and notice The Employer may terminate with 24 hours' notice. The Worker must give 90 days' notice or forfeit all unpaid wages.\n8. Confidentiality and non-compete For 4 years after leaving, the Worker may not work for any garment or knitwear business in Bangladesh. [EMPLOYEE_ID_1]\n9. Dispute resolution All disputes go only to an arbitrator chosen by the Employer, and the Worker waives the right to go to any court or labour tribunal.\n10. General If any part of this agreement is invalid, the rest remains in force.\nSigned for the Employer by [PERSON_3]; the Worker: [PERSON_4]. Witness: [PERSON_5]." ],
+    "failed" : 0
+  }, {
+    "id" : "syn-en-02",
+    "chunks" : 2,
+    "ms" : [ 27443, 19293, 18476 ],
+    "failedMs" : [ ],
+    "failureKinds" : [ ],
+    "answers" : [ [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Nasrin Demo Akter", "Karim Demo Hossain", "Faruk Demo Mia" ],
+      "organisations" : [ "Company" ],
+      "addresses" : [ ],
+      "employee_ids" : [ ]
+    }, {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Mr. Karim Demo Hossain" ],
+      "organisations" : [ "Demo Guard Services" ],
+      "addresses" : [ "House 9, Road 2, Mockpara" ],
+      "employee_ids" : [ "NID No: 98765432109876543" ]
+    } ], [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Nasrin Demo Akter", "Karim Demo Hossain", "Faruk Demo Mia" ],
+      "organisations" : [ "Company" ],
+      "addresses" : [ ],
+      "employee_ids" : [ ]
+    }, {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Mr. Karim Demo Hossain" ],
+      "organisations" : [ "Demo Guard Services" ],
+      "addresses" : [ "House 9, Road 2, Mockpara" ],
+      "employee_ids" : [ "NID No: 98765432109876543" ]
+    } ], [ {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Nasrin Demo Akter", "Karim Demo Hossain", "Faruk Demo Mia" ],
+      "organisations" : [ "Company" ],
+      "addresses" : [ ],
+      "employee_ids" : [ ]
+    }, {
+      "status" : "OK",
+      "reason" : "NONE",
+      "persons" : [ "Mr. Karim Demo Hossain" ],
+      "organisations" : [ "Demo Guard Services" ],
+      "addresses" : [ "House 9, Road 2, Mockpara" ],
+      "employee_ids" : [ "NID No: 98765432109876543" ]
+    } ] ],
+    "redacted" : [ "[SYNTHETIC SAMPLE: invented names and numbers, not a real contract. Written by the team for ShromikAI tests.]\nSECURITY GUARD SERVICE CONTRACT\nThis contract is made on 20 May 2026 between [ORG_1] (address: [ADDRESS_1]), the \"Company\", and [PERSON_1] ([EMPLOYEE_ID_1], phone [PHONE_1], email [EMAIL_1]), the \"Guard\".\n1. Engagement The Company engages the Guard as a security guard and may post the Guard at any client site in the country at any time.\n2. Salary The monthly salary is BDT 11,000, from which uniform and equipment costs are deducted every month. ZQXJ-CANARY-7B8C9D0E\n3. Hours of work The Guard works 12 hours a day for 30 days a month. No extra payment is made for night shifts or extra hours.\n4. Weekly rest and holidays The Guard has no weekly rest day and no public holidays unless the client site is closed.\n5. Probation The first 9 months are probation, during which the salary is 70 percent of the stated salary. ZQXJ-CANARY-7B8C9D0E\n6. Injury and sickness If the Guard is injured or ill, the Company has no duty to pay medical costs or wages for absent days.\n7. Notice and termination The Company may end this contract at any time without notice. The Guard needs the Company's written permission to resign. ZQXJ-CANARY-7B8C9D0E\n8. Non-competition For 3 years after leaving, the Guard may not work for any security company.\n9. Governing law and disputes Any dispute is decided by the Company's manager, and that decision is final.\nSigned for the Company by [PERSON_2]; the Guard: [PERSON_3]. Witness: [PERSON_4].", "[SYNTHETIC SAMPLE: invented names and numbers, not a real contract. Written by the team for ShromikAI tests.]\nSECURITY GUARD SERVICE CONTRACT\nThis contract is made on 20 May 2026 between [ORG_1] (address: [ADDRESS_1]), the \"Company\", and [PERSON_1] ([EMPLOYEE_ID_1], phone [PHONE_1], email [EMAIL_1]), the \"Guard\".\n1. Engagement The Company engages the Guard as a security guard and may post the Guard at any client site in the country at any time.\n2. Salary The monthly salary is BDT 11,000, from which uniform and equipment costs are deducted every month. ZQXJ-CANARY-7B8C9D0E\n3. Hours of work The Guard works 12 hours a day for 30 days a month. No extra payment is made for night shifts or extra hours.\n4. Weekly rest and holidays The Guard has no weekly rest day and no public holidays unless the client site is closed.\n5. Probation The first 9 months are probation, during which the salary is 70 percent of the stated salary. ZQXJ-CANARY-7B8C9D0E\n6. Injury and sickness If the Guard is injured or ill, the Company has no duty to pay medical costs or wages for absent days.\n7. Notice and termination The Company may end this contract at any time without notice. The Guard needs the Company's written permission to resign. ZQXJ-CANARY-7B8C9D0E\n8. Non-competition For 3 years after leaving, the Guard may not work for any security company.\n9. Governing law and disputes Any dispute is decided by the Company's manager, and that decision is final.\nSigned for the Company by [PERSON_2]; the Guard: [PERSON_3]. Witness: [PERSON_4].", "[SYNTHETIC SAMPLE: invented names and numbers, not a real contract. Written by the team for ShromikAI tests.]\nSECURITY GUARD SERVICE CONTRACT\nThis contract is made on 20 May 2026 between [ORG_1] (address: [ADDRESS_1]), the \"Company\", and [PERSON_1] ([EMPLOYEE_ID_1], phone [PHONE_1], email [EMAIL_1]), the \"Guard\".\n1. Engagement The Company engages the Guard as a security guard and may post the Guard at any client site in the country at any time.\n2. Salary The monthly salary is BDT 11,000, from which uniform and equipment costs are deducted every month. ZQXJ-CANARY-7B8C9D0E\n3. Hours of work The Guard works 12 hours a day for 30 days a month. No extra payment is made for night shifts or extra hours.\n4. Weekly rest and holidays The Guard has no weekly rest day and no public holidays unless the client site is closed.\n5. Probation The first 9 months are probation, during which the salary is 70 percent of the stated salary. ZQXJ-CANARY-7B8C9D0E\n6. Injury and sickness If the Guard is injured or ill, the Company has no duty to pay medical costs or wages for absent days.\n7. Notice and termination The Company may end this contract at any time without notice. The Guard needs the Company's written permission to resign. ZQXJ-CANARY-7B8C9D0E\n8. Non-competition For 3 years after leaving, the Guard may not work for any security company.\n9. Governing law and disputes Any dispute is decided by the Company's manager, and that decision is final.\nSigned for the Company by [PERSON_2]; the Guard: [PERSON_3]. Witness: [PERSON_4]." ],
+    "failed" : 0
+  } ],
+  "memory" : {
+    "kernelPeakBytes" : 6830018560,
+    "sampledPeakAnonBytes" : 6074621952,
+    "sampledPeakCurrentBytes" : 6812393472
+  },
+  "finishedAt" : "2026-12-11T06:56:27.864731Z"
+}
