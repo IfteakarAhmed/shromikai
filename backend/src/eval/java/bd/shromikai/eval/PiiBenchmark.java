@@ -79,7 +79,8 @@ public final class PiiBenchmark {
     Path out = Path.of(args.get("out"));
 
     CopyOnWriteArrayList<JsonNode> captured = new CopyOnWriteArrayList<>();
-    ModelGateway gateway = gateway(model, url, captured);
+    CopyOnWriteArrayList<String> failures = new CopyOnWriteArrayList<>();
+    ModelGateway gateway = gateway(model, url, captured, failures);
     RoleWordAllowlist roleWords = RoleWordAllowlist.bundled();
     PrivacyShield shield =
         new PrivacyShield(
@@ -148,6 +149,7 @@ public final class PiiBenchmark {
       cn.put("chunks", LocalEntityExtractor.chunks(String.join("\n\n", paragraphs.get(c))).size());
       cn.putArray("ms");
       cn.putArray("failedMs");
+      cn.putArray("failureKinds");
       cn.putArray("answers");
       cn.putArray("redacted");
       cn.put("failed", 0);
@@ -156,6 +158,7 @@ public final class PiiBenchmark {
       for (int c = 0; c < ids.size(); c++) {
         ObjectNode cn = (ObjectNode) contractsNode.get(c);
         captured.clear();
+        failures.clear();
         PlaceholderMap map = new PlaceholderMap("bench-" + ids.get(c));
         long t0 = System.nanoTime();
         String redacted = null;
@@ -169,6 +172,10 @@ public final class PiiBenchmark {
         long ms = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - t0);
         map.clear();
         ((ArrayNode) cn.get(redacted == null ? "failedMs" : "ms")).add(ms);
+        if (redacted == null) {
+          ((ArrayNode) cn.get("failureKinds"))
+              .add(String.join(" | ", new java.util.TreeSet<>(failures)));
+        }
         ArrayNode answers = ((ArrayNode) cn.get("answers")).addArray();
         captured.forEach(answers::add);
         ((ArrayNode) cn.get("redacted"))
@@ -218,7 +225,10 @@ public final class PiiBenchmark {
   }
 
   private static ModelGateway gateway(
-      String model, String url, CopyOnWriteArrayList<JsonNode> captured) {
+      String model,
+      String url,
+      CopyOnWriteArrayList<JsonNode> captured,
+      CopyOnWriteArrayList<String> failures) {
     OllamaChatAdapter ollama = OllamaChatAdapter.forServer(url, model, JSON);
     ChatPort recording =
         new ChatPort() {
@@ -229,9 +239,14 @@ public final class PiiBenchmark {
 
           @Override
           public ChatResponse call(ChatRequest request) {
-            ChatResponse response = ollama.call(request);
-            captured.add(response.output());
-            return response;
+            try {
+              ChatResponse response = ollama.call(request);
+              captured.add(response.output());
+              return response;
+            } catch (RuntimeException e) {
+              failures.add(e.getClass().getSimpleName() + ": " + e.getMessage());
+              throw e;
+            }
           }
         };
     ShromikaiProperties.Models models =

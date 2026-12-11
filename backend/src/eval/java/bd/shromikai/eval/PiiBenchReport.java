@@ -101,6 +101,8 @@ public final class PiiBenchReport {
     timing(md, out, runs);
     quality(md, out, runs, gold);
     perContract(md, runs);
+    environment(md, out, runs, dir);
+    failures(md, runs, dir);
     notes(md, runs);
 
     Path reports = root.resolve("eval/reports");
@@ -331,6 +333,163 @@ public final class PiiBenchReport {
       md.append("\n");
     }
     md.append("\n");
+  }
+
+  /** Machine, Docker VM, power, thermal, swap and OOM state per configuration (env files). */
+  private static void environment(StringBuilder md, ObjectNode out, List<Run> runs, Path dir)
+      throws IOException {
+    md.append("## Run environment and resource events\n\n");
+    md.append(
+            "Read from `<label>.env.json` written by `scripts/bench-pii-model.sh` before and after ")
+        .append(
+            "each run. Ollama ran in Docker on a Mac, CPU only. A failure in a configuration whose ")
+        .append(
+            "container was OOM-killed or that swapped is **not** a normal fail-closed outcome and is ")
+        .append("listed here instead.\n\n");
+    md.append(
+        "| Configuration | Docker VM | Model volume | Container state | OOM events | Swap in container (peak) | VM pages swapped in/out during run | Host swap before → after | Power before → after | Thermal / CPU speed limit |\n");
+    md.append("|---|---|---|---|---|---|---|---|---|---|\n");
+    ArrayNode arr = out.putArray("environment");
+    for (Run r : runs) {
+      Path f = dir.resolve(r.label + ".env.json");
+      if (!Files.exists(f)) {
+        md.append("| `").append(r.label).append("` | no environment file | | | | | | | | |\n");
+        continue;
+      }
+      JsonNode e = JSON.readTree(f.toFile());
+      arr.add(e);
+      String cg = e.path("cgroup").asText();
+      String oomKill = field(cg, "oom_kill");
+      String oom = field(cg, "oom");
+      String swapPeak = field(cg, "swap_peak");
+      JsonNode b = e.path("before");
+      JsonNode a = e.path("after");
+      String samples = String.join(" ", jsonList(e.path("samples")));
+      boolean throttled = samples.matches("(?s).*CPU_Speed_Limit\\s*=\\s*(?!100\\b)\\d+.*");
+      md.append(
+          String.format(
+              Locale.ROOT,
+              "| `%s` | %d CPUs, %.1f GiB | %s | %s | oom=%s, oom_kill=%s | %s | %s → %s | %s → %s | %s → %s | %s |%n",
+              r.label,
+              e.path("dockerVm").path("cpus").asInt(),
+              e.path("dockerVm").path("memTotalBytes").asLong() / 1073741824.0,
+              e.path("volumeMount").asText(),
+              e.path("containerState").asText(),
+              oom,
+              oomKill,
+              swapPeak.isEmpty() ? "n/a" : swapPeak + " B",
+              b.path("vm_pswp").asText().trim(),
+              a.path("vm_pswp").asText().trim(),
+              b.path("host_swap")
+                  .asText()
+                  .replaceAll("\\s+", " ")
+                  .replaceAll(".*used = ([^ ]+).*", "$1"),
+              a.path("host_swap")
+                  .asText()
+                  .replaceAll("\\s+", " ")
+                  .replaceAll(".*used = ([^ ]+).*", "$1"),
+              b.path("pmset_batt")
+                  .asText()
+                  .replaceAll(".*InternalBattery[^\\d]*(\\d+%; [a-z ]+).*", "$1")
+                  .replaceAll("Now drawing from '([^']+)'.*", "$1"),
+              a.path("pmset_batt")
+                  .asText()
+                  .replaceAll(".*InternalBattery[^\\d]*(\\d+%; [a-z ]+).*", "$1")
+                  .replaceAll("Now drawing from '([^']+)'.*", "$1"),
+              throttled
+                  ? "CPU speed limit below 100 seen"
+                  : "no throttling reported by `pmset -g therm`"));
+      md.append(
+          String.format(
+              Locale.ROOT,
+              "|  | before: %s | after: %s | caffeinate pid: %s | gradle exit %d | | | | | |%n",
+              b.path("pmset_therm").asText().replaceAll("\\s+", " ").trim(),
+              a.path("pmset_therm").asText().replaceAll("\\s+", " ").trim(),
+              b.path("caffeinate").asText(),
+              e.path("gradleExit").asInt()));
+    }
+    md.append("\n");
+    md.append("Host: ").append(hostLine(dir, runs)).append("\n\n");
+    md.append(
+            "`pmset -g therm` on Apple silicon reports no speed limit unless macOS has recorded a ")
+        .append(
+            "thermal event; it does not expose die temperature, so a fanless MacBook Air can still ")
+        .append(
+            "have throttled without it showing here. Compare the median ms of the passes of one ")
+        .append(
+            "configuration (per-pass timings are in the JSON) before trusting small differences.\n\n");
+  }
+
+  private static String hostLine(Path dir, List<Run> runs) throws IOException {
+    for (Run r : runs) {
+      Path f = dir.resolve(r.label + ".env.json");
+      if (Files.exists(f)) {
+        return "`"
+            + JSON.readTree(f.toFile()).path("before").path("host_model").asText()
+            + "` (model identifier, logical CPUs and bytes of RAM from `sysctl`).";
+      }
+    }
+    return "not recorded.";
+  }
+
+  /** Failed runs per configuration, by cause, kept apart from OOM or swap trouble. */
+  private static void failures(StringBuilder md, List<Run> runs, Path dir) throws IOException {
+    md.append("## Fail-closed runs per configuration\n\n");
+    md.append(
+            "A run fails closed when the local model failed twice on a chunk, so the analysis stops ")
+        .append(
+            "before any cloud call (R-03): nothing leaked, the user gets no result. Cause is the ")
+        .append("exception the Ollama adapter raised.\n\n");
+    md.append(
+        "| Configuration | Failed runs | Of | Causes | Container OOM-killed or swapping? |\n|---|---|---|---|---|\n");
+    for (Run r : runs) {
+      int failed = 0;
+      int total = 0;
+      java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
+      for (JsonNode c : r.node.path("contracts")) {
+        failed += c.path("failedMs").size();
+        total += c.path("failedMs").size() + c.path("ms").size();
+        c.path("failureKinds").forEach(k -> kinds.merge(k.asText(), 1, Integer::sum));
+      }
+      String trouble = "no env file";
+      Path f = dir.resolve(r.label + ".env.json");
+      if (Files.exists(f)) {
+        JsonNode e = JSON.readTree(f.toFile());
+        String cg = e.path("cgroup").asText();
+        String kill = field(cg, "oom_kill");
+        boolean oom =
+            e.path("containerState").asText().contains("oomkilled=true")
+                || (!kill.isEmpty() && !"0".equals(kill));
+        String swap = field(cg, "swap_peak");
+        boolean swapped = !swap.isEmpty() && !"0".equals(swap);
+        trouble =
+            oom
+                ? "**OOM-killed: failures here are not normal fail-closed**"
+                : swapped ? "swapped (container swap peak " + swap + " B)" : "no";
+      }
+      md.append(
+          String.format(
+              Locale.ROOT,
+              "| `%s` | %d | %d | %s | %s |%n",
+              r.label,
+              failed,
+              total,
+              kinds.isEmpty() ? "none" : kinds.toString().replace("|", "/"),
+              trouble));
+    }
+    md.append("\n");
+  }
+
+  private static List<String> jsonList(JsonNode n) {
+    List<String> l = new ArrayList<>();
+    n.forEach(x -> l.add(x.asText()));
+    return l;
+  }
+
+  private static String field(String cgroup, String key) {
+    java.util.regex.Matcher m =
+        java.util.regex.Pattern.compile("(?:^|\\s)" + key + "[ =](\\d+)").matcher(cgroup);
+    return m.find() ? m.group(1) : "";
   }
 
   private static void notes(StringBuilder md, List<Run> runs) {
