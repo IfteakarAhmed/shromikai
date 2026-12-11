@@ -108,6 +108,7 @@
     "payload-too-large": "File is too large",
     "unsupported-media-type": "File type not supported",
     "too-many-pages": "Too many pages",
+    "text-too-long": "This text is too long for this server. The model that protects personal data runs on this server's own hardware and reads a text of up to {{limit}} characters in a reasonable time, so longer texts are not accepted here (yours has {{characters}}). Send a shorter text or only the relevant clauses.",
     "unreadable-document": "Some pages could not be read",
     "not-an-employment-contract": "This does not look like an employment contract",
     "citation-not-verifiable": "Citation failed existence or quote check",

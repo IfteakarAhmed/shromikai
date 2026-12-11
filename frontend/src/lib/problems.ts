@@ -15,7 +15,13 @@ export function describeError(error: unknown, t: TFunction, language: Language):
   if (error instanceof ApiError) {
     const code = error.problem?.code
     if (code !== undefined) {
-      const known = t(`problems.${code}`, { defaultValue: '' })
+      const limit = error.problem?.maxCharacters
+      const length = error.problem?.characters
+      const known = t(`problems.${code}`, {
+        defaultValue: '',
+        limit: typeof limit === 'number' ? formatNumber(limit, language) : '',
+        characters: typeof length === 'number' ? formatNumber(length, language) : '',
+      })
       if (known !== '') {
         const seconds = error.problem?.retryAfterSeconds
         if (typeof seconds === 'number' && seconds > 0) {

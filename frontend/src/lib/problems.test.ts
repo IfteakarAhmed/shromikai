@@ -56,6 +56,20 @@ describe('describeError', () => {
     expect(message).toContain('60')
   })
 
+  it('FR-75 explains the text limit with the limit from the server, in bn and en', () => {
+    const extra = { maxCharacters: 5000, characters: 7210 }
+
+    const en5 = describeError(problem('text-too-long', extra), i18n.getFixedT('en'), 'en')
+    const bn5 = describeError(problem('text-too-long', extra), i18n.getFixedT('bn'), 'bn')
+
+    expect(en5).toContain('5,000')
+    expect(en5.toLowerCase()).toContain('hardware')
+    expect(bn5).toContain('৫,০০০')
+    expect(bn5).not.toBe(en5)
+    expect(bn5).not.toContain('{{')
+    expect(en5).not.toContain('{{')
+  })
+
   it('FR-75 never shows a raw code: unknown codes and network failures get a plain message', () => {
     const t = i18n.getFixedT('en')
 
