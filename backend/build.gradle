@@ -517,6 +517,39 @@ def loadDotEnv = { JavaExec task ->
     }
 }
 
+// Local PII model benchmark (M-25), one configuration per run; no cloud port exists in the process.
+// Use scripts/bench-pii-model.sh, which starts a throwaway Ollama container with a known
+// OLLAMA_NUM_PARALLEL and reads its memory. Writes one result JSON; ./gradlew benchPiiReport
+// turns the result files of a run folder (-PbenchDir=...) into eval/reports/pii-model-benchmark.{md,json}.
+tasks.register('benchPii', JavaExec) {
+    description = 'Runs the local PII model benchmark for one configuration (needs Ollama).'
+    group = 'verification'
+    dependsOn tasks.named('evalClasses')
+    classpath = sourceSets.eval.runtimeClasspath
+    mainClass = 'bd.shromikai.eval.PiiBenchmark'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs '-Dfile.encoding=UTF-8'
+    // Properties carry a bench prefix: a bare -Pmodel collides with Gradle's own project property.
+    def keys = ['model', 'label', 'ollama', 'serverParallel', 'clientParallel', 'passes', 'container', 'out', 'contracts']
+    doFirst {
+        args keys.findAll { project.hasProperty('bench' + it.capitalize()) }.collect { "${it}=${project.property('bench' + it.capitalize())}" }
+        args "root=${repoRoot.absolutePath}"
+    }
+}
+
+tasks.register('benchPiiReport', JavaExec) {
+    description = 'Generates eval/reports/pii-model-benchmark from the result files of a run folder.'
+    group = 'verification'
+    dependsOn tasks.named('evalClasses')
+    classpath = sourceSets.eval.runtimeClasspath
+    mainClass = 'bd.shromikai.eval.PiiBenchReport'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs '-Dfile.encoding=UTF-8'
+    doFirst {
+        args "dir=${project.property('benchDir')}", "root=${repoRoot.absolutePath}"
+    }
+}
+
 tasks.register('embedLaws', JavaExec) {
     description = 'Embeds statute sections that have no up-to-date embedding (bge-m3 on Ollama).'
     group = 'application'

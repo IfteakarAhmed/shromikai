@@ -27,17 +27,33 @@ public final class LocalEntityExtractor {
 
   static final int CHUNK = 1500;
   static final int OVERLAP = 200;
-  static final int PARALLEL = 4;
+
+  /** Chunks sent to Ollama at once; unchanged production value. */
+  public static final int PARALLEL = 4;
+
   static final String PROMPT = "pii-extract";
 
   private final ModelGateway gateway;
   private final RoleWordAllowlist roleWords;
+  private final int parallel;
   private final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
 
   @Autowired
   public LocalEntityExtractor(ModelGateway gateway, RoleWordAllowlist roleWords) {
+    this(gateway, roleWords, PARALLEL);
+  }
+
+  /**
+   * With a chosen number of chunks in flight; used by the model benchmark only (a measurement, the
+   * production value stays {@link #PARALLEL}).
+   */
+  public LocalEntityExtractor(ModelGateway gateway, RoleWordAllowlist roleWords, int parallel) {
+    if (parallel < 1) {
+      throw new IllegalArgumentException("parallel must be at least 1");
+    }
     this.gateway = gateway;
     this.roleWords = roleWords;
+    this.parallel = parallel;
   }
 
   /** With the repository's role-word list (tests that run from {@code backend/}). */
@@ -47,7 +63,7 @@ public final class LocalEntityExtractor {
 
   public LocalEntities extract(String text) {
     List<String> chunks = chunks(text);
-    Semaphore permits = new Semaphore(PARALLEL);
+    Semaphore permits = new Semaphore(parallel);
     List<Future<LocalEntities>> futures = new ArrayList<>();
     for (String chunk : chunks) {
       futures.add(
@@ -106,7 +122,7 @@ public final class LocalEntityExtractor {
   }
 
   /** Chunks of at most {@link #CHUNK} characters overlapping by {@link #OVERLAP}. */
-  static List<String> chunks(String text) {
+  public static List<String> chunks(String text) {
     List<String> out = new ArrayList<>();
     if (text.isBlank()) {
       return out;

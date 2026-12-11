@@ -39,6 +39,31 @@ public final class OllamaChatAdapter implements ChatPort {
   private final ObjectMapper mapper;
   private final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
 
+  /**
+   * An adapter on a given Ollama server without Spring (the model benchmark). Production gets its
+   * adapter from {@code AiConfiguration}; nothing here retries, the gateway does.
+   */
+  public static OllamaChatAdapter forServer(
+      String baseUrl, String defaultModel, ObjectMapper mapper) {
+    ChatModel model =
+        org.springframework.ai.ollama.OllamaChatModel.builder()
+            .ollamaApi(
+                org.springframework.ai.ollama.api.OllamaApi.builder().baseUrl(baseUrl).build())
+            .defaultOptions(
+                org.springframework.ai.ollama.api.OllamaChatOptions.builder()
+                    .model(defaultModel)
+                    .build())
+            .toolCallingManager(
+                org.springframework.ai.model.tool.ToolCallingManager.builder().build())
+            .observationRegistry(io.micrometer.observation.ObservationRegistry.NOOP)
+            .modelManagementOptions(
+                org.springframework.ai.ollama.management.ModelManagementOptions.defaults())
+            .retryTemplate(
+                org.springframework.retry.support.RetryTemplate.builder().maxAttempts(1).build())
+            .build();
+    return new OllamaChatAdapter(model, mapper);
+  }
+
   public OllamaChatAdapter(ChatModel chatModel, ObjectMapper mapper) {
     this.chatModel = chatModel;
     this.mapper = mapper;
