@@ -41,6 +41,10 @@ class PiiBenchReportTest {
     Path root = tmp.resolve("repo");
     Path contracts = Files.createDirectories(root.resolve("eval/contracts/synthetic"));
     Files.createDirectories(root.resolve("eval/reports"));
+    Files.createDirectories(root.resolve("backend/src/main/resources"));
+    Files.writeString(
+        root.resolve("backend/src/main/resources/application.yml"),
+        "shromikai:\n  analysis:\n    hard-timeout: 150s\n");
     for (String id : PiiBenchmark.IDS) {
       Files.copy(
           Path.of("..", "eval", "contracts", "synthetic", id + ".entities.yaml"),
@@ -63,5 +67,55 @@ class PiiBenchReportTest {
     assertThat(md).contains("Can this sample separate `7b-seq` from `3b-seq`?");
     assertThat(md).contains("cannot separate the two models on this metric");
     assertThat(Files.exists(root.resolve("eval/reports/pii-model-benchmark.json"))).isTrue();
+  }
+
+  private static String timed(String label, int parallel, String ms, String failed, int chars) {
+    return """
+        {"label":"%s","model":"m7","ollama":"x","serverParallel":"2","clientParallel":%d,"passes":1,
+         "startedAt":"t","loadAverageBefore":1.5,"cpus":8,
+         "contracts":[{"id":"syn-bn-01","chunks":1,"failed":0,"ms":[%s],"failedMs":[%s],
+           "failureKinds":[],
+           "calls":[[{"chars":%d,"ms":20000,"ok":true},{"chars":%d,"ms":30000,"ok":true},
+                     {"chars":100,"ms":1000,"ok":true}]],
+           "answers":[[{"status":"OK","persons":[],"organisations":[],"addresses":[],
+             "employee_ids":[]}]],
+           "redacted":["x"]}]}
+        """
+        .formatted(label, parallel, ms, failed, chars, chars);
+  }
+
+  @Test
+  void shouldApplyThePreRegisteredRuleAndEstimateTheWorstCaseRedactTime(@TempDir Path tmp)
+      throws Exception {
+    Path root = tmp.resolve("repo");
+    Path contracts = Files.createDirectories(root.resolve("eval/contracts/synthetic"));
+    Files.createDirectories(root.resolve("eval/reports"));
+    Files.createDirectories(root.resolve("backend/src/main/resources"));
+    Files.writeString(
+        root.resolve("backend/src/main/resources/application.yml"),
+        "shromikai:\n  analysis:\n    hard-timeout: 150s\n");
+    for (String id : PiiBenchmark.IDS) {
+      Files.copy(
+          Path.of("..", "eval", "contracts", "synthetic", id + ".entities.yaml"),
+          contracts.resolve(id + ".entities.yaml"));
+    }
+    Path runs = Files.createDirectories(tmp.resolve("runs"));
+    // p1: 1 failed run, median 20000; p2: 0 failed runs but a higher median -> keep 1
+    Files.writeString(
+        runs.resolve("7b-p1.json"), timed("7b-p1", 1, "20000,22000,18000", "60000", 1500));
+    Files.writeString(runs.resolve("7b-p2.json"), timed("7b-p2", 2, "25000,26000,24000", "", 1500));
+
+    PiiBenchReport.main(
+        new String[] {"dir=" + runs, "root=" + root, "out=follow-up", "title=Follow-up"});
+
+    String md = Files.readString(root.resolve("eval/reports/follow-up.md"), StandardCharsets.UTF_8);
+    assertThat(md).startsWith("# Follow-up");
+    assertThat(md).contains("Pre-registered rule", "**Result: the default is 1.**");
+    assertThat(md).contains("cuts 60,000 characters into **46 chunks**");
+    // p1: 46 waves x 30,000 ms max = 1380 s; one in flight cannot fit in 150 s
+    assertThat(md).contains("| `7b-p1` | 1 | 2 |").contains("1380 s").contains("**yes**");
+    // p2: 24 waves
+    assertThat(md).contains("| `7b-p2` | 2 | 2 |");
+    assertThat(md).contains("2 × 90 s = 180 s");
   }
 }

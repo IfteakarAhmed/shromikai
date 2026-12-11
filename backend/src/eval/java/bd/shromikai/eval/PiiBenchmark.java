@@ -19,7 +19,10 @@ import bd.shromikai.shared.ai.ChatResponse;
 import bd.shromikai.shared.ai.ModelGateway;
 import bd.shromikai.shared.ai.PromptRegistry;
 import bd.shromikai.shared.ai.PromptRenderer;
+import bd.shromikai.shared.ai.ollama.LocalModelWarmup;
 import bd.shromikai.shared.ai.ollama.OllamaChatAdapter;
+import bd.shromikai.shared.ai.ollama.OllamaEmbeddingAdapter;
+import bd.shromikai.shared.ai.ollama.OllamaKeepAlive;
 import bd.shromikai.shared.config.ShromikaiProperties;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -80,7 +83,8 @@ public final class PiiBenchmark {
 
     CopyOnWriteArrayList<JsonNode> captured = new CopyOnWriteArrayList<>();
     CopyOnWriteArrayList<String> failures = new CopyOnWriteArrayList<>();
-    ModelGateway gateway = gateway(model, url, captured, failures);
+    CopyOnWriteArrayList<long[]> callLog = new CopyOnWriteArrayList<>();
+    ModelGateway gateway = gateway(model, url, captured, failures, callLog);
     RoleWordAllowlist roleWords = RoleWordAllowlist.bundled();
     PrivacyShield shield =
         new PrivacyShield(
@@ -110,24 +114,17 @@ public final class PiiBenchmark {
     MemorySampler memory = container.isBlank() ? null : MemorySampler.start(container);
     double loadBefore = loadAvg();
 
-    // Warm-up: one call on the first chunk of the first contract, not timed, not scored.
-    String warm =
-        LocalEntityExtractor.chunks(String.join("\n\n", paragraphs.getFirst())).getFirst();
+    // Warm-up through the real production class (ADR-0034): one tiny pii-extract request and one
+    // bge-m3 request, retried as the application would. Not timed as a contract, not scored.
+    LocalModelWarmup warmup =
+        new LocalModelWarmup(
+            gateway, OllamaEmbeddingAdapter.forServer(url, "bge-m3", OllamaKeepAlive.FOREVER));
     long warmStart = System.nanoTime();
-    int warmAttempts = 0;
-    while (true) {
-      warmAttempts++;
-      try {
-        gateway.call("pii-extract", java.util.Map.of("text", warm));
-        break;
-      } catch (bd.shromikai.shared.ai.ModelTimeoutException e) {
-        // a cold load can outlast the prompt's 30 s timeout; the server keeps loading, so ask again
-        if (warmAttempts >= 6) {
-          throw e;
-        }
-      }
-    }
+    warmup.run();
     long warmMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - warmStart);
+    int warmAttempts = warmup.attempts();
+    boolean warmReady = warmup.isReady();
+    callLog.clear();
     captured.clear();
 
     ObjectNode result = JSON.createObjectNode();
@@ -140,6 +137,9 @@ public final class PiiBenchmark {
     result.put("startedAt", Instant.now().toString());
     result.put("warmUpMs", warmMs);
     result.put("warmUpAttempts", warmAttempts);
+    result.put("warmUpReady", warmReady);
+    result.put("localPiiTimeoutSeconds", 90);
+    result.put("keepAlive", OllamaKeepAlive.FOREVER);
     result.put("loadAverageBefore", loadBefore);
     result.put("cpus", Runtime.getRuntime().availableProcessors());
     ArrayNode contractsNode = result.putArray("contracts");
@@ -150,6 +150,7 @@ public final class PiiBenchmark {
       cn.putArray("ms");
       cn.putArray("failedMs");
       cn.putArray("failureKinds");
+      cn.putArray("calls");
       cn.putArray("answers");
       cn.putArray("redacted");
       cn.put("failed", 0);
@@ -159,6 +160,7 @@ public final class PiiBenchmark {
         ObjectNode cn = (ObjectNode) contractsNode.get(c);
         captured.clear();
         failures.clear();
+        callLog.clear();
         PlaceholderMap map = new PlaceholderMap("bench-" + ids.get(c));
         long t0 = System.nanoTime();
         String redacted = null;
@@ -172,6 +174,9 @@ public final class PiiBenchmark {
         long ms = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - t0);
         map.clear();
         ((ArrayNode) cn.get(redacted == null ? "failedMs" : "ms")).add(ms);
+        ArrayNode calls = ((ArrayNode) cn.get("calls")).addArray();
+        callLog.forEach(
+            rec -> calls.addObject().put("chars", rec[0]).put("ms", rec[1]).put("ok", rec[2] == 1));
         if (redacted == null) {
           ((ArrayNode) cn.get("failureKinds"))
               .add(String.join(" | ", new java.util.TreeSet<>(failures)));
@@ -228,8 +233,10 @@ public final class PiiBenchmark {
       String model,
       String url,
       CopyOnWriteArrayList<JsonNode> captured,
-      CopyOnWriteArrayList<String> failures) {
-    OllamaChatAdapter ollama = OllamaChatAdapter.forServer(url, model, JSON);
+      CopyOnWriteArrayList<String> failures,
+      CopyOnWriteArrayList<long[]> callLog) {
+    OllamaChatAdapter ollama =
+        OllamaChatAdapter.forServer(url, model, JSON, OllamaKeepAlive.FOREVER);
     ChatPort recording =
         new ChatPort() {
           @Override
@@ -239,12 +246,16 @@ public final class PiiBenchmark {
 
           @Override
           public ChatResponse call(ChatRequest request) {
+            long t0 = System.nanoTime();
+            long chars = request.user().reveal().length();
             try {
               ChatResponse response = ollama.call(request);
               captured.add(response.output());
+              callLog.add(new long[] {chars, (System.nanoTime() - t0) / 1_000_000, 1});
               return response;
             } catch (RuntimeException e) {
               failures.add(e.getClass().getSimpleName() + ": " + e.getMessage());
+              callLog.add(new long[] {chars, (System.nanoTime() - t0) / 1_000_000, 0});
               throw e;
             }
           }

@@ -43,6 +43,7 @@ public final class LocalModelWarmup implements HealthIndicator {
   private final int maxAttempts;
   private final Consumer<Duration> sleeper;
   private volatile State state = State.WARMING;
+  private volatile int attempts;
 
   @Autowired
   public LocalModelWarmup(ModelGateway gateway, EmbeddingPort embeddings) {
@@ -74,10 +75,11 @@ public final class LocalModelWarmup implements HealthIndicator {
   }
 
   /** Warms both models, retrying a failed one; a model that answered is not asked again. */
-  void run() {
+  public void run() {
     boolean chatDone = false;
     boolean embeddingDone = false;
     for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+      attempts = attempt;
       try {
         if (!chatDone) {
           warmChat.run();
@@ -96,6 +98,16 @@ public final class LocalModelWarmup implements HealthIndicator {
       }
     }
     state = State.FAILED;
+  }
+
+  /** Attempts the last {@link #run()} made (the benchmark records it). */
+  public int attempts() {
+    return attempts;
+  }
+
+  /** {@code true} once both models answered. */
+  public boolean isReady() {
+    return state == State.READY;
   }
 
   @Override
