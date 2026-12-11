@@ -340,7 +340,7 @@ stops at the cap counts as schema-invalid output, and its one repair splits the 
 | --- | --- | --- | --- | --- |
 | `INTAKE` | 1 s | none | n/a | PDFBox with a memory-only stream cache; ≤ 10 MB |
 | `OCR` | 8 s | none (Tesseract) | n/a | 4 parallel workers; ≤ 1600 px images from the client; 0 s for text input and text-layer PDFs |
-| `REDACT` | 6 s | `pii-extract` (local) | 400 | Detectors first (< 200 ms); chunks of ≤ 1,500 characters, 4 in parallel (`OLLAMA_NUM_PARALLEL=4`) |
+| `REDACT` | 6 s planning figure (assumes a GPU; **not met on CPU**: 23.2 s median per contract, 88.6 s max, n = 15, CPU-only Mac, `eval/reports/pii-timeout-followup.md`) | `pii-extract` (local) | 400 | Detectors first (< 200 ms); chunks of ≤ 1,500 characters, `shromikai.privacy.local-model-parallelism` in flight (default 2, ADR-0034). Not limited by the hard timeout: the deadline starts after CLASSIFY. |
 | `CLASSIFY` | 5 s | `clause-classify`, 2 batches in parallel | 450 | 2 s + 450 ÷ 150 = 5 s |
 | `RETRIEVE` ∥ `RULES` | 6 s | `query-rewrite` (2 batches) ∥ `clause-facts` (3 batches) | 600 | 2 s + 600 ÷ 150 = 6 s; one batched embedding call; rule engine < 50 ms |
 | `RISK` | 40 s (ADR-0016; was 20 s) | `risk-analysis` v2, up to 4 clause batches in parallel (effort `medium`, thinking off); `obligations` in parallel | 3,000 (`risk-analysis` v2: at most 3 findings per request), 1,500 (`obligations`) | 2 s + 3,000 ÷ 80 = 39.5 s on the planning assumption (ADR-0016); one live run suggested about 150 tokens per second including prefill, which would be about 20 s (not a measurement of the p95); obligations 2 s + 1,500 ÷ 150 = 12 s, off the critical path |
@@ -681,7 +681,7 @@ characters before the match. Bilingual keyword lists live in `privacy/internal/k
 
 ### 10.3 Local entity extraction
 
-- Chunks of ≤ 1,500 characters with 200-character overlap; 4 chunks in parallel.
+- Chunks of ≤ 1,500 characters with 200-character overlap; by default 2 chunks in flight (`shromikai.privacy.local-model-parallelism`, 1 to 8, ADR-0034; four in flight made 5 of 15 benchmark runs time out on a CPU-only host at the 30 s timeout). The call timeout of the local role is `shromikai.models.local-pii-timeout` (90 s), the larger of it and the prompt's own. A timeout is a failed call: one retry, then the analysis stops before any cloud call.
 - `pii-extract` returns `{persons: [], organisations: [], addresses: [], employee_ids: []}`. The redactor replaces every exact occurrence of each returned string in the whole document; strings that do not occur are ignored.
 - Monetary amounts, percentages, durations and employment dates are kept, because the analysis needs them and they do not identify a person once names, identifiers, contacts, addresses and organisations are removed (ADR-0003).
 
@@ -1049,7 +1049,7 @@ privacy blocks, open review items, and a trace viewer that shows one analysis st
 | `caddy` | no | ✔ | Automatic HTTPS |
 | `n8n` | profile `automation` | ✔ (basic auth) | Internal network only |
 
-All services have health checks, restart policies and resource limits in production. Target
+All services have health checks, restart policies and resource limits in production. The backend reports liveness at `/actuator/health` and, in `demo` and `prod`, readiness at `/actuator/health/readiness`, which is `503` until the local models are loaded (`LocalModelWarmup`, ADR-0034, `docs/health-checks.md`). Target
 host: one cloud VM sized for Ollama (size recorded in `docs/runbook.md`). Budget alternative:
 Ollama on a team machine reached through Cloudflare Tunnel, with the latency trade-off reported
 separately (NFR-01 CPU-only target).
