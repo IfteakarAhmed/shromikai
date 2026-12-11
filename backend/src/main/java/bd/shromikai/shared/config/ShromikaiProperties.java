@@ -11,6 +11,8 @@ import java.time.ZoneId;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.ConstructorBinding;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.validation.annotation.Validated;
 
 /** Application settings under {@code shromikai.*} (architecture §12). */
@@ -52,10 +54,23 @@ public record ShromikaiProperties(
   /**
    * Privacy switches. {@code storeContracts} must stay false (R-02); startup fails otherwise.
    * {@code roleWordsFile} is the data file of generic role words the local-model step does not
-   * treat as names (ADR-0025).
+   * treat as names (ADR-0025). {@code localModelParallelism} is the number of contract chunks the
+   * local PII extractor sends to Ollama at once (default 1, ADR-0034).
    */
   public record Privacy(
-      boolean storeContracts, boolean redactMoney, @NotBlank String roleWordsFile) {}
+      boolean storeContracts,
+      boolean redactMoney,
+      @NotBlank String roleWordsFile,
+      @DefaultValue("1") @Min(1) @Max(8) int localModelParallelism) {
+
+    @ConstructorBinding
+    public Privacy {}
+
+    /** With the default of one chunk in flight at a time (ADR-0034). */
+    public Privacy(boolean storeContracts, boolean redactMoney, String roleWordsFile) {
+      this(storeContracts, redactMoney, roleWordsFile, 1);
+    }
+  }
 
   public record Cors(@NotEmpty List<String> allowedOrigins) {}
 

@@ -3,6 +3,7 @@ package bd.shromikai.privacy;
 import bd.shromikai.shared.ai.LocalModelUnavailableException;
 import bd.shromikai.shared.ai.ModelException;
 import bd.shromikai.shared.ai.ModelGateway;
+import bd.shromikai.shared.config.ShromikaiProperties;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,10 +18,11 @@ import org.springframework.stereotype.Component;
 
 /**
  * Local named-entity extraction with {@code pii-extract} on qwen2.5:7b-instruct (FR-29, FR-31,
- * architecture §10.3). Chunks of at most 1,500 characters overlap by 200; four run in parallel.
- * Each chunk gets two attempts. A second failure throws {@link LocalModelUnavailableException}, so
- * the analysis stops before any cloud call (R-03). Strings that are only a generic role word (data
- * file {@code role-words.yaml}, ADR-0025) are dropped from the answer, whole value only.
+ * architecture §10.3). Chunks of at most 1,500 characters overlap by 200; by default one at a time
+ * (setting {@code shromikai.privacy.local-model-parallelism}, ADR-0034). Each chunk gets two
+ * attempts. A second failure throws {@link LocalModelUnavailableException}, so the analysis stops
+ * before any cloud call (R-03). Strings that are only a generic role word (data file {@code
+ * role-words.yaml}, ADR-0025) are dropped from the answer, whole value only.
  */
 @Component
 public final class LocalEntityExtractor {
@@ -28,8 +30,12 @@ public final class LocalEntityExtractor {
   static final int CHUNK = 1500;
   static final int OVERLAP = 200;
 
-  /** Chunks sent to Ollama at once; unchanged production value. */
-  public static final int PARALLEL = 4;
+  /**
+   * Chunks sent to Ollama at once when nothing is configured: one (ADR-0034; the benchmark of 11
+   * Dec 2026 had 5 of 15 runs time out with four in flight and 1 of 15 with one, on a CPU-only
+   * host).
+   */
+  public static final int DEFAULT_PARALLEL = 1;
 
   static final String PROMPT = "pii-extract";
 
@@ -39,14 +45,16 @@ public final class LocalEntityExtractor {
   private final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
 
   @Autowired
-  public LocalEntityExtractor(ModelGateway gateway, RoleWordAllowlist roleWords) {
-    this(gateway, roleWords, PARALLEL);
+  public LocalEntityExtractor(
+      ModelGateway gateway, RoleWordAllowlist roleWords, ShromikaiProperties properties) {
+    this(gateway, roleWords, properties.privacy().localModelParallelism());
   }
 
-  /**
-   * With a chosen number of chunks in flight; used by the model benchmark only (a measurement, the
-   * production value stays {@link #PARALLEL}).
-   */
+  public LocalEntityExtractor(ModelGateway gateway, RoleWordAllowlist roleWords) {
+    this(gateway, roleWords, DEFAULT_PARALLEL);
+  }
+
+  /** With a chosen number of chunks in flight (the setting {@code local-model-parallelism}). */
   public LocalEntityExtractor(ModelGateway gateway, RoleWordAllowlist roleWords, int parallel) {
     if (parallel < 1) {
       throw new IllegalArgumentException("parallel must be at least 1");

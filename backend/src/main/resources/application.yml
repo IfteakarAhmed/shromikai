@@ -162,6 +162,7 @@ shromikai:
     store-contracts: false                # startup fails if true (R-02)
     redact-money: false                   # ADR-0003
     role-words-file: ${user.dir}/../data/privacy/role-words.yaml   # generic role words kept as text (ADR-0025)
+    local-model-parallelism: 1            # contract chunks sent to Ollama at once (ADR-0034); 1 to 8
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
   ollama:
