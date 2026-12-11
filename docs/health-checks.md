@@ -17,7 +17,7 @@ Docker VM) the first load of qwen2.5:7b-instruct took 80 to 145 s, longer than a
 The application therefore sends one tiny request to each local model as soon as it is ready
 (`LocalModelWarmup`) and keeps both loaded (`keep_alive` `-1m`). While that runs, liveness stays
 `200` so nothing restarts the application, and readiness stays `503` so no analysis is sent to it.
-The cold-load time on the Azure VM is not measured.
+On the benchmark Mac the warm-up took 40 to 41 s (one attempt, `eval/reports/pii-timeout-followup.md`); the cold-load time on the Azure VM is not measured.
 
 ## Docker Compose snippet for the deployment
 

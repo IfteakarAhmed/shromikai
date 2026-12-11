@@ -26,6 +26,8 @@ Finds names, organisations, addresses and employee IDs that regular expressions 
 
 One schema repair attempt through `ModelGateway`. Ollama unreachable, a timeout or an invalid answer: the chunk is retried once, and a second failure fails the analysis with `local-model-unavailable` (FR-31). Nothing is sent to the cloud.
 
+Timeout: `v1` declares `timeout_seconds: 30`. For the `LOCAL_PII` role the effective call timeout is the larger of that value and `shromikai.models.local-pii-timeout` (default 90 s, ADR-0034), because a CPU-only host needs more than 30 s for a chunk and 80 to 145 s to load the model; the released `v1` file is unchanged (R-05). The extractor sends `shromikai.privacy.local-model-parallelism` chunks (default 2) at once, and at start-up in `demo` and `prod` one warm-up call loads the model (`LocalModelWarmup`).
+
 ## Safety
 
 No tools. The output is only a list of strings matched against the text. An injected instruction can at worst hide a value from the local model, which is why the deterministic detectors run first and the egress guard checks every outgoing payload again (R-03).
