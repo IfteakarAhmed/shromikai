@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **Proposed.** The decisions below were taken by the owner on 11 Dec 2026 (items 1 to 7) and are recorded here; the ADR becomes Accepted when the owner accepts it. |
+| Status | **Accepted** by the project owner (15 Dec 2026), with the measured numbers as they stand. The decisions (items 1 to 7) were taken by the owner on 11 Dec 2026. |
 | Date | 2026-12-11 |
 | Deciders | Project owner (the pre-registered rule; the 120 s timeout, the 5,000-character limit, the realistic warm-up chunk), Claude (author) |
 | Related | ADR-0003, ADR-0014, ADR-0025; rules R-03, R-05, R-07; FR-04, FR-29, FR-31; `eval/reports/pii-model-benchmark.md`, `eval/reports/pii-timeout-followup.md`, `docs/health-checks.md` |
@@ -58,9 +58,12 @@ Nothing leaked in any failure: a chunk that fails twice stops the analysis befor
    timeout. The tiny warm-up gave 49.0 s against 18.4 s (2.7 ×) in the earlier 10.6 GiB run. The
    first pass is therefore not faster with the realistic chunk (51.9 s against 49.0 s; n = 5 each,
    run-to-run noise about ±30 %); the lower ratio comes from slower later passes (host swap grew from
-   1.6 to 4.0 GB during the repeat). Not fixed. One untested guess: the single warm-up request does
-   not exercise the second parallel slot of Ollama (`OLLAMA_NUM_PARALLEL=2`); sending two warm-up
-   requests at once would test it.
+   1.6 to 4.0 GB during the repeat). Not fixed. Untested idea, **not planned** (the owner
+   decided on 15 Dec 2026 to run no more warm-up experiments): the single warm-up request may not
+   exercise the second parallel slot of Ollama (`OLLAMA_NUM_PARALLEL=2`); two simultaneous warm-up
+   requests would test it. The realistic chunk stays as committed. Because the first real request
+   can still be slow, `docs/runbook.md` tells whoever judges the system to run one full analysis
+   first.
 4. **Readiness**: the indicator `localModelWarmup` is the only member besides `readinessState` of the
    readiness group, `GET /actuator/health/readiness` (`503` until both models answered). It is kept
    out of the liveness group `/actuator/health`; `ReadinessEndpointIT` found that it had leaked
