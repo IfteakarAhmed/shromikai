@@ -1,0 +1,479 @@
+{
+  "timing" : [ {
+    "label" : "7b-p2-realistic-warmup",
+    "medianMs" : 17204.0,
+    "maxMs" : 86753.0,
+    "n" : 15,
+    "failed" : 0,
+    "memory" : {
+      "kernelPeakBytes" : 7426088960,
+      "sampledPeakAnonBytes" : 7334137856,
+      "sampledPeakCurrentBytes" : 7419305984
+    }
+  }, {
+    "label" : "before-tiny-warmup-7b-p2",
+    "medianMs" : 23233.0,
+    "maxMs" : 88624.0,
+    "n" : 15,
+    "failed" : 0,
+    "memory" : {
+      "kernelPeakBytes" : 8053731328,
+      "sampledPeakAnonBytes" : 7371046912,
+      "sampledPeakCurrentBytes" : 8025690112
+    }
+  } ],
+  "quality" : [ {
+    "metric" : "End-to-end recall",
+    "type" : "PERSON",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 12,
+    "n" : 12
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "PERSON",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 12,
+    "n" : 12
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ORG",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ORG",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ADDRESS",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ADDRESS",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "EMPLOYEE_ID",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "EMPLOYEE_ID",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "NID",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "NID",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "PHONE",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "PHONE",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "EMAIL",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "EMAIL",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "DOB",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 1,
+    "n" : 1
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "DOB",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 1,
+    "n" : 1
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "PASSPORT",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 1,
+    "n" : 1
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "PASSPORT",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 1,
+    "n" : 1
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ALL",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 36,
+    "n" : 36
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ALL",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 36,
+    "n" : 36
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PERSON",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 10,
+    "n" : 12
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PERSON",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 10,
+    "n" : 12
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ORG",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 4,
+    "n" : 5
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ORG",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 4,
+    "n" : 5
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ADDRESS",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ADDRESS",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "EMPLOYEE_ID",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "EMPLOYEE_ID",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "NID",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "NID",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PHONE",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PHONE",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "EMAIL",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "EMAIL",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "DOB",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "DOB",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PASSPORT",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PASSPORT",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ALL",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 19,
+    "n" : 22
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ALL",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 19,
+    "n" : 22
+  }, {
+    "metric" : "Precision",
+    "type" : "PERSON",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 14,
+    "n" : 20
+  }, {
+    "metric" : "Precision",
+    "type" : "PERSON",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 14,
+    "n" : 20
+  }, {
+    "metric" : "Precision",
+    "type" : "ORG",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 4,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "ORG",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 4,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "ADDRESS",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "ADDRESS",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "EMPLOYEE_ID",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "EMPLOYEE_ID",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "NID",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "NID",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "PHONE",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "PHONE",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "EMAIL",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "EMAIL",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "DOB",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "DOB",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "PASSPORT",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "PASSPORT",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "ALL",
+    "label" : "7b-p2-realistic-warmup",
+    "k" : 23,
+    "n" : 35
+  }, {
+    "metric" : "Precision",
+    "type" : "ALL",
+    "label" : "before-tiny-warmup-7b-p2",
+    "k" : 23,
+    "n" : 35
+  } ],
+  "firstPass" : [ {
+    "label" : "7b-p2-realistic-warmup",
+    "medianFirstMs" : 52531.0,
+    "medianLaterMs" : 15404.0,
+    "ratio" : 3.4102181251622956
+  }, {
+    "label" : "before-tiny-warmup-7b-p2",
+    "medianFirstMs" : 48981.0,
+    "medianLaterMs" : 18367.0,
+    "ratio" : 2.6667937061033373
+  } ],
+  "environment" : [ {
+    "label" : "7b-p2-realistic-warmup",
+    "gradleExit" : 0,
+    "image" : "ollama/ollama:0.40.16",
+    "modelDigest" : "845dbda0ea48",
+    "volumeMount" : "ro",
+    "dockerVm" : {
+      "cpus" : 8,
+      "memTotalBytes" : 8290402304,
+      "free" : " total used free shared buff/cache available;Mem: 8290402304 7863623680 183074816 503808 452329472 426778624;Swap: 1073737728 659570688 414167040;"
+    },
+    "containerState" : "running oomkilled=false exit=0",
+    "cgroup" : "low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 50 swap_peak=701399040 swap_max=max ",
+    "before" : {
+      "pmset_batt" : "Now drawing from 'AC Power'  -InternalBattery-0 (id=22544483) 83%; charging; (no estimate) present: true ",
+      "pmset_therm" : "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded ",
+      "host_swap" : "total = 7168.00M  used = 5878.12M  free = 1289.88M  (encrypted)",
+      "caffeinate" : "",
+      "load" : "{ 5.09 3.44 3.40 }",
+      "host_model" : "Mac15,12 ncpu=8 mem=17179869184",
+      "vm_pswp" : "pswpin 0 pswpout 0 "
+    },
+    "after" : {
+      "pmset_batt" : "Now drawing from 'AC Power'  -InternalBattery-0 (id=22544483) 83%; charging; 1:55 remaining present: true ",
+      "pmset_therm" : "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded ",
+      "host_swap" : "total = 3072.00M  used = 1619.75M  free = 1452.25M  (encrypted)",
+      "caffeinate" : "",
+      "load" : "{ 12.47 14.58 10.29 }",
+      "host_model" : "Mac15,12 ncpu=8 mem=17179869184",
+      "vm_pswp" : "pswpin 264759 pswpout 291562 "
+    },
+    "samples" : [ "1797343125 Note: No thermal warning level has been recorded  | total = 7168.00M  used = 5878.12M  free = 1289.88M  (encrypted)", "1797343155 Note: No thermal warning level has been recorded  | total = 6144.00M  used = 5486.50M  free = 657.50M  (encrypted)", "1797343185 Note: No thermal warning level has been recorded  | total = 7168.00M  used = 5935.25M  free = 1232.75M  (encrypted)", "1797343215 Note: No thermal warning level has been recorded  | total = 7168.00M  used = 5863.25M  free = 1304.75M  (encrypted)", "1797343245 Note: No thermal warning level has been recorded  | total = 6144.00M  used = 5556.44M  free = 587.56M  (encrypted)", "1797343275 Note: No thermal warning level has been recorded  | total = 6144.00M  used = 3437.44M  free = 2706.56M  (encrypted)", "1797343305 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1931.75M  free = 1140.25M  (encrypted)", "1797343335 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1899.75M  free = 1172.25M  (encrypted)", "1797343365 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1779.75M  free = 1292.25M  (encrypted)", "1797343395 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1747.75M  free = 1324.25M  (encrypted)", "1797343426 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1739.75M  free = 1332.25M  (encrypted)", "1797343456 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1651.75M  free = 1420.25M  (encrypted)", "1797343486 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1643.75M  free = 1428.25M  (encrypted)", "1797343516 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1635.75M  free = 1436.25M  (encrypted)", "1797343546 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1635.75M  free = 1436.25M  (encrypted)", "1797343576 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1627.75M  free = 1444.25M  (encrypted)", "1797343606 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1619.75M  free = 1452.25M  (encrypted)", "1797343636 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1619.75M  free = 1452.25M  (encrypted)", "1797343666 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 1619.75M  free = 1452.25M  (encrypted)" ]
+  }, {
+    "label" : "7b-p2",
+    "gradleExit" : 0,
+    "image" : "ollama/ollama:0.40.16",
+    "modelDigest" : "845dbda0ea48",
+    "volumeMount" : "ro",
+    "dockerVm" : {
+      "cpus" : 8,
+      "memTotalBytes" : 11429847040,
+      "free" : " total used free shared buff/cache available;Mem: 11429847040 8002830336 182595584 499712 3417014272 3427016704;Swap: 1073737728 0 1073737728;"
+    },
+    "containerState" : "running oomkilled=false exit=0",
+    "cgroup" : "low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 0 swap_peak=0 swap_max=max ",
+    "before" : {
+      "pmset_batt" : "Now drawing from 'AC Power'  -InternalBattery-0 (id=22544483) 90%; AC attached; not charging present: true ",
+      "pmset_therm" : "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded ",
+      "host_swap" : "total = 4096.00M  used = 2911.50M  free = 1184.50M  (encrypted)",
+      "caffeinate" : "61720",
+      "load" : "{ 52.09 38.55 20.76 }",
+      "host_model" : "Mac15,12 ncpu=8 mem=17179869184",
+      "vm_pswp" : "pswpin 0 pswpout 0 "
+    },
+    "after" : {
+      "pmset_batt" : "Now drawing from 'AC Power'  -InternalBattery-0 (id=22544483) 90%; AC attached; not charging present: true ",
+      "pmset_therm" : "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded ",
+      "host_swap" : "total = 3072.00M  used = 2023.69M  free = 1048.31M  (encrypted)",
+      "caffeinate" : "61720",
+      "load" : "{ 30.22 27.39 22.26 }",
+      "host_model" : "Mac15,12 ncpu=8 mem=17179869184",
+      "vm_pswp" : "pswpin 0 pswpout 0 "
+    },
+    "samples" : [ "1796978263 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 2911.50M  free = 1184.50M  (encrypted)", "1796978293 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 2693.81M  free = 1402.19M  (encrypted)", "1796978323 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2173.00M  free = 899.00M  (encrypted)", "1796978353 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 2912.38M  free = 1183.62M  (encrypted)", "1796978383 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 2728.38M  free = 1367.62M  (encrypted)", "1796978413 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 2544.31M  free = 1551.69M  (encrypted)", "1796978443 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 2496.31M  free = 1599.69M  (encrypted)", "1796978474 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 2456.31M  free = 1639.69M  (encrypted)", "1796978504 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 2384.31M  free = 1711.69M  (encrypted)", "1796978534 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2287.69M  free = 784.31M  (encrypted)", "1796978564 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2247.69M  free = 824.31M  (encrypted)", "1796978594 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2231.69M  free = 840.31M  (encrypted)", "1796978624 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2215.69M  free = 856.31M  (encrypted)", "1796978654 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2167.69M  free = 904.31M  (encrypted)", "1796978684 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2159.69M  free = 912.31M  (encrypted)", "1796978714 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2159.69M  free = 912.31M  (encrypted)", "1796978744 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2143.69M  free = 928.31M  (encrypted)", "1796978774 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2135.69M  free = 936.31M  (encrypted)" ]
+  } ],
+  "worstCase" : [ {
+    "label" : "7b-p2-realistic-warmup",
+    "chunksFor60000Chars" : 46,
+    "medianChunkMs" : 23944.0,
+    "maxChunkMs" : 86726.0,
+    "estimateMedianSeconds" : 550.712,
+    "estimateMaxSeconds" : 1994.698,
+    "hardTimeoutSeconds" : 150.0
+  }, {
+    "label" : "before-tiny-warmup-7b-p2",
+    "chunksFor60000Chars" : 46,
+    "medianChunkMs" : 24737.0,
+    "maxChunkMs" : 88592.0,
+    "estimateMedianSeconds" : 568.951,
+    "estimateMaxSeconds" : 2037.616,
+    "hardTimeoutSeconds" : 150.0
+  } ]
+}

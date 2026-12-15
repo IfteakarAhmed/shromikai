@@ -48,7 +48,16 @@ Nothing leaked in any failure: a chunk that fails twice stops the analysis befor
    `backend/src/main/resources/warmup/pii-extract-chunk-bn.txt`, which is one chunk of the real
    chunker. `WarmupChunkTest` checks its size, that the deterministic PII detector finds nothing in
    it, that it has no digits, and that the chat warm-up sends exactly it. Readiness semantics are
-   unchanged. The effect on the first pass is measured below.
+   unchanged. **Measured effect on the first pass: none** (`eval/reports/pii-warmup-first-pass.md`,
+   2 in flight, 120 s timeout, 3 passes over the 5 contracts, 0 of 15 failed runs): the median of the
+   first pass was 52.5 s against 15.4 s for the later passes (3.4 ×), and 49.0 s against 18.4 s
+   (2.7 ×) with the tiny warm-up. The realistic chunk therefore did not make the first user request
+   fast. **This run is not a clean comparison**: Docker's VM had 7.7 GiB instead of 10.6 GiB (the
+   setting had changed since the earlier run), the container swapped (peak 701 MB), the VM paged
+   264,759 pages in and 291,562 out, host swap was 5.9 GB before the run, and the warm-up itself took
+   99 s instead of 40 s. Memory pressure may explain the slow first pass, so the result does not show
+   that a realistic warm-up cannot help; it shows it did not help here. The slowest call was 87 s,
+   72 % of the 120 s timeout. Not fixed; a repeat with the 10.6 GiB VM would be needed.
 4. **Readiness**: the indicator `localModelWarmup` is the only member besides `readinessState` of the
    readiness group, `GET /actuator/health/readiness` (`503` until both models answered). It is kept
    out of the liveness group `/actuator/health`; `ReadinessEndpointIT` found that it had leaked
