@@ -48,16 +48,19 @@ Nothing leaked in any failure: a chunk that fails twice stops the analysis befor
    `backend/src/main/resources/warmup/pii-extract-chunk-bn.txt`, which is one chunk of the real
    chunker. `WarmupChunkTest` checks its size, that the deterministic PII detector finds nothing in
    it, that it has no digits, and that the chat warm-up sends exactly it. Readiness semantics are
-   unchanged. **Measured effect on the first pass: none** (`eval/reports/pii-warmup-first-pass.md`,
-   2 in flight, 120 s timeout, 3 passes over the 5 contracts, 0 of 15 failed runs): the median of the
-   first pass was 52.5 s against 15.4 s for the later passes (3.4 ×), and 49.0 s against 18.4 s
-   (2.7 ×) with the tiny warm-up. The realistic chunk therefore did not make the first user request
-   fast. **This run is not a clean comparison**: Docker's VM had 7.7 GiB instead of 10.6 GiB (the
-   setting had changed since the earlier run), the container swapped (peak 701 MB), the VM paged
-   264,759 pages in and 291,562 out, host swap was 5.9 GB before the run, and the warm-up itself took
-   99 s instead of 40 s. Memory pressure may explain the slow first pass, so the result does not show
-   that a realistic warm-up cannot help; it shows it did not help here. The slowest call was 87 s,
-   72 % of the 120 s timeout. Not fixed; a repeat with the 10.6 GiB VM would be needed.
+   unchanged. **Measured effect on the first pass: none.** Two runs with the realistic chunk (2 in flight,
+   120 s timeout, 3 passes over the 5 contracts, 0 of 15 failed runs each, no OOM, no container swap
+   in the second): the first run (`eval/reports/pii-warmup-first-pass.md`) had a 7.7 GiB Docker VM
+   with container swap and VM paging and is not a clean comparison (first pass 52.5 s against 15.4 s
+   later, warm-up 99 s). The **repeat with an 11.6 GiB VM** (`eval/reports/pii-warmup-first-pass-repeat.md`,
+   no swap in the container or the VM, AC power, warm-up 55.6 s) gave a first-pass median of **51.9 s
+   against 23.5 s** for the later passes (2.2 ×), and the slowest call was 78 s, 65 % of the 120 s
+   timeout. The tiny warm-up gave 49.0 s against 18.4 s (2.7 ×) in the earlier 10.6 GiB run. The
+   first pass is therefore not faster with the realistic chunk (51.9 s against 49.0 s; n = 5 each,
+   run-to-run noise about ±30 %); the lower ratio comes from slower later passes (host swap grew from
+   1.6 to 4.0 GB during the repeat). Not fixed. One untested guess: the single warm-up request does
+   not exercise the second parallel slot of Ollama (`OLLAMA_NUM_PARALLEL=2`); sending two warm-up
+   requests at once would test it.
 4. **Readiness**: the indicator `localModelWarmup` is the only member besides `readinessState` of the
    readiness group, `GET /actuator/health/readiness` (`503` until both models answered). It is kept
    out of the liveness group `/actuator/health`; `ReadinessEndpointIT` found that it had leaked
