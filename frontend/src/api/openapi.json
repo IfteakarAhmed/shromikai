@@ -1050,6 +1050,23 @@
       "JsonNode" : {
         "type" : "object"
       },
+      "LiveStatus" : {
+        "properties" : {
+          "live" : {
+            "type" : "boolean"
+          },
+          "mode" : {
+            "enum" : [ "LIVE", "RECORDED" ],
+            "type" : "string"
+          },
+          "reason" : {
+            "enum" : [ "READY", "WARMING_UP", "DAILY_CAP", "RECORDED_MODE", "NOT_CONFIGURED", "DEGRADED" ],
+            "type" : "string"
+          }
+        },
+        "required" : [ "live", "mode", "reason" ],
+        "type" : "object"
+      },
       "LoginRequest" : {
         "default" : null,
         "properties" : {
@@ -4189,6 +4206,34 @@
           }
         },
         "tags" : [ "law-controller" ]
+      }
+    },
+    "/api/v1/live-status" : {
+      "get" : {
+        "operationId" : "liveStatus",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LiveStatus"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "default" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Problem document"
+          }
+        },
+        "tags" : [ "live-status-controller" ]
       }
     },
     "/api/v1/memos/render" : {

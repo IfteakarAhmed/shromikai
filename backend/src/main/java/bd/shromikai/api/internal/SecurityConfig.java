@@ -70,7 +70,7 @@ class SecurityConfig {
                     .requestMatchers(HttpMethod.OPTIONS, "/**")
                     .permitAll()
                     // Public (api.md §2).
-                    .requestMatchers(HttpMethod.GET, "/api/v1/meta")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/meta", "/api/v1/live-status")
                     .permitAll()
                     .requestMatchers(
                         "/actuator/health",

@@ -149,6 +149,11 @@ public final class LocalModelWarmup implements HealthIndicator {
     return state == State.READY;
   }
 
+  /** {@code true} once the warm-up gave up (then every analysis would fail closed, R-03). */
+  public boolean isFailed() {
+    return state == State.FAILED;
+  }
+
   @Override
   public Health health() {
     return switch (state) {

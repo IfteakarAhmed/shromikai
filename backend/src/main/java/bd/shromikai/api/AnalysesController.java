@@ -337,16 +337,24 @@ public class AnalysesController {
     AnalysisJob job = results.jobFor(id, AnalysisSubjects.of(caller, "API"));
     int after = lastEventId == null ? 0 : parseId(lastEventId);
     boolean english = language != null && language.toLowerCase().startsWith("en");
-    SseEmitter emitter =
-        new SseEmitter(properties.analysis().hardTimeout().plusSeconds(30).toMillis());
+    SseEmitter emitter = newEmitter(properties.analysis().hardTimeout().plusSeconds(30).toMillis());
     streams.execute(() -> stream(emitter, job, after, english));
     return emitter;
+  }
+
+  /** The emitter of one event stream; a seam for tests. */
+  SseEmitter newEmitter(long timeoutMillis) {
+    return new SseEmitter(timeoutMillis);
   }
 
   private void stream(SseEmitter emitter, AnalysisJob job, int after, boolean english) {
     int sent = after;
     long lastBeat = clock.millis();
     try {
+      // The first bytes leave at once, so a proxy that waits for the first byte (Vercel allows 120
+      // s)
+      // sees a live origin while a long local step (REDACT) has no finished stage to report yet.
+      emitter.send(SseEmitter.event().comment("open"));
       while (true) {
         for (AnalysisEvents.Event event : events.of(job, english)) {
           if (event.id() > sent) {

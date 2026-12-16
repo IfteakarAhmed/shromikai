@@ -372,6 +372,22 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/api/v1/live-status': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['liveStatus']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/api/v1/memos/render': {
     parameters: {
       query?: never
@@ -915,6 +931,13 @@ export interface components {
       acts: string[] | null
     }
     JsonNode: Record<string, never>
+    LiveStatus: {
+      live: boolean
+      /** @enum {string} */
+      mode: 'LIVE' | 'RECORDED'
+      /** @enum {string} */
+      reason: 'READY' | 'WARMING_UP' | 'DAILY_CAP' | 'RECORDED_MODE' | 'NOT_CONFIGURED' | 'DEGRADED'
+    }
     /** @default null */
     LoginRequest: {
       /** Format: email */
@@ -2558,6 +2581,35 @@ export interface operations {
         }
         content: {
           '*/*': components['schemas']['Section']
+        }
+      }
+      /** @description Problem document */
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+    }
+  }
+  liveStatus: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['LiveStatus']
         }
       }
       /** @description Problem document */
