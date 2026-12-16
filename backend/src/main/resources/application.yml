@@ -200,6 +200,7 @@ shromikai:
     default-case: default
   api:
     law-search-per-minute: 60             # api.md §8.1 rate limits, per subject
+    client-ip-header: ""                  # header with the real client address behind Vercel and Funnel; empty: peer address (ADR-0037)
   retrieval:                              # architecture §8, §12
     vector-top-k: 20
     text-top-k: 20
