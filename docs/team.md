@@ -1,5 +1,7 @@
 # Team
 
+The team name Cosmic Duo is the name registered on the platform; the team now has four members.
+
 Team **Cosmic Duo**, International AI Builders Congress 2026, Team-Built Product, JusticeSphere AI
 → Legal Copilot. Names are as registered on the hackathon platform.
 
@@ -22,10 +24,12 @@ consent (R-12).
 
 1. Every phase follows the review loop in `AGENTS.md` §10: plan approval, test-first build, the human acceptance check on a team member's machine, and an independent Prompt R review before the phase tag.
 2. Legal rules, ILO mappings and topic-map rows record an author and a different reviewer (FR-16, FR-36).
-3. Claims in the pitch or submission are backed by an eval report or a cited source (R-07); the Presentation Lead runs the P12 fact-check.
+3. Claims in the pitch or submission are backed by an eval report or a cited source (R-07); a team member runs the P12 fact-check before submission.
 4. API keys never go into chat or git; they live in `.env` or the IDE's run configuration.
 
 ## NRB advisor contributions log
+
+No NRB advisor is recorded for this team.
 
 Record each contribution when it happens. Do not back-fill estimates; if a date or duration is
 uncertain, say so in the entry.
