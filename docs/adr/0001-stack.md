@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted |
 | Date | 2026-11-10 |
-| Deciders | Khandokar Ifteakar Ahmed (team lead), Backend/Data Engineer (TODO: name) |
+| Deciders | Khandokar Ifteakar Ahmed (team lead) |
 | Related | ADR-0003 (privacy), ADR-0004 (database), ADR-0005 (model routing), ADR-0006 (SSE client, envelope); playbook P1 to P11; architecture §18.1 C17 |
 
 ## Context

@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted |
 | Date | 2026-11-10 |
-| Deciders | Khandokar Ifteakar Ahmed (team lead), Backend/Data Engineer (TODO: name) |
+| Deciders | Khandokar Ifteakar Ahmed (team lead) |
 | Related | ADR-0003 (local PII redaction); rules R-02, R-03; PRD FR-22, FR-30, FR-32, FR-50, FR-55, FR-58, FR-61, FR-64, FR-66; architecture §7.7, §8.2, §10.7, §14, §17, §18.3; api.md §2, §4.2, §9 |
 
 ## Context

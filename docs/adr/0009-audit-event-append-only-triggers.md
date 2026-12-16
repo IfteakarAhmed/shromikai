@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted |
 | Date | 2026-11-11 |
-| Deciders | Khandokar Ifteakar Ahmed (team lead), Backend/Data Engineer (TODO: name) |
+| Deciders | Khandokar Ifteakar Ahmed (team lead) |
 | Related | T-15; FR-11, FR-78; architecture §11.3, §14, §17; migration `V2__foundation.sql`; P1 review fix 10 |
 
 ## Context

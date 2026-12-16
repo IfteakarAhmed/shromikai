@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted |
 | Date | 2026-11-10 |
-| Deciders | Backend/Data Engineer (TODO: name), Business Analyst/Data Scientist (TODO: name), Khandokar Ifteakar Ahmed (team lead) |
+| Deciders | Khandokar Ifteakar Ahmed (team lead) |
 | Related | ADR-0005 (model routing); PRD NFR-01, NFR-03, §9.1, FR-37, FR-41, FR-48, FR-51, FR-53; architecture §5.1, §5.3, §8.5 |
 
 ## Context

@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted |
 | Date | 2026-11-11 |
-| Deciders | Khandokar Ifteakar Ahmed (team lead), Backend/Data Engineer (TODO: name) |
+| Deciders | Khandokar Ifteakar Ahmed (team lead) |
 | Related | FR-19, FR-23; evaluation.md §2, §11; architecture §8.2; ADR-0012; P4 follow-up |
 
 ## Context

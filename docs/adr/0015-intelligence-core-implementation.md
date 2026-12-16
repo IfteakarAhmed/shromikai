@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted |
 | Date | 2026-11-11 |
-| Deciders | Backend/Data Engineer (TODO: name), Khandokar Ifteakar Ahmed (team lead) |
+| Deciders | Khandokar Ifteakar Ahmed (team lead) |
 | Related | Rules R-01, R-03, R-04, R-05, R-06, R-10; PRD FR-35 to FR-50, NFR-01; architecture §5, §7, §9, §11; ADR-0002, ADR-0005, ADR-0007, ADR-0008 |
 
 ## Context
