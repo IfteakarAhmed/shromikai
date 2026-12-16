@@ -2,7 +2,7 @@
 
 Every number and factual claim in [`README.md`](../README.md), with the file and line it was taken
 from, so it can be re-verified before 26 December 2026 (R-07, R-12). Line numbers are those of
-commit `fea53d4` (branch `main` when the README was redesigned). If a source file is regenerated,
+commit `d7e6a4b` (`main` after the PII benchmark branch was merged; the README was rebased onto it). If a source file is regenerated,
 re-check each row and update the README in the same commit.
 
 **How to re-verify:** open each source at the line given and compare the value. Evaluation figures
@@ -57,14 +57,14 @@ must come from a file generated under `eval/reports/`; nothing here is typed in 
 | Anthropic Java SDK version | 3.7.0 | `backend/build.gradle` | 78 |
 | React version | 19 (`^19.0.0`) | `frontend/package.json` | 30 |
 | Model IDs (Sonnet 5.5, Haiku 5.5; Gemini verifier empty by default) | as stated | `backend/src/main/resources/application.yml` | 109 to 112 |
-| Per-analysis cap | US$1.00 | `backend/src/main/resources/application.yml` | 152 |
-| Daily budget | US$50 (README says "a daily budget") | `backend/src/main/resources/application.yml` | 154 |
+| Per-analysis cap | US$1.00 | `backend/src/main/resources/application.yml` | 153 |
+| Daily budget | US$50 (README says "a daily budget") | `backend/src/main/resources/application.yml` | 155 |
 | No CI step calls a paid API | as stated | `.github/workflows/ci.yml` | 1 |
 | Initial JavaScript within 200 KB gzip | 200 KB | `.github/workflows/ci.yml` | 64 |
 | Lite landing within 1.5 MB | 1.5 MB | `.github/workflows/ci.yml` | 68 |
 | 14 backend modules | 14 | `AGENTS.md` | 89 to 102 |
-| 33 ADRs (0001 to 0033) | 33 | `ls docs/adr` | (file count) |
-| 8 legal rules, all `active`, reviewed by a team member, not a lawyer | 8 | `data/rules/bd-labour.yaml` (8 `- id:` entries, 8 `status: active`); `docs/known-gaps.md` | 150 (known gaps) |
+| 34 ADRs (0001 to 0034): 29 accepted, 4 proposed (0029, 0030, 0031, 0033), 1 rejected (0032) | 34 / 29 / 4 / 1 | `docs/adr/*.md`, row `Status` of each file (line 3 or 5); recount with `ls docs/adr \| wc -l`. Accepted includes 0016, 0018, 0023 (with notes) and 0026 (not deployed) | 3 to 5 |
+| 8 legal rules, all `active`, reviewed by a team member, not a lawyer | 8 | `data/rules/bd-labour.yaml` (8 `- id:` entries, 8 `status: active`); `docs/known-gaps.md` | 153 (known gaps) |
 | MCP server has 5 tools; search, lookup and list make no cloud call | 5 | `docs/mcp.md` | 19, 28 to 32 |
 | Placeholder map lives in memory at most 30 minutes | 30 minutes | `AGENTS.md` | 43 |
 | Pricing rule: list price ≥ 3 × measured p95 model cost (hypothesis) | 3 × | `docs/spec/PRD.md` | 415 |
@@ -74,10 +74,36 @@ must come from a file generated under `eval/reports/`; nothing here is typed in 
 | Planned tiers: free worker, HR subscription, usage-based API and MCP, NGO quota, packs per country | planned, not launched | `docs/spec/PRD.md` | 406 to 412 |
 | `JurisdictionPackIT` specified, not written | as stated | `docs/spec/PRD.md` line 337; no file named `JurisdictionPackIT*` exists under `backend/` | 337 |
 | No customer interviews or letters of interest yet | as stated | `docs/validation/` does not exist (PRD lines 417 and 427 name it as the place) | |
-| UNCERTAIN card appears only with `DEMO_RULES=off` | as stated | `docs/known-gaps.md` | 149 |
+| UNCERTAIN card appears only with `DEMO_RULES=off` | as stated | `docs/known-gaps.md` | 152 |
 | Live link is a static recorded replay | as stated | `docs/adr/0027-static-recorded-replay.md` | Decision 1 to 7 |
 | Team names still TODO | as stated | `docs/team.md` | 17 to 23 |
 | No license file | as stated | no `LICENSE*` at the repository root | |
+
+## Local PII model benchmark and ADR-0034 (added after the merge of the PII branch)
+
+| README figure | Value | Source | Line |
+| --- | --- | --- | --- |
+| End-to-end recall, 7b / 3b | 36 of 36 / 34 of 36 | `eval/reports/pii-model-benchmark.md` | 41 (separation statement 83) |
+| 36 gold values, 5 synthetic contracts | 36, 5 | `eval/reports/pii-model-benchmark.md` | 5 |
+| Median ms per contract, 7b-seq / 3b-seq | 22,839 (n = 14) / 12,729 (n = 15) | `eval/reports/pii-model-benchmark.md` | 20, 23 |
+| Failed runs (fail closed), 7b-seq / 3b-seq | 1 of 15 / 0 of 15 (n completed 14 and 15) | `eval/reports/pii-model-benchmark.md` | 20, 23 |
+| Intervals overlap, sample cannot separate the models | as stated | `eval/reports/pii-model-benchmark.md` | 83 |
+| 2 chunks in flight vs 1: median 23,233 vs 30,900 ms, 0 of 15 failed each | as stated | `eval/reports/pii-timeout-followup.md` | 20 to 21 (ADR-0034 decision 1) |
+| First pass 51.9 s vs 23.5 s later, n = 5 / 10 | 51,930 / 23,525 ms | `eval/reports/pii-warmup-first-pass-repeat.md` | 101 |
+| Call timeout 120 s (default; the follow-up run used 90 s) | 120 s | `docs/adr/0034-local-pii-concurrency-timeout-and-warm-up.md` | decision 2 |
+| Text limit 5,000 characters in demo and prod, 60,000 otherwise; error `text-too-long` | 5,000 | `backend/src/main/resources/application.yml` lines 227, 336, 348; ADR-0034 decision 6 | |
+| `syn-bn-03` fix in code, no live rerun | as stated | `docs/known-gaps.md` | 45; `docs/adr/0025-bangla-role-words-not-redacted.md` addendum |
+| Warm-up and local first request slower | as stated | `docs/known-gaps.md` | "The first request after the warm-up" row |
+
+## Gemini evaluation-only experiment
+
+| README figure | Value | Source | Line |
+| --- | --- | --- | --- |
+| Valid citations accepted, Haiku / Gemini | 16 of 20 / 15 of 20 | `eval/reports/runs/2026-12-10-p10b-gemini/citation-comparison.md` | 7, 14 |
+| Fabricated citations not VERIFIED, both | 52 of 52 | same | 8, 15 |
+| Verifier failures ending UNCERTAIN, Haiku / Gemini | 0 / 1 | same | 9, 16 |
+| Model, 72 cases, free tier, synthetic only | `gemini-3.6-flash`, 72 | same; `docs/adr/0031-gemini-free-tier-cross-family-verifier.md` line 37 | 3 |
+| Gemini off by default | `verifier: ${GEMINI_MODEL:}` empty | `backend/src/main/resources/application.yml` | 111 |
 
 ## Screenshots used
 
@@ -98,9 +124,9 @@ and C4 (`docs/dev-log.md`, C3 report). Each is under 400 KB.
 - A license badge: there is no license file.
 - Test counts and coverage percentages: no generated report of them is committed.
 - Market size, user numbers, partners, unions, revenue: no source in the repository.
-- Gemini cross-family verifier results (`eval/reports/runs/2026-12-10-p10b-gemini`): a separate run,
-  below target, not part of the headline report; mentioned only as "implemented and off by default".
-- The local PII benchmark and timeout work on branch `p10/pii-benchmark` (ADR-0034): not merged into
-  `main`, so not cited.
+- Gemini and PII benchmark results are now cited, but only as the separate small experiments above,
+  never as part of the headline report.
+- Latency of the whole analysis on the 5,000-character limit: ADR-0034 gives estimates (49 s median,
+  177 s maximum chunk time for 4 chunks); the README does not repeat them.
 - A live URL: none is confirmed. `shromikai.vercel.app` appears only inside a unit test
   (`frontend/src/lib/siteUrl.test.ts`), which does not prove a deployment.

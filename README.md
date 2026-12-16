@@ -33,7 +33,7 @@ Workers often sign without legal review, and general chatbots cite section numbe
   <br><sub>Result page, Bangla UI. Recorded run on a synthetic contract (profiles <code>demo</code>, <code>fake-models</code>).</sub>
 </p>
 
-**Contents:** [3-minute path](#judges-3-minute-path) · [How it works](#how-it-works) · [vs a plain LLM](#shromikai-vs-a-plain-llm) · [Proof](#proof-not-adjectives) · [Innovation](#innovation--ai-native-design) · [Architecture](#technical-excellence--architecture) · [Business](#business-value--commercial-viability) · [Scale](#global-scalability--real-world-impact) · [Responsible AI](#responsible-ai-data-sovereignty--presentation) · [For AI reviewers](#for-ai-reviewers) · [More](#more)
+**Contents:** [3-minute path](#judges-3-minute-path) · [How it works](#how-it-works) · [vs a plain LLM](#shromikai-vs-a-plain-llm) · [Proof](#proof-not-adjectives) · [Experiments](#experiments-we-ran-and-what-they-showed) · [Innovation](#innovation--ai-native-design) · [Architecture](#technical-excellence--architecture) · [Business](#business-value--commercial-viability) · [Scale](#global-scalability--real-world-impact) · [Responsible AI](#responsible-ai-data-sovereignty--presentation) · [For AI reviewers](#for-ai-reviewers) · [More](#more)
 
 ## Judge's 3-minute path
 
@@ -138,6 +138,30 @@ From [`eval/reports/report.md`](eval/reports/report.md) (run p10a, corpus releas
 | The side changes wording, not findings | Same conflicts for worker and employer | [`SideSymmetryIT`](backend/src/test/java/bd/shromikai/analysis/SideSymmetryIT.java) (stand-ins, fictional act) |
 | Numbers come from code (R-07) | Reports record git SHA, corpus, prompts, models | [`ReportGeneratorTest`](backend/src/test/java/bd/shromikai/eval/ReportGeneratorTest.java), [`eval/reports/`](eval/reports/) |
 
+## Experiments we ran and what they showed
+
+Both are small, indicative and reported with their misses.
+
+**Local PII model: `qwen2.5:7b-instruct` (used) vs `qwen2.5:3b-instruct`** ([`pii-model-benchmark.md`](eval/reports/pii-model-benchmark.md), 5 synthetic contracts, 36 gold values, CPU only):
+
+| | 7b, one chunk at a time | 3b, one chunk at a time |
+| --- | --- | --- |
+| Personal values no longer in the redacted text (end-to-end recall) | 36 of 36 | 34 of 36 |
+| Median time to redact one contract | 22.8 s (n = 14) | 12.7 s (n = 15) |
+| Runs that failed closed | 1 of 15 | 0 of 15 |
+
+The report states that the 95 % intervals overlap, so this sample cannot separate the two models; the production model stays 7b. Its measured slowness led to [ADR-0034](docs/adr/0034-local-pii-concurrency-timeout-and-warm-up.md): two chunks in flight (0 of 15 failed runs against 0 of 15 for one, median 23.2 s against 30.9 s, [follow-up](eval/reports/pii-timeout-followup.md)), a 120 s call timeout, and a 5,000-character limit in demo and prod. A realistic warm-up did not speed up the first request: 51.9 s against 23.5 s for later ones, n = 5 ([repeat](eval/reports/pii-warmup-first-pass-repeat.md)).
+
+**Gemini as a cross-family support check, evaluation only** ([`citation-comparison.md`](eval/reports/runs/2026-12-10-p10b-gemini/citation-comparison.md), the same 72 adversarial cases, free tier, synthetic data only, [ADR-0031](docs/adr/0031-gemini-free-tier-cross-family-verifier.md)):
+
+| | Claude Haiku (same family) | Gemini `gemini-3.6-flash` |
+| --- | --- | --- |
+| Valid citations accepted (M-05) | 16 of 20 | 15 of 20 |
+| Fabricated citations not shown as verified | 52 of 52 | 52 of 52 |
+| Verifier failures that ended UNCERTAIN | 0 | 1 |
+
+Gemini was not better and is not part of the headline results above or of the recorded demo; it is off by default.
+
 ## Innovation & AI-native design
 
 - **Verification-first:** a citation is only a claim until three checks pass; otherwise the risk shows as <span lang="bn">অনিশ্চিত</span> with no citation and goes to a person ([ADR-0002](docs/adr/0002-verification-first.md)).
@@ -149,7 +173,7 @@ From [`eval/reports/report.md`](eval/reports/report.md) (run p10a, corpus releas
 
 - **Boundaries are tests:** 14 backend modules whose dependency matrix ArchUnit checks on every build ([AGENTS.md §4](AGENTS.md#4-module-map-and-allowed-dependencies)).
 - **Prompts are versioned files** with output schemas and a SHA-256 lock that fails the build on change ([`prompts/LOCK`](backend/src/main/resources/prompts/LOCK), [library](docs/prompts/README.md)).
-- **Decisions are recorded:** 33 [ADRs](docs/adr/), including ideas we measured and rejected ([ADR-0032](docs/adr/0032-clause-anchoring-rejected.md)).
+- **Decisions are recorded:** 34 [ADRs](docs/adr/): 29 accepted, 4 proposed, 1 rejected after measurement ([ADR-0032](docs/adr/0032-clause-anchoring-rejected.md)).
 - **CI on every push:** Testcontainers tests, ArchUnit, prompt lint, fixture scanner, coverage gates and frontend budgets; no step calls a paid API ([`ci.yml`](.github/workflows/ci.yml)).
 
 ## Business value & commercial viability
@@ -185,7 +209,8 @@ From [`eval/reports/report.md`](eval/reports/report.md) (run p10a, corpus releas
 - Current text only: no amendment history, and amended sections carry no commencement date ([ADR-0011](docs/adr/0011-statute-corpus-acquisition.md)).
 - The 8 legal rules were drafted by Claude and reviewed by a team member, not yet by a lawyer.
 - Small synthetic eval sets with unreviewed AI labels; a same-family verifier; a weakly related section (`BLA-2006:3`) can still pass.
-- Bangla contract `syn-bn-03` fails closed (role words redacted as name parts): lost availability, not privacy.
+- Bangla contract `syn-bn-03` failed closed in the reported run (role words redacted as name parts). A fix is in the code ([ADR-0025 addendum](docs/adr/0025-bangla-role-words-not-redacted.md)) but has had no live rerun, so the report still shows the pre-fix block. A failure costs availability, not privacy.
+- On CPU-only hosts the local PII step is slow: the demo and prod profiles refuse text over **5,000 characters** (`text-too-long`), the local model call times out at **120 s**, and the first request after a start can take about twice as long as later ones ([ADR-0034](docs/adr/0034-local-pii-concurrency-timeout-and-warm-up.md), [known gaps](docs/known-gaps.md)).
 
 ## For AI reviewers
 
@@ -284,9 +309,10 @@ docs/        Prompt library, MCP guide, known gaps, dev log, team, tooling discl
 
 - Rules for people and AI agents: [AGENTS.md](AGENTS.md)
 - Specification: [PRD](docs/spec/PRD.md), [architecture](docs/spec/architecture.md), [API](docs/spec/api.md), [test strategy](docs/spec/test-strategy.md), [evaluation](docs/spec/evaluation.md), [traceability](docs/spec/traceability.md)
-- Decisions: [docs/adr/](docs/adr/) (ADR-0001 to ADR-0033)
+- Decisions: [docs/adr/](docs/adr/) (ADR-0001 to ADR-0034: 29 accepted, 4 proposed, 1 rejected)
 - Prompts: [docs/prompts/](docs/prompts/README.md); MCP: [docs/mcp.md](docs/mcp.md)
-- Evaluation: [report](eval/reports/report.md), [retrieval](eval/reports/retrieval.md), [corpus quality](eval/reports/corpus-quality.md)
+- Evaluation: [report](eval/reports/report.md), [retrieval](eval/reports/retrieval.md), [corpus quality](eval/reports/corpus-quality.md), [PII model benchmark](eval/reports/pii-model-benchmark.md), [Gemini comparison](eval/reports/runs/2026-12-10-p10b-gemini/citation-comparison.md)
+- Operations: [health checks](docs/health-checks.md), [runbook](docs/runbook.md)
 - Honesty: [known gaps](docs/known-gaps.md), [tooling disclosure](docs/tooling-disclosure.md), [AI tools](docs/ai-tools.md)
 - History: [dev log](docs/dev-log.md), [playbook](docs/playbook/master-prompt-playbook.md)
 - Sources for every figure in this README: [docs/readme-facts.md](docs/readme-facts.md)
