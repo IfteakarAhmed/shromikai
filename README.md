@@ -140,6 +140,9 @@ From [`eval/reports/report.md`](eval/reports/report.md) (run p10a, corpus releas
 
 ## Experiments we ran and what they showed
 
+<details>
+<summary><strong>Two small experiments, with their misses:</strong> local PII model 7b vs 3b (36 of 36 vs 34 of 36 values redacted) and Gemini as a cross-family verifier (15 of 20 vs 16 of 20 valid citations accepted)</summary>
+
 Both are small, indicative and reported with their misses.
 
 **Local PII model: `qwen2.5:7b-instruct` (used) vs `qwen2.5:3b-instruct`** ([`pii-model-benchmark.md`](eval/reports/pii-model-benchmark.md), 5 synthetic contracts, 36 gold values, CPU only):
@@ -161,6 +164,7 @@ The report states that the 95 % intervals overlap, so this sample cannot separat
 | Verifier failures that ended UNCERTAIN | 0 | 1 |
 
 Gemini was not better and is not part of the headline results above or of the recorded demo; it is off by default.
+</details>
 
 ## Innovation & AI-native design
 
