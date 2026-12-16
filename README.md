@@ -22,7 +22,7 @@ Workers often sign without legal review, and general chatbots cite section numbe
 </div>
 
 > [!IMPORTANT]
-> **Live demo: `⚠️ <LIVE_URL> — PLACEHOLDER, the team fills this in after deployment`**
+> **Demo (recorded replay): <https://shromikai.vercel.app>**
 >
 > - **What it is:** a static recorded replay of one synthetic sample contract (worker's side, Bangla output). It is not a live server and makes no model call ([ADR-0027](docs/adr/0027-static-recorded-replay.md)). Every screen says so.
 > - **Login:** one-click demo account, no password.
@@ -40,7 +40,7 @@ Workers often sign without legal review, and general chatbots cite section numbe
 
 | Step | What to do | Time |
 | --- | --- | --- |
-| 1 | Open the live demo (link above). Note the "recorded replay" banner. | 10 s |
+| 1 | Open the demo (link above). Note the "recorded replay" banner. | 10 s |
 | 2 | Click **<span lang="bn">কর্মী হিসেবে ডেমো</span>** (Demo as a worker). Use the **English** button in the header to switch language at any time. | 10 s |
 | 3 | Click **<span lang="bn">নমুনা চুক্তি দিয়ে দেখুন</span>** (Try a sample contract). The recorded result opens at once. | 20 s |
 | 4 | Open a risk card's citation chip: the sheet shows the stored section of the Bangladesh Labour Act with the matched quote highlighted, its version and a link to the official source. Under **<span lang="bn">বিস্তারিত</span>** (Details), press **<span lang="bn">কেন?</span>** (Why?) to see the checks. | 60 s |
@@ -209,7 +209,7 @@ Gemini was not better and is not part of the headline results above or of the re
 
 **Limitations** ([full list](docs/known-gaps.md)):
 
-- The live link replays one sample contract: no upload, compare, admin or MCP there.
+- The demo link replays one sample contract: no upload, compare, admin or MCP there.
 - Two acts in the corpus: Bangladesh Labour Act 2006 (368 current sections) and Contract Act 1872 (195). Labour Rules 2015 were not on the official portal; EPZ and sector acts are not ingested ([corpus report](eval/reports/corpus-quality.md)).
 - Current text only: no amendment history, and amended sections carry no commencement date ([ADR-0011](docs/adr/0011-statute-corpus-acquisition.md)).
 - The 8 legal rules were drafted by Claude and reviewed by a team member, not yet by a lawyer.

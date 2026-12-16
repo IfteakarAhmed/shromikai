@@ -75,7 +75,7 @@ must come from a file generated under `eval/reports/`; nothing here is typed in 
 | `JurisdictionPackIT` specified, not written | as stated | `docs/spec/PRD.md` line 337; no file named `JurisdictionPackIT*` exists under `backend/` | 337 |
 | No customer interviews or letters of interest yet | as stated | `docs/validation/` does not exist (PRD lines 417 and 427 name it as the place) | |
 | UNCERTAIN card appears only with `DEMO_RULES=off` | as stated | `docs/known-gaps.md` | 152 |
-| Live link is a static recorded replay | as stated | `docs/adr/0027-static-recorded-replay.md` | Decision 1 to 7 |
+| Demo link `https://shromikai.vercel.app` is a static recorded replay (the URL was given by the project owner; not fetched or checked here) | as stated | `docs/adr/0027-static-recorded-replay.md` | Decision 1 to 7 |
 | Team names still TODO | as stated | `docs/team.md` | 17 to 23 |
 | MIT license, "Copyright (c) 2026 ShromikAI team" (wording given by the project owner) | MIT | `LICENSE` | 1 to 3 |
 
@@ -141,5 +141,4 @@ and C4 (`docs/dev-log.md`, C3 report). Each is under 400 KB.
   never as part of the headline report.
 - Latency of the whole analysis on the 5,000-character limit: ADR-0034 gives estimates (49 s median,
   177 s maximum chunk time for 4 chunks); the README does not repeat them.
-- A live URL: none is confirmed. `shromikai.vercel.app` appears only inside a unit test
-  (`frontend/src/lib/siteUrl.test.ts`), which does not prove a deployment.
+- The word "live" for the demo: the README calls it a "recorded replay" until the owner says the full stack is live.
