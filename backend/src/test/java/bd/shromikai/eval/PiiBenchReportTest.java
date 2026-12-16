@@ -204,4 +204,118 @@ class PiiBenchReportTest {
     assertThat(md).contains("| Host swap growth: native 2000 MiB <= docker 2500 MiB | true |");
     assertThat(md).contains("**Result: the runtime is native.**");
   }
+
+  private static String withTimeout(String json) {
+    return json.replace("\"cpus\":8,", "\"cpus\":8,\"localPiiTimeoutSeconds\":120,");
+  }
+
+  private static String envFile(String image, String before, String after, String settled) {
+    return """
+        {"image":"%s","before":{"host_swap":"total = 4096.00M  used = %s  free = 1.00M  (encrypted)"},
+         "after":{"host_swap":"total = 4096.00M  used = %s  free = 1.00M  (encrypted)"}%s}
+        """
+        .formatted(
+            image,
+            before,
+            after,
+            settled.isEmpty()
+                ? ""
+                : ",\"afterSettled\":{\"host_swap\":\"total = 4096.00M  used = "
+                    + settled
+                    + "  free = 1.00M  (encrypted)\"}");
+  }
+
+  private Path threeRunsRepo(Path tmp, String reducedAfter, String reducedMs) throws Exception {
+    Path root = tmp.resolve("repo");
+    Path contracts = Files.createDirectories(root.resolve("eval/contracts/synthetic"));
+    Files.createDirectories(root.resolve("eval/reports"));
+    Files.createDirectories(root.resolve("backend/src/main/resources"));
+    Files.writeString(
+        root.resolve("backend/src/main/resources/application.yml"),
+        "shromikai:\n  analysis:\n    hard-timeout: 150s\n");
+    for (String id : PiiBenchmark.IDS) {
+      Files.copy(
+          Path.of("..", "eval", "contracts", "synthetic", id + ".entities.yaml"),
+          contracts.resolve(id + ".entities.yaml"));
+    }
+    Path runs = Files.createDirectories(tmp.resolve("runs"));
+    Files.writeString(
+        runs.resolve("docker-7b.json"),
+        withTimeout(timed("docker-7b", 2, "40000,20000,20000", "", 1500)));
+    Files.writeString(
+        runs.resolve("docker-7b.env.json"),
+        envFile("ollama/ollama:0.40.16", "500.00M", "3000.00M", ""));
+    Files.writeString(
+        runs.resolve("native-7b.json"),
+        withTimeout(timed("native-7b", 2, "20000,15000,15000", "", 1500)));
+    Files.writeString(
+        runs.resolve("native-7b.env.json"), envFile("native Ollama 0.40.21", "3.00G", "9.50G", ""));
+    Files.writeString(
+        runs.resolve("native-7b-reduced-vm.json"),
+        withTimeout(timed("native-7b-reduced-vm", 2, reducedMs, "", 1500)));
+    Files.writeString(
+        runs.resolve("native-7b-reduced-vm.env.json"),
+        envFile("native Ollama 0.40.21", "1000.00M", reducedAfter, "1200.00M"));
+    PiiBenchReport.main(
+        new String[] {
+          "dir=" + runs, "root=" + root, "out=three", "title=Three runs", "deployedMaxChars=5000"
+        });
+    return root;
+  }
+
+  @Test
+  void shouldDescribeEachRunsOwnRuntimeAndTheRecordedTimeoutInTheCaveats(@TempDir Path tmp)
+      throws Exception {
+    Path root = threeRunsRepo(tmp, "2000.00M", "20000,15000,15000");
+    String md = Files.readString(root.resolve("eval/reports/three.md"), StandardCharsets.UTF_8);
+    assertThat(md).doesNotContain("Ollama ran in Docker on a Mac, CPU only");
+    assertThat(md).doesNotContain("30 s call timeout");
+    assertThat(md).contains("- `docker-7b`: Ollama in Docker on the Mac, CPU only.");
+    assertThat(md).contains("- `native-7b`: native Ollama on the host (Metal GPU).");
+    assertThat(md).contains("- `native-7b-reduced-vm`: native Ollama on the host (Metal GPU).");
+    assertThat(md).contains("the 120 s call timeout");
+  }
+
+  @Test
+  void shouldKeepTheFirstResultAndLabelTheReducedMemoryRunAsAPostHocDeviation(@TempDir Path tmp)
+      throws Exception {
+    Path root = threeRunsRepo(tmp, "2000.00M", "20000,15000,15000"); // +1000 MiB, wins
+    String md = Files.readString(root.resolve("eval/reports/three.md"), StandardCharsets.UTF_8);
+    // the first result stays as it was: native-7b against docker-7b decides docker
+    int first = md.indexOf("## Local model runtime (pre-registered rule)");
+    int second = md.indexOf("## Post-hoc deviation");
+    assertThat(first).isGreaterThan(0);
+    assertThat(second).isGreaterThan(first);
+    assertThat(md.substring(first, second)).contains("**Result: the runtime is docker.**");
+    String deviation = md.substring(second);
+    assertThat(deviation)
+        .contains("post-hoc deviation chosen after seeing the first result")
+        .contains("`native-7b-reduced-vm`")
+        .contains("| Host swap growth: native 1000 MiB <= docker 2500 MiB | true |")
+        .contains("| `native-7b-reduced-vm` | 1000.00M | 2000.00M | 1200.00M |")
+        .contains("**Result of the deviation: the runtime is native (post-hoc).**");
+  }
+
+  @Test
+  void shouldKeepDockerWhenTheReducedMemoryRunStillFailsACriterion(@TempDir Path tmp)
+      throws Exception {
+    Path root = threeRunsRepo(tmp, "2000.00M", "30000,25000,25000"); // slower than docker's 20000
+    String md = Files.readString(root.resolve("eval/reports/three.md"), StandardCharsets.UTF_8);
+    assertThat(md).contains("**Result of the deviation: the runtime stays docker.**");
+  }
+
+  @Test
+  void shouldExplainTheRedactBudgetAndTheDeployedCharacterLimit(@TempDir Path tmp)
+      throws Exception {
+    Path root = threeRunsRepo(tmp, "2000.00M", "20000,15000,15000");
+    String md = Files.readString(root.resolve("eval/reports/three.md"), StandardCharsets.UTF_8);
+    int chunks = bd.shromikai.privacy.LocalEntityExtractor.chunks("a".repeat(5000)).size();
+    assertThat(md).contains("## What the 150 s hard timeout means for REDACT");
+    assertThat(md).contains("does not cover REDACT");
+    assertThat(md).contains("5,000 characters");
+    assertThat(md).contains(chunks + " chunks");
+    // docker: max full-size call 30000 ms (fixture), 2 in flight -> waves = ceil(chunks/2)
+    long waves = (chunks + 1) / 2;
+    assertThat(md).contains("| `docker-7b` | 2 | " + chunks + " | " + waves + " |");
+  }
 }

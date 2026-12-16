@@ -547,7 +547,7 @@ tasks.register('benchPiiReport', JavaExec) {
     jvmArgs '-Dfile.encoding=UTF-8'
     doFirst {
         args "dir=${project.property('benchDir')}", "root=${repoRoot.absolutePath}"
-        ['out', 'title', 'baseline', 'baselineLabel'].each { k ->
+        ['out', 'title', 'baseline', 'baselineLabel', 'deployedMaxChars'].each { k ->
             def prop = 'bench' + k.capitalize()
             if (project.hasProperty(prop)) {
                 args "${k}=${project.property(prop)}"

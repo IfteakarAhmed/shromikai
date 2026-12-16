@@ -60,6 +60,10 @@ rc=$?
 
 kill "$sampler" >/dev/null 2>&1
 snap after
+# Swap is released slowly: record it again after settling (BENCH_SETTLE_SECONDS, default 120) with the
+# model still loaded and nothing running, so the report can tell growth from what stays.
+sleep "${BENCH_SETTLE_SECONDS:-120}"
+snap afterSettled
 version=$(curl -s "$URL/api/version")
 digest=$(curl -s "$URL/api/tags" | python3 -I -c "import json,sys; print(next((m['digest'][:12] for m in json.load(sys.stdin)['models'] if m['name']=='$model'), ''))")
 python3 - "$tmp" "$out/$label.env.json" "$label" "$rc" "$version" "$digest" <<'PY'
@@ -86,7 +90,7 @@ json.dump({
     "containerState": "native process",
     "cgroup": "native: peakRssBytes=%d maxModelSizeBytes=%d maxModelVramBytes=%d (size_vram 0 means the CPU holds the model)"
               % (max(rss or [0]), max(size or [0]), max(vram or [0])),
-    "before": before, "after": kv("after.txt"), "samples": samples,
+    "before": before, "after": kv("after.txt"), "afterSettled": kv("afterSettled.txt"), "samples": samples,
 }, open(dest, "w"), indent=2)
 PY
 exit $rc

@@ -145,7 +145,7 @@ public final class PiiBenchReport {
     firstPass(md, out, runs);
     environment(md, out, runs, dir);
     failures(md, runs, dir);
-    worstCase(md, out, runs, root);
+    worstCase(md, out, runs, root, Integer.parseInt(args.getOrDefault("deployedMaxChars", "0")));
     decision(md, out, runs);
     runtimeDecision(md, out, runs);
     notes(md, runs);
@@ -230,7 +230,7 @@ public final class PiiBenchReport {
             "cache of the memory-mapped model file), *sampled peak anon* is the highest anonymous ")
         .append(
             "memory seen by a 250 ms sampler. A run that failed (the local model failed twice on ")
-        .append("a chunk, for example by exceeding the 30 s call timeout of the prompt, so the ")
+        .append("a chunk, for example by exceeding the call timeout, so the ")
         .append(
             "analysis would stop before any cloud call) is not timed and is counted in the last ")
         .append("column; recall is then scored on the contracts that completed.\n\n");
@@ -499,7 +499,7 @@ public final class PiiBenchReport {
     md.append(
             "Read from `<label>.env.json` written by `scripts/bench-pii-model.sh` before and after ")
         .append(
-            "each run. Ollama ran in Docker on a Mac, CPU only. A failure in a configuration whose ")
+            "each run; the runtime of each configuration is listed under the checks. A failure in a configuration whose ")
         .append(
             "container was OOM-killed or that swapped is **not** a normal fail-closed outcome and is ")
         .append("listed here instead.\n\n");
@@ -698,13 +698,86 @@ public final class PiiBenchReport {
           + "`docker-7b`'s. Every criterion must hold; otherwise keep Docker. The rule was fixed "
           + "before the runs and is applied as written.";
 
-  /** The pre-registered runtime rule applied to {@code docker-7b} and {@code native-7b}. */
+  private static final String DEVIATION_ADDENDUM =
+      "This run is a post-hoc deviation chosen after seeing the first result: the rule above chose "
+          + "docker because the host swap grew more with native, and the owner asked whether that was "
+          + "an effect of the Docker Desktop VM keeping its large memory allocation while the native "
+          + "model ran. Docker Desktop's memory was lowered to a value measured for the stack without "
+          + "Ollama, and native was run once more. The rule and the five criteria are the same, and "
+          + "the comparison is again against `docker-7b` of the first measurement, which is "
+          + "unchanged. Swap used is recorded before the run, after it and after settling. Because "
+          + "the choice was made after the first result, a native win is recorded as post-hoc in "
+          + "ADR-0037, together with the extra operational risk: a native process that must survive "
+          + "a reboot as a LaunchAgent.";
+
+  /** The pre-registered runtime rule applied to {@code docker-7b} and each native run. */
   private static void runtimeDecision(StringBuilder md, ObjectNode out, List<Run> runs) {
     Run docker = find(runs, "docker-7b");
     Run nativeRun = find(runs, "native-7b");
     if (docker == null || nativeRun == null) {
       return;
     }
+    boolean pickNative =
+        criteria(
+            md, docker, nativeRun, "## Local model runtime (pre-registered rule)", RUNTIME_RULE);
+    md.append(
+        String.format(
+            Locale.ROOT, "**Result: the runtime is %s.**%n%n", pickNative ? "native" : "docker"));
+    ObjectNode d = out.putObject("runtimeDecision");
+    d.put("rule", RUNTIME_RULE);
+    d.put("failedDocker", failedRuns(docker));
+    d.put("failedNative", failedRuns(nativeRun));
+    d.put("medianDocker", Stats.nearestRank(docker.allMs, 0.5));
+    d.put("medianNative", Stats.nearestRank(nativeRun.allMs, 0.5));
+    d.put("firstPassDocker", Stats.nearestRank(firstPassMs(docker), 0.5));
+    d.put("firstPassNative", Stats.nearestRank(firstPassMs(nativeRun), 0.5));
+    d.put("swapGrowthMibDocker", swapGrowthMib(docker));
+    d.put("swapGrowthMibNative", swapGrowthMib(nativeRun));
+    d.put("runtime", pickNative ? "native" : "docker");
+
+    ArrayNode deviations = out.putArray("postHocDeviations");
+    for (Run dev : runs) {
+      if (!dev.label.startsWith("native-7b-")) {
+        continue;
+      }
+      boolean win =
+          criteria(
+              md,
+              docker,
+              dev,
+              "## Post-hoc deviation: `" + dev.label + "` (Docker Desktop memory lowered)",
+              DEVIATION_ADDENDUM);
+      md.append(
+          "### Host swap used, before, after and after settling\n\n"
+              + "| Configuration | Before | After | After settling |\n|---|---|---|---|\n");
+      for (Run r : List.of(docker, nativeRun, dev)) {
+        JsonNode e = envNode(r);
+        md.append(
+            String.format(
+                Locale.ROOT,
+                "| `%s` | %s | %s | %s |%n",
+                r.label,
+                usedText(e.path("before").path("host_swap").asText()),
+                usedText(e.path("after").path("host_swap").asText()),
+                e.path("afterSettled").isMissingNode()
+                    ? "n/a"
+                    : usedText(e.path("afterSettled").path("host_swap").asText())));
+      }
+      md.append(
+          String.format(
+              Locale.ROOT,
+              "%n**Result of the deviation: the runtime %s.**%n%n",
+              win ? "is native (post-hoc)" : "stays docker"));
+      ObjectNode o = deviations.addObject();
+      o.put("label", dev.label);
+      o.put("runtime", win ? "native" : "docker");
+      o.put("swapGrowthMib", swapGrowthMib(dev));
+    }
+  }
+
+  /** Writes the five criteria of a native run against Docker; true if every one holds. */
+  private static boolean criteria(
+      StringBuilder md, Run docker, Run nativeRun, String heading, String rule) {
     int failedDocker = failedRuns(docker);
     int failedNative = failedRuns(nativeRun);
     double medianDocker = Stats.nearestRank(docker.allMs, 0.5);
@@ -719,18 +792,23 @@ public final class PiiBenchReport {
     boolean c3 = firstNative < firstDocker;
     boolean c4 = recall.n() > 0 && recall.k() == recall.n();
     boolean c5 = swapNative <= swapDocker;
-    boolean pickNative = c1 && c2 && c3 && c4 && c5;
-    md.append("## Local model runtime (pre-registered rule)\n\n")
-        .append(RUNTIME_RULE)
-        .append("\n\n| Criterion | Holds |\n|---|---|\n");
+    md.append(heading).append("\n\n");
+    if (!heading.contains("Post-hoc")) {
+      md.append(rule).append("\n\n");
+    } else {
+      md.append("**").append(rule).append("**\n\n").append(RUNTIME_RULE).append("\n\n");
+    }
     md.append(
         String.format(
             Locale.ROOT,
-            "| Failed runs: native %d <= docker %d | %s |%n"
+            "Run compared: `%s` against `%s`.%n%n| Criterion | Holds |%n|---|---|%n"
+                + "| Failed runs: native %d <= docker %d | %s |%n"
                 + "| Median ms: native %s < docker %s | %s |%n"
                 + "| First-pass median ms: native %s < docker %s | %s |%n"
                 + "| End-to-end recall of native is complete: %d/%d | %s |%n"
                 + "| Host swap growth: native %d MiB <= docker %d MiB | %s |%n%n",
+            nativeRun.label,
+            docker.label,
             failedNative,
             failedDocker,
             c1,
@@ -746,20 +824,24 @@ public final class PiiBenchReport {
             swapNative,
             swapDocker,
             c5));
-    md.append(
-        String.format(
-            Locale.ROOT, "**Result: the runtime is %s.**%n%n", pickNative ? "native" : "docker"));
-    ObjectNode d = out.putObject("runtimeDecision");
-    d.put("rule", RUNTIME_RULE);
-    d.put("failedDocker", failedDocker);
-    d.put("failedNative", failedNative);
-    d.put("medianDocker", medianDocker);
-    d.put("medianNative", medianNative);
-    d.put("firstPassDocker", firstDocker);
-    d.put("firstPassNative", firstNative);
-    d.put("swapGrowthMibDocker", swapDocker);
-    d.put("swapGrowthMibNative", swapNative);
-    d.put("runtime", pickNative ? "native" : "docker");
+    return c1 && c2 && c3 && c4 && c5;
+  }
+
+  private static JsonNode envNode(Run r) {
+    if (r.env == null || !Files.exists(r.env)) {
+      return JSON.createObjectNode();
+    }
+    try {
+      return JSON.readTree(r.env.toFile());
+    } catch (java.io.IOException ex) {
+      throw new java.io.UncheckedIOException(ex);
+    }
+  }
+
+  private static String usedText(String swapUsage) {
+    java.util.regex.Matcher m =
+        java.util.regex.Pattern.compile("used = ([^\\s]+)").matcher(swapUsage);
+    return m.find() ? m.group(1) : "n/a";
   }
 
   private static List<Double> firstPassMs(Run r) {
@@ -808,7 +890,8 @@ public final class PiiBenchReport {
   }
 
   /** Worst-case REDACT time for the largest allowed input against the hard timeout. */
-  private static void worstCase(StringBuilder md, ObjectNode out, List<Run> runs, Path root)
+  private static void worstCase(
+      StringBuilder md, ObjectNode out, List<Run> runs, Path root, int deployedMaxChars)
       throws IOException {
     int chunks = bd.shromikai.privacy.LocalEntityExtractor.chunks("a".repeat(60_000)).size();
     double hardSeconds = hardTimeoutSeconds(root);
@@ -940,11 +1023,112 @@ public final class PiiBenchReport {
         .append(
             "analysis stops, so the worst case of one chunk alone is twice `local-pii-timeout` ")
         .append(
-            "(2 × 90 s = 180 s). REDACT has no overall deadline: it ends when every chunk answered ")
+            "(2 × "
+                + wholeSeconds(runs)
+                + " s = "
+                + 2 * wholeSeconds(runs)
+                + " s). REDACT has no overall deadline: it ends when every chunk answered ")
         .append(
             "or one chunk failed twice, and either way nothing has been sent to the cloud while it ")
         .append("runs (R-03). The time the user waits is REDACT plus the pipeline (up to the hard ")
         .append("timeout), and an analysis job is kept in memory for a limited time.\n\n");
+    redactBudget(md, runs, perConfig, hardSeconds, deployedMaxChars);
+  }
+
+  /**
+   * What the hard timeout means for REDACT and why the deployment's character limit bounds REDACT
+   * (ADR-0034, ADR-0037): the limit is a setting of the deployment, given to the generator.
+   */
+  private static void redactBudget(
+      StringBuilder md,
+      List<Run> runs,
+      List<Object[]> perConfig,
+      double hardSeconds,
+      int deployedMaxChars) {
+    if (deployedMaxChars <= 0) {
+      return;
+    }
+    int chunks =
+        bd.shromikai.privacy.LocalEntityExtractor.chunks("a".repeat(deployedMaxChars)).size();
+    md.append(
+        String.format(
+            Locale.ROOT,
+            "## What the %s s hard timeout means for REDACT, and why the character limit bounds it%n%n"
+                + "The %s s is `shromikai.analysis.hard-timeout`. Its clock starts when the pipeline starts, "
+                + "after INTAKE, REDACT and CLASSIFY, so it **does not cover REDACT**. REDACT has no deadline "
+                + "of its own: only the call timeout of the local model per chunk (%s) with two attempts, so "
+                + "its duration grows with the number of chunks and nothing else stops it. What bounds it is "
+                + "the intake text limit: the deployment sets `shromikai.intake.max-text-characters` to "
+                + "**%,d characters** (environment `SHROMIKAI_INTAKE_MAXTEXTCHARACTERS`, pinned by "
+                + "`DeploymentEnvBindingTest`), checked for pasted text and for text read from PDFs and "
+                + "photos before REDACT starts; longer text is refused with `text-too-long`. %,d characters "
+                + "are **%d chunks** for the real chunker, so REDACT takes at most the waves below instead "
+                + "of the worst case of the largest accepted input in the previous section. Estimates, from "
+                + "measured calls, not a measurement of a run at the limit.%n%n",
+            f(hardSeconds),
+            f(hardSeconds),
+            callTimeoutText(runs),
+            deployedMaxChars,
+            deployedMaxChars,
+            chunks));
+    md.append(
+        "| Configuration | Chunks in flight | Chunks at the limit | Waves | Estimate with median | Estimate with max | Within the yardstick? |\n|---|---|---|---|---|---|---|\n");
+    for (Object[] c : perConfig) {
+      int p = (Integer) c[1];
+      long waves = (chunks + p - 1) / p;
+      double estMed = waves * (Double) c[2] / 1000.0;
+      double estMax = waves * (Double) c[3] / 1000.0;
+      md.append(
+          String.format(
+              Locale.ROOT,
+              "| `%s` | %d | %d | %d | %s s | %s s | %s |%n",
+              c[0],
+              p,
+              chunks,
+              waves,
+              f(estMed),
+              f(estMax),
+              estMed > hardSeconds || estMax > hardSeconds ? "**no**" : "yes"));
+    }
+    md.append("\n");
+  }
+
+  /**
+   * The recorded call timeout in seconds if all runs agree, else 90 (the default of older runs).
+   */
+  private static int wholeSeconds(List<Run> runs) {
+    java.util.Set<Integer> seconds = new java.util.TreeSet<>();
+    runs.forEach(r -> seconds.add(r.node.path("localPiiTimeoutSeconds").asInt(0)));
+    return seconds.size() == 1 && seconds.iterator().next() > 0 ? seconds.iterator().next() : 90;
+  }
+
+  /** The call timeout recorded in the run files, or the wording for older run files. */
+  private static String callTimeoutText(List<Run> runs) {
+    java.util.TreeSet<Integer> seconds = new java.util.TreeSet<>();
+    for (Run r : runs) {
+      int t = r.node.path("localPiiTimeoutSeconds").asInt(0);
+      if (t > 0) {
+        seconds.add(t);
+      }
+    }
+    if (seconds.isEmpty()) {
+      return "the call timeout of the prompt";
+    }
+    return seconds.size() == 1
+        ? "the " + seconds.first() + " s call timeout recorded in these runs"
+        : "the call timeouts recorded in these runs (" + seconds + " s)";
+  }
+
+  /** How a run's Ollama was started, from its env file (older files say Docker). */
+  private static boolean isNative(Run r) {
+    if (r.env == null || !Files.exists(r.env)) {
+      return false;
+    }
+    try {
+      return JSON.readTree(r.env.toFile()).path("image").asText().startsWith("native");
+    } catch (java.io.IOException ex) {
+      throw new java.io.UncheckedIOException(ex);
+    }
   }
 
   private static double hardTimeoutSeconds(Path root) throws IOException {
@@ -1005,13 +1189,25 @@ public final class PiiBenchReport {
               r.scores.roleWordFalsePositives()));
     }
     md.append(
-            "- Median and maximum times count completed runs only. Failed runs were the slow ones (they hit the 30 s call timeout twice), so the medians of configurations with failed runs understate what a user would wait.\n")
+            "- Median and maximum times count completed runs only. Failed runs were the slow ones (they hit "
+                + callTimeoutText(runs)
+                + " twice), so the medians of configurations with failed runs understate what a user would wait.\n")
         .append(
             "- `Load avg before` is the 1-minute load average when the run started; it still contains the previous configuration's CPU use, so it is not a measure of what else was running.\n");
     md.append(
             "- Temperature is 0, so repeated passes are expected to agree; a disagreement would be reported above.\n")
-        .append(
-            "- Ollama ran in Docker on a Mac without a GPU (CPU only); absolute times and memory are for this machine only.\n")
+        .append("- Absolute times and memory are for this machine only.\n");
+    for (Run r : runs) {
+      md.append(
+          String.format(
+              Locale.ROOT,
+              "- `%s`: %s%n",
+              r.label,
+              isNative(r)
+                  ? "native Ollama on the host (Metal GPU)."
+                  : "Ollama in Docker on the Mac, CPU only."));
+    }
+    md.append("")
         .append(
             "- Gold list: 36 values (PERSON 12, ORG 5, ADDRESS 5, NID 4, PHONE 4, EMAIL 4, DOB 1, PASSPORT 1; no EMPLOYEE_ID). ")
         .append("Rows with a total of 0 are omitted.\n")
