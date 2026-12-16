@@ -147,6 +147,7 @@ public final class PiiBenchReport {
     failures(md, runs, dir);
     worstCase(md, out, runs, root);
     decision(md, out, runs);
+    runtimeDecision(md, out, runs);
     notes(md, runs);
 
     Path reports = root.resolve("eval/reports");
@@ -687,6 +688,115 @@ public final class PiiBenchReport {
     d.put("medianP1", medianOne);
     d.put("medianP2", medianTwo);
     d.put("defaultParallelism", pickTwo ? 2 : 1);
+  }
+
+  private static final String RUNTIME_RULE =
+      "Pre-registered rule for the local model runtime (ADR-0037): choose native Ollama (Metal) over "
+          + "Ollama in Docker only if `native-7b` has no more failed runs than `docker-7b`, a lower "
+          + "median ms per contract, a lower first-pass median, complete end-to-end recall on the "
+          + "scored pass, and a host swap growth (used, before to after) no larger than "
+          + "`docker-7b`'s. Every criterion must hold; otherwise keep Docker. The rule was fixed "
+          + "before the runs and is applied as written.";
+
+  /** The pre-registered runtime rule applied to {@code docker-7b} and {@code native-7b}. */
+  private static void runtimeDecision(StringBuilder md, ObjectNode out, List<Run> runs) {
+    Run docker = find(runs, "docker-7b");
+    Run nativeRun = find(runs, "native-7b");
+    if (docker == null || nativeRun == null) {
+      return;
+    }
+    int failedDocker = failedRuns(docker);
+    int failedNative = failedRuns(nativeRun);
+    double medianDocker = Stats.nearestRank(docker.allMs, 0.5);
+    double medianNative = Stats.nearestRank(nativeRun.allMs, 0.5);
+    double firstDocker = Stats.nearestRank(firstPassMs(docker), 0.5);
+    double firstNative = Stats.nearestRank(firstPassMs(nativeRun), 0.5);
+    PiiBenchMetrics.Counts recall = nativeRun.scores.endToEndOverall();
+    long swapDocker = swapGrowthMib(docker);
+    long swapNative = swapGrowthMib(nativeRun);
+    boolean c1 = failedNative <= failedDocker;
+    boolean c2 = medianNative < medianDocker;
+    boolean c3 = firstNative < firstDocker;
+    boolean c4 = recall.n() > 0 && recall.k() == recall.n();
+    boolean c5 = swapNative <= swapDocker;
+    boolean pickNative = c1 && c2 && c3 && c4 && c5;
+    md.append("## Local model runtime (pre-registered rule)\n\n")
+        .append(RUNTIME_RULE)
+        .append("\n\n| Criterion | Holds |\n|---|---|\n");
+    md.append(
+        String.format(
+            Locale.ROOT,
+            "| Failed runs: native %d <= docker %d | %s |%n"
+                + "| Median ms: native %s < docker %s | %s |%n"
+                + "| First-pass median ms: native %s < docker %s | %s |%n"
+                + "| End-to-end recall of native is complete: %d/%d | %s |%n"
+                + "| Host swap growth: native %d MiB <= docker %d MiB | %s |%n%n",
+            failedNative,
+            failedDocker,
+            c1,
+            f(medianNative),
+            f(medianDocker),
+            c2,
+            f(firstNative),
+            f(firstDocker),
+            c3,
+            recall.k(),
+            recall.n(),
+            c4,
+            swapNative,
+            swapDocker,
+            c5));
+    md.append(
+        String.format(
+            Locale.ROOT, "**Result: the runtime is %s.**%n%n", pickNative ? "native" : "docker"));
+    ObjectNode d = out.putObject("runtimeDecision");
+    d.put("rule", RUNTIME_RULE);
+    d.put("failedDocker", failedDocker);
+    d.put("failedNative", failedNative);
+    d.put("medianDocker", medianDocker);
+    d.put("medianNative", medianNative);
+    d.put("firstPassDocker", firstDocker);
+    d.put("firstPassNative", firstNative);
+    d.put("swapGrowthMibDocker", swapDocker);
+    d.put("swapGrowthMibNative", swapNative);
+    d.put("runtime", pickNative ? "native" : "docker");
+  }
+
+  private static List<Double> firstPassMs(Run r) {
+    List<Double> first = new ArrayList<>();
+    for (JsonNode c : r.node.path("contracts")) {
+      if (!c.path("ms").isEmpty()) {
+        first.add(c.path("ms").get(0).asDouble());
+      }
+    }
+    return first;
+  }
+
+  /**
+   * Growth of the host's used swap during the run, in MiB, from the env file ({@code 0} if absent).
+   */
+  private static long swapGrowthMib(Run r) {
+    if (r.env == null || !Files.exists(r.env)) {
+      return 0;
+    }
+    try {
+      JsonNode e = JSON.readTree(r.env.toFile());
+      return Math.round(
+          usedMib(e.path("after").path("host_swap").asText())
+              - usedMib(e.path("before").path("host_swap").asText()));
+    } catch (java.io.IOException ex) {
+      throw new java.io.UncheckedIOException(ex);
+    }
+  }
+
+  private static double usedMib(String swapUsage) {
+    java.util.regex.Matcher m =
+        java.util.regex.Pattern.compile("used = ([0-9.]+)([MG])").matcher(swapUsage);
+    if (!m.find()) {
+      return 0;
+    }
+    double v = Double.parseDouble(m.group(1));
+    return "G".equals(m.group(2)) ? v * 1024 : v;
   }
 
   private static int failedRuns(Run r) {

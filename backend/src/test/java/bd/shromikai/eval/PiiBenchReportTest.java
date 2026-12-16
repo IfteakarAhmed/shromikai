@@ -145,4 +145,63 @@ class PiiBenchReportTest {
     assertThat(md).contains("| `7b-p2` | 2 | 2 |");
     assertThat(md).contains("2 × 90 s = 180 s");
   }
+
+  private static String swap(String usedBefore, String usedAfter) {
+    return """
+        {"before":{"host_swap":"total = 4096.00M  used = %s  free = 1.00M  (encrypted)"},
+         "after":{"host_swap":"total = 4096.00M  used = %s  free = 1.00M  (encrypted)"}}
+        """
+        .formatted(usedBefore, usedAfter);
+  }
+
+  private Path nativeVsDockerRepo(Path tmp, String nativeSwapBefore, String nativeSwapAfter)
+      throws Exception {
+    Path root = tmp.resolve("repo");
+    Path contracts = Files.createDirectories(root.resolve("eval/contracts/synthetic"));
+    Files.createDirectories(root.resolve("eval/reports"));
+    Files.createDirectories(root.resolve("backend/src/main/resources"));
+    Files.writeString(
+        root.resolve("backend/src/main/resources/application.yml"),
+        "shromikai:\n  analysis:\n    hard-timeout: 150s\n");
+    for (String id : PiiBenchmark.IDS) {
+      Files.copy(
+          Path.of("..", "eval", "contracts", "synthetic", id + ".entities.yaml"),
+          contracts.resolve(id + ".entities.yaml"));
+    }
+    Path runs = Files.createDirectories(tmp.resolve("runs"));
+    // docker: median 20000, first pass 40000, swap grows by 2.5 GB
+    Files.writeString(
+        runs.resolve("docker-7b.json"), timed("docker-7b", 2, "40000,20000,20000", "", 1500));
+    Files.writeString(runs.resolve("docker-7b.env.json"), swap("500.00M", "3000.00M"));
+    // native: median 15000, first pass 20000
+    Files.writeString(
+        runs.resolve("native-7b.json"), timed("native-7b", 2, "20000,15000,15000", "", 1500));
+    Files.writeString(runs.resolve("native-7b.env.json"), swap(nativeSwapBefore, nativeSwapAfter));
+    PiiBenchReport.main(
+        new String[] {"dir=" + runs, "root=" + root, "out=native", "title=Native against Docker"});
+    return root;
+  }
+
+  @Test
+  void shouldKeepDockerWhenNativeMakesTheHostSwapMoreThanDocker(@TempDir Path tmp)
+      throws Exception {
+    Path root = nativeVsDockerRepo(tmp, "3.00G", "9.50G"); // +6.5 GB against +2.5 GB
+    String md = Files.readString(root.resolve("eval/reports/native.md"), StandardCharsets.UTF_8);
+    assertThat(md).contains("Pre-registered rule for the local model runtime");
+    assertThat(md).contains("| Failed runs: native 0 <= docker 0 | true |");
+    assertThat(md).contains("| Median ms: native 15000 < docker 20000 | true |");
+    assertThat(md).contains("| First-pass median ms: native 20000 < docker 40000 | true |");
+    assertThat(md).contains("| Host swap growth: native 6656 MiB <= docker 2500 MiB | false |");
+    assertThat(md).contains("**Result: the runtime is docker.**");
+    assertThat(Files.readString(root.resolve("eval/reports/native.json")))
+        .contains("\"runtime\" : \"docker\"");
+  }
+
+  @Test
+  void shouldChooseNativeOnlyWhenEveryCriterionHolds(@TempDir Path tmp) throws Exception {
+    Path root = nativeVsDockerRepo(tmp, "3000.00M", "5000.00M"); // +2000 MiB against +2500 MiB
+    String md = Files.readString(root.resolve("eval/reports/native.md"), StandardCharsets.UTF_8);
+    assertThat(md).contains("| Host swap growth: native 2000 MiB <= docker 2500 MiB | true |");
+    assertThat(md).contains("**Result: the runtime is native.**");
+  }
 }

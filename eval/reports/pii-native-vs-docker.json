@@ -1,0 +1,486 @@
+{
+  "timing" : [ {
+    "label" : "docker-7b",
+    "medianMs" : 16933.0,
+    "maxMs" : 69928.0,
+    "n" : 15,
+    "failed" : 0,
+    "memory" : {
+      "kernelPeakBytes" : 11753537536,
+      "sampledPeakAnonBytes" : 7479463936,
+      "sampledPeakCurrentBytes" : 11732692992
+    }
+  }, {
+    "label" : "native-7b",
+    "medianMs" : 14472.0,
+    "maxMs" : 31564.0,
+    "n" : 15,
+    "failed" : 0
+  } ],
+  "quality" : [ {
+    "metric" : "End-to-end recall",
+    "type" : "PERSON",
+    "label" : "docker-7b",
+    "k" : 12,
+    "n" : 12
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "PERSON",
+    "label" : "native-7b",
+    "k" : 12,
+    "n" : 12
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ORG",
+    "label" : "docker-7b",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ORG",
+    "label" : "native-7b",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ADDRESS",
+    "label" : "docker-7b",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ADDRESS",
+    "label" : "native-7b",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "EMPLOYEE_ID",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "EMPLOYEE_ID",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "NID",
+    "label" : "docker-7b",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "NID",
+    "label" : "native-7b",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "PHONE",
+    "label" : "docker-7b",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "PHONE",
+    "label" : "native-7b",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "EMAIL",
+    "label" : "docker-7b",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "EMAIL",
+    "label" : "native-7b",
+    "k" : 4,
+    "n" : 4
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "DOB",
+    "label" : "docker-7b",
+    "k" : 1,
+    "n" : 1
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "DOB",
+    "label" : "native-7b",
+    "k" : 1,
+    "n" : 1
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "PASSPORT",
+    "label" : "docker-7b",
+    "k" : 1,
+    "n" : 1
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "PASSPORT",
+    "label" : "native-7b",
+    "k" : 1,
+    "n" : 1
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ALL",
+    "label" : "docker-7b",
+    "k" : 36,
+    "n" : 36
+  }, {
+    "metric" : "End-to-end recall",
+    "type" : "ALL",
+    "label" : "native-7b",
+    "k" : 36,
+    "n" : 36
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PERSON",
+    "label" : "docker-7b",
+    "k" : 10,
+    "n" : 12
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PERSON",
+    "label" : "native-7b",
+    "k" : 10,
+    "n" : 12
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ORG",
+    "label" : "docker-7b",
+    "k" : 4,
+    "n" : 5
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ORG",
+    "label" : "native-7b",
+    "k" : 4,
+    "n" : 5
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ADDRESS",
+    "label" : "docker-7b",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ADDRESS",
+    "label" : "native-7b",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "EMPLOYEE_ID",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "EMPLOYEE_ID",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "NID",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "NID",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PHONE",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PHONE",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "EMAIL",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "EMAIL",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "DOB",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "DOB",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PASSPORT",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "PASSPORT",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ALL",
+    "label" : "docker-7b",
+    "k" : 19,
+    "n" : 22
+  }, {
+    "metric" : "Extraction recall",
+    "type" : "ALL",
+    "label" : "native-7b",
+    "k" : 19,
+    "n" : 22
+  }, {
+    "metric" : "Precision",
+    "type" : "PERSON",
+    "label" : "docker-7b",
+    "k" : 14,
+    "n" : 20
+  }, {
+    "metric" : "Precision",
+    "type" : "PERSON",
+    "label" : "native-7b",
+    "k" : 14,
+    "n" : 20
+  }, {
+    "metric" : "Precision",
+    "type" : "ORG",
+    "label" : "docker-7b",
+    "k" : 4,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "ORG",
+    "label" : "native-7b",
+    "k" : 4,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "ADDRESS",
+    "label" : "docker-7b",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "ADDRESS",
+    "label" : "native-7b",
+    "k" : 5,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "EMPLOYEE_ID",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "EMPLOYEE_ID",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 5
+  }, {
+    "metric" : "Precision",
+    "type" : "NID",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "NID",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "PHONE",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "PHONE",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "EMAIL",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "EMAIL",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "DOB",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "DOB",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "PASSPORT",
+    "label" : "docker-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "PASSPORT",
+    "label" : "native-7b",
+    "k" : 0,
+    "n" : 0
+  }, {
+    "metric" : "Precision",
+    "type" : "ALL",
+    "label" : "docker-7b",
+    "k" : 23,
+    "n" : 35
+  }, {
+    "metric" : "Precision",
+    "type" : "ALL",
+    "label" : "native-7b",
+    "k" : 23,
+    "n" : 35
+  } ],
+  "firstPass" : [ {
+    "label" : "docker-7b",
+    "medianFirstMs" : 45889.0,
+    "medianLaterMs" : 16495.0,
+    "ratio" : 2.7819945438011517
+  }, {
+    "label" : "native-7b",
+    "medianFirstMs" : 19996.0,
+    "medianLaterMs" : 10683.0,
+    "ratio" : 1.8717588692314893
+  } ],
+  "environment" : [ {
+    "label" : "docker-7b",
+    "gradleExit" : 0,
+    "image" : "ollama/ollama:0.40.16",
+    "modelDigest" : "845dbda0ea48",
+    "volumeMount" : "ro",
+    "dockerVm" : {
+      "cpus" : 8,
+      "memTotalBytes" : 12480524288,
+      "free" : " total used free shared buff/cache available;Mem: 12480524288 8126169088 155930624 499712 4375056384 4354355200;Swap: 1073737728 0 1073737728;"
+    },
+    "containerState" : "running oomkilled=false exit=0",
+    "cgroup" : "low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 0 swap_peak=0 swap_max=max ",
+    "before" : {
+      "pmset_batt" : "Now drawing from 'AC Power'  -InternalBattery-0 (id=22544483) 90%; AC attached; not charging present: true ",
+      "pmset_therm" : "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded ",
+      "host_swap" : "total = 2048.00M  used = 561.62M  free = 1486.38M  (encrypted)",
+      "caffeinate" : "",
+      "load" : "{ 4.06 3.95 2.71 }",
+      "host_model" : "Mac15,12 ncpu=8 mem=17179869184",
+      "vm_pswp" : "pswpin 0 pswpout 0 "
+    },
+    "after" : {
+      "pmset_batt" : "Now drawing from 'AC Power'  -InternalBattery-0 (id=22544483) 90%; AC attached; not charging present: true ",
+      "pmset_therm" : "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded ",
+      "host_swap" : "total = 4096.00M  used = 2997.38M  free = 1098.62M  (encrypted)",
+      "caffeinate" : "",
+      "load" : "{ 17.30 13.22 7.86 }",
+      "host_model" : "Mac15,12 ncpu=8 mem=17179869184",
+      "vm_pswp" : "pswpin 0 pswpout 0 "
+    },
+    "samples" : [ "1797410688 Note: No thermal warning level has been recorded  | total = 2048.00M  used = 561.62M  free = 1486.38M  (encrypted)", "1797410718 Note: No thermal warning level has been recorded  | total = 3072.00M  used = 2617.94M  free = 454.06M  (encrypted)", "1797410748 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3339.62M  free = 756.38M  (encrypted)", "1797410778 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3612.88M  free = 483.12M  (encrypted)", "1797410808 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3500.88M  free = 595.12M  (encrypted)", "1797410839 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3564.44M  free = 531.56M  (encrypted)", "1797410869 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3446.75M  free = 649.25M  (encrypted)", "1797410899 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3362.06M  free = 733.94M  (encrypted)", "1797410929 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3290.06M  free = 805.94M  (encrypted)", "1797410959 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3234.06M  free = 861.94M  (encrypted)", "1797410989 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3202.06M  free = 893.94M  (encrypted)", "1797411019 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3095.44M  free = 1000.56M  (encrypted)", "1797411049 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3063.44M  free = 1032.56M  (encrypted)", "1797411079 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3318.00M  free = 778.00M  (encrypted)", "1797411109 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3110.00M  free = 986.00M  (encrypted)", "1797411139 Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3045.38M  free = 1050.62M  (encrypted)" ]
+  }, {
+    "label" : "native-7b",
+    "gradleExit" : 0,
+    "image" : "native Ollama {\"version\":\"0.40.21\"}",
+    "modelDigest" : "845dbda0ea48",
+    "volumeMount" : "native",
+    "dockerVm" : {
+      "cpus" : 8,
+      "memTotalBytes" : 17179869184,
+      "free" : "native process on the host"
+    },
+    "containerState" : "native process",
+    "cgroup" : "native: peakRssBytes=6510198784 maxModelSizeBytes=4990278040 maxModelVramBytes=4990278040 (size_vram 0 means the CPU holds the model)",
+    "before" : {
+      "pmset_batt" : "Now drawing from 'AC Power'  -InternalBattery-0 (id=22544483) 90%; AC attached; not charging present: true ",
+      "pmset_therm" : "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded ",
+      "host_swap" : "total = 4096.00M  used = 3395.12M  free = 700.88M  (encrypted)",
+      "caffeinate" : "",
+      "load" : "{ 13.85 12.65 7.75 }",
+      "host_model" : "Mac15,12 ncpu=8 mem=17179869184",
+      "vm_pswp" : "pswpin 7153496. pswpout 9131595."
+    },
+    "after" : {
+      "pmset_batt" : "Now drawing from 'AC Power'  -InternalBattery-0 (id=22544483) 90%; AC attached; not charging present: true ",
+      "pmset_therm" : "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded ",
+      "host_swap" : "total = 10240.00M  used = 9697.69M  free = 542.31M  (encrypted)",
+      "caffeinate" : "",
+      "load" : "{ 1.60 6.14 6.16 }",
+      "host_model" : "Mac15,12 ncpu=8 mem=17179869184",
+      "vm_pswp" : "pswpin 7224485. pswpout 9605275."
+    },
+    "samples" : [ "1797411169 rss=20348928 ps={\"models\":[]} | Note: No thermal warning level has been recorded  | total = 4096.00M  used = 3395.12M  free = 700.88M  (encrypted)", "1797411188 rss=9486336 ps= | Note: No thermal warning level has been recorded  | total = 7168.00M  used = 6240.56M  free = 927.44M  (encrypted)", "1797411197 rss=4918329344 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:40:34.830739807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 8192.00M  used = 7840.31M  free = 351.69M  (encrypted)", "1797411204 rss=4921294848 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:40:41.259935807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 8978.94M  free = 1261.06M  (encrypted)", "1797411209 rss=4949442560 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:40:46.343813807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 8762.81M  free = 1477.19M  (encrypted)", "1797411214 rss=5002526720 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:40:46.687500807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 8893.69M  free = 1346.31M  (encrypted)", "1797411219 rss=6341001216 ps={\"models\":[{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:40:46.687500807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9588.94M  free = 651.06M  (encrypted)", "1797411224 rss=6328549376 ps={\"models\":[{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:40:46.687500807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9524.94M  free = 715.06M  (encrypted)", "1797411230 rss=6311641088 ps={\"models\":[{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:40:46.687500807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9492.94M  free = 747.06M  (encrypted)", "1797411235 rss=6312542208 ps={\"models\":[{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:40:46.687500807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9492.94M  free = 747.06M  (encrypted)", "1797411240 rss=6316441600 ps={\"models\":[{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:40:46.687500807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9484.94M  free = 755.06M  (encrypted)", "1797411245 rss=6230540288 ps={\"models\":[{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:40:46.687500807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9522.38M  free = 717.62M  (encrypted)", "1797411250 rss=6360088576 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:41:27.178399807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9506.38M  free = 733.62M  (encrypted)", "1797411255 rss=6423707648 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:41:27.178399807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9498.38M  free = 741.62M  (encrypted)", "1797411260 rss=6409601024 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:41:27.178399807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9466.38M  free = 773.62M  (encrypted)", "1797411265 rss=6407553024 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:41:27.178399807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9466.38M  free = 773.62M  (encrypted)", "1797411270 rss=6510198784 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:41:47.204618807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9482.94M  free = 757.06M  (encrypted)", "1797411275 rss=6420692992 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:41:47.204618807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9474.94M  free = 765.06M  (encrypted)", "1797411280 rss=6213206016 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:41:47.204618807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9542.75M  free = 697.25M  (encrypted)", "1797411285 rss=6213206016 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:41:47.204618807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9518.75M  free = 721.25M  (encrypted)", "1797411291 rss=6199787520 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:41:47.204618807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9486.75M  free = 753.25M  (encrypted)", "1797411296 rss=6151143424 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:41:47.204618807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9470.75M  free = 769.25M  (encrypted)", "1797411301 rss=5915787264 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:42:13.875996807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9625.62M  free = 614.38M  (encrypted)", "1797411306 rss=5685460992 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:42:13.875996807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9753.69M  free = 486.31M  (encrypted)", "1797411311 rss=5685952512 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:42:13.875996807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9737.69M  free = 502.31M  (encrypted)", "1797411316 rss=5750521856 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:42:30.594990807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9729.69M  free = 510.31M  (encrypted)", "1797411321 rss=5751472128 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:42:30.594990807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9729.69M  free = 510.31M  (encrypted)", "1797411326 rss=5751668736 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:42:30.594990807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9721.69M  free = 518.31M  (encrypted)", "1797411332 rss=5968068608 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:42:45.180976807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9721.69M  free = 518.31M  (encrypted)", "1797411337 rss=5968314368 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:42:45.180976807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9721.69M  free = 518.31M  (encrypted)", "1797411342 rss=5968445440 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:42:45.180976807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9721.69M  free = 518.31M  (encrypted)", "1797411347 rss=6082150400 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:02.275604807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9721.69M  free = 518.31M  (encrypted)", "1797411352 rss=6082232320 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:02.275604807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9713.69M  free = 526.31M  (encrypted)", "1797411357 rss=6309937152 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:13.550472807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9713.69M  free = 526.31M  (encrypted)", "1797411362 rss=6309036032 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:13.550472807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9713.69M  free = 526.31M  (encrypted)", "1797411367 rss=6307446784 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:13.550472807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9713.69M  free = 526.31M  (encrypted)", "1797411372 rss=6309871616 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:28.022620807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9713.69M  free = 526.31M  (encrypted)", "1797411377 rss=6309871616 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:28.022620807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9713.69M  free = 526.31M  (encrypted)", "1797411382 rss=6360170496 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:38.491083807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9713.69M  free = 526.31M  (encrypted)", "1797411387 rss=6360170496 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:38.491083807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9713.69M  free = 526.31M  (encrypted)", "1797411392 rss=6359728128 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:47.518630807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9705.69M  free = 534.31M  (encrypted)", "1797411397 rss=6359744512 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:47.518630807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9705.69M  free = 534.31M  (encrypted)", "1797411402 rss=6342311936 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:43:47.518630807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9705.69M  free = 534.31M  (encrypted)", "1797411407 rss=6342426624 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:44:02.759710807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9705.69M  free = 534.31M  (encrypted)", "1797411413 rss=6313558016 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:44:02.759710807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9705.69M  free = 534.31M  (encrypted)", "1797411418 rss=6354632704 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:44:13.444141807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9705.69M  free = 534.31M  (encrypted)", "1797411423 rss=6354632704 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:44:13.444141807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9705.69M  free = 534.31M  (encrypted)", "1797411428 rss=6354632704 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:44:13.444141807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9705.69M  free = 534.31M  (encrypted)", "1797411433 rss=6353551360 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:44:27.775480807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9697.69M  free = 542.31M  (encrypted)", "1797411438 rss=6353453056 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:44:27.775480807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9697.69M  free = 542.31M  (encrypted)", "1797411443 rss=6353584128 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:44:37.380037807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9697.69M  free = 542.31M  (encrypted)", "1797411448 rss=6344998912 ps={\"models\":[{\"name\":\"qwen2.5:7b-instruct\",\"model\":\"qwen2.5:7b-instruct\",\"size\":4990278040,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"7.6B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-03-28T14:44:37.380037807+06:00\",\"size_vram\":4990278040,\"context_length\":4096,\"runner\":\"llamacpp\"},{\"name\":\"bge-m3:latest\",\"model\":\"bge-m3:latest\",\"size\":689187061,\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"bert\",\"families\":[\"bert\"],\"parameter_size\":\"566.70M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2319-03-28T14:40:55.622176807+06:00\",\"size_vram\":689187061,\"context_length\":4096,\"runner\":\"llamacpp\"}]} | Note: No thermal warning level has been recorded  | total = 10240.00M  used = 9697.69M  free = 542.31M  (encrypted)" ]
+  } ],
+  "worstCase" : [ {
+    "label" : "docker-7b",
+    "chunksFor60000Chars" : 46,
+    "medianChunkMs" : 22398.0,
+    "maxChunkMs" : 69898.0,
+    "estimateMedianSeconds" : 515.154,
+    "estimateMaxSeconds" : 1607.654,
+    "hardTimeoutSeconds" : 150.0
+  }, {
+    "label" : "native-7b",
+    "chunksFor60000Chars" : 46,
+    "medianChunkMs" : 14569.0,
+    "maxChunkMs" : 31526.0,
+    "estimateMedianSeconds" : 335.087,
+    "estimateMaxSeconds" : 725.098,
+    "hardTimeoutSeconds" : 150.0
+  } ],
+  "runtimeDecision" : {
+    "rule" : "Pre-registered rule for the local model runtime (ADR-0037): choose native Ollama (Metal) over Ollama in Docker only if `native-7b` has no more failed runs than `docker-7b`, a lower median ms per contract, a lower first-pass median, complete end-to-end recall on the scored pass, and a host swap growth (used, before to after) no larger than `docker-7b`'s. Every criterion must hold; otherwise keep Docker. The rule was fixed before the runs and is applied as written.",
+    "failedDocker" : 0,
+    "failedNative" : 0,
+    "medianDocker" : 16933.0,
+    "medianNative" : 14472.0,
+    "firstPassDocker" : 45889.0,
+    "firstPassNative" : 19996.0,
+    "swapGrowthMibDocker" : 2436,
+    "swapGrowthMibNative" : 6303,
+    "runtime" : "docker"
+  }
+}
