@@ -164,6 +164,7 @@ shromikai:
     redact-money: false                   # ADR-0003
     role-words-file: ${user.dir}/../data/privacy/role-words.yaml   # generic role words kept as text (ADR-0025)
     local-model-parallelism: 2            # contract chunks sent to Ollama at once (ADR-0034); 1 to 8
+    max-concurrent-redactions: 0          # contracts redacted at once; the rest wait in order (0: no limit, ADR-0037)
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
   ollama:
@@ -237,6 +238,7 @@ shromikai:
       correct: 50s
       compose: 70s
     max-jobs: 200                         # in-memory analysis jobs at once; more is refused (capacity-exhausted)
+    max-running: 0                        # jobs not yet finished at once (0: no limit); more is refused (capacity-exhausted, ADR-0037)
     job-sweep-interval: 60s               # expired jobs (30 min) are purged this often
   scraper:                                # statute ingestion (FR-12, architecture §12)
     user-agent: "ShromikAI-ingest/1.0 (+${SCRAPER_CONTACT:})"

@@ -39,22 +39,35 @@ public final class JobStore {
 
   private final Clock clock;
   private final int maxJobs;
+  private final int maxRunning;
 
   public JobStore(Clock clock) {
     this(clock, 200);
   }
 
+  public JobStore(Clock clock, int maxJobs) {
+    this(clock, maxJobs, 0);
+  }
+
+  /**
+   * {@code maxRunning} limits the jobs that have not finished yet (0: no limit). It is separate
+   * from {@code maxJobs}, which also counts the finished jobs kept for 30 minutes (ADR-0037).
+   */
   @Autowired
-  public JobStore(Clock clock, @Value("${shromikai.analysis.max-jobs}") int maxJobs) {
+  public JobStore(
+      Clock clock,
+      @Value("${shromikai.analysis.max-jobs}") int maxJobs,
+      @Value("${shromikai.analysis.max-running:0}") int maxRunning) {
     this.clock = clock;
     this.maxJobs = maxJobs;
+    this.maxRunning = maxRunning;
   }
 
   AnalysisJob create() {
     purgeExpired();
     // Reserve the slot atomically so concurrent creates cannot overshoot the cap.
     synchronized (jobs) {
-      if (jobs.size() >= maxJobs) {
+      if (jobs.size() >= maxJobs || (maxRunning > 0 && countRunning(job -> true) >= maxRunning)) {
         throw new ProblemException(
             ProblemType.CAPACITY_EXHAUSTED, "Too many analyses are running. Try again shortly.");
       }
