@@ -142,7 +142,7 @@ From [`eval/reports/report.md`](eval/reports/report.md) (run p10a, corpus releas
 ## Experiments we ran and what they showed
 
 <details>
-<summary><strong>Two small experiments, with their misses:</strong> local PII model 7b vs 3b (36 of 36 vs 34 of 36 values redacted) and Gemini as a cross-family verifier (15 of 20 vs 16 of 20 valid citations accepted)</summary>
+<summary><strong>Findings:</strong> the 7b local model had 36 of 36 values redacted against 34 of 36 for 3b (intervals overlap), and Gemini accepted 15 of 20 valid citations against 16 of 20 for Claude Haiku, with 52 of 52 fabricated citations not verified by either.</summary>
 
 Both are small, indicative and reported with their misses.
 
