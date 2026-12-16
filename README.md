@@ -14,6 +14,7 @@ Finds the risks in a Bangladeshi employment contract and verifies every statute 
 Workers often sign without legal review, and general chatbots cite section numbers and quotes that do not exist. ShromikAI shows a citation only after checking it against the official statute text, and it redacts personal data on its own server before any cloud call ([PRD §2](docs/spec/PRD.md#2-problem)).
 
 [![CI](https://github.com/IfteakarAhmed/shromikai/actions/workflows/ci.yml/badge.svg)](https://github.com/IfteakarAhmed/shromikai/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-informational)](LICENSE)
 ![Java 21](https://img.shields.io/badge/Java-21-informational)
 ![Spring Boot 3.5.16](https://img.shields.io/badge/Spring%20Boot-3.5.16-informational)
 ![React 19](https://img.shields.io/badge/React-19-informational)
@@ -33,7 +34,7 @@ Workers often sign without legal review, and general chatbots cite section numbe
   <br><sub>Result page, Bangla UI. Recorded run on a synthetic contract (profiles <code>demo</code>, <code>fake-models</code>).</sub>
 </p>
 
-**Contents:** [3-minute path](#judges-3-minute-path) · [How it works](#how-it-works) · [vs a plain LLM](#shromikai-vs-a-plain-llm) · [Proof](#proof-not-adjectives) · [Experiments](#experiments-we-ran-and-what-they-showed) · [Innovation](#innovation--ai-native-design) · [Architecture](#technical-excellence--architecture) · [Business](#business-value--commercial-viability) · [Scale](#global-scalability--real-world-impact) · [Responsible AI](#responsible-ai-data-sovereignty--presentation) · [For AI reviewers](#for-ai-reviewers) · [More](#more)
+**Contents:** [3-minute path](#judges-3-minute-path) · [How it works](#how-it-works) · [vs a plain LLM](#shromikai-vs-a-plain-llm) · [Proof](#proof-not-adjectives) · [Experiments](#experiments-we-ran-and-what-they-showed) · [Innovation](#innovation--ai-native-design) · [Architecture](#technical-excellence--architecture) · [Business](#business-value--commercial-viability) · [Scale](#global-scalability--real-world-impact) · [Responsible AI](#responsible-ai-data-sovereignty--presentation) · [For AI reviewers](#for-ai-reviewers) · [License](#license) · [More](#more)
 
 ## Judge's 3-minute path
 
@@ -225,6 +226,14 @@ Gemini was not better and is not part of the headline results above or of the re
 - **Evidence:** [`eval/reports/report.md`](eval/reports/report.md) (unverified citations shown: 0 of 66 vs plain LLM 21 of 21; fabricated citations caught: 52 of 52; PII in cloud requests: 0 of 277; median cost US$0.348, n = 4), tests in [Proof](#proof-not-adjectives), [ADRs](docs/adr/).
 - **Limitations:** public link is a recorded replay; 5 synthetic contracts, unreviewed labels; correct abstention 1 of 6; p95 latency 98.4 s vs 85 s reference; two acts; rules not lawyer-reviewed ([known gaps](docs/known-gaps.md)).
 
+## License
+
+The **source code and our original documentation are MIT-licensed** ([LICENSE](LICENSE), Copyright (c) 2026 ShromikAI team).
+
+**Statute text is not covered.** Text of Bangladeshi statutes comes from the Laws of Bangladesh portal (bdlaws.minlaw.gov.bd), an official government publication, and is not covered by the MIT License. The ingested corpus is fetched at run time and `data/raw/` is git-ignored, but some statute text is committed: test fixtures of two acts (`backend/src/test/resources/fixtures/law/`), 32 section files of the recorded replay (`frontend/public/replay/laws/`), and quotes in `data/rules/bd-labour.yaml` and `eval/citations/adversarial.jsonl`. Those parts keep the publisher's terms, which we have not checked.
+
+**Third parties:** fonts (Tiro Bangla, Hind Siliguri, Space Grotesk) are SIL OFL 1.1 npm packages; the production npm and Maven dependencies we read declare MIT, ISC, BSD or Apache-2.0. Details, and what we did not check (model weights, container images, some Maven packages), are in [NOTICE](NOTICE). This is not a legal review.
+
 ## More
 
 <details>
@@ -340,4 +349,4 @@ Team **Cosmic Duo**, International AI Builders Congress 2026, JusticeSphere AI �
 
 ---
 
-<p align="center"><sub><span lang="bn">এটা আইনি পরামর্শ নয়। গুরুত্বপূর্ণ সিদ্ধান্তের আগে একজন আইনজীবীর সাথে কথা বলুন।</span><br>This is not legal advice. Talk to a lawyer before an important decision.<br>No license file has been added to this repository yet.</sub></p>
+<p align="center"><sub><span lang="bn">এটা আইনি পরামর্শ নয়। গুরুত্বপূর্ণ সিদ্ধান্তের আগে একজন আইনজীবীর সাথে কথা বলুন।</span><br>This is not legal advice. Talk to a lawyer before an important decision.</sub></p>

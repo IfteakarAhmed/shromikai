@@ -77,7 +77,7 @@ must come from a file generated under `eval/reports/`; nothing here is typed in 
 | UNCERTAIN card appears only with `DEMO_RULES=off` | as stated | `docs/known-gaps.md` | 152 |
 | Live link is a static recorded replay | as stated | `docs/adr/0027-static-recorded-replay.md` | Decision 1 to 7 |
 | Team names still TODO | as stated | `docs/team.md` | 17 to 23 |
-| No license file | as stated | no `LICENSE*` at the repository root | |
+| MIT license, "Copyright (c) 2026 ShromikAI team" (wording given by the project owner) | MIT | `LICENSE` | 1 to 3 |
 
 ## Local PII model benchmark and ADR-0034 (added after the merge of the PII branch)
 
@@ -105,6 +105,20 @@ must come from a file generated under `eval/reports/`; nothing here is typed in 
 | Model, 72 cases, free tier, synthetic only | `gemini-3.6-flash`, 72 | same; `docs/adr/0031-gemini-free-tier-cross-family-verifier.md` line 37 | 3 |
 | Gemini off by default | `verifier: ${GEMINI_MODEL:}` empty | `backend/src/main/resources/application.yml` | 111 |
 
+## License facts (README "License" section, badge, NOTICE)
+
+| README claim | Source |
+| --- | --- |
+| `data/raw/` is git-ignored; `git ls-files data` lists only mappings, packs, privacy and rules | `.gitignore` line 26; `git ls-files data` |
+| Statute text is committed in two Act fixtures (print and index HTML of the Labour Act 2006 and Contract Act 1872) | `backend/src/test/resources/fixtures/law/{labour-act-2006,contract-act-1872}/` |
+| 32 section files in the replay | `ls frontend/public/replay/laws` (32 files: 16 sections, bn and en); `frontend/public/replay/manifest.json` (`citedSections`: 16) |
+| Quotes of sections in rules and adversarial cases | `data/rules/bd-labour.yaml` (`quote:` keys); `eval/citations/adversarial.jsonl` (`quote` field) |
+| Fonts are OFL-1.1 packages 5.3.0 | `frontend/package-lock.json` (`license` fields of `node_modules/@fontsource/*`) |
+| Tiro Bangla copyright 2020 The Indigo Project Authors; logo outlines treated as artwork | `docs/adr/0028-brand-mark-and-icons.md` lines 54 to 61 |
+| Production npm packages: 58 entries, MIT 41, ISC 11, OFL-1.1 3, BSD-3-Clause 1, Apache-2.0 1, combined 1 | `frontend/package-lock.json`, entries without `dev: true` |
+| Maven licenses (Apache-2.0, MIT for jsoup, BSD-2-Clause for PostgreSQL) | `<license>` in POMs in `~/.gradle/caches/modules-2` (machine-local, re-check with a build); dependency list in `backend/build.gradle` lines 63 to 116 |
+| Not checked: model weights, container images, Tesseract data, Python dev packages, `design/lovable`, springdoc, java-diff-utils, pdfbox, flyway | `NOTICE` section 5 and section 4 |
+
 ## Screenshots used
 
 All are existing captures of the local recorded demo (profiles `demo` and `fake-models`, synthetic
@@ -121,7 +135,6 @@ and C4 (`docs/dev-log.md`, C3 report). Each is under 400 KB.
 
 ## Deliberately left out (could not be verified)
 
-- A license badge: there is no license file.
 - Test counts and coverage percentages: no generated report of them is committed.
 - Market size, user numbers, partners, unions, revenue: no source in the repository.
 - Gemini and PII benchmark results are now cited, but only as the separate small experiments above,
