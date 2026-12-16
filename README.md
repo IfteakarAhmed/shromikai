@@ -344,7 +344,7 @@ docs/        Prompt library, MCP guide, known gaps, dev log, team, tooling discl
 <details>
 <summary><strong>Team</strong></summary>
 
-Team **Cosmic Duo**, International AI Builders Congress 2026, JusticeSphere AI → Legal Copilot. Roles and names: [docs/team.md](docs/team.md) (`⚠️ PLACEHOLDER: member names are still TODO there`).
+Team **Cosmic Duo**, International AI Builders Congress 2026, JusticeSphere AI → Legal Copilot: Khandokar Ifteakar Ahmed (team lead), Afroza Khatun, Fahim Miah (law student) and Jawad Ahmed. Roles: [docs/team.md](docs/team.md). The legal member is a law student; the 8 legal rules still await lawyer review.
 </details>
 
 ---

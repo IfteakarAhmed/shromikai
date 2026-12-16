@@ -76,7 +76,8 @@ must come from a file generated under `eval/reports/`; nothing here is typed in 
 | No customer interviews or letters of interest yet | as stated | `docs/validation/` does not exist (PRD lines 417 and 427 name it as the place) | |
 | UNCERTAIN card appears only with `DEMO_RULES=off` | as stated | `docs/known-gaps.md` | 152 |
 | Demo link `https://shromikai.vercel.app` is a static recorded replay (the URL was given by the project owner; not fetched or checked here) | as stated | `docs/adr/0027-static-recorded-replay.md` | Decision 1 to 7 |
-| Team names still TODO | as stated | `docs/team.md` | 17 to 23 |
+| Four team members, names, roles and activities | as given by the project owner in chat (names as registered on the hackathon platform); no other source | `docs/team.md` | 6 to 13 |
+| Lawyer review of the 8 rules is pending; legal member is a law student | as stated | `docs/known-gaps.md` | 153 |
 | MIT license, "Copyright (c) 2026 ShromikAI team" (wording given by the project owner) | MIT | `LICENSE` | 1 to 3 |
 
 ## Local PII model benchmark and ADR-0034 (added after the merge of the PII branch)
