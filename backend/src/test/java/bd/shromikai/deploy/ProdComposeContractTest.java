@@ -47,6 +47,16 @@ class ProdComposeContractTest {
   }
 
   @Test
+  void shouldNotShareItsProjectNameAndVolumesWithTheDevelopmentCompose() throws IOException {
+    assertThat(compose().get("name")).isEqualTo("shromikai-live");
+    assertThat(compose().get("name"))
+        .isNotEqualTo(
+            new Yaml()
+                .<Map<String, Object>>load(Files.readString(ROOT.resolve("docker-compose.yml")))
+                .get("name"));
+  }
+
+  @Test
   void shouldHaveTheServicesOfTheDeployment() throws IOException {
     assertThat(services().keySet())
         .contains(

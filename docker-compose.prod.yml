@@ -4,7 +4,9 @@
 # Secrets come from the git-ignored .env (names only in deploy/mac.env.example). Start and stop with
 # scripts/stack.sh. Image tags are pinned (ADR-0001: no floating tags).
 
-name: shromikai
+# A name of its own: the development compose file is also called shromikai, and sharing the name
+# would share its volumes (its database and models) with this deployment.
+name: shromikai-live
 
 x-logging: &logging
   driver: json-file
