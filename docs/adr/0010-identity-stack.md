@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted |
 | Date | 2026-11-11 |
-| Deciders | Team Leader (TODO: name), Backend/Data Engineer (TODO: name) |
+| Deciders | Khandokar Ifteakar Ahmed (team lead), Backend/Data Engineer (TODO: name) |
 | Related | FR-05 to FR-11; NFR-07; architecture T-13, T-17, T-23; api.md §2; P2 |
 
 ## Context

@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted |
 | Date | 2026-11-10 |
-| Deciders | Backend/Data Engineer (TODO: name), Team Leader (TODO: name) |
+| Deciders | Backend/Data Engineer (TODO: name), Khandokar Ifteakar Ahmed (team lead) |
 | Related | ADR-0002 (verification-first design); rules R-01, R-10; PRD FR-16, FR-42 to FR-45, FR-64; architecture §7.1, §7.4, §7.8; api.md §5.4, §9 |
 
 ## Context
