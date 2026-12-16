@@ -1,0 +1,202 @@
+# ShromikAI on the owner's MacBook (ADR-0037): Docker runs the edge, the backend, PostgreSQL and
+# Gotenberg; Ollama runs natively (Metal) or as the "docker-ollama" profile, whichever the measurement
+# chose. Only the edge publishes a port, on 127.0.0.1:8088, which Tailscale Funnel forwards to.
+# Secrets come from the git-ignored .env (names only in deploy/mac.env.example). Start and stop with
+# scripts/stack.sh. Image tags are pinned (ADR-0001: no floating tags).
+
+name: shromikai
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: shromikai
+      POSTGRES_USER: shromikai
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    # No statement text in the server log (R-02).
+    command: ["postgres", "-c", "log_statement=none", "-c", "log_min_error_statement=panic", "-c", "log_error_verbosity=terse", "-c", "max_connections=60"]
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shromikai -d shromikai"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    mem_limit: 1536m
+    logging: *logging
+    networks: [internal]
+
+  corpus-init:
+    # Restores the public statute corpus (scripts/export-corpus.sh) into the live database once, then
+    # copies it to the recorded-mode database, so recorded rehearsals never touch the live spend ledger.
+    image: pgvector/pgvector:0.8.7-pg17
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - ./deploy/mac/corpus-init.sh:/corpus-init.sh:ro
+      - ${CORPUS_DUMP:-./deploy/corpus.dump}:/corpus.dump:ro
+    entrypoint: ["/bin/sh", "/corpus-init.sh"]
+    restart: "no"
+    mem_limit: 512m
+    logging: *logging
+    networks: [internal]
+
+  gotenberg:
+    image: gotenberg/gotenberg:8.21.1
+    command: ["gotenberg", "--chromium-disable-javascript=true", "--chromium-deny-list=^(?!data:|file:///tmp/).*"]
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    mem_limit: 1536m
+    logging: *logging
+    networks: [internal]
+
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/mac/backend.Dockerfile
+      args:
+        RELEASE: ${RELEASE:-dev}
+    image: shromikai-backend:${RELEASE:-dev}
+    depends_on:
+      db:
+        condition: service_healthy
+      corpus-init:
+        condition: service_completed_successfully
+      gotenberg:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      # MODE=live uses the cloud models; MODE=recorded replays recordings with no key in the process.
+      MODE: ${MODE:-recorded}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?set DEMO_PASSWORD in .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      GOTENBERG_URL: http://gotenberg:3000
+      CORS_ORIGINS: ${CORS_ORIGINS:?set CORS_ORIGINS in .env}
+      CLIENT_IP_HEADER: ${CLIENT_IP_HEADER:-}
+      # Spend caps (US$); the app refuses a new analysis above the daily cap and stops one above the per-job cap.
+      SHROMIKAI_BUDGET_DAILYUSD: ${SHROMIKAI_BUDGET_DAILYUSD:-1.50}
+      SHROMIKAI_BUDGET_PERANALYSISUSD: ${SHROMIKAI_BUDGET_PERANALYSISUSD:-0.60}
+      # Pinned here so the deployment does not depend on which defaults a later branch carries.
+      SHROMIKAI_MODELS_LOCALPIITIMEOUT: 120s
+      SHROMIKAI_INTAKE_MAXTEXTCHARACTERS: "5000"
+      SHROMIKAI_PRIVACY_MAXCONCURRENTREDACTIONS: ${SHROMIKAI_PRIVACY_MAXCONCURRENTREDACTIONS:-1}
+      SHROMIKAI_PRIVACY_LOCALMODELPARALLELISM: ${SHROMIKAI_PRIVACY_LOCALMODELPARALLELISM:-2}
+      SHROMIKAI_ANALYSIS_MAXRUNNING: ${SHROMIKAI_ANALYSIS_MAXRUNNING:-4}
+      SHROMIKAI_AUTH_HSTS: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health/readiness || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 60s
+    restart: unless-stopped
+    mem_limit: 2g
+    logging: *logging
+    networks: [internal]
+
+  edge:
+    build:
+      context: .
+      dockerfile: deploy/mac/edge.Dockerfile
+      args:
+        RELEASE: ${RELEASE:-dev}
+        SITE_URL: ${SITE_URL:-}
+    image: shromikai-edge:${RELEASE:-dev}
+    depends_on:
+      backend:
+        condition: service_started
+    environment:
+      EDGE_PROBE: ${EDGE_PROBE:-0}
+    ports:
+      - "127.0.0.1:8088:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/edge-health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+    mem_limit: 256m
+    logging: *logging
+    networks: [internal]
+
+  ollama:
+    # Only when the measurement chose the container ("docker-ollama" profile); otherwise Ollama runs
+    # natively on the Mac with Metal and listens on 127.0.0.1:11434.
+    profiles: ["docker-ollama"]
+    image: ollama/ollama:0.40.16
+    environment:
+      OLLAMA_NUM_PARALLEL: "2"
+      OLLAMA_KEEP_ALIVE: "-1"
+      OLLAMA_MAX_LOADED_MODELS: "2"
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+    mem_limit: 9g
+    logging: *logging
+    networks: [internal]
+
+  ollama-init:
+    profiles: ["docker-ollama"]
+    image: ollama/ollama:0.40.16
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "ollama pull bge-m3 && ollama pull qwen2.5:7b-instruct"]
+    restart: "no"
+    logging: *logging
+    networks: [internal]
+
+  probe:
+    # Rehearsal probes for the Vercel rewrite and Funnel (ADR-0037); never part of the default start.
+    profiles: ["probe"]
+    image: node:24-alpine
+    working_dir: /probe
+    command: ["node", "probe.js"]
+    volumes:
+      - ./deploy/mac/probe:/probe:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/__probe/headers || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: "no"
+    mem_limit: 128m
+    logging: *logging
+    networks: [internal]
+
+networks:
+  internal:
+
+volumes:
+  db-data:
+  ollama-data:

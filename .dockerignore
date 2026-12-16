@@ -1,0 +1,16 @@
+# Root-context builds (deploy/mac): keep the build context small and free of secrets and caches.
+.git
+.env
+.env.*
+!.env.example
+**/node_modules
+**/.gradle
+backend/build
+frontend/dist
+frontend/coverage
+frontend/playwright-report
+frontend/test-results
+eval/private
+data/raw
+deploy/hf/corpus.dump
+*.contract.pdf

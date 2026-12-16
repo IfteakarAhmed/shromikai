@@ -36,5 +36,10 @@ data/raw/
 
 # Statute corpus archive for the recorded-demo deployment; generated, shipped only to the Space (ADR-0026)
 deploy/hf/corpus.dump
+deploy/corpus.dump
 # Staging directory of scripts/build-hf-space.sh
 /build/
+
+# Local state of scripts/stack.sh (ADR-0037)
+.stack-release
+.stack-notready-since

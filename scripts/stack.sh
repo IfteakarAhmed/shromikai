@@ -1,0 +1,297 @@
+#!/usr/bin/env bash
+# One command to run the MacBook deployment of ShromikAI (ADR-0037, docs/runbook.md).
+#
+#   scripts/stack.sh [--dry-run] <command>
+#
+#   preflight      checks .env, disk (at least 10 GB free), the corpus dump, Docker, Ollama, power
+#   up             preflight, then build and start db, corpus-init, gotenberg, backend and edge
+#   down           stop everything; named volumes (database, models) are never deleted
+#   status         containers, readiness, live-status, spend of today, Funnel, power and disk
+#   mode <m>       live | recorded: edit MODE in .env and recreate the backend
+#   reload         recreate the backend (after changing caps in .env)
+#   deploy         build the committed HEAD, restart backend and edge only, roll back if not ready
+#   rollback       start the previous release again
+#   watch [--once] the watchdog loop the LaunchAgent runs (every 30 s)
+#   probe on|off   rehearsal probes behind the edge (never part of the final start)
+#   logs [service] follow the logs
+#
+# --dry-run prints what would run (prefixed "+") and changes nothing. Written for the bash 3.2 of
+# macOS. Secrets live only in .env and are never printed.
+set -euo pipefail
+
+ROOT="${STACK_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
+ENV_FILE="$ROOT/.env"
+COMPOSE_FILE="$ROOT/docker-compose.prod.yml"
+EDGE_URL="http://127.0.0.1:8088"
+DRY=0
+if [ "${1:-}" = "--dry-run" ]; then DRY=1; shift; fi
+CMD="${1:-help}"
+[ $# -gt 0 ] && shift
+
+die() { printf '%s\n' "$*" >&2; exit 1; }
+say() { printf '%s\n' "$*"; }
+
+# Runs a command, or prints it with --dry-run.
+run() {
+  if [ "$DRY" = 1 ]; then printf '+ %s\n' "$*"; else "$@"; fi
+}
+
+compose() {
+  if [ "${STACK_NO_DOCKER:-0}" = 1 ]; then say "(docker skipped) compose $*"; return 0; fi
+  if [ "$DRY" = 1 ]; then
+    printf '+ %sdocker compose --project-directory %s -f %s %s\n' \
+      "${RELEASE:+RELEASE=$RELEASE }" "$ROOT" "$COMPOSE_FILE" "$*"
+  else
+    docker compose --project-directory "$ROOT" -f "$COMPOSE_FILE" "$@"
+  fi
+}
+
+notify() {
+  if [ "$DRY" = 1 ]; then say "+ notify: $*"; return 0; fi
+  osascript -e "display notification \"$*\" with title \"ShromikAI\"" >/dev/null 2>&1 || true
+}
+
+env_get() {
+  [ -f "$ENV_FILE" ] || return 0
+  { grep -E "^$1=" "$ENV_FILE" || true; } | tail -1 | cut -d= -f2-
+}
+
+# Replaces (or appends) one NAME=value line; every other line, and the file mode, stay as they are.
+set_env() {
+  local tmp
+  tmp="$(mktemp)"
+  awk -v n="$1" -v v="$2" 'BEGIN { d = 0 } index($0, n "=") == 1 { print n "=" v; d = 1; next } { print } END { if (!d) print n "=" v }' \
+    "$ENV_FILE" > "$tmp"
+  cat "$tmp" > "$ENV_FILE"
+  rm -f "$tmp"
+}
+
+current_mode() {
+  local m
+  m="$(env_get MODE)"
+  printf '%s' "${m:-recorded}"
+}
+
+free_gb() {
+  if [ -n "${STACK_FREE_GB:-}" ]; then printf '%s' "$STACK_FREE_GB"; return; fi
+  df -k "$ROOT" | awk 'NR == 2 { print int($4 / 1048576) }'
+}
+
+preflight() {
+  [ -f "$ENV_FILE" ] || die ".env is missing: copy deploy/mac.env.example to .env and fill it in"
+  local n
+  for n in DB_PASSWORD JWT_SECRET DEMO_PASSWORD CORS_ORIGINS; do
+    [ -n "$(env_get "$n")" ] || die "$n is not set in .env"
+  done
+  if [ "$(current_mode)" = live ]; then
+    for n in ANTHROPIC_API_KEY SHROMIKAI_BUDGET_DAILYUSD SHROMIKAI_BUDGET_PERANALYSISUSD; do
+      [ -n "$(env_get "$n")" ] || die "MODE=live needs $n in .env"
+    done
+  fi
+  local free min="${STACK_MIN_FREE_GB:-10}"
+  free="$(free_gb)"
+  [ "$free" -ge "$min" ] || die "only $free GB free on this disk; at least 10 GB must stay free"
+  local dump
+  dump="$(env_get CORPUS_DUMP)"
+  dump="${dump:-./deploy/corpus.dump}"
+  case "$dump" in /*) ;; *) dump="$ROOT/$dump" ;; esac
+  [ -s "$dump" ] || die "the corpus archive $dump is missing: run scripts/export-corpus.sh deploy/corpus.dump"
+  if [ "$DRY" = 1 ]; then say "+ docker info"; return 0; fi
+  [ "${STACK_SKIP_HOST_CHECKS:-0}" = 1 ] && return 0
+  docker info >/dev/null 2>&1 || die "Docker is not running: start Docker Desktop"
+  if ! curl -fs -m 3 http://127.0.0.1:11434/api/version >/dev/null 2>&1 \
+     && [ "$(env_get OLLAMA_URL)" != "http://ollama:11434" ]; then
+    say "warning: no Ollama answers on 127.0.0.1:11434 (start the native app, or use the docker-ollama profile)" >&2
+  fi
+  if pmset -g batt 2>/dev/null | grep -q "Battery Power"; then
+    say "warning: the Mac is on battery power; plug it in for the event" >&2
+  fi
+}
+
+# The HTTP status that says "ready" for the current mode, or a simulated one in tests.
+ready_code() {
+  if [ -n "${STACK_SIMULATE_READY:-}" ]; then
+    if [ "$STACK_SIMULATE_READY" = ok ]; then printf 200; else printf 503; fi
+    return
+  fi
+  if [ "$DRY" = 1 ]; then printf 200; return; fi   # a dry run assumes the services answer
+  local path=/actuator/health/readiness
+  [ "$(current_mode)" = recorded ] && path=/api/v1/meta
+  curl -s -o /dev/null -w '%{http_code}' -m 5 "$EDGE_URL$path" 2>/dev/null || printf 000
+}
+
+wait_ready() {
+  local limit="${1:-900}" waited=0
+  if [ "$DRY" = 1 ] || [ -n "${STACK_SIMULATE_READY:-}" ]; then
+    [ "$DRY" = 1 ] && say "+ wait up to ${limit}s for readiness"
+    [ "$(ready_code)" = 200 ]
+    return
+  fi
+  while [ "$waited" -lt "$limit" ]; do
+    [ "$(ready_code)" = 200 ] && return 0
+    sleep 5
+    waited=$((waited + 5))
+  done
+  return 1
+}
+
+release_sha() { git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || printf dev; }
+
+cmd_up() {
+  preflight
+  RELEASE="$(release_sha)"
+  export RELEASE
+  compose up -d --build db corpus-init gotenberg backend edge
+  wait_ready 900 || die "the backend did not become ready in 15 minutes; see: scripts/stack.sh logs backend"
+  say "ShromikAI is up in mode $(current_mode) (release $RELEASE)"
+}
+
+cmd_down() {
+  compose down
+}
+
+cmd_mode() {
+  local target="${1:-}"
+  case "$target" in live|recorded) ;; *) die "usage: stack.sh mode live|recorded" ;; esac
+  [ -f "$ENV_FILE" ] || die ".env is missing"
+  if [ "$DRY" = 1 ]; then
+    say "+ set MODE=$target in .env (only that line)"
+  else
+    set_env MODE "$target"
+  fi
+  if [ "$target" = live ]; then
+    local n
+    for n in ANTHROPIC_API_KEY SHROMIKAI_BUDGET_DAILYUSD SHROMIKAI_BUDGET_PERANALYSISUSD; do
+      [ -n "$(env_get "$n")" ] || die "MODE=live needs $n in .env"
+    done
+  fi
+  compose up -d backend
+  wait_ready 900 || die "the backend did not become ready after the mode change"
+  say "mode is now $target"
+}
+
+cmd_reload() {
+  compose up -d --force-recreate backend
+  wait_ready 900 || die "the backend did not become ready after the reload"
+}
+
+cmd_deploy() {
+  preflight
+  [ -z "$(git -C "$ROOT" status --porcelain)" ] \
+    || die "the working tree has uncommitted changes; commit first (a deploy builds a commit)"
+  local sha prev
+  sha="$(release_sha)"
+  prev="$(cat "$ROOT/.stack-release" 2>/dev/null || true)"
+  prev="${prev%%[[:space:]]*}"
+  RELEASE="$sha"
+  export RELEASE
+  compose build backend edge
+  compose up -d --no-deps backend edge
+  if ! wait_ready 600; then
+    say "readiness failed; rolling back to ${prev:-nothing (first release)}"
+    if [ -n "$prev" ]; then
+      RELEASE="$prev"
+      compose up -d --no-deps backend edge
+    fi
+    exit 1
+  fi
+  if [ "$DRY" = 0 ]; then printf '%s\n' "$sha" > "$ROOT/.stack-release"; fi
+  say "deployed release $sha (previous: ${prev:-none})"
+}
+
+cmd_rollback() {
+  local prev
+  prev="$(cat "$ROOT/.stack-release" 2>/dev/null || true)"
+  [ -n "$prev" ] || die "no previous release is recorded"
+  RELEASE="${prev%%[[:space:]]*}"
+  export RELEASE
+  compose up -d --no-deps backend edge
+  wait_ready 600 || die "the backend did not become ready after the rollback"
+}
+
+cmd_status() {
+  compose ps
+  if [ "$DRY" = 1 ]; then
+    say "+ curl $EDGE_URL/actuator/health/readiness"
+    say "+ curl $EDGE_URL/api/v1/live-status"
+    say "+ tailscale funnel status"
+    say "+ pmset -g batt; df -h"
+    return 0
+  fi
+  say "mode: $(current_mode)    readiness: $(ready_code)"
+  say "live-status: $(curl -s -m 5 "$EDGE_URL/api/v1/live-status" 2>/dev/null || printf unreachable)"
+  local db spent
+  db=shromikai
+  [ "$(current_mode)" = recorded ] && db=shromikai_recorded
+  spent="$(compose exec -T db psql -U shromikai -d "$db" -At \
+    -c "select coalesce(sum(cost_usd_micros), 0) / 1000000.0 from daily_spend where day = (now() at time zone 'Asia/Dhaka')::date" 2>/dev/null || printf '?')"
+  say "spent today (US\$, database $db): $spent    daily cap: $(env_get SHROMIKAI_BUDGET_DAILYUSD)"
+  local ts
+  ts="$(command -v tailscale || true)"
+  [ -n "$ts" ] || ts=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+  "$ts" funnel status 2>&1 | head -5 || true
+  pmset -g batt 2>/dev/null | head -2 || true
+  say "disk free: $(free_gb) GB"
+}
+
+# One look of the watchdog: restart what failed, warn, and after 15 minutes without readiness in
+# live mode fall back to recorded mode (the browser already shows the labelled replay meanwhile).
+watch_once() {
+  local code now since flag="$ROOT/.stack-notready-since"
+  code="$(ready_code)"
+  now="$(date +%s)"
+  if [ "$code" = 200 ]; then
+    rm -f "$flag"
+  else
+    [ -f "$flag" ] || printf '%s\n' "$now" > "$flag"
+    since="$(cat "$flag")"
+    if [ $((now - since)) -ge 900 ] && [ "$(current_mode)" = live ]; then
+      say "not ready for 15 minutes: switching to mode recorded"
+      notify "Live mode was not ready for 15 minutes; switched to the recorded replay"
+      (cmd_mode recorded) || true
+      rm -f "$flag"
+    else
+      compose up -d db gotenberg backend edge || true
+    fi
+  fi
+  if [ "$DRY" = 0 ] && [ "${STACK_SKIP_HOST_CHECKS:-0}" != 1 ]; then
+    pmset -g batt 2>/dev/null | grep -q "Battery Power" && notify "The Mac is on battery power"
+    [ "$(free_gb)" -ge 10 ] || notify "Less than 10 GB of disk is free"
+  fi
+  return 0
+}
+
+cmd_watch() {
+  if [ "${1:-}" = "--once" ]; then watch_once; return 0; fi
+  while true; do
+    watch_once
+    sleep 30
+  done
+}
+
+cmd_probe() {
+  case "${1:-}" in
+    on) [ "$DRY" = 1 ] || set_env EDGE_PROBE 1
+        compose --profile probe up -d probe edge ;;
+    off) [ "$DRY" = 1 ] || set_env EDGE_PROBE 0
+         compose up -d edge
+         compose --profile probe rm -sf probe ;;
+    *) die "usage: stack.sh probe on|off" ;;
+  esac
+}
+
+case "$CMD" in
+  preflight) preflight ;;
+  up) cmd_up ;;
+  down) cmd_down ;;
+  status) cmd_status ;;
+  mode) cmd_mode "$@" ;;
+  reload) cmd_reload ;;
+  deploy) cmd_deploy ;;
+  rollback) cmd_rollback ;;
+  watch) cmd_watch "$@" ;;
+  probe) cmd_probe "$@" ;;
+  logs) compose logs -f --tail 100 "$@" ;;
+  help|-h|--help) sed -n '2,22p' "$0" ;;
+  *) die "unknown command: $CMD (try: stack.sh help)" ;;
+esac
