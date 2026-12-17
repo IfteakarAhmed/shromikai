@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **Proposed.** The owner has not yet reviewed this text. The runtime in (a) follows the rule the owner fixed before the measurement, applied to a re-measurement the owner asked for after seeing the first result (post-hoc, stated below). |
+| Status | **Proposed.** The owner accepted the runtime on 17 Dec 2026 with conditions, and sets this ADR to **Accepted** only after the 24 Dec soak confirms it (runbook, "Soak, 24 Dec"). The runtime follows the rule the owner fixed before the measurement, applied to a re-measurement the owner asked for after seeing the first result (post-hoc, stated below). |
 | Date | 2026-12-17 |
 | Deciders | Project owner (plan v3, the pre-registered rule, the re-measurement with a lowered Docker Desktop memory, the 4 GiB value), Claude (author) |
 | Related | ADR-0003, ADR-0026, ADR-0027, ADR-0034; rules R-02, R-03, R-07, R-12; FR-85; `eval/reports/pii-native-vs-docker.md`, `eval/reports/stack-memory-recorded.json` |
@@ -38,6 +38,13 @@ swap growth than Docker, on the same five synthetic contracts, three passes, two
 - **Why that is the choice:** with the same recall (36/36 end-to-end) it is faster at every
   measured point, and the Mac does not need an 11 GiB VM for a container Ollama (the Docker run had
   a kernel peak of 11,209 MiB).
+- **Sample and conditions (owner's condition 6):** the three runs **started under different load**:
+  load average before 3.98 (`docker-7b`), 13.85 (`native-7b`) and 2.69 (`native-7b-reduced-vm`), and
+  with different host swap at the start (562, 3,395 and 6,470 MiB). The sample is **15 runs per
+  configuration on one machine**, five synthetic contracts by one author, three passes each. The
+  differences in time are large (median 16,933, 14,472 and 8,821 ms), but part of the native result
+  may be less load and less memory competition rather than the runtime alone. This is why the ADR
+  stays Proposed until the soak.
 - **What this result does not show:**
   - The swap criterion holds only because swap *fell* by 5,280 MiB during the run (the starting
     value was left over from earlier work), so it does not show that native uses less swap than
@@ -80,32 +87,56 @@ swap growth than Docker, on the same five synthetic contracts, three passes, two
 
 With Docker, `restart: unless-stopped` brings Ollama back with Docker Desktop. A native process has
 no such guarantee, and the live mode refuses to be ready without it (the readiness group waits for
-both models, ADR-0034). Risks, and what exists or does not exist yet:
+both models, ADR-0034). Decisions and risks:
 
-1. **The process must start by itself** after a reboot, a crash or a macOS update. Intended:
-   a LaunchAgent with `RunAtLoad` and `KeepAlive`, carrying `OLLAMA_HOST`, `OLLAMA_NUM_PARALLEL=2`
-   and `OLLAMA_KEEP_ALIVE` in its plist. **Not built yet** (plan: 19 to 25 Dec). A LaunchAgent runs
-   only for a logged-in user, so the Mac needs automatic login, or a LaunchDaemon with the
-   corresponding permissions; this is a decision for the owner.
-2. **Docker Desktop must also start at login**, and its 4 GiB setting must stay.
-3. **Sleep and power:** the Mac must not sleep (AC power, `caffeinate` or `pmset`), and a closed lid
-   or a battery drain takes the service down.
-4. **Cold load after a restart** takes tens of seconds (warm-up 17 s in the last run, 47 s in
-   the first). Until the models answer, `/actuator/health/readiness` is 503, the backend is not
-   ready, and the front door must show the recorded replay, labelled "recorded" (R-12); the live
-   path must never return a half-ready answer.
-5. **Memory:** the model stays resident (`keep_alive` unlimited), about 5 GB of GPU memory
-   (`size_vram` 4,990,278,040 B), next to a 4 GiB Docker VM and macOS on a 16 GB machine. Do not
-   run other heavy work on the Mac during the event.
-6. **Drills** (23 to 25 Dec): reboot the Mac with nothing started by hand; kill the Ollama process;
-   stop Docker Desktop; each must end with the service coming back by itself or the front door
-   showing the recorded replay.
+1. **One launch method.** The LaunchAgent `com.shromikai.ollama` (`deploy/mac/com.shromikai.ollama.plist`,
+   installed by `scripts/ollama-agent.sh`): `/opt/homebrew/bin/ollama serve`, `OLLAMA_HOST=127.0.0.1:11434`
+   (the **default port**; 11436 was test-only), `OLLAMA_NUM_PARALLEL=2`, `OLLAMA_KEEP_ALIVE=-1` (checked:
+   Ollama 0.40.21 reads it as an unlimited duration), `RunAtLoad`, `KeepAlive`. Checked on this Mac on
+   17 Dec 2026: Ollama.app (0.40.15) is installed but its login item is disabled and `brew services`
+   shows none, so no second server starts by itself; opening the app by hand would start one. The
+   Homebrew binary (0.40.21) is the measured one; `/usr/local/bin/ollama` is a link into the app
+   (0.40.15). A test pins the plist.
+2. **No auto-login (FileVault).** A LaunchAgent runs only for a logged-in user, so after a reboot,
+   a power cut or a macOS update **nothing runs until the owner logs in at the Mac**. The recovery
+   needs a person; the runbook has the exact commands. Meanwhile the front door shows the static replay,
+   labelled "recorded" (R-12), so judges see no error page.
+3. **Docker Desktop and Tailscale must also start at login**; Docker Desktop stays at 4 GiB.
+4. **Sleep and power:** the Mac must not sleep (AC power, `caffeinate` or `pmset`); a closed lid or a
+   battery drain takes the service down.
+5. **Cold load after a start** takes tens of seconds (warm-up 17 s in the last run, 47 s in the first).
+   Until the models answer, `/actuator/health/readiness` is 503 and the backend is not ready.
+6. **Memory:** the model stays resident, about 5 GB of GPU memory (`size_vram` 4,990,278,040 B), next to
+   a 4 GiB Docker VM and macOS on a 16 GB machine. `scripts/stack.sh status` and `pressure` report swap
+   used (warning at 4,096 MiB, alert at 8,192 MiB) and the system memory-pressure level; the runbook's
+   morning checklist uses them.
+7. **The watchdog does not fall back to the recorded backend mode with the native runtime**, because
+   recorded mode would answer `not-recorded` (point b); it notifies the owner and the browser shows the
+   replay. With the Docker runtime it still falls back after 15 minutes without readiness.
+8. **Drills** (23 to 25 Dec): reboot the Mac and recover by hand with the runbook; kill the Ollama
+   process (the agent must restart it); stop Docker Desktop; switch to the Docker runtime and back. Each
+   must end with the service back or the front door showing the recorded replay.
+
+## Fallback and soak
+
+- **Docker Ollama stays a working, tested path** in `docker-compose.prod.yml` (profile `docker-ollama`,
+  no host port, so it can never collide with the native server): `scripts/stack.sh runtime docker` and
+  `scripts/stack.sh runtime native` switch each way in one line and edit only `OLLAMA_URL` and
+  `COMPOSE_PROFILES` in `.env`. It needs **Docker Desktop memory 12 GiB** (kernel peak of 11,209 MiB). Tested
+  by `ProdComposeContractTest` and `StackScriptTest`, and by the 16 Dec Docker benchmark with the same
+  image and settings; a full switch drill with the model pull is planned for 22 to 25 Dec.
+- **Soak on 24 Dec, no spend and no cloud call:** repeated local REDACT runs for at least 6 hours with swap
+  and memory pressure recorded every minute. Criteria fixed in the runbook before it starts: any failed
+  run, swap at 8,192 MiB, memory pressure above normal for 5 minutes in a row, swap rising by more than
+  512 MiB per hour over the last 3 hours, or a median time more than 1.5 times that of the first ten
+  iterations. If any holds, the runtime goes back to Docker; if none holds, the owner sets this ADR to
+  Accepted.
 
 ## Alternatives
 
-- **Ollama in Docker (the first result).** Chosen by the rule on the first measurement. Rejected
-  after the deviation because it was 2 to 5 times slower on first-pass and median times and needs an
-  11 GiB VM; it stays the fallback if the LaunchAgent cannot be made reliable.
+- **Ollama in Docker (the first result).** Chosen by the rule on the first measurement. Not chosen
+  after the deviation because it was 2 to 5 times slower on first-pass and median times and needs a
+  12 GiB VM; it stays a tested fallback (see above).
 - **A cloud VM (Azure) for the model.** Dropped by the owner; the data of a contract never leaves
   the machine before redaction (R-03) and the cost would be extra.
 - **Serving recorded mode from native embeddings.** Rejected: measured as `not-recorded`.
@@ -117,8 +148,8 @@ both models, ADR-0034). Risks, and what exists or does not exist yet:
   a contract test.
 - `scripts/stack.sh` and `docker-compose.prod.yml` carry the stack; `down` stops every profile and
   deletes no volume; the backend health check follows the mode.
-- `OLLAMA_URL` for the live stack points at the native server; the default in `deploy/mac.env.example`
-  and the port to use (11434) still have to be fixed with the LaunchAgent.
+- `OLLAMA_URL` for the live stack is `http://host.docker.internal:11434` (the LaunchAgent); the
+  container fallback uses `http://ollama:11434`.
 
 ## Verification
 
@@ -126,4 +157,5 @@ both models, ADR-0034). Risks, and what exists or does not exist yet:
 `eval/reports/runs/2026-12-17-native-vs-docker/`, `PiiBenchReportTest`, `ProdComposeContractTest`,
 `StackScriptTest`, `DeploymentEnvBindingTest`, the smoke run of `scripts/smoke-deploy.sh` against the
 edge in recorded mode with a CPU bge-m3 (analysis and memo PDF pass), and
-`eval/reports/stack-memory-recorded.json`. The LaunchAgent and the reboot drills are not done.
+`eval/reports/stack-memory-recorded.json`, `OllamaAgentTest`. The LaunchAgent is not installed yet,
+and the reboot drills and the soak are not done.
