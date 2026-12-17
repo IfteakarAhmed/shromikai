@@ -10,7 +10,7 @@
 # <label>.env.json (host, power, thermal, swap and the native process memory and GPU use sampled
 # every 5 s), so ./gradlew benchPiiReport reads both configurations alike.
 set -uo pipefail
-PORT=11436
+PORT="${BENCH_PORT:-11436}"   # 11436 was the test-only port of the 17 Dec runs; the real server is 11434
 URL="http://127.0.0.1:$PORT"
 root=$(cd "$(dirname "$0")/.." && pwd)
 
