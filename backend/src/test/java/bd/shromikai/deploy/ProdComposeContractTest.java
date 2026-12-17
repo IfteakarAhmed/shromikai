@@ -92,6 +92,36 @@ class ProdComposeContractTest {
     }
   }
 
+  /** Runs the backend health check with a fake curl that prints the URL it was asked to fetch. */
+  private static String backendProbeUrl(String mode) throws Exception {
+    @SuppressWarnings("unchecked")
+    Map<String, Object> check = (Map<String, Object>) services().get("backend").get("healthcheck");
+    @SuppressWarnings("unchecked")
+    List<String> test = (List<String>) check.get("test");
+    String command = test.get(1).replace("$$", "$"); // compose turns $$ into $
+    Path bin = Files.createTempDirectory("fakecurl");
+    Path curl = bin.resolve("curl");
+    Files.writeString(curl, "#!/bin/sh\nfor last; do :; done\necho \"$last\"\n");
+    curl.toFile().setExecutable(true);
+    ProcessBuilder builder = new ProcessBuilder("/bin/sh", "-c", command);
+    builder.environment().put("PATH", bin + ":" + System.getenv("PATH"));
+    builder.environment().put("MODE", mode);
+    builder.redirectErrorStream(true);
+    Process process = builder.start();
+    String out = new String(process.getInputStream().readAllBytes()).trim();
+    process.waitFor();
+    return out;
+  }
+
+  @Test
+  void shouldProbeReadinessInLiveModeAndTheMetaEndpointInRecordedMode() throws Exception {
+    // The readiness group is off with the fake-models profile (ReadinessConfigTest), so a recorded
+    // stack would otherwise never turn healthy.
+    assertThat(backendProbeUrl("live")).endsWith("/actuator/health/readiness");
+    assertThat(backendProbeUrl("recorded")).endsWith("/api/v1/meta");
+    assertThat(backendProbeUrl("")).endsWith("/api/v1/meta");
+  }
+
   @Test
   @SuppressWarnings("unchecked")
   void shouldPublishOnlyLoopbackPorts_andOnlyTheEdgeInTheDefaultStart() throws IOException {

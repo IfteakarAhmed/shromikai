@@ -106,7 +106,8 @@ services:
       SHROMIKAI_ANALYSIS_MAXRUNNING: ${SHROMIKAI_ANALYSIS_MAXRUNNING:-4}
       SHROMIKAI_AUTH_HSTS: "true"
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health/readiness || exit 1"]
+      # live: the readiness group (local model warm-up); recorded: it is off with fake-models, so /api/v1/meta
+      test: ["CMD-SHELL", "curl -fsS \"http://localhost:8080$$([ \"$$MODE\" = live ] && echo /actuator/health/readiness || echo /api/v1/meta)\" || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 60
