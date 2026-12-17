@@ -133,3 +133,22 @@ held trivially). Run the real configuration for several hours and watch the tren
   the median of the first ten iterations.
 - **Decision:** none of these → ADR-0037 can be set to Accepted. Any of these → switch back with
   `scripts/stack.sh runtime docker` (and 12 GiB), as in the first result of the rule.
+
+### The Vercel front door: build, rewrite and rehearsal probes
+
+`vercel.json` builds `npm run build:live` (the boot gate and the exported replay files, ADR-0037) and
+rewrites `/api/*` to `https://shromikai.tail1d4248.ts.net/api/$1`, before the single-page rewrite. The
+probes need the preview deployment of branch `p11/mac-live` (pushed only after the owner says go) and
+the probe service on the Mac:
+
+```bash
+scripts/stack.sh probe on
+scripts/probe-vercel.sh --list https://<preview-url>      # prints the steps, sends nothing
+scripts/probe-vercel.sh https://<preview-url>             # delay 100/115/125 s, sse 200 s, body ladder, blob, client-ip headers, caching, cookies, hsts
+scripts/stack.sh probe off
+scripts/smoke-vercel.sh https://<preview-url>             # no analysis, no spend
+```
+
+What each answer decides: the headers and spoof steps pick `CLIENT_IP_HEADER` (a header the caller cannot
+set); delay and sse show how long a request or a stream may live behind Vercel; the body ladder shows
+the largest upload that arrives; the cache step shows whether an API answer is ever kept by the CDN.

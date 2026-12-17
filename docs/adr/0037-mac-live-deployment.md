@@ -73,9 +73,17 @@ swap growth than Docker, on the same five synthetic contracts, three passes, two
   replay (ADR-0027): `frontend/src/api/replay.ts` answers the API layer only from files under
   `replay/` that `scripts/export-replay.mjs` saved earlier (`fetch(.../replay/<file>)`); it has no
   server, no Ollama and no embeddings, and a request no file answers gets an honest
-  `static-replay-unavailable` problem. **Open until 18 Dec:** the boot gate that switches to the
-  replay when the backend probe fails is not written yet. It must keep this property (the fallback
-  is the static replay and never a recorded-mode backend), and a test must pin it.
+  `static-replay-unavailable` problem. **The boot gate (18 Dec) keeps this property:** the Vercel build (`VITE_LIVE_FALLBACK=1`,
+`npm run build:live`) asks `GET /api/v1/live-status` once before it draws anything
+(`BootGate`, `probeLiveStatus`). Only a JSON answer whose `live` is the boolean `true` means live; a
+network error, a 4 s timeout, a CDN error page, the single-page index served by a missing rewrite,
+invalid JSON or an unknown reason all start the replay instead, labelled "recorded" with the reason
+(daily cap, warming up, degraded, not configured, recorded mode, unreachable). In the replay every API
+call is answered from files under `replay/`; `replayNeedsNoServer.test.ts` pins that (the sample flow
+makes only `replay/<file>` requests, a request no file answers is refused without a network call, and
+the module's code has no `/api/` fetch, no Ollama, no embedding and no live-status). Known limit: the
+gate decides once at start; a backend that fails later shows the usual error of that request and
+needs a reload to reach the replay.
 - **So the CPU bge-m3 container is needed only** to run `MODE=recorded` on the Mac, for rehearsal
   or if recorded mode were ever exposed behind the Funnel. It is then started as the `ollama`
   service of `docker-compose.prod.yml` (profile `docker-ollama`) with bge-m3 only and
