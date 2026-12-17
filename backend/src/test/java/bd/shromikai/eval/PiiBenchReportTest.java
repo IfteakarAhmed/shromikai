@@ -329,4 +329,14 @@ class PiiBenchReportTest {
     assertThat(md).contains("`not-recorded`");
     assertThat(md).contains("even if native Ollama is the runtime");
   }
+
+  @Test
+  void shouldSayThatTheSwapCriterionHoldsTriviallyWhenSwapFellDuringTheReducedMemoryRun(
+      @TempDir Path tmp) throws Exception {
+    Path root = threeRunsRepo(tmp, "500.00M", "20000,15000,15000"); // 1000 -> 500: swap fell
+    String md = Files.readString(root.resolve("eval/reports/three.md"), StandardCharsets.UTF_8);
+    String deviation = md.substring(md.indexOf("## Post-hoc deviation"));
+    assertThat(deviation).contains("Swap fell during this run");
+    assertThat(deviation).contains("does not show that native uses less swap than Docker");
+  }
 }

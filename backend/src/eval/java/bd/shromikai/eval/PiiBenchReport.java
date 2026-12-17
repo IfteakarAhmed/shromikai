@@ -763,6 +763,16 @@ public final class PiiBenchReport {
                     ? "n/a"
                     : usedText(e.path("afterSettled").path("host_swap").asText())));
       }
+      if (swapGrowthMib(dev) < 0) {
+        md.append(
+            String.format(
+                Locale.ROOT,
+                "%nSwap fell during this run (%d MiB): the value before it was left over from earlier "
+                    + "activity on the host and was released while the run went on. The swap criterion "
+                    + "therefore holds, but it does not show that native uses less swap than Docker; "
+                    + "the settled value is the level the host stood at afterwards.%n",
+                swapGrowthMib(dev)));
+      }
       md.append(
           String.format(
               Locale.ROOT,
@@ -1051,7 +1061,7 @@ public final class PiiBenchReport {
             + "recordings. So, **even if native Ollama is the runtime** for the local PII model, the "
             + "recorded replay's embeddings must still come from a CPU bge-m3 (a container with "
             + "`OLLAMA_URL` pointing at it), or the replay returns `not-recorded`. Live mode does not "
-            + "depend on this.\n");
+            + "depend on this.\n\n");
   }
 
   /**
