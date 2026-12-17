@@ -18,7 +18,46 @@ import { ApiError, NetworkError, type Problem } from './errors'
  * file answers gets an honest problem, never an invented result.
  */
 export function isStaticReplay(): boolean {
-  return import.meta.env.VITE_STATIC_REPLAY === '1'
+  return import.meta.env.VITE_STATIC_REPLAY === '1' || fallbackReason !== null
+}
+
+/** Why the front door of the live build fell back to the replay (the answer of /api/v1/live-status). */
+export type ReplayReason =
+  'DAILY_CAP' | 'WARMING_UP' | 'DEGRADED' | 'NOT_CONFIGURED' | 'RECORDED_MODE' | 'UNREACHABLE'
+
+/** The reasons the front door shows; anything else is shown as UNREACHABLE. */
+export const REPLAY_REASONS: readonly ReplayReason[] = [
+  'DAILY_CAP',
+  'WARMING_UP',
+  'DEGRADED',
+  'NOT_CONFIGURED',
+  'RECORDED_MODE',
+  'UNREACHABLE',
+]
+
+let fallbackReason: ReplayReason | null = null
+
+/**
+ * The live build (VITE_LIVE_FALLBACK=1, ADR-0037) probes the backend once at start and falls back to
+ * the recorded replay when it is not live. From then on the app behaves like the static replay build:
+ * every API call is answered from files under replay/, with no server, no Ollama and no embeddings.
+ */
+export function enterReplayFallback(reason: ReplayReason): void {
+  fallbackReason = reason
+}
+
+/** Leaves the fallback (tests only). */
+export function leaveReplayFallback(): void {
+  fallbackReason = null
+}
+
+export function replayFallbackReason(): ReplayReason | null {
+  return fallbackReason
+}
+
+/** Whether this build probes the backend and may fall back to the replay at run time. */
+export function isLiveFallbackBuild(): boolean {
+  return import.meta.env.VITE_LIVE_FALLBACK === '1' && import.meta.env.VITE_STATIC_REPLAY !== '1'
 }
 
 /** Whether the recorded demo session is open; kept in memory only, like the real access token. */

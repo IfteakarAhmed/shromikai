@@ -6,6 +6,7 @@ import './index.css'
 import i18n from './i18n'
 import { unstable_HistoryRouter as HistoryRouter } from 'react-router-dom'
 import App from './App'
+import { BootGate } from './components/shell/BootGate'
 import { AuthProvider } from './auth/AuthProvider'
 import { createTransitionHistory } from './lib/backForward'
 import { readPreference } from './lib/storage'
@@ -32,13 +33,15 @@ if (!root) {
 createRoot(root).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <HistoryRouter history={history} useTransitions={false}>
-        <PreferencesProvider>
-          <AuthProvider>
-            <App />
-          </AuthProvider>
-        </PreferencesProvider>
-      </HistoryRouter>
+      <BootGate>
+        <HistoryRouter history={history} useTransitions={false}>
+          <PreferencesProvider>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+          </PreferencesProvider>
+        </HistoryRouter>
+      </BootGate>
     </QueryClientProvider>
   </StrictMode>,
 )

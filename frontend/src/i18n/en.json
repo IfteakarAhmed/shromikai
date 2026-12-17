@@ -1191,6 +1191,21 @@
     "toSample": "See the sample contract replay",
     "liveOnly": "Needs a live server; this site is a recorded replay. Use '{{sample}}'.",
     "uploadNote": "In the static replay no document can be uploaded or analysed; only the recorded sample can be viewed.",
-    "auditNote": "In the static replay these figures were not read just now: they were saved from the recorded backend when the files were exported. The audit counters come from private tables and are not included."
+    "auditNote": "In the static replay these figures were not read just now: they were saved from the recorded backend when the files were exported. The audit counters come from private tables and are not included.",
+    "reason": {
+      "DAILY_CAP": "Today's live analysis allowance is used up, so you see the recorded replay.",
+      "WARMING_UP": "The live system is starting up, so you see the recorded replay for now.",
+      "DEGRADED": "The live system is not working right now, so you see the recorded replay.",
+      "NOT_CONFIGURED": "Live analysis is not switched on, so you see the recorded replay.",
+      "RECORDED_MODE": "This server runs in recorded mode, so you see the recorded replay.",
+      "UNREACHABLE": "The live system cannot be reached right now, so you see the recorded replay."
+    }
+  },
+  "boot": {
+    "checking": "Checking the live system…"
+  },
+  "liveNotice": {
+    "label": "Live demo",
+    "text": "Live demo: please use synthetic (made-up) contracts only. Do not upload a real contract."
   }
 }

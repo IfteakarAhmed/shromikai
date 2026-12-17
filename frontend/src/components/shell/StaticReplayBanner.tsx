@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { isStaticReplay } from '../../api/replay'
+import { isStaticReplay, replayFallbackReason } from '../../api/replay'
 import { Icon } from '../ui/Icon'
 
 /**
@@ -12,13 +12,17 @@ export function StaticReplayBanner() {
   if (!isStaticReplay()) {
     return null
   }
+  const reason = replayFallbackReason()
   return (
     // Opaque underneath, so the landing scene never shows through the banner.
     <div role="note" aria-label={t('replay.label')} className="relative z-10 bg-background text-sm">
       <div className="border-b border-uncertain/30 bg-uncertain/10">
         <p className="mx-auto flex max-w-6xl items-start gap-2 px-(--gutter) py-2">
           <Icon name="info" className="mt-1 shrink-0 text-uncertain" />
-          <span>{t('replay.banner')}</span>
+          <span>
+            {reason !== null && <>{t(`replay.reason.${reason}`)} </>}
+            {t('replay.banner')}
+          </span>
         </p>
       </div>
     </div>

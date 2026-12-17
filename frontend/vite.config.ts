@@ -22,7 +22,8 @@ function siteUrl(): Plugin {
 
 /**
  * The exported replay files in public/replay belong to the static recorded replay only
- * (VITE_STATIC_REPLAY=1, ADR-0027): every other build leaves them out of dist.
+ * (VITE_STATIC_REPLAY=1, ADR-0027) and to the live front door that falls back to it
+ * (VITE_LIVE_FALLBACK=1, ADR-0037): every other build leaves them out of dist.
  */
 function replayFilesOnlyForReplay(): Plugin {
   let outDir = 'dist'
@@ -33,7 +34,7 @@ function replayFilesOnlyForReplay(): Plugin {
       outDir = config.build.outDir
     },
     closeBundle: () => {
-      if (process.env.VITE_STATIC_REPLAY !== '1') {
+      if (process.env.VITE_STATIC_REPLAY !== '1' && process.env.VITE_LIVE_FALLBACK !== '1') {
         rmSync(`${outDir}/replay`, { recursive: true, force: true })
       }
     },

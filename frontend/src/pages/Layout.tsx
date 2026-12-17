@@ -5,6 +5,7 @@ import { AmbientBackdrop } from '../components/shell/AmbientBackdrop'
 import { Footer } from '../components/shell/Footer'
 import { Header } from '../components/shell/Header'
 import { RecordedBanner } from '../components/shell/RecordedBanner'
+import { LiveDemoNotice } from '../components/shell/LiveDemoNotice'
 import { StaticReplayBanner } from '../components/shell/StaticReplayBanner'
 
 /** Skip link, sticky header, the recorded-demo banner, the page and the footer. */
@@ -31,6 +32,7 @@ export function Layout() {
       {!landing && <AmbientBackdrop />}
       <Header />
       <StaticReplayBanner />
+      <LiveDemoNotice />
       <RecordedBanner />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />

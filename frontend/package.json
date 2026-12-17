@@ -19,7 +19,8 @@
     "render:scene": "node scripts/render-scene.mjs",
     "render:brand": "node scripts/render-brand.mjs",
     "export:replay": "node scripts/export-replay.mjs",
-    "build:replay": "VITE_STATIC_REPLAY=1 npm run build"
+    "build:replay": "VITE_STATIC_REPLAY=1 npm run build",
+    "build:live": "VITE_LIVE_FALLBACK=1 npm run build"
   },
   "dependencies": {
     "@fontsource/hind-siliguri": "^5.3.0",
