@@ -102,6 +102,15 @@ class StackScriptTest {
   }
 
   @Test
+  void downAlsoStopsTheServicesOfEveryProfile() throws Exception {
+    // compose ignores a profile service on "down" unless the profile is enabled, which would leave
+    // the container Ollama running after a stop
+    Result r = stack(Map.of(), "--dry-run", "down");
+
+    assertThat(r.out()).contains("--profile *").contains(" down");
+  }
+
+  @Test
   void refusesToStartBelowTenGigabytesFree() throws Exception {
     Result r = stack(Map.of("STACK_FREE_GB", "9"), "--dry-run", "up");
 

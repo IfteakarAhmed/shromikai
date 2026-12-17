@@ -1,0 +1,15 @@
+{
+  "what": "docker stats and cgroup memory.peak of the recorded-mode stack during one sample analysis (13 findings) and one memo PDF (204007 bytes) through the edge",
+  "date": "2026-12-17",
+  "release": "ca332c0 plus compose healthcheck 60af354",
+  "mode": "recorded (demo,fake-models,local-embeddings); Ollama in a container with bge-m3 only (CPU)",
+  "sampledPeakMiB": {"backend": 594, "db": 174, "gotenberg": 982, "edge": 13, "ollama": 1424},
+  "sampledPeakSimultaneousSumWithoutOllamaMiB": 1763,
+  "cgroupPeakMiB": {"backend": 605, "db": 291, "gotenberg": 1062, "edge": 23, "ollama": 2549},
+  "cgroupPeakSumWithoutOllamaMiB": 1981,
+  "caveats": [
+    "one analysis of about 10 s, sampled every 3 s; the cgroup peak (kernel, includes page cache) is the ceiling",
+    "recorded mode runs no cloud model; a live analysis holds more in the backend heap (Xmx 1 GiB, up to 4 analyses at once)",
+    "the cgroup peak of db and gotenberg covers the whole container lifetime (db: 23 hours)"
+  ]
+}

@@ -318,4 +318,15 @@ class PiiBenchReportTest {
     long waves = (chunks + 1) / 2;
     assertThat(md).contains("| `docker-7b` | 2 | " + chunks + " | " + waves + " |");
   }
+
+  @Test
+  void shouldStateThatTheRecordedReplayNeedsCpuEmbeddingsWhateverTheRuntime(@TempDir Path tmp)
+      throws Exception {
+    Path root = threeRunsRepo(tmp, "2000.00M", "20000,15000,15000");
+    String md = Files.readString(root.resolve("eval/reports/three.md"), StandardCharsets.UTF_8);
+    assertThat(md).contains("## Recorded mode is tied to CPU embeddings");
+    assertThat(md).contains("CPU bge-m3");
+    assertThat(md).contains("`not-recorded`");
+    assertThat(md).contains("even if native Ollama is the runtime");
+  }
 }

@@ -147,7 +147,8 @@ cmd_up() {
 }
 
 cmd_down() {
-  compose down
+  # every profile, or a container Ollama (profile docker-ollama) would keep running; no volume is removed
+  compose --profile '*' down
 }
 
 cmd_mode() {
