@@ -9,8 +9,12 @@ set -uo pipefail
 
 LIST=0
 if [ "${1:-}" = "--list" ]; then LIST=1; shift; fi
-BASE="${1:-}"
-case "$BASE" in https://*) ;; *) echo "usage: scripts/smoke-vercel.sh [--list] https://<vercel-url>" >&2; exit 1 ;; esac
+# the preview URL is the first argument, or PROBE_BASE_URL from the environment
+case "${1:-}" in
+  https://*|http://*|ftp://*) BASE="$1"; shift ;;
+  *) BASE="${PROBE_BASE_URL:-}" ;;
+esac
+case "$BASE" in https://*) ;; *) echo "usage: scripts/smoke-vercel.sh [--list] https://<vercel-url>   (or set PROBE_BASE_URL)" >&2; exit 1 ;; esac
 BASE="${BASE%/}"
 if [ "$LIST" = 1 ]; then
   cat <<'LIST'
@@ -25,6 +29,12 @@ LIST
 fi
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
+# Vercel Deployment Protection bypass, only if the owner exports VERCEL_PROTECTION_BYPASS (never a
+# command-line argument, so it does not show in the process list, and never printed).
+if [ -n "${VERCEL_PROTECTION_BYPASS:-}" ]; then
+  (umask 077; printf 'x-vercel-protection-bypass: %s\n' "$VERCEL_PROTECTION_BYPASS" > "$TMP/bypass.h")
+  curl() { command curl -H "@$TMP/bypass.h" "$@"; }
+fi
 fails=0
 pass() { printf 'PASS  %s\n' "$1"; }
 fail() { printf 'FAIL  %s\n' "$1"; fails=$((fails + 1)); }

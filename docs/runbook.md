@@ -137,18 +137,56 @@ held trivially). Run the real configuration for several hours and watch the tren
 ### The Vercel front door: build, rewrite and rehearsal probes
 
 `vercel.json` builds `npm run build:live` (the boot gate and the exported replay files, ADR-0037) and
-rewrites `/api/*` to `https://shromikai.tail1d4248.ts.net/api/$1`, before the single-page rewrite. The
-probes need the preview deployment of branch `p11/mac-live` (pushed only after the owner says go) and
-the probe service on the Mac:
+rewrites `/api/*` to `https://shromikai.tail1d4248.ts.net/api/$1`, before the single-page rewrite.
+
+**The probe routes are public while they exist.** `scripts/stack.sh probe on [minutes]` opens
+`/api/__probe/*` through the Funnel for 30 minutes by default (1 to 120). Safeguards, each tested:
+it is refused in live mode (`stack.sh mode live` and `stack.sh up` in live mode close it first); the edge
+itself opens the routes only in recorded mode with an expiry at most two hours away and closes them at
+that time, even if nobody runs `probe off` and even after a restart; `stack.sh status` shows
+`probe: ON until HH:MM (N min left) … PUBLIC` (or `EXPIRED`); `down` and the watchdog close it too. The
+probes send no analysis and start no model: no spend, no cloud call.
+
+#### Rehearsal day, in order (on the Mac, in the project folder)
 
 ```bash
-scripts/stack.sh probe on
-scripts/probe-vercel.sh --list https://<preview-url>      # prints the steps, sends nothing
-scripts/probe-vercel.sh https://<preview-url>             # delay 100/115/125 s, sse 200 s, body ladder, blob, client-ip headers, caching, cookies, hsts
+cd /Users/ifteakarahmed/shromikai-live
+# 0. Preconditions: AC power, at least 12 GB free for the image build, Docker Desktop running at 4 GiB.
+pmset -g batt; df -h /; docker info > /dev/null && echo docker ok
+git status --short; git log --oneline -1            # a clean tree on p11/mac-live
+# 1. Start the stack in recorded mode (no key in the process; the probes need no Ollama).
+grep '^MODE=' .env                                   # must say MODE=recorded
+scripts/stack.sh up                                  # builds the release of HEAD; waits for readiness
+scripts/stack.sh status                              # readiness 200, "probe: off", pressure OK
+# 2. Publish the edge through Tailscale Funnel and verify it.
+#    If `tailscale` is not on the PATH: alias tailscale=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+tailscale funnel --bg 8088
+tailscale funnel status          # expect: https://shromikai.tail1d4248.ts.net (Funnel on) and  / proxy http://127.0.0.1:8088
+curl -sS https://shromikai.tail1d4248.ts.net/api/v1/live-status; echo
+                                 # expect JSON: {"live":false,"mode":"RECORDED","reason":"RECORDED_MODE"}
+# 3. Open the probe routes for 45 minutes (recorded mode only) and check the flag.
+scripts/stack.sh probe on 45
+scripts/stack.sh status          # expect: probe: ON until HH:MM (45 min left) ... PUBLIC
+# 4. Settings for the probe scripts, from the environment (never as an argument, never pasted in a chat).
+export PROBE_BASE_URL='https://shromikai-git-p11-mac-live-ifteakhar00kgs-projects.vercel.app'
+#    Only if Vercel Deployment Protection is switched on for previews (it is off now): read it silently.
+#    read -rs VERCEL_PROTECTION_BYPASS; export VERCEL_PROTECTION_BYPASS
+scripts/probe-vercel.sh --list                       # prints the steps, sends nothing
+# 5. Run the probes, short ones first (about 12 minutes in all); copy the PASS/FAIL lines back.
+scripts/probe-vercel.sh headers spoof cache cookies
+scripts/probe-vercel.sh body blob
+scripts/probe-vercel.sh delay                        # 100, 115 and 125 s: about 6 minutes
+scripts/probe-vercel.sh sse                          # 200 s
+scripts/smoke-vercel.sh                              # no analysis, no spend
+scripts/probe-vercel.sh limit                        # last: it uses up the demo-login limit for a minute
+# 6. Close the probe routes, then check that they are closed from outside.
 scripts/stack.sh probe off
-scripts/smoke-vercel.sh https://<preview-url>             # no analysis, no spend
+scripts/stack.sh status                              # expect: probe: off
+curl -s -o /dev/null -w '%{http_code}\n' https://shromikai.tail1d4248.ts.net/api/__probe/headers   # must not be 200
 ```
 
-What each answer decides: the headers and spoof steps pick `CLIENT_IP_HEADER` (a header the caller cannot
-set); delay and sse show how long a request or a stream may live behind Vercel; the body ladder shows
-the largest upload that arrives; the cache step shows whether an API answer is ever kept by the CDN.
+If a probe fails, copy its line (they never print a secret) and keep the probe window short: it closes by
+itself at the printed time. `tailscale funnel reset` removes the Funnel if you want it off again. What each
+answer decides: the headers and spoof steps pick `CLIENT_IP_HEADER` (a header the caller cannot set);
+delay and sse show how long a request or a stream may live behind Vercel; the body ladder shows the largest
+upload that arrives; the cache step shows whether an API answer is ever kept by the CDN.

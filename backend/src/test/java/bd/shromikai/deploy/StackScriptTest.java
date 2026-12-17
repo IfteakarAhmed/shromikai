@@ -343,4 +343,113 @@ class StackScriptTest {
     assertThat(r.out()).doesNotContain("mode recorded");
     assertThat(r.out()).contains("notify").contains("recorded replay");
   }
+
+  private String env() throws Exception {
+    return Files.readString(root.resolve(".env"));
+  }
+
+  private static final Map<String, String> NO_DOCKER =
+      Map.of("STACK_NO_DOCKER", "1", "STACK_SIMULATE_READY", "ok");
+
+  @Test
+  void probeOnIsTimeBoxedAndFlagsTheExpiryInTheEnvFile() throws Exception {
+    long before = java.time.Instant.now().getEpochSecond();
+
+    Result r = stack(NO_DOCKER, "probe", "on");
+
+    assertThat(r.exit()).isZero();
+    assertThat(env()).contains("EDGE_PROBE=1\n");
+    java.util.regex.Matcher m =
+        java.util.regex.Pattern.compile("EDGE_PROBE_UNTIL=(\\d+)").matcher(env());
+    assertThat(m.find()).isTrue();
+    long until = Long.parseLong(m.group(1));
+    assertThat(until).isBetween(before + 30 * 60 - 5, before + 30 * 60 + 60);
+    assertThat(r.out()).contains("30 minutes").contains("PUBLIC");
+  }
+
+  @Test
+  void probeOnTakesAnExplicitNumberOfMinutesUpToTwoHours() throws Exception {
+    assertThat(stack(NO_DOCKER, "--dry-run", "probe", "on", "45").out()).contains("45 minutes");
+    assertThat(stack(NO_DOCKER, "probe", "on", "121").exit()).isNotZero();
+    assertThat(stack(NO_DOCKER, "probe", "on", "0").exit()).isNotZero();
+    assertThat(stack(NO_DOCKER, "probe", "on", "soon").exit()).isNotZero();
+    assertThat(env()).doesNotContain("EDGE_PROBE=1");
+  }
+
+  @Test
+  void probeOnIsRefusedInLiveMode() throws Exception {
+    Files.writeString(root.resolve(".env"), env().replace("MODE=recorded", "MODE=live"));
+    String before = env();
+
+    Result r = stack(NO_DOCKER, "probe", "on");
+
+    assertThat(r.exit()).isNotZero();
+    assertThat(r.err()).contains("refused in live mode");
+    assertThat(env()).isEqualTo(before);
+  }
+
+  @Test
+  void switchingToLiveModeFirstClosesTheProbe() throws Exception {
+    stack(NO_DOCKER, "probe", "on");
+
+    Result r = stack(NO_DOCKER, "mode", "live");
+
+    assertThat(r.exit()).isZero();
+    assertThat(env()).contains("EDGE_PROBE=0\n").contains("MODE=live\n");
+    assertThat(r.out()).contains("probe closed");
+  }
+
+  @Test
+  void probeOffAndDownCloseTheProbeAndForgetTheExpiry() throws Exception {
+    stack(NO_DOCKER, "probe", "on");
+    stack(NO_DOCKER, "probe", "off");
+    assertThat(env()).contains("EDGE_PROBE=0\n").doesNotContain("EDGE_PROBE_UNTIL=1");
+
+    stack(NO_DOCKER, "probe", "on");
+    stack(NO_DOCKER, "down");
+    assertThat(env()).contains("EDGE_PROBE=0\n");
+  }
+
+  @Test
+  void statusFlagsAnOpenProbeLoudlyAndNamesTheMinutesLeft() throws Exception {
+    stack(NO_DOCKER, "probe", "on", "20");
+
+    Result r = stack(NO_DOCKER, "--dry-run", "status");
+
+    assertThat(r.out()).contains("probe: ON until").contains("PUBLIC").contains("probe off");
+    stack(NO_DOCKER, "probe", "off");
+    assertThat(stack(NO_DOCKER, "--dry-run", "status").out()).contains("probe: off");
+  }
+
+  @Test
+  void statusSaysWhenTheProbeExpiryHasPassedButTheFlagIsStillSet() throws Exception {
+    Files.writeString(root.resolve(".env"), env() + "EDGE_PROBE=1\nEDGE_PROBE_UNTIL=1000000000\n");
+
+    Result r = stack(NO_DOCKER, "--dry-run", "status");
+
+    assertThat(r.out()).contains("probe: EXPIRED").contains("probe off");
+  }
+
+  @Test
+  void watchOnceClosesAnExpiredProbe() throws Exception {
+    Files.writeString(root.resolve(".env"), env() + "EDGE_PROBE=1\nEDGE_PROBE_UNTIL=1000000000\n");
+
+    Result r = stack(NO_DOCKER, "watch", "--once");
+
+    assertThat(r.exit()).isZero();
+    assertThat(env()).contains("EDGE_PROBE=0\n");
+  }
+
+  @Test
+  void upNeverStartsWithAProbeThatIsStillSetInLiveMode() throws Exception {
+    Files.writeString(
+        root.resolve(".env"),
+        env().replace("MODE=recorded", "MODE=live")
+            + "EDGE_PROBE=1\nEDGE_PROBE_UNTIL=9999999999\n");
+
+    Result r = stack(Map.of("STACK_NO_DOCKER", "1", "STACK_SIMULATE_READY", "ok"), "up");
+
+    assertThat(env()).contains("EDGE_PROBE=0\n");
+    assertThat(r.out()).contains("probe closed");
+  }
 }

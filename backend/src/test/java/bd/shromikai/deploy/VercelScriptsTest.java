@@ -84,4 +84,98 @@ class VercelScriptsTest {
     // no spend: the script has no request that starts an analysis or renders a memo
     assertThat(source).doesNotContain("/api/v1/analyses").doesNotContain("memos/render");
   }
+
+  private static final String SECRET = "invented-bypass-value-0123";
+
+  private record Fake(String out, String log) {}
+
+  /** Runs a script with a fake curl that logs its arguments and the content of any @header file. */
+  private static Fake runWithFakeCurl(
+      java.nio.file.Path dir, Path script, java.util.Map<String, String> env, String... args)
+      throws Exception {
+    Path bin = dir.resolve("bin");
+    Files.createDirectories(bin);
+    Path log = dir.resolve("curl.log");
+    Path curl = bin.resolve("curl");
+    Files.writeString(
+        curl,
+        "#!/bin/sh\nfor a in \"$@\"; do\n  echo \"ARG $a\" >> "
+            + log
+            + "\n"
+            + "  case \"$a\" in @*) cat \"${a#@}\" | sed 's/^/HEADERFILE /' >> "
+            + log
+            + " ;; esac\n"
+            + "done\nexit 0\n");
+    curl.toFile().setExecutable(true);
+    List<String> command = new ArrayList<>(List.of("bash", script.toString()));
+    command.addAll(List.of(args));
+    ProcessBuilder pb = new ProcessBuilder(command).redirectErrorStream(true);
+    pb.environment().put("PATH", bin + ":" + System.getenv("PATH"));
+    pb.environment().putAll(env);
+    Process p = pb.start();
+    String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+    assertThat(p.waitFor(60, TimeUnit.SECONDS)).isTrue();
+    return new Fake(out, Files.exists(log) ? Files.readString(log) : "");
+  }
+
+  @Test
+  void bothScriptsTakeThePreviewUrlFromTheEnvironmentAndChosenStepsAfterIt(
+      @org.junit.jupiter.api.io.TempDir Path tmp) throws Exception {
+    java.util.Map<String, String> env =
+        java.util.Map.of("PROBE_BASE_URL", "https://example.vercel.app");
+
+    assertThat(runWithEnv(PROBE, env, "--list")).contains("exit=0").contains("delay");
+    assertThat(runWithEnv(SMOKE, env, "--list")).contains("exit=0").contains("live-status");
+    // an explicit URL wins over the environment
+    Fake fake = runWithFakeCurl(tmp, PROBE, env, "https://other.vercel.app", "headers");
+    assertThat(fake.log())
+        .contains("https://other.vercel.app/api/__probe/headers")
+        .doesNotContain("example.vercel.app");
+    // steps without a URL use the environment
+    Fake byEnv = runWithFakeCurl(tmp.resolve("b"), PROBE, env, "headers");
+    assertThat(byEnv.log()).contains("https://example.vercel.app/api/__probe/headers");
+  }
+
+  private static String runWithEnv(Path script, java.util.Map<String, String> env, String... args)
+      throws Exception {
+    List<String> command = new ArrayList<>(List.of("bash", script.toString()));
+    command.addAll(List.of(args));
+    ProcessBuilder pb = new ProcessBuilder(command).redirectErrorStream(true);
+    pb.environment().putAll(env);
+    Process p = pb.start();
+    String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+    assertThat(p.waitFor(30, TimeUnit.SECONDS)).isTrue();
+    return out + "\nexit=" + p.exitValue();
+  }
+
+  @Test
+  void theProtectionBypassTravelsInAHeaderFileNeverInTheArgumentsOrTheOutput(
+      @org.junit.jupiter.api.io.TempDir Path tmp) throws Exception {
+    java.util.Map<String, String> env =
+        java.util.Map.of(
+            "PROBE_BASE_URL", "https://example.vercel.app", "VERCEL_PROTECTION_BYPASS", SECRET);
+
+    Fake probe = runWithFakeCurl(tmp, PROBE, env, "headers");
+    Fake smoke = runWithFakeCurl(tmp.resolve("s"), SMOKE, env);
+
+    for (Fake f : List.of(probe, smoke)) {
+      assertThat(f.out()).doesNotContain(SECRET);
+      assertThat(f.log()).contains("HEADERFILE x-vercel-protection-bypass: " + SECRET);
+      assertThat(f.log().lines().filter(l -> l.startsWith("ARG ")).toList())
+          .noneMatch(l -> l.contains(SECRET));
+    }
+  }
+
+  @Test
+  void withoutABypassValueNoHeaderFileIsSent(@org.junit.jupiter.api.io.TempDir Path tmp)
+      throws Exception {
+    Fake probe =
+        runWithFakeCurl(
+            tmp,
+            PROBE,
+            java.util.Map.of("PROBE_BASE_URL", "https://example.vercel.app"),
+            "headers");
+
+    assertThat(probe.log()).doesNotContain("HEADERFILE").doesNotContain("protection-bypass");
+  }
 }

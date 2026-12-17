@@ -14,7 +14,9 @@
 #   deploy         build the committed HEAD, restart backend and edge only, roll back if not ready
 #   rollback       start the previous release again
 #   watch [--once] the watchdog loop the LaunchAgent runs (every 30 s)
-#   probe on|off   rehearsal probes behind the edge (never part of the final start)
+#   probe on [min] rehearsal probes behind the edge for 30 minutes (1 to 120), recorded mode only;
+#                  /api/__probe/* is PUBLIC through the Funnel meanwhile; it closes itself
+#   probe off      close them now (also done by down, mode live and up in live mode)
 #   logs [service] follow the logs
 #
 # --dry-run prints what would run (prefixed "+") and changes nothing. Written for the bash 3.2 of
@@ -139,8 +141,43 @@ wait_ready() {
 
 release_sha() { git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || printf dev; }
 
+# --- rehearsal probes: time-boxed, recorded mode only, flagged in status --------------------------
+epoch_time() { date -r "$1" +%H:%M 2>/dev/null || date -d "@$1" +%H:%M 2>/dev/null || printf '%s' "$1"; }
+
+probe_flag() {
+  local on until now
+  on="$(env_get EDGE_PROBE)"
+  until="$(env_get EDGE_PROBE_UNTIL)"
+  now="$(date +%s)"
+  if [ "$on" != 1 ]; then say "probe: off"; return 0; fi
+  case "$until" in
+    ''|*[!0-9]*) say "probe: EXPIRED (no valid expiry): the edge keeps it closed; run: scripts/stack.sh probe off"; return 0 ;;
+  esac
+  if [ "$until" -le "$now" ]; then
+    say "probe: EXPIRED at $(epoch_time "$until"): the edge has closed it; run: scripts/stack.sh probe off"
+  else
+    say "probe: ON until $(epoch_time "$until") ($(( (until - now + 59) / 60 )) min left): /api/__probe/* is PUBLIC through the Funnel; close it with: scripts/stack.sh probe off"
+  fi
+}
+
+# Closes the probe if it is flagged on in .env (used before live mode, on up, on down and by the watchdog).
+close_probe_if_set() {
+  if [ "$(env_get EDGE_PROBE)" = 1 ]; then
+    cmd_probe off
+    say "probe closed"
+  fi
+}
+
 cmd_up() {
   preflight
+  # a probe flag left in .env never survives a start in live mode or past its expiry
+  if [ "$(env_get EDGE_PROBE)" = 1 ]; then
+    if [ "$(current_mode)" = live ] || [ "$(env_get EDGE_PROBE_UNTIL)" -le "$(date +%s)" ] 2>/dev/null; then
+      set_env EDGE_PROBE 0
+      set_env EDGE_PROBE_UNTIL ""
+      say "probe closed"
+    fi
+  fi
   RELEASE="$(release_sha)"
   export RELEASE
   compose up -d --build db corpus-init gotenberg backend edge
@@ -149,6 +186,10 @@ cmd_up() {
 }
 
 cmd_down() {
+  if [ "$DRY" = 0 ] && [ -f "$ENV_FILE" ] && [ "$(env_get EDGE_PROBE)" = 1 ]; then
+    set_env EDGE_PROBE 0
+    set_env EDGE_PROBE_UNTIL ""
+  fi
   # every profile, or a container Ollama (profile docker-ollama) would keep running; no volume is removed
   compose --profile '*' down
 }
@@ -157,6 +198,7 @@ cmd_mode() {
   local target="${1:-}"
   case "$target" in live|recorded) ;; *) die "usage: stack.sh mode live|recorded" ;; esac
   [ -f "$ENV_FILE" ] || die ".env is missing"
+  if [ "$target" = live ]; then close_probe_if_set; fi
   if [ "$DRY" = 1 ]; then
     say "+ set MODE=$target in .env (only that line)"
   else
@@ -293,6 +335,7 @@ cmd_rollback() {
 
 cmd_status() {
   compose ps
+  probe_flag
   if [ "$DRY" = 1 ]; then
     say "+ curl $EDGE_URL/actuator/health/readiness"
     say "+ curl $EDGE_URL/api/v1/live-status"
@@ -346,6 +389,9 @@ watch_once() {
       compose up -d db gotenberg backend edge || true
     fi
   fi
+  if [ "$(env_get EDGE_PROBE)" = 1 ] && [ "$(env_get EDGE_PROBE_UNTIL)" -le "$(date +%s)" ] 2>/dev/null; then
+    cmd_probe off
+  fi
   if [ "$DRY" = 0 ] && [ "${STACK_SKIP_HOST_CHECKS:-0}" != 1 ]; then
     pmset -g batt 2>/dev/null | grep -q "Battery Power" && notify "The Mac is on battery power"
     [ "$(free_gb)" -ge 10 ] || notify "Less than 10 GB of disk is free"
@@ -363,12 +409,30 @@ cmd_watch() {
 
 cmd_probe() {
   case "${1:-}" in
-    on) [ "$DRY" = 1 ] || set_env EDGE_PROBE 1
-        compose --profile probe up -d probe edge ;;
-    off) [ "$DRY" = 1 ] || set_env EDGE_PROBE 0
-         compose up -d edge
-         compose --profile probe rm -sf probe ;;
-    *) die "usage: stack.sh probe on|off" ;;
+    on)
+      local minutes="${2:-30}" until
+      case "$minutes" in ''|*[!0-9]*) die "usage: stack.sh probe on [minutes 1-120]" ;; esac
+      [ "$minutes" -ge 1 ] && [ "$minutes" -le 120 ] || die "usage: stack.sh probe on [minutes 1-120]"
+      [ "$(current_mode)" != live ] || die "the probe is refused in live mode: switch first (stack.sh mode recorded); its routes would be public next to the real API"
+      until=$(( $(date +%s) + minutes * 60 ))
+      if [ "$DRY" = 1 ]; then
+        say "+ set EDGE_PROBE=1 and EDGE_PROBE_UNTIL=<now+$((minutes * 60)) s> in .env (only those lines)"
+      else
+        set_env EDGE_PROBE 1
+        set_env EDGE_PROBE_UNTIL "$until"
+      fi
+      compose --profile probe up -d probe edge
+      say "probe on for $minutes minutes: /api/__probe/* is PUBLIC through the Funnel until $(epoch_time "$until"); it closes itself, or run: scripts/stack.sh probe off" ;;
+    off)
+      if [ "$DRY" = 1 ]; then
+        say "+ set EDGE_PROBE=0 and an empty EDGE_PROBE_UNTIL in .env (only those lines)"
+      else
+        set_env EDGE_PROBE 0
+        set_env EDGE_PROBE_UNTIL ""
+      fi
+      compose up -d edge
+      compose --profile probe rm -sf probe ;;
+    *) die "usage: stack.sh probe on [minutes 1-120] | off" ;;
   esac
 }
 

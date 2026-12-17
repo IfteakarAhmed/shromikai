@@ -129,7 +129,10 @@ services:
       backend:
         condition: service_started
     environment:
+      # the probe routes are public through the Funnel: recorded mode only, with an expiry (entrypoint)
+      MODE: ${MODE:-recorded}
       EDGE_PROBE: ${EDGE_PROBE:-0}
+      EDGE_PROBE_UNTIL: ${EDGE_PROBE_UNTIL:-}
     ports:
       - "127.0.0.1:8088:8080"
     healthcheck:

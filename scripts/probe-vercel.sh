@@ -5,7 +5,8 @@
 # and HSTS survive. Nothing here starts an analysis or touches a model: no spend, no cloud call.
 #
 #   scripts/stack.sh probe on                       # the probe service behind the edge (never in the final start)
-#   scripts/probe-vercel.sh https://<vercel-url>    # all steps
+#   scripts/probe-vercel.sh https://<vercel-url>    # all steps (or: export PROBE_BASE_URL=https://<vercel-url>)
+#   VERCEL_PROTECTION_BYPASS: only if Deployment Protection is on; export it silently (read -rs), never paste it
 #   scripts/probe-vercel.sh https://<vercel-url> delay sse   # chosen steps: headers spoof delay sse body blob limit cache cookies
 #   scripts/probe-vercel.sh --list https://<vercel-url>       # print the steps and send nothing
 #   scripts/stack.sh probe off
@@ -15,13 +16,22 @@ set -uo pipefail
 
 LIST=0
 if [ "${1:-}" = "--list" ]; then LIST=1; shift; fi
-BASE="${1:-}"
-case "$BASE" in https://*) ;; *) echo "usage: scripts/probe-vercel.sh [--list] https://<vercel-url> [step ...]" >&2; exit 1 ;; esac
+# the preview URL is the first argument, or PROBE_BASE_URL from the environment
+case "${1:-}" in
+  https://*|http://*|ftp://*) BASE="$1"; shift ;;
+  *) BASE="${PROBE_BASE_URL:-}" ;;
+esac
+case "$BASE" in https://*) ;; *) echo "usage: scripts/probe-vercel.sh [--list] https://<vercel-url> [step ...]   (or set PROBE_BASE_URL)" >&2; exit 1 ;; esac
 BASE="${BASE%/}"
-shift
 STEPS="${*:-headers spoof delay sse body blob limit cache cookies}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
+# Vercel Deployment Protection bypass, only if the owner exports VERCEL_PROTECTION_BYPASS (never a
+# command-line argument, so it does not show in the process list, and never printed).
+if [ -n "${VERCEL_PROTECTION_BYPASS:-}" ]; then
+  (umask 077; printf 'x-vercel-protection-bypass: %s\n' "$VERCEL_PROTECTION_BYPASS" > "$TMP/bypass.h")
+  curl() { command curl -H "@$TMP/bypass.h" "$@"; }
+fi
 fails=0
 pass() { printf 'PASS  %s\n' "$1"; }
 fail() { printf 'FAIL  %s\n' "$1"; fails=$((fails + 1)); }

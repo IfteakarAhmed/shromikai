@@ -233,4 +233,13 @@ class ProdComposeContractTest {
     assertThat((Map<String, Object>) backend.get("depends_on")).doesNotContainKey("ollama");
     assertThat(String.valueOf(init.get("entrypoint"))).contains("bge-m3").contains("qwen2.5");
   }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  void shouldGiveTheEdgeTheModeAndTheProbeExpiryItNeedsToRefuseAPublicProbe() throws IOException {
+    Map<String, Object> env = (Map<String, Object>) services().get("edge").get("environment");
+
+    assertThat(env).containsKeys("MODE", "EDGE_PROBE", "EDGE_PROBE_UNTIL");
+    assertThat(String.valueOf(env.get("EDGE_PROBE"))).contains(":-0");
+  }
 }
