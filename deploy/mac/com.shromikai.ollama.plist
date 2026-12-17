@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The ONE way the native Ollama of the MacBook deployment is started (ADR-0037). Template: the
+  script scripts/ollama-agent.sh copies it to ~/Library/LaunchAgents with __HOME__ replaced. It is a
+  LaunchAgent, so it starts when the owner logs in (no auto-login: FileVault), not at boot.
+  Do not also start Ollama.app, `brew services` or a `ollama serve` in a terminal: two servers would
+  fight over the port and hold the models twice. `scripts/ollama-agent.sh check` lists them.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.shromikai.ollama</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/ollama</string>
+    <string>serve</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OLLAMA_HOST</key>
+    <string>127.0.0.1:11434</string>
+    <key>OLLAMA_NUM_PARALLEL</key>
+    <string>2</string>
+    <key>OLLAMA_KEEP_ALIVE</key>
+    <string>-1</string>
+    <key>OLLAMA_MAX_LOADED_MODELS</key>
+    <string>2</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/shromikai-ollama.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/shromikai-ollama.log</string>
+</dict>
+</plist>

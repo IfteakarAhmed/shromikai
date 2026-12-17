@@ -8,6 +8,8 @@
 #   down           stop everything; named volumes (database, models) are never deleted
 #   status         containers, readiness, live-status, spend of today, Funnel, power and disk
 #   mode <m>       live | recorded: edit MODE in .env and recreate the backend
+#   runtime <r>    native | docker: where Ollama runs (native LaunchAgent, or the container fallback)
+#   pressure       swap and memory pressure of the Mac: exit 0 ok, 1 warning, 2 alert (see below)
 #   reload         recreate the backend (after changing caps in .env)
 #   deploy         build the committed HEAD, restart backend and edge only, roll back if not ready
 #   rollback       start the previous release again
@@ -171,6 +173,85 @@ cmd_mode() {
   say "mode is now $target"
 }
 
+# Swap and memory pressure of the Mac (ADR-0037). Thresholds, chosen from the benchmark of 17 Dec 2026
+# (the run that slowed down ended with 9.7 GB of swap) and to be revisited after the 24 Dec soak:
+#   swap used     WARN at 4096 MiB or more, ALERT at 8192 MiB or more
+#   memory pressure  the system's own level: normal OK, warning WARN (2), critical ALERT (4)
+SWAP_WARN_MB="${STACK_SWAP_WARN_MB:-4096}"
+SWAP_ALERT_MB="${STACK_SWAP_ALERT_MB:-8192}"
+
+swap_used_mb() {
+  if [ -n "${STACK_SIMULATE_SWAP_MB:-}" ]; then printf '%s' "$STACK_SIMULATE_SWAP_MB"; return; fi
+  sysctl -n vm.swapusage 2>/dev/null | awk '{ for (i = 1; i <= NF; i++) if ($i == "used") { v = $(i + 2); sub(/M$/, "", v); print int(v) } }'
+}
+
+pressure_level() {
+  if [ -n "${STACK_SIMULATE_PRESSURE_LEVEL:-}" ]; then printf '%s' "$STACK_SIMULATE_PRESSURE_LEVEL"; return; fi
+  sysctl -n kern.memorystatus_vm_pressure_level 2>/dev/null || printf 1
+}
+
+# Prints both readings with OK/WARN/ALERT; returns 0, 1 (a warning) or 2 (an alert).
+host_pressure() {
+  local swap level worst=0 verdict name
+  swap="$(swap_used_mb)"
+  swap="${swap:-0}"
+  verdict=OK
+  if [ "$swap" -ge "$SWAP_ALERT_MB" ]; then verdict=ALERT; worst=2
+  elif [ "$swap" -ge "$SWAP_WARN_MB" ]; then verdict=WARN; worst=1; fi
+  say "swap used: $swap MiB $verdict (warn from $SWAP_WARN_MB, alert from $SWAP_ALERT_MB)"
+  level="$(pressure_level)"
+  case "$level" in
+    4) name=critical; verdict=ALERT; [ "$worst" -lt 2 ] && worst=2 ;;
+    2) name=warning; verdict=WARN; [ "$worst" -lt 1 ] && worst=1 ;;
+    *) name=normal; verdict=OK ;;
+  esac
+  say "memory pressure: $name $verdict"
+  if [ "$DRY" = 0 ] && command -v memory_pressure >/dev/null 2>&1 && [ -z "${STACK_SIMULATE_PRESSURE_LEVEL:-}" ]; then
+    memory_pressure 2>/dev/null | grep -E 'free percentage' | sed 's/^/  /' || true
+  fi
+  return "$worst"
+}
+
+cmd_pressure() {
+  if [ "$DRY" = 1 ]; then
+    say "+ sysctl vm.swapusage kern.memorystatus_vm_pressure_level; memory_pressure"
+    return 0
+  fi
+  host_pressure
+}
+
+# Where Ollama runs: the native LaunchAgent (default, ADR-0037) or the container of the docker-ollama
+# profile (tested fallback). Only OLLAMA_URL and COMPOSE_PROFILES change in .env.
+cmd_runtime() {
+  local target="${1:-}"
+  case "$target" in native|docker) ;; *) die "usage: stack.sh runtime native|docker" ;; esac
+  [ -f "$ENV_FILE" ] || die ".env is missing"
+  local url profiles
+  if [ "$target" = docker ]; then url="http://ollama:11434"; profiles="docker-ollama"
+  else url="http://host.docker.internal:11434"; profiles=""; fi
+  if [ "$DRY" = 1 ]; then
+    say "+ set OLLAMA_URL=$url in .env (only that line)"
+    say "+ set COMPOSE_PROFILES=$profiles in .env (only that line)"
+  else
+    set_env OLLAMA_URL "$url"
+    set_env COMPOSE_PROFILES "$profiles"
+  fi
+  if [ "$target" = docker ]; then
+    say "Docker runtime: first stop the native server: scripts/ollama-agent.sh stop"
+    say "Set Docker Desktop memory to 12 GiB (Settings > Resources) before starting: the container holds"
+    say "qwen2.5:7b-instruct and bge-m3 (kernel peak of 11.2 GiB measured). The first start pulls both"
+    say "models (about 6 GB) into the volume of this project."
+    compose --profile docker-ollama up -d db gotenberg ollama ollama-init
+  else
+    say "Native runtime: make sure the LaunchAgent runs: scripts/ollama-agent.sh status"
+    say "Docker Desktop memory can go back to 4 GiB (the stack without Ollama measured 1.93 GiB)."
+    compose --profile docker-ollama rm -sf ollama ollama-init
+  fi
+  compose up -d --force-recreate backend
+  wait_ready 900 || die "the backend did not become ready after the runtime change"
+  say "runtime is now $target"
+}
+
 cmd_reload() {
   compose up -d --force-recreate backend
   wait_ready 900 || die "the backend did not become ready after the reload"
@@ -217,6 +298,7 @@ cmd_status() {
     say "+ curl $EDGE_URL/api/v1/live-status"
     say "+ tailscale funnel status"
     say "+ pmset -g batt; df -h"
+    say "+ memory_pressure; sysctl vm.swapusage kern.memorystatus_vm_pressure_level"
     return 0
   fi
   say "mode: $(current_mode)    readiness: $(ready_code)"
@@ -233,6 +315,7 @@ cmd_status() {
   "$ts" funnel status 2>&1 | head -5 || true
   pmset -g batt 2>/dev/null | head -2 || true
   say "disk free: $(free_gb) GB"
+  host_pressure || true
 }
 
 # One look of the watchdog: restart what failed, warn, and after 15 minutes without readiness in
@@ -247,9 +330,17 @@ watch_once() {
     [ -f "$flag" ] || printf '%s\n' "$now" > "$flag"
     since="$(cat "$flag")"
     if [ $((now - since)) -ge 900 ] && [ "$(current_mode)" = live ]; then
-      say "not ready for 15 minutes: switching to mode recorded"
-      notify "Live mode was not ready for 15 minutes; switched to the recorded replay"
-      (cmd_mode recorded) || true
+      case ",$(env_get COMPOSE_PROFILES)," in
+        *,docker-ollama,*)
+          say "not ready for 15 minutes: switching to mode recorded"
+          notify "Live mode was not ready for 15 minutes; switched to the recorded replay"
+          (cmd_mode recorded) || true ;;
+        *)
+          # recorded mode replays only with CPU embeddings (the container Ollama); with the native
+          # Ollama it would answer not-recorded, so the mode stays and the browser shows the replay
+          say "not ready for 15 minutes: the browser shows the recorded replay; mode stays live"
+          notify "Live mode was not ready for 15 minutes; the front door shows the recorded replay" ;;
+      esac
       rm -f "$flag"
     else
       compose up -d db gotenberg backend edge || true
@@ -287,12 +378,14 @@ case "$CMD" in
   down) cmd_down ;;
   status) cmd_status ;;
   mode) cmd_mode "$@" ;;
+  runtime) cmd_runtime "$@" ;;
+  pressure) cmd_pressure ;;
   reload) cmd_reload ;;
   deploy) cmd_deploy ;;
   rollback) cmd_rollback ;;
   watch) cmd_watch "$@" ;;
   probe) cmd_probe "$@" ;;
   logs) compose logs -f --tail 100 "$@" ;;
-  help|-h|--help) sed -n '2,22p' "$0" ;;
+  help|-h|--help) sed -n '2,40p' "$0" ;;
   *) die "unknown command: $CMD (try: stack.sh help)" ;;
 esac

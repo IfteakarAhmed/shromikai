@@ -143,16 +143,16 @@ services:
     networks: [internal]
 
   ollama:
-    # Only when the measurement chose the container ("docker-ollama" profile); otherwise Ollama runs
-    # natively on the Mac with Metal and listens on 127.0.0.1:11434.
+    # The tested fallback ("docker-ollama" profile; switch with: scripts/stack.sh runtime docker, Docker
+    # Desktop memory 12 GiB). By default Ollama runs natively on the Mac with Metal (LaunchAgent).
     profiles: ["docker-ollama"]
     image: ollama/ollama:0.40.16
     environment:
       OLLAMA_NUM_PARALLEL: "2"
       OLLAMA_KEEP_ALIVE: "-1"
       OLLAMA_MAX_LOADED_MODELS: "2"
-    ports:
-      - "127.0.0.1:11434:11434"
+    # No host port: the native server of the LaunchAgent owns 127.0.0.1:11434 (ADR-0037); the backend
+    # reaches this container over the internal network (OLLAMA_URL=http://ollama:11434).
     volumes:
       - ollama-data:/root/.ollama
     healthcheck:

@@ -209,10 +209,13 @@ class StackScriptTest {
   }
 
   @Test
-  void watchOnceSwitchesToRecordedModeAfterFifteenMinutesNotReady() throws Exception {
+  void watchOnceSwitchesToRecordedModeAfterFifteenMinutesNotReadyWhenTheContainerOllamaRuns()
+      throws Exception {
+    // recorded mode replays only with CPU embeddings, which the container Ollama provides
     Files.writeString(
         root.resolve(".env"),
-        Files.readString(root.resolve(".env")).replace("MODE=recorded", "MODE=live"));
+        Files.readString(root.resolve(".env")).replace("MODE=recorded", "MODE=live")
+            + "COMPOSE_PROFILES=docker-ollama\n");
     Files.writeString(
         root.resolve(".stack-notready-since"), "0\n"); // epoch: far longer than 15 min
 
@@ -220,5 +223,124 @@ class StackScriptTest {
 
     assertThat(r.exit()).isZero();
     assertThat(r.out()).contains("mode recorded").contains("notify");
+  }
+
+  @Test
+  void runtimeDockerSwitchesOnlyTheOllamaUrlAndTheProfileAndSaysWhatToDoWithTheNativeServer()
+      throws Exception {
+    String before = Files.readString(root.resolve(".env"));
+
+    Result dry = stack(Map.of(), "--dry-run", "runtime", "docker");
+
+    assertThat(dry.exit()).isZero();
+    assertThat(Files.readString(root.resolve(".env"))).isEqualTo(before);
+    assertThat(dry.out())
+        .contains("OLLAMA_URL=http://ollama:11434")
+        .contains("COMPOSE_PROFILES=docker-ollama")
+        .contains("12 GiB")
+        .contains("scripts/ollama-agent.sh stop")
+        .doesNotContain("invented")
+        .doesNotContain("sk-");
+
+    Result real =
+        stack(Map.of("STACK_NO_DOCKER", "1", "STACK_SIMULATE_READY", "ok"), "runtime", "docker");
+
+    assertThat(real.exit()).isZero();
+    String after = Files.readString(root.resolve(".env"));
+    assertThat(after).contains("OLLAMA_URL=http://ollama:11434\n");
+    assertThat(after).contains("COMPOSE_PROFILES=docker-ollama\n");
+    assertThat(after)
+        .contains("DB_PASSWORD=invented-db-pass\n")
+        .contains("MODE=recorded\n")
+        .contains("ANTHROPIC_API_KEY=sk-invented-key\n");
+  }
+
+  @Test
+  void runtimeNativePointsTheBackendAtTheHostAndDropsTheDockerOllamaProfile() throws Exception {
+    stack(Map.of("STACK_NO_DOCKER", "1", "STACK_SIMULATE_READY", "ok"), "runtime", "docker");
+
+    Result r =
+        stack(Map.of("STACK_NO_DOCKER", "1", "STACK_SIMULATE_READY", "ok"), "runtime", "native");
+
+    assertThat(r.exit()).isZero();
+    String env = Files.readString(root.resolve(".env"));
+    assertThat(env).contains("OLLAMA_URL=http://host.docker.internal:11434\n");
+    assertThat(env).doesNotContain("docker-ollama");
+    assertThat(r.out()).contains("scripts/ollama-agent.sh");
+  }
+
+  @Test
+  void runtimeRefusesAnythingButNativeOrDocker() throws Exception {
+    Result r = stack(Map.of(), "--dry-run", "runtime", "metal");
+
+    assertThat(r.exit()).isNotZero();
+    assertThat(r.err()).contains("usage: stack.sh runtime native|docker");
+  }
+
+  @Test
+  void pressureIsOkBelowTheThresholdsAndExitsZero() throws Exception {
+    Result r =
+        stack(
+            Map.of("STACK_SIMULATE_SWAP_MB", "1200", "STACK_SIMULATE_PRESSURE_LEVEL", "1"),
+            "pressure");
+
+    assertThat(r.exit()).isZero();
+    assertThat(r.out()).contains("swap used: 1200 MiB OK").contains("memory pressure: normal OK");
+  }
+
+  @Test
+  void pressureWarnsAtFourGibOfSwapAndAlertsAtEightGib() throws Exception {
+    Result warn =
+        stack(
+            Map.of("STACK_SIMULATE_SWAP_MB", "4096", "STACK_SIMULATE_PRESSURE_LEVEL", "1"),
+            "pressure");
+    Result alert =
+        stack(
+            Map.of("STACK_SIMULATE_SWAP_MB", "8192", "STACK_SIMULATE_PRESSURE_LEVEL", "1"),
+            "pressure");
+
+    assertThat(warn.exit()).isEqualTo(1);
+    assertThat(warn.out()).contains("swap used: 4096 MiB WARN");
+    assertThat(alert.exit()).isEqualTo(2);
+    assertThat(alert.out()).contains("swap used: 8192 MiB ALERT");
+  }
+
+  @Test
+  void pressureFollowsTheSystemMemoryPressureLevel() throws Exception {
+    Result warn =
+        stack(
+            Map.of("STACK_SIMULATE_SWAP_MB", "0", "STACK_SIMULATE_PRESSURE_LEVEL", "2"),
+            "pressure");
+    Result alert =
+        stack(
+            Map.of("STACK_SIMULATE_SWAP_MB", "0", "STACK_SIMULATE_PRESSURE_LEVEL", "4"),
+            "pressure");
+
+    assertThat(warn.exit()).isEqualTo(1);
+    assertThat(warn.out()).contains("memory pressure: warning WARN");
+    assertThat(alert.exit()).isEqualTo(2);
+    assertThat(alert.out()).contains("memory pressure: critical ALERT");
+  }
+
+  @Test
+  void statusIncludesThePressureCheckAndTheThresholds() throws Exception {
+    Result r = stack(Map.of(), "--dry-run", "status");
+
+    assertThat(r.out()).contains("memory_pressure").contains("vm.swapusage");
+  }
+
+  @Test
+  void watchOnceNeverSwitchesToRecordedModeWithTheNativeOllamaBecauseItWouldAnswerNotRecorded()
+      throws Exception {
+    Files.writeString(
+        root.resolve(".env"),
+        Files.readString(root.resolve(".env")).replace("MODE=recorded", "MODE=live"));
+    Files.writeString(root.resolve(".stack-notready-since"), "0\n");
+
+    Result r = stack(Map.of("STACK_SIMULATE_READY", "fail"), "--dry-run", "watch", "--once");
+
+    assertThat(r.exit()).isZero();
+    assertThat(r.out()).doesNotContain("mode recorded");
+    assertThat(r.out()).contains("notify").contains("recorded replay");
   }
 }

@@ -214,4 +214,23 @@ class ProdComposeContractTest {
     assertThat(nginx).contains("proxy_buffering off;").contains("client_max_body_size 11m;");
     assertThat(nginx).doesNotContain("/swagger-ui").doesNotContain("/v3/api-docs");
   }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  void shouldKeepTheDockerOllamaFallbackWithoutAHostPortSoItNeverCollidesWithTheNativeServer()
+      throws IOException {
+    Map<String, Object> ollama = services().get("ollama");
+    Map<String, Object> init = services().get("ollama-init");
+
+    assertThat(profiles(ollama)).containsExactly("docker-ollama");
+    assertThat(profiles(init)).containsExactly("docker-ollama");
+    // the native server of the LaunchAgent owns 127.0.0.1:11434 (ADR-0037); the container is
+    // reached by the backend over the internal network only
+    assertThat(ollama).doesNotContainKey("ports");
+    assertThat(ollama.get("mem_limit")).isEqualTo("9g");
+    // the backend never waits for it: with the native runtime the profile is not started
+    Map<String, Object> backend = services().get("backend");
+    assertThat((Map<String, Object>) backend.get("depends_on")).doesNotContainKey("ollama");
+    assertThat(String.valueOf(init.get("entrypoint"))).contains("bge-m3").contains("qwen2.5");
+  }
 }
