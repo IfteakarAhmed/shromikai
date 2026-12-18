@@ -1199,7 +1199,12 @@
       "DEGRADED": "The live system is not working right now, so you see the recorded replay.",
       "NOT_CONFIGURED": "Live analysis is not switched on, so you see the recorded replay.",
       "RECORDED_MODE": "This server runs in recorded mode, so you see the recorded replay.",
-      "UNREACHABLE": "The live system cannot be reached right now, so you see the recorded replay."
+      "UNREACHABLE": "The live system cannot be reached right now, so you see the recorded replay.",
+      "USER_SWITCH": "You chose the recorded replay after the live system did not answer."
+    },
+    "switch": {
+      "button": "Switch to the recorded replay",
+      "explain": "The live system did not answer. You can see the recorded replay of one sample contract instead; it is a recording, not a live analysis."
     }
   },
   "boot": {

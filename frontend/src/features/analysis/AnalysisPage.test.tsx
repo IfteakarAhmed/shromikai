@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { Route, Routes } from 'react-router-dom'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { makeCitation, makeFinding, makeResult, makeUncertainFinding } from '../../test/fixtures'
 import { problem } from '../../test/msw/handlers'
 import { server } from '../../test/msw/server'
@@ -296,5 +296,64 @@ describe('AnalysisPage progress', () => {
 
     expect(await screen.findByText('ফলাফলটি আর নেই')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'নতুন করে চেষ্টা করুন' })).toBeInTheDocument()
+  })
+
+  describe('FR-85 the switch to the recorded replay (live build)', () => {
+    const SWITCH = 'রেকর্ড করা রিপ্লেতে যান'
+    afterEach(() => {
+      vi.unstubAllEnvs()
+    })
+
+    function failedJob(status: number, code: string) {
+      server.use(
+        http.get(`/api/v1/analyses/${ID}`, () =>
+          HttpResponse.json({
+            analysisId: ID,
+            status: 'FAILED',
+            stage: 'RISK',
+            progress: 100,
+            problem: {
+              type: `urn:shromikai:problem:${code}`,
+              title: 'x',
+              status,
+              instance: '/x',
+              code,
+              traceId: 't',
+            },
+          }),
+        ),
+      )
+    }
+
+    it('FR-85 is offered when the analysis failed on the server side', async () => {
+      vi.stubEnv('VITE_LIVE_FALLBACK', '1')
+      failedJob(504, 'analysis-timeout')
+      page()
+
+      expect(await screen.findByRole('button', { name: SWITCH })).toBeInTheDocument()
+    })
+
+    it('FR-85 is offered when fetching the analysis fails with a server error', async () => {
+      vi.stubEnv('VITE_LIVE_FALLBACK', '1')
+      server.use(http.get(`/api/v1/analyses/${ID}`, () => new HttpResponse(null, { status: 503 })))
+      page()
+
+      expect(await screen.findByRole('button', { name: SWITCH })).toBeInTheDocument()
+    })
+
+    it('FR-85 is not offered for a failure that is the visitor’s own, or outside the live build', async () => {
+      vi.stubEnv('VITE_LIVE_FALLBACK', '1')
+      failedJob(422, 'text-too-long')
+      page()
+      await screen.findByRole('alert')
+      expect(screen.queryByRole('button', { name: SWITCH })).toBeNull()
+    })
+
+    it('FR-85 is not offered outside the live build', async () => {
+      failedJob(504, 'analysis-timeout')
+      page()
+      await screen.findByRole('alert')
+      expect(screen.queryByRole('button', { name: SWITCH })).toBeNull()
+    })
   })
 })

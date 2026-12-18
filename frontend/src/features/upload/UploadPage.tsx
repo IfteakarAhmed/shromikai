@@ -14,10 +14,12 @@ import { GlassCard } from '../../components/ui/GlassCard'
 import { Icon } from '../../components/ui/Icon'
 import { LiveOnlyNote } from '../../components/ui/LiveOnly'
 import { focusLiveOnlyNote, liveOnlyProps } from '../../components/ui/liveOnlyProps'
+import { SwitchToReplay } from '../../components/shell/SwitchToReplay'
 import { Tabs } from '../../components/ui/Tabs'
 import { cx } from '../../lib/cx'
 import { formatNumber } from '../../lib/format'
 import { compressImage } from '../../lib/image'
+import { isLiveFailure } from '../../lib/liveFailure'
 import {
   classifyFile,
   MAX_IMAGES,
@@ -560,6 +562,7 @@ export function UploadPage() {
               {errorText(invalid)}
             </p>
           )}
+          {start.isError && isLiveFailure(start.error) && <SwitchToReplay />}
           {start.isError && !(start.error instanceof UploadRejected) && (
             <div className="mt-4">
               <ErrorState error={start.error} />

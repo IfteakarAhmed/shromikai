@@ -1,4 +1,4 @@
-import { REPLAY_REASONS, type ReplayReason } from './replay'
+import { BACKEND_REASONS, type ReplayReason } from './replay'
 
 /** The result of asking the backend whether the live system may be used. */
 export type LiveProbe = { live: true } | { live: false; reason: ReplayReason }
@@ -7,7 +7,7 @@ const BASE: string = import.meta.env.VITE_API_BASE ?? ''
 const UNREACHABLE: LiveProbe = { live: false, reason: 'UNREACHABLE' }
 
 function isReason(value: unknown): value is ReplayReason {
-  return typeof value === 'string' && (REPLAY_REASONS as readonly string[]).includes(value)
+  return typeof value === 'string' && (BACKEND_REASONS as readonly string[]).includes(value)
 }
 
 /**

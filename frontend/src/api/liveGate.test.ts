@@ -81,4 +81,13 @@ describe('FR-85 probeLiveStatus', () => {
     )
     expect(await probeLiveStatus(50)).toEqual({ live: false, reason: 'UNREACHABLE' })
   })
+
+  it('FR-85 never takes the visitor-chosen reason from the backend', async () => {
+    server.use(
+      http.get('/api/v1/live-status', () =>
+        HttpResponse.json({ live: false, mode: 'LIVE', reason: 'USER_SWITCH' }),
+      ),
+    )
+    expect(await probeLiveStatus()).toEqual({ live: false, reason: 'UNREACHABLE' })
+  })
 })

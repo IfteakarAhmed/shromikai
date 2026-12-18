@@ -1,7 +1,12 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { probeLiveStatus } from '../../api/liveGate'
-import { enterReplayFallback, isLiveFallbackBuild } from '../../api/replay'
+import {
+  enterReplayFallback,
+  isLiveFallbackBuild,
+  replayEpoch,
+  subscribeReplay,
+} from '../../api/replay'
 
 type Decision = 'probing' | 'decided'
 
@@ -14,6 +19,8 @@ type Decision = 'probing' | 'decided'
 export function BootGate({ children }: { children: ReactNode }) {
   const { t } = useTranslation()
   const gated = isLiveFallbackBuild()
+  // entering the replay later (the visitor's switch after a failed request) redraws everything
+  const epoch = useSyncExternalStore(subscribeReplay, replayEpoch)
   const [decision, setDecision] = useState<Decision>(gated ? 'probing' : 'decided')
 
   useEffect(() => {
@@ -42,5 +49,5 @@ export function BootGate({ children }: { children: ReactNode }) {
       </div>
     )
   }
-  return <>{children}</>
+  return <Fragment key={epoch}>{children}</Fragment>
 }

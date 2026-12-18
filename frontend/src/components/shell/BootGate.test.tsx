@@ -1,9 +1,14 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nextProvider } from 'react-i18next'
 import i18n from '../../i18n'
-import { isStaticReplay, leaveReplayFallback, replayFallbackReason } from '../../api/replay'
+import {
+  enterReplayFallback,
+  isStaticReplay,
+  leaveReplayFallback,
+  replayFallbackReason,
+} from '../../api/replay'
 import { server } from '../../test/msw/server'
 import { BootGate } from './BootGate'
 import { StaticReplayBanner } from './StaticReplayBanner'
@@ -97,5 +102,20 @@ describe('FR-85 BootGate (the front door of the Vercel build)', () => {
     expect(screen.getByText('the app')).toBeInTheDocument()
     expect(isStaticReplay()).toBe(true)
     expect(asked).toBe(0)
+  })
+
+  it('FR-85 redraws the whole app as the replay when the visitor switches after a failure', async () => {
+    status({ live: true, mode: 'LIVE', reason: 'READY' })
+    render(app())
+    expect(await screen.findByText('the app')).toBeInTheDocument()
+    expect(screen.queryByRole('note', { name: 'Recorded replay' })).toBeNull()
+
+    act(() => {
+      enterReplayFallback('USER_SWITCH')
+    })
+
+    const banner = await screen.findByRole('note', { name: 'Recorded replay' })
+    expect(banner).toHaveTextContent('You chose the recorded replay')
+    expect(banner).toHaveTextContent(/Recorded replay/i)
   })
 })

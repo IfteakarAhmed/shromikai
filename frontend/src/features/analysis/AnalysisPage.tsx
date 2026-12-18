@@ -4,7 +4,9 @@ import { useLocation, useParams } from 'react-router-dom'
 import { getAnalysis, isResult, pollAnalysis } from '../../api/analyses'
 import { ApiError } from '../../api/client'
 import { useAuthedCall } from '../../api/useAuthedCall'
+import { SwitchToReplay } from '../../components/shell/SwitchToReplay'
 import { ErrorState } from '../../components/ui/ErrorState'
+import { isLiveFailure } from '../../lib/liveFailure'
 import { LinkButton } from '../../components/ui/Button'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { Skeleton } from '../../components/ui/Skeleton'
@@ -83,6 +85,7 @@ function AnalysisBody({ id }: { id: string }) {
             }}
           />
         )}
+        {!gone && isLiveFailure(query.error) && <SwitchToReplay />}
       </div>
     )
   }
@@ -96,6 +99,7 @@ function AnalysisBody({ id }: { id: string }) {
       <div className="mx-auto max-w-2xl px-(--gutter) py-10">
         <h1 className="mb-4 text-2xl font-bold">{t('progress.failedTitle')}</h1>
         <ErrorState error={new ApiError(problem?.status ?? 500, problem)} />
+        {isLiveFailure(new ApiError(problem?.status ?? 500, problem)) && <SwitchToReplay />}
         <div className="mt-4">
           <LinkButton to="/app">{t('progress.again')}</LinkButton>
         </div>

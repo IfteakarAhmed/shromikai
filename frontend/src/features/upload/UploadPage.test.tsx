@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiError } from '../../api/client'
+import { ApiError, NetworkError } from '../../api/client'
+import { isStaticReplay, leaveReplayFallback } from '../../api/replay'
 import { sampleMeta } from '../../test/msw/handlers'
 import { server } from '../../test/msw/server'
 import { renderApp } from '../../test/render'
@@ -332,6 +333,71 @@ describe('UploadPage', () => {
       await userEvent.click(screen.getByRole('button', { name: 'বিশ্লেষণ করুন' }))
 
       expect(await screen.findByRole('alert')).toHaveTextContent('সার্ভার এই আপলোড নিতে পারেনি')
+    })
+
+    describe('the switch to the recorded replay after a failed live request', () => {
+      const SWITCH = 'রেকর্ড করা রিপ্লেতে যান'
+      afterEach(() => {
+        leaveReplayFallback()
+      })
+
+      async function submitText() {
+        page()
+        await userEvent.click(screen.getByRole('tab', { name: /লেখা/ }))
+        await userEvent.type(screen.getByRole('textbox'), 'ক'.repeat(250))
+        await userEvent.click(screen.getByRole('button', { name: 'বিশ্লেষণ করুন' }))
+      }
+
+      it.each([
+        ['a network error', () => new NetworkError()],
+        ['a 503', () => new ApiError(503, null)],
+        [
+          'a 500 problem',
+          () =>
+            new ApiError(500, {
+              type: 't',
+              title: 'x',
+              status: 500,
+              instance: '/x',
+              code: 'internal',
+              traceId: 't',
+            }),
+        ],
+      ])('FR-85 offers it after %s and switches on a click', async (_name, failure) => {
+        start.mockRejectedValue(failure())
+        await submitText()
+
+        const button = await screen.findByRole('button', { name: SWITCH })
+        await userEvent.click(button)
+
+        expect(isStaticReplay()).toBe(true)
+      })
+
+      it('FR-85 does not offer it for a failure that is the visitor’s own (quota, validation)', async () => {
+        start.mockRejectedValue(
+          new ApiError(429, {
+            type: 'urn:shromikai:problem:quota-exceeded',
+            title: 'x',
+            status: 429,
+            instance: '/x',
+            code: 'quota-exceeded',
+            traceId: 't',
+          }),
+        )
+        await submitText()
+
+        await screen.findByRole('alert')
+        expect(screen.queryByRole('button', { name: SWITCH })).toBeNull()
+      })
+
+      it('FR-85 does not offer it outside the live build', async () => {
+        vi.stubEnv('VITE_LIVE_FALLBACK', '')
+        start.mockRejectedValue(new NetworkError())
+        await submitText()
+
+        await screen.findByRole('alert')
+        expect(screen.queryByRole('button', { name: SWITCH })).toBeNull()
+      })
     })
 
     it('FR-85 keeps the 502 as a plain server error for a small text', async () => {

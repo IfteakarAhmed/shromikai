@@ -83,9 +83,7 @@ call is answered from files under `replay/`; `replayNeedsNoServer.test.ts` pins 
 makes only `replay/<file>` requests, a request no file answers is refused without a network call, and
 the module's code has no `/api/` fetch, no Ollama, no embedding and no live-status). Known limit: the
 gate decides once at start; a backend that fails later shows the usual error of that request and
-needs a reload to reach the replay. **Planned 19 Dec:** after one failed analysis request in a live
-session the page shows a clearly labelled "switch to recorded replay" action, so a backend that fails
-mid-demo needs no reload.
+needs a reload to reach the replay. **Built 19 Dec:** after a failed live request (no answer, a 5xx, or an upload the proxies refused) the upload page and the analysis page offer a clearly labelled "switch to the recorded replay" action, which says it is a recording; the visitor's own mistakes (a quota, a validation, a file that is too large) do not offer it. The click forgets what the live system answered and redraws the app as the replay with the reason "you chose the recorded replay", so a backend that fails mid-demo needs no reload.
 - **So the CPU bge-m3 container is needed only** to run `MODE=recorded` on the Mac, for rehearsal
   or if recorded mode were ever exposed behind the Funnel. It is then started as the `ollama`
   service of `docker-compose.prod.yml` (profile `docker-ollama`) with bge-m3 only and

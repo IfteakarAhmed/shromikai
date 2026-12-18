@@ -21,38 +21,61 @@ export function isStaticReplay(): boolean {
   return import.meta.env.VITE_STATIC_REPLAY === '1' || fallbackReason !== null
 }
 
-/** Why the front door of the live build fell back to the replay (the answer of /api/v1/live-status). */
-export type ReplayReason =
-  'DAILY_CAP' | 'WARMING_UP' | 'DEGRADED' | 'NOT_CONFIGURED' | 'RECORDED_MODE' | 'UNREACHABLE'
-
-/** The reasons the front door shows; anything else is shown as UNREACHABLE. */
-export const REPLAY_REASONS: readonly ReplayReason[] = [
+/** The reasons the backend gives (E-46) when it is not live. */
+export const BACKEND_REASONS = [
   'DAILY_CAP',
   'WARMING_UP',
   'DEGRADED',
   'NOT_CONFIGURED',
   'RECORDED_MODE',
   'UNREACHABLE',
-]
+] as const
+
+/** Why the live build shows the replay: a backend reason, or the visitor's own switch after a failure. */
+export type ReplayReason = (typeof BACKEND_REASONS)[number] | 'USER_SWITCH'
 
 let fallbackReason: ReplayReason | null = null
+let epoch = 0
+const listeners = new Set<() => void>()
+
+function changed(): void {
+  epoch += 1
+  listeners.forEach((listener) => {
+    listener()
+  })
+}
 
 /**
  * The live build (VITE_LIVE_FALLBACK=1, ADR-0037) probes the backend once at start and falls back to
- * the recorded replay when it is not live. From then on the app behaves like the static replay build:
- * every API call is answered from files under replay/, with no server, no Ollama and no embeddings.
+ * the recorded replay when it is not live, or the visitor switches after a failed request. From then
+ * on the app behaves like the static replay build: every API call is answered from files under
+ * replay/, with no server, no Ollama and no embeddings.
  */
 export function enterReplayFallback(reason: ReplayReason): void {
   fallbackReason = reason
+  changed()
 }
 
 /** Leaves the fallback (tests only). */
 export function leaveReplayFallback(): void {
   fallbackReason = null
+  changed()
 }
 
 export function replayFallbackReason(): ReplayReason | null {
   return fallbackReason
+}
+
+/** For useSyncExternalStore: the app redraws from scratch when the replay is entered or left. */
+export function subscribeReplay(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+export function replayEpoch(): number {
+  return epoch
 }
 
 /** Whether this build probes the backend and may fall back to the replay at run time. */
