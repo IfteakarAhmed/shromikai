@@ -242,4 +242,12 @@ class ProdComposeContractTest {
     assertThat(env).containsKeys("MODE", "EDGE_PROBE", "EDGE_PROBE_UNTIL");
     assertThat(String.valueOf(env.get("EDGE_PROBE"))).contains(":-0");
   }
+
+  @Test
+  void shouldTagTheEdgeImageWithItsOwnReleaseSoTheEdgeCanBeRebuiltAlone() throws IOException {
+    Map<String, Object> edge = services().get("edge");
+
+    assertThat(String.valueOf(edge.get("image"))).contains("${EDGE_RELEASE:-${RELEASE:-dev}}");
+    assertThat(services().get("backend").get("image").toString()).contains("${RELEASE:-dev}");
+  }
 }

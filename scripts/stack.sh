@@ -12,6 +12,7 @@
 #   pressure       swap and memory pressure of the Mac: exit 0 ok, 1 warning, 2 alert (see below)
 #   reload         recreate the backend (after changing caps in .env)
 #   deploy         build the committed HEAD, restart backend and edge only, roll back if not ready
+#   deploy-edge    build the committed HEAD for the edge alone and restart only the edge
 #   rollback       start the previous release again
 #   watch [--once] the watchdog loop the LaunchAgent runs (every 30 s)
 #   probe on [min] rehearsal probes behind the edge for 30 minutes (1 to 120), recorded mode only;
@@ -40,11 +41,31 @@ run() {
   if [ "$DRY" = 1 ]; then printf '+ %s\n' "$*"; else "$@"; fi
 }
 
+# Every compose call uses the release that was started, never the "dev" tag the compose file falls
+# back to (which would build or start unversioned images on reload, mode and probe). The backend's
+# release is in .stack-release, the edge's in .stack-edge-release (default: the backend's).
+load_release_env() {
+  local rel edge=""
+  if [ -z "${RELEASE:-}" ] && [ -f "$ROOT/.stack-release" ]; then
+    rel="$(head -1 "$ROOT/.stack-release")"
+    RELEASE="${rel%%[[:space:]]*}"
+    export RELEASE
+  fi
+  if [ -z "${EDGE_RELEASE:-}" ]; then
+    if [ -f "$ROOT/.stack-edge-release" ]; then edge="$(head -1 "$ROOT/.stack-edge-release")"; fi
+    edge="${edge%%[[:space:]]*}"
+    EDGE_RELEASE="${edge:-${RELEASE:-}}"
+    if [ -n "$EDGE_RELEASE" ]; then export EDGE_RELEASE; fi
+  fi
+  return 0
+}
+
 compose() {
+  load_release_env
   if [ "${STACK_NO_DOCKER:-0}" = 1 ]; then say "(docker skipped) compose $*"; return 0; fi
   if [ "$DRY" = 1 ]; then
-    printf '+ %sdocker compose --project-directory %s -f %s %s\n' \
-      "${RELEASE:+RELEASE=$RELEASE }" "$ROOT" "$COMPOSE_FILE" "$*"
+    printf '+ %s%sdocker compose --project-directory %s -f %s %s\n' \
+      "${RELEASE:+RELEASE=$RELEASE }" "${EDGE_RELEASE:+EDGE_RELEASE=$EDGE_RELEASE }" "$ROOT" "$COMPOSE_FILE" "$*"
   else
     docker compose --project-directory "$ROOT" -f "$COMPOSE_FILE" "$@"
   fi
@@ -188,9 +209,14 @@ cmd_up() {
     fi
   fi
   RELEASE="$(release_sha)"
-  export RELEASE
+  EDGE_RELEASE="$RELEASE"
+  export RELEASE EDGE_RELEASE
   compose up -d --build db corpus-init gotenberg backend edge
   wait_ready 900 || die "the backend did not become ready in 15 minutes; see: scripts/stack.sh logs backend"
+  if [ "$DRY" = 0 ]; then
+    printf '%s\n' "$RELEASE" > "$ROOT/.stack-release"
+    printf '%s\n' "$RELEASE" > "$ROOT/.stack-edge-release"
+  fi
   say "ShromikAI is up in mode $(current_mode) (release $RELEASE)"
 }
 
@@ -317,19 +343,46 @@ cmd_deploy() {
   prev="$(cat "$ROOT/.stack-release" 2>/dev/null || true)"
   prev="${prev%%[[:space:]]*}"
   RELEASE="$sha"
-  export RELEASE
+  EDGE_RELEASE="$sha"
+  export RELEASE EDGE_RELEASE
   compose build backend edge
   compose up -d --no-deps backend edge
   if ! wait_ready 600; then
     say "readiness failed; rolling back to ${prev:-nothing (first release)}"
     if [ -n "$prev" ]; then
       RELEASE="$prev"
+      EDGE_RELEASE="$prev"
       compose up -d --no-deps backend edge
     fi
     exit 1
   fi
-  if [ "$DRY" = 0 ]; then printf '%s\n' "$sha" > "$ROOT/.stack-release"; fi
+  if [ "$DRY" = 0 ]; then
+    printf '%s\n' "$sha" > "$ROOT/.stack-release"
+    printf '%s\n' "$sha" > "$ROOT/.stack-edge-release"
+  fi
   say "deployed release $sha (previous: ${prev:-none})"
+}
+
+# Only the edge: build the committed HEAD for it and restart it; the backend keeps running.
+cmd_deploy_edge() {
+  [ -z "$(git -C "$ROOT" status --porcelain)" ] \
+    || die "the working tree has uncommitted changes; commit first (a deploy builds a commit)"
+  local sha
+  sha="$(release_sha)"
+  EDGE_RELEASE="$sha"
+  export EDGE_RELEASE
+  compose build edge
+  compose up -d --no-deps edge
+  if [ "$DRY" = 0 ] && [ "${STACK_NO_DOCKER:-0}" != 1 ]; then
+    local waited=0
+    until [ "$(curl -s -o /dev/null -w '%{http_code}' -m 3 "$EDGE_URL/edge-health" 2>/dev/null)" = 200 ]; do
+      [ "$waited" -lt 60 ] || die "the edge did not answer after 60 s"
+      sleep 2
+      waited=$((waited + 2))
+    done
+  fi
+  if [ "$DRY" = 0 ]; then printf '%s\n' "$sha" > "$ROOT/.stack-edge-release"; fi
+  say "edge release $sha (backend release: ${RELEASE:-unknown})"
 }
 
 cmd_rollback() {
@@ -337,7 +390,8 @@ cmd_rollback() {
   prev="$(cat "$ROOT/.stack-release" 2>/dev/null || true)"
   [ -n "$prev" ] || die "no previous release is recorded"
   RELEASE="${prev%%[[:space:]]*}"
-  export RELEASE
+  EDGE_RELEASE="$RELEASE"
+  export RELEASE EDGE_RELEASE
   compose up -d --no-deps backend edge
   wait_ready 600 || die "the backend did not become ready after the rollback"
 }
@@ -460,6 +514,7 @@ case "$CMD" in
   pressure) cmd_pressure ;;
   reload) cmd_reload ;;
   deploy) cmd_deploy ;;
+  deploy-edge) cmd_deploy_edge ;;
   rollback) cmd_rollback ;;
   watch) cmd_watch "$@" ;;
   probe) cmd_probe "$@" ;;

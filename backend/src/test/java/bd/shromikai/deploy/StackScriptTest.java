@@ -469,4 +469,60 @@ class StackScriptTest {
 
     assertThat(r.out()).contains("daily cap: US$1.50").contains("per analysis: US$0.60");
   }
+
+  @Test
+  void everyComposeCallUsesTheRecordedReleasesNotTheDevTag() throws Exception {
+    // without this, reload, mode and probe on silently started (and built) the "dev" images
+    Files.writeString(root.resolve(".stack-release"), "abc1234\n");
+    Files.writeString(root.resolve(".stack-edge-release"), "def5678\n");
+
+    Result r = stack(Map.of(), "--dry-run", "reload");
+
+    assertThat(r.out()).contains("RELEASE=abc1234").contains("EDGE_RELEASE=def5678");
+  }
+
+  @Test
+  void theEdgeFollowsTheBackendReleaseWhenItHasNoReleaseOfItsOwn() throws Exception {
+    Files.writeString(root.resolve(".stack-release"), "abc1234\n");
+
+    Result r = stack(Map.of(), "--dry-run", "reload");
+
+    assertThat(r.out()).contains("RELEASE=abc1234").contains("EDGE_RELEASE=abc1234");
+  }
+
+  @Test
+  void upRecordsTheReleaseItStarted() throws Exception {
+    Result r = stack(NO_DOCKER, "up");
+
+    assertThat(r.exit()).isZero();
+    String sha = Files.readString(root.resolve(".stack-release")).strip();
+    assertThat(sha).matches("[0-9a-f]{7,}");
+    assertThat(Files.readString(root.resolve(".stack-edge-release")).strip()).isEqualTo(sha);
+  }
+
+  @Test
+  void deployEdgeBuildsAndRestartsOnlyTheEdgeAndRecordsItsRelease() throws Exception {
+    Files.writeString(root.resolve(".stack-release"), "abc1234\n");
+
+    Result dry = stack(NO_DOCKER, "--dry-run", "deploy-edge");
+    assertThat(dry.exit()).isZero();
+    assertThat(dry.out()).contains("build edge").contains("up -d --no-deps edge");
+    assertThat(dry.out()).doesNotContain("build backend").doesNotContain("--no-deps backend");
+
+    Result real = stack(NO_DOCKER, "deploy-edge");
+    assertThat(real.exit()).isZero();
+    assertThat(Files.readString(root.resolve(".stack-edge-release")).strip())
+        .matches("[0-9a-f]{7,}");
+    assertThat(Files.readString(root.resolve(".stack-release")).strip()).isEqualTo("abc1234");
+  }
+
+  @Test
+  void deployEdgeRefusesADirtyTree() throws Exception {
+    Files.writeString(root.resolve("dirty.txt"), "x");
+
+    Result r = stack(NO_DOCKER, "--dry-run", "deploy-edge");
+
+    assertThat(r.exit()).isNotZero();
+    assertThat(r.err()).contains("uncommitted");
+  }
 }

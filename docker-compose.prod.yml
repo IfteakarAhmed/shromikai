@@ -122,9 +122,9 @@ services:
       context: .
       dockerfile: deploy/mac/edge.Dockerfile
       args:
-        RELEASE: ${RELEASE:-dev}
+        RELEASE: ${EDGE_RELEASE:-${RELEASE:-dev}}
         SITE_URL: ${SITE_URL:-}
-    image: shromikai-edge:${RELEASE:-dev}
+    image: shromikai-edge:${EDGE_RELEASE:-${RELEASE:-dev}}
     depends_on:
       backend:
         condition: service_started
