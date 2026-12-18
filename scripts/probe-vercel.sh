@@ -44,7 +44,7 @@ headers: client-ip headers the edge receives through Vercel and the Funnel (deci
 spoof:   spoofed client-ip headers (X-Forwarded-For, X-Real-IP, X-Vercel-Forwarded-For set by the caller): which one is overwritten
 delay:   delay 100 s, delay 115 s, delay 125 s (first byte after N seconds; the answer must arrive)
 sse:     sse 200 s (a stream with a tick every 5 s must stay open and deliver every tick)
-body:    body 1 MB, body 4 MB, body 5 MB, body 10 MB (POST sizes; the app accepts up to 10 MB, the edge 11 MB)
+body:    body 1 MB, body 4 MB, body 5 MB, body 6 MB, body 7 MB, body 8 MB, body 9 MB, body 10 MB (POST sizes; the edge accepts 11 MB; a failure names the layer that answered)
 blob:    blob 12 MB (a large download arrives whole)
 limit:   per-ip limit (25 quick demo logins: does a 429 appear, and after how many)
 cache:   cache of an api answer (live-status twice: x-vercel-cache, age and cache-control)
@@ -90,13 +90,19 @@ step_sse() {
 }
 
 step_body() {
+  # The size ladder bisects the boundary: set PROBE_BODY_MB="6 7" to try other sizes. Run it against the
+  # Vercel URL and against the Funnel URL to see which layer refuses (the answer's server header says).
   local mb code
-  for mb in 1 4 5 10; do
+  for mb in ${PROBE_BODY_MB:-1 4 5 6 7 8 9 10}; do
     head -c $((mb * 1024 * 1024)) /dev/zero > "$TMP/body.bin"
     code="$(curl -sS -m 120 -X POST -H 'Content-Type: application/octet-stream' --data-binary "@$TMP/body.bin" \
-      -o "$TMP/size.json" -w '%{http_code}' "$BASE/api/__probe/size" 2>&1)"
+      -D "$TMP/body.h" -o "$TMP/size.json" -w '%{http_code}' "$BASE/api/__probe/size" 2>&1)"
     if [ "$code" = 200 ] && [ "$(json "$TMP/size.json" "d['received']")" = "$((mb * 1024 * 1024))" ]; then pass "body $mb MB: arrived whole"
-    else fail "body $mb MB: HTTP $code"; fi
+    else
+      server="$(grep -i '^server:' "$TMP/body.h" 2>/dev/null | head -1 | tr -d '\r' | cut -d' ' -f2-)"
+      vid="$(grep -i '^x-vercel-id:' "$TMP/body.h" 2>/dev/null | head -1 | tr -d '\r' | cut -d' ' -f2-)"
+      fail "body $mb MB: HTTP $code server=${server:-none} x-vercel-id=${vid:-none} answer=$(head -c 80 "$TMP/size.json" 2>/dev/null | tr -d '\n')"
+    fi
   done
 }
 

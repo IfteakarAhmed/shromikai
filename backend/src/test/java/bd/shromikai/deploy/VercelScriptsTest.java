@@ -178,4 +178,54 @@ class VercelScriptsTest {
 
     assertThat(probe.log()).doesNotContain("HEADERFILE").doesNotContain("protection-bypass");
   }
+
+  @Test
+  void theBodyLadderBisectsTheBoundaryOneMegabyteAtATimeAndCanBeSetFromTheEnvironment(
+      @org.junit.jupiter.api.io.TempDir Path tmp) throws Exception {
+    String list = run(PROBE, "--list", "https://example.vercel.app");
+    for (int mb : new int[] {1, 4, 5, 6, 7, 8, 9, 10}) {
+      assertThat(list).contains("body " + mb + " MB");
+    }
+
+    Fake fake =
+        runWithFakeCurl(
+            tmp,
+            PROBE,
+            java.util.Map.of("PROBE_BODY_MB", "2 3"),
+            "https://example.vercel.app",
+            "body");
+
+    long posts = fake.log().lines().filter(l -> l.equals("ARG --data-binary")).count();
+    assertThat(posts).isEqualTo(2);
+    assertThat(fake.out()).contains("body 2 MB").contains("body 3 MB").doesNotContain("body 10 MB");
+  }
+
+  @Test
+  void aFailedBodyStepNamesTheLayerThatAnswered(@org.junit.jupiter.api.io.TempDir Path tmp)
+      throws Exception {
+    // a fake curl that answers 502 and writes a Vercel-style header file
+    Path bin = tmp.resolve("bin");
+    Files.createDirectories(bin);
+    Path curl = bin.resolve("curl");
+    Files.writeString(
+        curl,
+        "#!/bin/sh\nwhile [ $# -gt 0 ]; do\n  case \"$1\" in\n"
+            + "    -D) printf 'HTTP/2 502\\r\\nserver: Vercel\\r\\nx-vercel-id: fra1::abc\\r\\n' > \"$2\"; shift ;;\n"
+            + "    -o) : > \"$2\"; shift ;;\n  esac\n  shift\ndone\nprintf 502\n");
+    curl.toFile().setExecutable(true);
+    ProcessBuilder pb =
+        new ProcessBuilder("bash", PROBE.toString(), "https://example.vercel.app", "body")
+            .redirectErrorStream(true);
+    pb.environment().put("PATH", bin + ":" + System.getenv("PATH"));
+    pb.environment().put("PROBE_BODY_MB", "1");
+    Process p = pb.start();
+    String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+    assertThat(p.waitFor(30, TimeUnit.SECONDS)).isTrue();
+
+    assertThat(out)
+        .contains("FAIL")
+        .contains("HTTP 502")
+        .contains("server=Vercel")
+        .contains("x-vercel-id=fra1::abc");
+  }
 }

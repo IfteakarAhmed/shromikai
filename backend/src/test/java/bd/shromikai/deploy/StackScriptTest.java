@@ -452,4 +452,21 @@ class StackScriptTest {
     assertThat(env()).contains("EDGE_PROBE=0\n");
     assertThat(r.out()).contains("probe closed");
   }
+
+  @Test
+  void statusSaysThereIsNoCapInRecordedModeInsteadOfPrintingTheEnvValue() throws Exception {
+    Result r = stack(NO_DOCKER, "--dry-run", "status");
+
+    assertThat(r.out()).contains("daily cap: none in recorded mode");
+    assertThat(r.out()).doesNotContain("daily cap: 1.50");
+  }
+
+  @Test
+  void statusPrintsTheCapInForceInLiveMode() throws Exception {
+    Files.writeString(root.resolve(".env"), env().replace("MODE=recorded", "MODE=live"));
+
+    Result r = stack(NO_DOCKER, "--dry-run", "status");
+
+    assertThat(r.out()).contains("daily cap: US$1.50").contains("per analysis: US$0.60");
+  }
 }

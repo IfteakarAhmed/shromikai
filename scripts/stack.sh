@@ -141,6 +141,15 @@ wait_ready() {
 
 release_sha() { git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || printf dev; }
 
+# The spend caps in force: recorded mode has none (costs are replayed, no key is in the process).
+cap_line() {
+  if [ "$(current_mode)" = recorded ]; then
+    say "daily cap: none in recorded mode (costs are replayed from recordings; no cloud call is possible)"
+  else
+    say "daily cap: US\$$(env_get SHROMIKAI_BUDGET_DAILYUSD)    per analysis: US\$$(env_get SHROMIKAI_BUDGET_PERANALYSISUSD)"
+  fi
+}
+
 # --- rehearsal probes: time-boxed, recorded mode only, flagged in status --------------------------
 epoch_time() { date -r "$1" +%H:%M 2>/dev/null || date -d "@$1" +%H:%M 2>/dev/null || printf '%s' "$1"; }
 
@@ -336,6 +345,7 @@ cmd_rollback() {
 cmd_status() {
   compose ps
   probe_flag
+  cap_line
   if [ "$DRY" = 1 ]; then
     say "+ curl $EDGE_URL/actuator/health/readiness"
     say "+ curl $EDGE_URL/api/v1/live-status"
@@ -351,7 +361,11 @@ cmd_status() {
   [ "$(current_mode)" = recorded ] && db=shromikai_recorded
   spent="$(compose exec -T db psql -U shromikai -d "$db" -At \
     -c "select coalesce(sum(cost_usd_micros), 0) / 1000000.0 from daily_spend where day = (now() at time zone 'Asia/Dhaka')::date" 2>/dev/null || printf '?')"
-  say "spent today (US\$, database $db): $spent    daily cap: $(env_get SHROMIKAI_BUDGET_DAILYUSD)"
+  if [ "$(current_mode)" = recorded ]; then
+    say "replayed cost today (US\$, database $db): $spent    (bookkeeping of the replay, not spend)"
+  else
+    say "spent today (US\$, database $db): $spent"
+  fi
   local ts
   ts="$(command -v tailscale || true)"
   [ -n "$ts" ] || ts=/Applications/Tailscale.app/Contents/MacOS/Tailscale

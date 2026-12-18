@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import bd.shromikai.deploy.BackendEntrypointTest.Result;
 import bd.shromikai.testsupport.Requirement;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
@@ -82,5 +84,15 @@ class DeploymentEnvBindingTest {
     ConfigurationPropertySources.attach(environment);
 
     assertThat(environment.getProperty("shromikai.analysis.max-running")).isEqualTo("4");
+  }
+
+  @Test
+  void theExampleEnvTrustsTheHeaderVercelOverwritesAndNoOther() throws Exception {
+    String example = Files.readString(Path.of("../deploy/mac.env.example"));
+
+    // x-vercel-forwarded-for is overwritten by Vercel and carries the client address; x-real-ip can
+    // be set by the caller and x-forwarded-for carries a Vercel address (probe of 18 Dec 2026)
+    assertThat(example).containsPattern("(?m)^CLIENT_IP_HEADER=x-vercel-forwarded-for$");
+    assertThat(example).doesNotContainPattern("(?m)^CLIENT_IP_HEADER=(x-real-ip|x-forwarded-for)");
   }
 }
