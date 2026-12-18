@@ -190,3 +190,11 @@ itself at the printed time. `tailscale funnel reset` removes the Funnel if you w
 answer decides: the headers and spoof steps pick `CLIENT_IP_HEADER` (a header the caller cannot set);
 delay and sse show how long a request or a stream may live behind Vercel; the body ladder shows the largest
 upload that arrives; the cache step shows whether an API answer is ever kept by the CDN.
+
+### Recreating the backend, releases and the edge
+
+Since 19 Dec the edge follows a recreated backend on its own (within about 5 s, measured): `reload`, `mode
+live|recorded` and the watchdog's fallback need no edge restart. `scripts/stack.sh deploy-edge` rebuilds
+and restarts only the edge from the committed HEAD; `deploy` and `up` do both. The releases that run are
+in `.stack-release` (backend) and `.stack-edge-release` (edge); every `stack.sh` command uses them, so a
+`reload` never starts or builds the unversioned `dev` images.
