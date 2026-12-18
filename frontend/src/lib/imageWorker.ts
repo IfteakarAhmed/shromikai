@@ -18,7 +18,7 @@ self.onmessage = (event: MessageEvent<Job>) => {
   )
 }
 
-async function compress({ file, maxEdge }: Job): Promise<Blob> {
+async function compress({ file, maxEdge, maxBytes }: Job): Promise<Blob> {
   const bitmap = await createImageBitmap(file)
   const { width, height } = fitWithin(bitmap.width, bitmap.height, maxEdge)
   const canvas = new OffscreenCanvas(width, height)
@@ -31,9 +31,9 @@ async function compress({ file, maxEdge }: Job): Promise<Blob> {
   let quality = 0.85
   let blob = await canvas.convertToBlob({ type: 'image/jpeg', quality })
   for (
-    let next = nextQuality(quality, blob.size);
+    let next = nextQuality(quality, blob.size, maxBytes);
     next !== null;
-    next = nextQuality(quality, blob.size)
+    next = nextQuality(quality, blob.size, maxBytes)
   ) {
     quality = next
     blob = await canvas.convertToBlob({ type: 'image/jpeg', quality })

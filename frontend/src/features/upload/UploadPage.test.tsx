@@ -326,7 +326,7 @@ describe('UploadPage', () => {
     it('FR-85 explains a 502 from the proxy on a large upload instead of a blank failure', async () => {
       start.mockRejectedValue(new ApiError(502, null))
       page()
-      const pdf = new File([new Uint8Array(2 * 1024 * 1024)], 'ok.pdf', { type: 'application/pdf' })
+      const pdf = new File([new Uint8Array(400 * 1024)], 'ok.pdf', { type: 'application/pdf' })
       await userEvent.upload(fileInput(), pdf)
 
       await userEvent.click(screen.getByRole('button', { name: 'বিশ্লেষণ করুন' }))

@@ -12,7 +12,14 @@ import {
   validatePdf,
   validateText,
 } from './upload'
-import { fitWithin, MAX_EDGE, MAX_IMAGE_BYTES, nextQuality } from './image'
+import {
+  fitWithin,
+  imageTargetBytes,
+  LIVE_IMAGE_BYTES,
+  MAX_EDGE,
+  MAX_IMAGE_BYTES,
+  nextQuality,
+} from './image'
 
 function file(name: string, type: string, size = 1000): File {
   const f = new File(['x'], name, { type })
@@ -120,5 +127,23 @@ describe('nextQuality', () => {
     expect(nextQuality(0.9, MAX_IMAGE_BYTES + 1)).toBeLessThan(0.9)
     expect(nextQuality(0.9, MAX_IMAGE_BYTES)).toBeNull()
     expect(nextQuality(0.3, MAX_IMAGE_BYTES + 1)).toBeNull()
+  })
+})
+
+describe('imageTargetBytes', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it('FR-85 a photo is made smaller still in the live build, so a few pages fit the live limit', () => {
+    expect(imageTargetBytes()).toBe(MAX_IMAGE_BYTES)
+    vi.stubEnv('VITE_LIVE_FALLBACK', '1')
+    expect(imageTargetBytes()).toBe(LIVE_IMAGE_BYTES)
+    expect(LIVE_IMAGE_BYTES * 2).toBeLessThanOrEqual(LIVE_MAX_BYTES)
+  })
+
+  it('FR-85 the next quality is judged against the target it is given', () => {
+    expect(nextQuality(0.9, LIVE_IMAGE_BYTES + 1, LIVE_IMAGE_BYTES)).toBeLessThan(0.9)
+    expect(nextQuality(0.9, LIVE_IMAGE_BYTES + 1)).toBeNull()
   })
 })

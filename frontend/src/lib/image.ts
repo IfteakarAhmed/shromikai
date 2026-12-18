@@ -5,8 +5,17 @@
  * as it is and the 10 MB limit of the form still applies.
  */
 
+import { isLiveFallbackBuild } from '../api/replay'
+
 export const MAX_EDGE = 1600
 export const MAX_IMAGE_BYTES = 1024 * 1024
+/** In the live build a request must stay within the 512 KB that passed the Vercel rewrite reliably. */
+export const LIVE_IMAGE_BYTES = 200 * 1024
+
+/** The size a photo is made smaller to in this build. */
+export function imageTargetBytes(): number {
+  return isLiveFallbackBuild() ? LIVE_IMAGE_BYTES : MAX_IMAGE_BYTES
+}
 const MIN_QUALITY = 0.4
 
 /** The size that fits within `max` on the long edge, keeping the ratio; never larger than the input. */
@@ -24,8 +33,12 @@ export function fitWithin(
 }
 
 /** The next JPEG quality to try, or null when the picture is small enough or cannot get smaller. */
-export function nextQuality(quality: number, bytes: number): number | null {
-  if (bytes <= MAX_IMAGE_BYTES) {
+export function nextQuality(
+  quality: number,
+  bytes: number,
+  max: number = MAX_IMAGE_BYTES,
+): number | null {
+  if (bytes <= max) {
     return null
   }
   const next = Math.round((quality - 0.15) * 100) / 100
@@ -51,7 +64,7 @@ export async function compressImage(file: File): Promise<File> {
       worker.onerror = () => {
         reject(new Error('worker-failed'))
       }
-      worker.postMessage({ file, maxEdge: MAX_EDGE, maxBytes: MAX_IMAGE_BYTES })
+      worker.postMessage({ file, maxEdge: MAX_EDGE, maxBytes: imageTargetBytes() })
     }).finally(() => {
       worker.terminate()
     })

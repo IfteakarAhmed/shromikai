@@ -8,11 +8,14 @@ import { isLiveFallbackBuild } from '../api/replay'
 
 export const MAX_BYTES = 10 * 1024 * 1024
 /**
- * The most a request may carry through the Vercel rewrite of the live build (ADR-0037): larger bodies
- * were answered with a 502 by the proxy layers in front of the backend (probe of 18 Dec 2026). The
- * form refuses above it with a clear message instead. Other builds keep the 10 MB of the API.
+ * The most a request may carry through the Vercel rewrite of the live build (ADR-0037). Probe of
+ * 18 Dec 2026 through Vercel: 256 KB and 512 KB passed 8 of 8 times each, 1 MB 7 of 9, 1.5 MB 2 of 6
+ * and 2 to 4 MB about half the time; larger bodies were answered with a 502 by Vercel's router
+ * (ROUTER_EXTERNAL_TARGET_CONNECTION_ERROR), while the same sizes up to 10 MB passed directly on the
+ * Funnel. The form refuses above the limit with a clear message instead. The 5,000-character text
+ * limit makes a contract of about two pages, so 512 KB is enough. Other builds keep the 10 MB of the API.
  */
-export const LIVE_MAX_BYTES = 5 * 1024 * 1024
+export const LIVE_MAX_BYTES = 512 * 1024
 export const MAX_IMAGES = 15
 export const MIN_TEXT = 200
 export const MAX_TEXT = 60_000

@@ -142,6 +142,37 @@ both models, ADR-0034). Decisions and risks:
   iterations. If any holds, the runtime goes back to Docker; if none holds, the owner sets this ADR to
   Accepted.
 
+## (d) What the Vercel rewrite allows (probes of 18 Dec 2026)
+
+Measured with `scripts/probe-vercel.sh` against the preview deployment and, for the layers, directly
+against the Funnel (n is small; one machine, one home uplink, the rewrite going to `bom1`):
+
+- **First byte:** a request that waits 100 s is answered; 115 s answered after 125 s in all; 125 s
+  failed with a 502 at 122.8 s. Vercel's limit for the first byte is about 120 s, so no single request
+  may need longer: the analysis POST answers 202 at once and the work runs behind it, the memo render is
+  limited to 90 s, and a stream stays open (a 200 s event stream delivered 40 of 40 ticks).
+- **Request bodies:** the layers were separated. The local edge took 5 to 11 MB, and the **Funnel
+  directly took 6 to 10 MB without a failure**, so nginx, the Funnel and the backend are not the limit.
+  Through Vercel there is **no clean boundary**: 256 KB and 512 KB passed 8 of 8 times each, 1 MB 7 of 9,
+  1.5 MB 2 of 6, 2 to 4 MB about half the time, and 6 to 10 MB never; failures come fast (2 to 3 s) with
+  `ROUTER_EXTERNAL_TARGET_CONNECTION_ERROR` from Vercel's router. The earlier ladder (1, 4, 5 MB passed)
+  was one lucky run of the same flaky behaviour. Decision: the live build refuses above **512 KB**
+  (`LIVE_MAX_BYTES`) with a bn/en message that names the limit, and makes photos smaller still (200 KB
+  each instead of 1 MB) so two pages fit; the 5,000-character text limit means a live contract is about
+  two pages anyway. A 413, 502 or 504 without a problem document on an upload over 128 KB shows a
+  bn/en "the server could not take this upload" message. The root cause on Vercel's side is not
+  established; **if large uploads must work, the option is to send the upload straight from the
+  browser to the Funnel address** (CORS, bearer token), which passed 10 MB: it changes the front door
+  and needs the owner's decision.
+- **Client address:** `CLIENT_IP_HEADER=x-vercel-forwarded-for`. Vercel overwrites it with the client
+  address, `x-real-ip` can be set by the caller and `x-forwarded-for` carries a Vercel address. The
+  backend honours it only from a local or private peer, which the Funnel hop is, so **a caller that
+  reaches the Funnel directly can set it too**. Residual risk: only the per-IP limits (20 per minute
+  measured: the first 429 came at request 20) can be shifted or evaded; the daily cost cap, the
+  running-jobs cap, the quotas and the intake limits do not use it.
+- **Caching, cookies, HSTS:** an API answer was not cached; the refresh cookie kept HttpOnly, Secure and
+  SameSite=Strict; HSTS was present (`smoke-vercel.sh` passed all checks).
+
 ## Alternatives
 
 - **Ollama in Docker (the first result).** Chosen by the rule on the first measurement. Not chosen

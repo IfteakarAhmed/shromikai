@@ -113,7 +113,7 @@ export function UploadPage() {
           error instanceof ApiError &&
           error.problem === null &&
           [413, 502, 504].includes(error.status) &&
-          preparedBytes(prepared) > 1024 * 1024
+          preparedBytes(prepared) > 128 * 1024
         ) {
           throw new UploadRejected('refused')
         }

@@ -174,7 +174,7 @@ export PROBE_BASE_URL='https://shromikai-git-p11-mac-live-ifteakhar00kgs-project
 scripts/probe-vercel.sh --list                       # prints the steps, sends nothing
 # 5. Run the probes, short ones first (about 12 minutes in all); copy the PASS/FAIL lines back.
 scripts/probe-vercel.sh headers spoof cache cookies
-scripts/probe-vercel.sh body blob
+scripts/probe-vercel.sh body blob                       # body ladder 1 to 10 MB; PROBE_BODY_MB="6 7" for chosen sizes
 scripts/probe-vercel.sh delay                        # 100, 115 and 125 s: about 6 minutes
 scripts/probe-vercel.sh sse                          # 200 s
 scripts/smoke-vercel.sh                              # no analysis, no spend
