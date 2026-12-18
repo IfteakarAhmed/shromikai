@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The watchdog of the MacBook deployment (ADR-0037): `scripts/stack.sh watch`, one look every 30 s.
+  Template: scripts/watch-agent.sh copies it to ~/Library/LaunchAgents with __ROOT__ (this
+  repository's path) and __HOME__ replaced. A LaunchAgent starts when the owner logs in (no
+  auto-login: FileVault), not at boot. The watchdog leaves the stack alone while it was stopped on
+  purpose (stack.sh down) or an operation runs (reload, mode, deploy). Run only one watchdog: not
+  this agent and a terminal `stack.sh watch` together.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.shromikai.watchdog</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__ROOT__/scripts/stack.sh</string>
+    <string>watch</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__ROOT__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/Applications/Docker.app/Contents/Resources/bin:/Applications/Tailscale.app/Contents/MacOS:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/shromikai-watchdog.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/shromikai-watchdog.log</string>
+</dict>
+</plist>

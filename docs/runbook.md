@@ -72,8 +72,30 @@ tailscale funnel status                # must list https://shromikai.tail1d4248.
 If the funnel list is empty, `tailscale funnel --bg 8088` restores it (confirm this exact form in the
 laptop drill of 23 to 25 Dec). The cold load after a restart takes tens of seconds (17 to 47 s were
 measured); readiness is `503` until both models answered. Then run the sample analysis
-([Before judging](#before-judging-or-demonstrating)). The watchdog LaunchAgent for `stack.sh watch` is
-not built yet (planned 19 to 25 Dec).
+([Before judging](#before-judging-or-demonstrating)). The watchdog is a LaunchAgent too (below).
+
+### The two LaunchAgents: install, check, remove (owner's commands)
+
+Both start at login, not at boot (no auto-login, FileVault), come back after a crash (`KeepAlive`, 30 s
+throttle) and write to `~/Library/Logs/shromikai-*.log`. Each script prints its commands with
+`--dry-run` first and touches no model, no container and no data.
+
+```bash
+scripts/ollama-agent.sh check                # Ollama.app login item off, brew services none, nothing else on 11434
+scripts/ollama-agent.sh install              # native Ollama on 127.0.0.1:11434
+scripts/ollama-agent.sh status
+scripts/watch-agent.sh check                 # no terminal 'stack.sh watch' running
+scripts/watch-agent.sh install               # the watchdog (stack.sh watch, one look every 30 s)
+scripts/watch-agent.sh status
+scripts/watch-agent.sh stop                  # unload for now; uninstall removes the file
+```
+
+The watchdog leaves the stack alone while it was stopped on purpose (`stack.sh down` sets
+`.stack-stopped`, `up` clears it) and while an operation runs (`reload`, `mode`, `deploy`, `probe` and the
+like set `.stack-busy`; a marker older than 20 minutes counts as left behind). It repeats the battery and
+disk notices at most every 30 minutes. It never starts the stack on its own after a login: `stack.sh up`
+is the owner's command, and until then the Vercel front door shows the recorded replay. Do not run
+`stack.sh watch` in a terminal as well.
 
 ### Docker Ollama: the tested fallback, one line each way
 

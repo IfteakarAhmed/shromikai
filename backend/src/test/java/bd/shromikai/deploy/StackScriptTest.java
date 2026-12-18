@@ -53,7 +53,9 @@ class StackScriptTest {
     git("init", "-q");
     git("config", "user.email", "t@example.test");
     git("config", "user.name", "t");
-    Files.writeString(root.resolve(".gitignore"), ".env\n.stack-release\n");
+    Files.writeString(
+        root.resolve(".gitignore"),
+        ".env\n.stack-release\n.stack-edge-release\n.stack-busy\n.stack-stopped\n.stack-notified-*\n");
     git("add", "-A");
     git("commit", "-q", "-m", "init");
   }
@@ -524,5 +526,64 @@ class StackScriptTest {
 
     assertThat(r.exit()).isNotZero();
     assertThat(r.err()).contains("uncommitted");
+  }
+
+  @Test
+  void watchOnceLeavesAStackAloneThatWasStoppedOnPurpose() throws Exception {
+    stack(NO_DOCKER, "down");
+    assertThat(root.resolve(".stack-stopped")).exists();
+
+    Result r =
+        stack(Map.of("STACK_NO_DOCKER", "1", "STACK_SIMULATE_READY", "fail"), "watch", "--once");
+
+    assertThat(r.exit()).isZero();
+    assertThat(r.out()).contains("stopped on purpose").doesNotContain("compose up");
+    stack(NO_DOCKER, "up");
+    assertThat(root.resolve(".stack-stopped")).doesNotExist();
+    assertThat(
+            stack(Map.of("STACK_NO_DOCKER", "1", "STACK_SIMULATE_READY", "fail"), "watch", "--once")
+                .out())
+        .contains("compose up -d db gotenberg backend edge");
+  }
+
+  @Test
+  void watchOnceLeavesARunningOperationAloneButNotAStaleOne() throws Exception {
+    Map<String, String> notReady = Map.of("STACK_NO_DOCKER", "1", "STACK_SIMULATE_READY", "fail");
+    Files.writeString(root.resolve(".stack-busy"), java.time.Instant.now().getEpochSecond() + "\n");
+
+    Result fresh = stack(notReady, "watch", "--once");
+    assertThat(fresh.out()).contains("an operation is running").doesNotContain("compose up");
+
+    Files.writeString(root.resolve(".stack-busy"), "0\n"); // a crashed operation left it behind
+    Result stale = stack(notReady, "watch", "--once");
+    assertThat(stale.out()).contains("compose up -d db gotenberg backend edge");
+  }
+
+  @Test
+  void aCommandThatChangesTheStackMarksItselfBusyAndCleansUp() throws Exception {
+    Result r = stack(NO_DOCKER, "reload");
+
+    assertThat(r.exit()).isZero();
+    assertThat(root.resolve(".stack-busy")).doesNotExist();
+  }
+
+  @Test
+  void theBatteryNoticeComesAtMostOnceEveryThirtyMinutes() throws Exception {
+    Path log = root.resolve("notices.log");
+    Map<String, String> onBattery =
+        Map.of(
+            "STACK_NO_DOCKER", "1",
+            "STACK_SIMULATE_READY", "ok",
+            "STACK_SKIP_HOST_CHECKS", "0",
+            "STACK_SIMULATE_BATTERY", "1",
+            "STACK_NOTIFY_LOG", log.toString());
+
+    stack(onBattery, "watch", "--once");
+    stack(onBattery, "watch", "--once");
+    assertThat(Files.readAllLines(log)).hasSize(1).first().asString().contains("battery");
+
+    Files.writeString(root.resolve(".stack-notified-battery"), "0\n"); // thirty minutes have passed
+    stack(onBattery, "watch", "--once");
+    assertThat(Files.readAllLines(log)).hasSize(2);
   }
 }

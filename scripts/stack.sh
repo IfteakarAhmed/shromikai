@@ -72,8 +72,27 @@ compose() {
 }
 
 notify() {
+  if [ -n "${STACK_NOTIFY_LOG:-}" ]; then printf '%s\n' "$*" >> "$STACK_NOTIFY_LOG"; return 0; fi
   if [ "$DRY" = 1 ]; then say "+ notify: $*"; return 0; fi
   osascript -e "display notification \"$*\" with title \"ShromikAI\"" >/dev/null 2>&1 || true
+}
+
+# A notice at most once every 30 minutes per kind, so a standing condition does not nag every 30 s.
+notify_limited() {
+  local file="$ROOT/.stack-notified-$1" now last=0
+  now="$(date +%s)"
+  if [ -f "$file" ]; then last="$(head -1 "$file")"; fi
+  case "$last" in ''|*[!0-9]*) last=0 ;; esac
+  if [ $((now - last)) -ge 1800 ]; then
+    notify "$2"
+    if [ "$DRY" = 0 ]; then printf '%s\n' "$now" > "$file"; fi
+  fi
+  return 0
+}
+
+on_battery() {
+  if [ -n "${STACK_SIMULATE_BATTERY:-}" ]; then [ "$STACK_SIMULATE_BATTERY" = 1 ]; return; fi
+  pmset -g batt 2>/dev/null | grep -q "Battery Power"
 }
 
 env_get() {
@@ -200,6 +219,7 @@ close_probe_if_set() {
 
 cmd_up() {
   preflight
+  if [ "$DRY" = 0 ]; then rm -f "$ROOT/.stack-stopped"; fi
   # a probe flag left in .env never survives a start in live mode or past its expiry
   if [ "$(env_get EDGE_PROBE)" = 1 ]; then
     if [ "$(current_mode)" = live ] || [ "$(env_get EDGE_PROBE_UNTIL)" -le "$(date +%s)" ] 2>/dev/null; then
@@ -221,6 +241,7 @@ cmd_up() {
 }
 
 cmd_down() {
+  if [ "$DRY" = 0 ]; then : > "$ROOT/.stack-stopped"; fi
   if [ "$DRY" = 0 ] && [ -f "$ENV_FILE" ] && [ "$(env_get EDGE_PROBE)" = 1 ]; then
     set_env EDGE_PROBE 0
     set_env EDGE_PROBE_UNTIL ""
@@ -432,9 +453,21 @@ cmd_status() {
 # One look of the watchdog: restart what failed, warn, and after 15 minutes without readiness in
 # live mode fall back to recorded mode (the browser already shows the labelled replay meanwhile).
 watch_once() {
-  local code now since flag="$ROOT/.stack-notready-since"
-  code="$(ready_code)"
+  local code now since flag="$ROOT/.stack-notready-since" busy
   now="$(date +%s)"
+  if [ -f "$ROOT/.stack-stopped" ]; then
+    say "watch: the stack is stopped on purpose (stack.sh up starts it again)"
+    return 0
+  fi
+  if [ -f "$ROOT/.stack-busy" ]; then
+    busy="$(head -1 "$ROOT/.stack-busy")"
+    case "$busy" in ''|*[!0-9]*) busy=0 ;; esac
+    if [ $((now - busy)) -lt 1200 ]; then
+      say "watch: an operation is running, leaving it alone"
+      return 0
+    fi
+  fi
+  code="$(ready_code)"
   if [ "$code" = 200 ]; then
     rm -f "$flag"
   else
@@ -461,8 +494,8 @@ watch_once() {
     cmd_probe off
   fi
   if [ "$DRY" = 0 ] && [ "${STACK_SKIP_HOST_CHECKS:-0}" != 1 ]; then
-    pmset -g batt 2>/dev/null | grep -q "Battery Power" && notify "The Mac is on battery power"
-    [ "$(free_gb)" -ge 10 ] || notify "Less than 10 GB of disk is free"
+    if on_battery; then notify_limited battery "The Mac is on battery power"; fi
+    if [ "$(free_gb)" -lt 10 ]; then notify_limited disk "Less than 10 GB of disk is free"; fi
   fi
   return 0
 }
@@ -503,6 +536,15 @@ cmd_probe() {
     *) die "usage: stack.sh probe on [minutes 1-120] | off" ;;
   esac
 }
+
+# A command that changes the stack marks itself busy, so the watchdog leaves it alone meanwhile.
+case "$CMD" in
+  up|down|deploy|deploy-edge|reload|mode|runtime|rollback|probe)
+    if [ "$DRY" = 0 ]; then
+      date +%s > "$ROOT/.stack-busy"
+      trap 'rm -f "$ROOT/.stack-busy"' EXIT
+    fi ;;
+esac
 
 case "$CMD" in
   preflight) preflight ;;

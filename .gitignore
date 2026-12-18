@@ -43,3 +43,7 @@ deploy/corpus.dump
 # Local state of scripts/stack.sh (ADR-0037)
 .stack-release
 .stack-notready-since
+.stack-edge-release
+.stack-stopped
+.stack-busy
+.stack-notified-*
