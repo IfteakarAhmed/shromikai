@@ -1,22 +1,24 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { Route, Routes } from 'react-router-dom'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '../../api/client'
 import { sampleMeta } from '../../test/msw/handlers'
 import { server } from '../../test/msw/server'
 import { renderApp } from '../../test/render'
 import { UploadPage } from './UploadPage'
 import * as analyses from '../../api/analyses'
+import { LIVE_MAX_BYTES } from '../../lib/upload'
 
 vi.mock('../../api/analyses', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../api/analyses')>()),
   startAnalysis: vi.fn(),
 }))
+const compress = vi.hoisted(() => vi.fn((file: File) => Promise.resolve(file)))
 vi.mock('../../lib/image', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../lib/image')>()),
-  compressImage: (file: File) => Promise.resolve(file),
+  compressImage: compress,
 }))
 
 const start = vi.mocked(analyses.startAnalysis)
@@ -258,5 +260,89 @@ describe('UploadPage', () => {
     expect(
       within(third as HTMLElement).getByRole('button', { name: 'বিশ্লেষণ করুন' }),
     ).toBeInTheDocument()
+  })
+
+  describe('the live build (FR-85, ADR-0037)', () => {
+    const LIMIT_MB = String(LIVE_MAX_BYTES / (1024 * 1024))
+    const bn = (digits: string) => digits.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d)
+
+    beforeEach(() => {
+      vi.stubEnv('VITE_LIVE_FALLBACK', '1')
+    })
+    afterEach(() => {
+      vi.unstubAllEnvs()
+      compress.mockImplementation((file: File) => Promise.resolve(file))
+    })
+
+    it('FR-85 refuses a PDF over the live limit with that limit in the message, not a 502', async () => {
+      page()
+      const big = new File([new Uint8Array(LIVE_MAX_BYTES + 1)], 'big.pdf', {
+        type: 'application/pdf',
+      })
+
+      await userEvent.upload(fileInput(), big)
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(`${bn(LIMIT_MB)} এমবির বেশি`)
+      expect(start).not.toHaveBeenCalled()
+    })
+
+    it('FR-85 accepts photos whose raw size is large when they are small after downscaling', async () => {
+      compress.mockImplementation((f: File) =>
+        Promise.resolve(new File(['x'], f.name, { type: 'image/jpeg' })),
+      )
+      page()
+      await userEvent.click(screen.getByRole('tab', { name: 'ছবি বা ক্যামেরা' }))
+      const gallery = document.querySelector<HTMLInputElement>('input[type=file][multiple]')
+      const raw = [1, 2, 3].map(
+        (n) => new File([new Uint8Array(LIVE_MAX_BYTES)], `p${n}.jpg`, { type: 'image/jpeg' }),
+      )
+      await userEvent.upload(gallery as HTMLInputElement, raw)
+
+      await userEvent.click(screen.getByRole('button', { name: 'বিশ্লেষণ করুন' }))
+
+      await waitFor(() => {
+        expect(start).toHaveBeenCalledTimes(1)
+      })
+    })
+
+    it('FR-85 refuses photos that are still over the limit after downscaling', async () => {
+      compress.mockImplementation((f: File) =>
+        Promise.resolve(new File([new Uint8Array(LIVE_MAX_BYTES)], f.name, { type: 'image/jpeg' })),
+      )
+      page()
+      await userEvent.click(screen.getByRole('tab', { name: 'ছবি বা ক্যামেরা' }))
+      const gallery = document.querySelector<HTMLInputElement>('input[type=file][multiple]')
+      await userEvent.upload(gallery as HTMLInputElement, [
+        new File(['a'], 'a.jpg', { type: 'image/jpeg' }),
+        new File(['b'], 'b.jpg', { type: 'image/jpeg' }),
+      ])
+
+      await userEvent.click(screen.getByRole('button', { name: 'বিশ্লেষণ করুন' }))
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(`${bn(LIMIT_MB)} এমবির বেশি`)
+      expect(start).not.toHaveBeenCalled()
+    })
+
+    it('FR-85 explains a 502 from the proxy on a large upload instead of a blank failure', async () => {
+      start.mockRejectedValue(new ApiError(502, null))
+      page()
+      const pdf = new File([new Uint8Array(2 * 1024 * 1024)], 'ok.pdf', { type: 'application/pdf' })
+      await userEvent.upload(fileInput(), pdf)
+
+      await userEvent.click(screen.getByRole('button', { name: 'বিশ্লেষণ করুন' }))
+
+      expect(await screen.findByRole('alert')).toHaveTextContent('সার্ভার এই আপলোড নিতে পারেনি')
+    })
+
+    it('FR-85 keeps the 502 as a plain server error for a small text', async () => {
+      start.mockRejectedValue(new ApiError(502, null))
+      page()
+      await userEvent.click(screen.getByRole('tab', { name: /লেখা/ }))
+      await userEvent.type(screen.getByRole('textbox'), 'ক'.repeat(250))
+
+      await userEvent.click(screen.getByRole('button', { name: 'বিশ্লেষণ করুন' }))
+
+      expect(await screen.findByRole('alert')).not.toHaveTextContent('সার্ভার এই আপলোড নিতে পারেনি')
+    })
   })
 })

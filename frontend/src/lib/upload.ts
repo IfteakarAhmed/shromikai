@@ -4,13 +4,43 @@
  * magic bytes; these checks give the reader an answer before anything is sent.
  */
 
+import { isLiveFallbackBuild } from '../api/replay'
+
 export const MAX_BYTES = 10 * 1024 * 1024
+/**
+ * The most a request may carry through the Vercel rewrite of the live build (ADR-0037): larger bodies
+ * were answered with a 502 by the proxy layers in front of the backend (probe of 18 Dec 2026). The
+ * form refuses above it with a clear message instead. Other builds keep the 10 MB of the API.
+ */
+export const LIVE_MAX_BYTES = 5 * 1024 * 1024
 export const MAX_IMAGES = 15
 export const MIN_TEXT = 200
 export const MAX_TEXT = 60_000
 
 export type UploadError =
-  'noInput' | 'tooLarge' | 'unsupportedType' | 'tooManyImages' | 'textTooShort' | 'textTooLong'
+  | 'noInput'
+  | 'tooLarge'
+  | 'refused'
+  | 'unsupportedType'
+  | 'tooManyImages'
+  | 'textTooShort'
+  | 'textTooLong'
+
+/** An upload the form refuses after the files were prepared, or that the proxies in front refused. */
+export class UploadRejected extends Error {
+  readonly problem: UploadError
+
+  constructor(problem: UploadError) {
+    super(problem)
+    this.name = 'UploadRejected'
+    this.problem = problem
+  }
+}
+
+/** The size limit of an upload in this build, in bytes. */
+export function uploadLimitBytes(): number {
+  return isLiveFallbackBuild() ? LIVE_MAX_BYTES : MAX_BYTES
+}
 
 export type FileKind = 'pdf' | 'image' | 'text' | 'unsupported'
 
@@ -46,9 +76,10 @@ export function validatePdf(file: Pick<File, 'name' | 'type' | 'size'>): UploadE
   if (classifyFile(file) !== 'pdf') {
     return 'unsupportedType'
   }
-  return file.size > MAX_BYTES ? 'tooLarge' : null
+  return file.size > uploadLimitBytes() ? 'tooLarge' : null
 }
 
+/** Count and type of the chosen photos; their size is judged after they are made smaller. */
 export function validateImages(
   files: readonly Pick<File, 'name' | 'type' | 'size'>[],
 ): UploadError | null {
@@ -58,10 +89,12 @@ export function validateImages(
   if (files.length > MAX_IMAGES) {
     return 'tooManyImages'
   }
-  if (files.some((file) => classifyFile(file) !== 'image')) {
-    return 'unsupportedType'
-  }
-  return files.reduce((sum, file) => sum + file.size, 0) > MAX_BYTES ? 'tooLarge' : null
+  return files.some((file) => classifyFile(file) !== 'image') ? 'unsupportedType' : null
+}
+
+/** The size of the photos that will really be sent (after downscaling), against this build's limit. */
+export function validateImagesSize(files: readonly Pick<File, 'size'>[]): UploadError | null {
+  return files.reduce((sum, file) => sum + file.size, 0) > uploadLimitBytes() ? 'tooLarge' : null
 }
 
 export function validateText(text: string): UploadError | null {

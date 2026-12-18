@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent } from 'r
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { startAnalysis, type AnalysisInput } from '../../api/analyses'
+import { ApiError } from '../../api/errors'
 import { useAuthedCall } from '../../api/useAuthedCall'
 import { isStaticReplay } from '../../api/replay'
 import { useMeta } from '../../api/useMeta'
@@ -19,11 +20,13 @@ import { formatNumber } from '../../lib/format'
 import { compressImage } from '../../lib/image'
 import {
   classifyFile,
-  MAX_BYTES,
   MAX_IMAGES,
   MAX_TEXT,
   MIN_TEXT,
+  UploadRejected,
+  uploadLimitBytes,
   validateImages,
+  validateImagesSize,
   validatePdf,
   validateText,
   type UploadError,
@@ -35,6 +38,14 @@ import type { Language } from '../../i18n'
 type Method = 'file' | 'photos' | 'text'
 
 /** `/app`: give a contract as a PDF, photos or text, choose a side, and start the analysis. */
+/** The bytes of the files that will be sent (text is small and does not count). */
+function preparedBytes(input: AnalysisInput): number {
+  if (input.kind === 'file') {
+    return input.file.size
+  }
+  return input.kind === 'images' ? input.files.reduce((sum, f) => sum + f.size, 0) : 0
+}
+
 export function UploadPage() {
   const { t, i18n } = useTranslation()
   const language: Language = i18n.language === 'en' ? 'en' : 'bn'
@@ -73,20 +84,46 @@ export function UploadPage() {
         input.kind === 'images'
           ? { kind: 'images', files: await Promise.all(input.files.map(compressImage)) }
           : input
-      return call((token, lang) =>
-        startAnalysis(
-          prepared,
-          {
-            side: effectiveSide,
-            outputLanguage,
-            clientKind: window.matchMedia('(max-width: 767px)').matches
-              ? 'MOBILE_WEB'
-              : 'DESKTOP_WEB',
-          },
-          lang,
-          token,
-        ),
-      )
+      if (prepared.kind === 'images') {
+        // judged after the photos were made smaller, so a phone photo of 4 MB is not refused
+        const problem = validateImagesSize(prepared.files)
+        if (problem !== null) {
+          throw new UploadRejected(problem)
+        }
+      }
+      try {
+        return await call((token, lang) =>
+          startAnalysis(
+            prepared,
+            {
+              side: effectiveSide,
+              outputLanguage,
+              clientKind: window.matchMedia('(max-width: 767px)').matches
+                ? 'MOBILE_WEB'
+                : 'DESKTOP_WEB',
+            },
+            lang,
+            token,
+          ),
+        )
+      } catch (error) {
+        // a proxy in front of the backend answers a large body with an HTML 413, 502 or 504, which
+        // carries no problem document: say what probably happened instead of a bare failure
+        if (
+          error instanceof ApiError &&
+          error.problem === null &&
+          [413, 502, 504].includes(error.status) &&
+          preparedBytes(prepared) > 1024 * 1024
+        ) {
+          throw new UploadRejected('refused')
+        }
+        throw error
+      }
+    },
+    onError: (error) => {
+      if (error instanceof UploadRejected) {
+        setInvalid(error.problem)
+      }
     },
     onSuccess: (accepted, input) => {
       void navigate(`/app/analyses/${accepted.analysisId}`, {
@@ -121,7 +158,7 @@ export function UploadPage() {
 
   function errorText(error: UploadError): string {
     return t(`upload.errors.${error}`, {
-      mb: formatNumber(MAX_BYTES / (1024 * 1024), language),
+      mb: formatNumber(uploadLimitBytes() / (1024 * 1024), language),
       max: formatNumber(error === 'textTooLong' ? MAX_TEXT : MAX_IMAGES, language),
       min: formatNumber(MIN_TEXT, language),
     })
@@ -146,7 +183,7 @@ export function UploadPage() {
         setMethod('file')
       }
     } else if (kind === 'text') {
-      if (first.size > MAX_BYTES) {
+      if (first.size > uploadLimitBytes()) {
         setInvalid('tooLarge')
       } else {
         setText(await first.text())
@@ -302,7 +339,7 @@ export function UploadPage() {
                         </p>
                         <p className={cx('text-muted-foreground', replay && 'opacity-55')}>
                           {t('upload.dropHint', {
-                            mb: formatNumber(MAX_BYTES / (1024 * 1024), language),
+                            mb: formatNumber(uploadLimitBytes() / (1024 * 1024), language),
                           })}
                         </p>
                         <input
@@ -523,7 +560,7 @@ export function UploadPage() {
               {errorText(invalid)}
             </p>
           )}
-          {start.isError && (
+          {start.isError && !(start.error instanceof UploadRejected) && (
             <div className="mt-4">
               <ErrorState error={start.error} />
             </div>

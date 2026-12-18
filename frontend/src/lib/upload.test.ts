@@ -1,11 +1,14 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   classifyFile,
+  LIVE_MAX_BYTES,
   MAX_BYTES,
   MAX_IMAGES,
   MAX_TEXT,
   MIN_TEXT,
+  uploadLimitBytes,
   validateImages,
+  validateImagesSize,
   validatePdf,
   validateText,
 } from './upload'
@@ -52,10 +55,38 @@ describe('validateImages', () => {
     expect(validateImages([file('a.gif', 'image/gif')])).toBe('unsupportedType')
   })
 
-  it('FR-69 refuses images that are together over 10 MB', () => {
+  it('FR-69 does not judge the size of a photo before it is made smaller', () => {
     const big = [file('a.jpg', 'image/jpeg', MAX_BYTES), file('b.jpg', 'image/jpeg', 1)]
 
-    expect(validateImages(big)).toBe('tooLarge')
+    expect(validateImages(big)).toBeNull()
+  })
+})
+
+describe('validateImagesSize', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it('FR-69 refuses prepared images that are together over 10 MB', () => {
+    const big = [file('a.jpg', 'image/jpeg', MAX_BYTES), file('b.jpg', 'image/jpeg', 1)]
+
+    expect(validateImagesSize(big)).toBe('tooLarge')
+    expect(validateImagesSize([file('a.jpg', 'image/jpeg', MAX_BYTES)])).toBeNull()
+  })
+
+  it('FR-85 the live build refuses what Vercel would answer with a 502, below the API limit', () => {
+    vi.stubEnv('VITE_LIVE_FALLBACK', '1')
+
+    expect(LIVE_MAX_BYTES).toBeLessThan(MAX_BYTES)
+    expect(uploadLimitBytes()).toBe(LIVE_MAX_BYTES)
+    expect(validateImagesSize([file('a.jpg', 'image/jpeg', LIVE_MAX_BYTES + 1)])).toBe('tooLarge')
+    expect(validateImagesSize([file('a.jpg', 'image/jpeg', LIVE_MAX_BYTES)])).toBeNull()
+    expect(validatePdf(file('a.pdf', 'application/pdf', LIVE_MAX_BYTES + 1))).toBe('tooLarge')
+    expect(validatePdf(file('a.pdf', 'application/pdf', LIVE_MAX_BYTES))).toBeNull()
+  })
+
+  it('FR-85 other builds keep the 10 MB of the API', () => {
+    expect(uploadLimitBytes()).toBe(MAX_BYTES)
   })
 })
 

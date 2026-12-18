@@ -261,6 +261,7 @@
     "errors": {
       "noInput": "Give a file, photos or text first.",
       "tooLarge": "The file is over {{mb}} MB. Use a smaller file or fewer photos.",
+      "refused": "The server could not take this upload (it may be too large; the live demo accepts up to {{mb}} MB). Use a smaller file or fewer photos, or paste the text.",
       "unsupportedType": "This type of file cannot be used. Give a PDF, photos (JPEG or PNG) or plain text.",
       "tooManyImages": "At most {{max}} photos can be sent.",
       "textTooShort": "The text is too short. Give at least {{min}} characters.",
