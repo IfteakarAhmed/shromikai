@@ -220,3 +220,184 @@ live|recorded` and the watchdog's fallback need no edge restart. `scripts/stack.
 and restarts only the edge from the committed HEAD; `deploy` and `up` do both. The releases that run are
 in `.stack-release` (backend) and `.stack-edge-release` (edge); every `stack.sh` command uses them, so a
 `reload` never starts or builds the unversioned `dev` images.
+
+### Drill day, 20 Dec (recorded mode only: no cloud call, no spend, no `mode live`, no prune)
+
+Everything below runs in recorded mode with the stack of release `8596348`, both LaunchAgents loaded
+and the Funnel on. `scripts/drill-poll.sh` only reads (GET `live-status` through the edge, through the
+Funnel, optionally through the Vercel preview, and the Ollama version); it starts no analysis. The pass
+limits were fixed before the drills and are not changed after seeing a result.
+
+One honest limit first. In recorded mode `live-status` answers `live:false, reason RECORDED_MODE`, so
+the front door shows the replay from the start and the "switch to the recorded replay" button (offered
+only after a failed request in a session that started live) **cannot appear in this drill**. The button
+is covered by tests (`SwitchToReplay`, `UploadPage`, `AnalysisPage`, `BootGate`); its click in a real
+browser needs a live-mode session and is one more line on the list of the day that mode live is allowed
+(your yes at that moment). Drill 1 checks what a recorded-mode visitor does see when the backend is gone.
+
+Set once in every terminal used (Terminal tab A is the poller, tab B is for commands):
+
+```bash
+cd /Users/ifteakarahmed/shromikai-live
+export PROBE_BASE_URL=https://shromikai-git-p11-mac-live-ifteakhar00kgs-projects.vercel.app
+```
+
+If the preview asks for a Vercel login (401), set `VERCEL_PROTECTION_BYPASS` yourself in that terminal;
+never paste its value into chat or a file.
+
+#### Before any drill (2 minutes)
+
+```bash
+scripts/stack.sh status
+```
+```bash
+scripts/watch-agent.sh status
+scripts/ollama-agent.sh status
+```
+
+Expected: `mode: recorded readiness: 200`, `probe: off`, `Funnel on`, `AC Power`, disk at least 10 GB, agent
+`loaded` twice, Ollama with both models. Paste the `status` output of the first command back.
+
+#### Drill 1: backend stop while the Vercel preview is open
+
+Expected: the replay keeps working with no server (it is static); a **new** load of the preview shows the
+replay with the reason "unreachable"; the watchdog starts the backend by itself and the edge answers again.
+
+Tab A:
+
+```bash
+scripts/drill-poll.sh d1-backend-stop 300
+```
+
+1. In the browser open the preview, switch to the recorded sample analysis and leave the tab open.
+2. Tab B, stop only the backend container (the watchdog is expected to bring it back):
+
+```bash
+docker stop shromikai-live-backend-1
+```
+
+3. In the open tab click through the sample analysis and the memo: it must still work and say
+   "recorded" (R-12). Then open the preview in a **new** tab: the banner must show the replay with the
+   reason "unreachable" (or similar), never a blank page or a live claim.
+4. Wait. Do not run `stack.sh up`. The watchdog looks every 30 s, then recreates the backend.
+5. After the poller shows `edge: 503 -> 200` and `vercel: ... -> 200`, press Ctrl-C in tab A.
+
+Pass: step 3 as described; edge back to 200 within **120 s** of `docker stop` without a command from you;
+`scripts/stack.sh status` shows `readiness: 200`. Fail: a blank page, a banner without the word
+"recorded", or no recovery after 120 s (then run `scripts/stack.sh up` and paste `scripts/watch-agent.sh status`).
+Paste back: the summary lines of the poller, a one-line description of the new-tab banner, and
+`scripts/stack.sh status`.
+
+#### Drill 2: Mac internet off for 2 minutes
+
+Expected: the stack keeps running (the edge stays 200 locally); the Funnel and the preview fail while
+the Mac is offline; a new preview load shows the replay ("unreachable"); after reconnecting Tailscale
+re-establishes the Funnel without a command.
+
+Tab A (the poller needs no internet for the edge and Ollama lines):
+
+```bash
+scripts/drill-poll.sh d2-internet-off 420
+```
+
+Tab B (Wi-Fi device is `en0` on this Mac; if Ethernet is plugged in, unplug it first):
+
+```bash
+networksetup -setairportpower en0 off
+```
+
+On the phone (own mobile data, not this Mac's network) open the preview once while it is off: it must show
+the replay with "recorded". After exactly 2 minutes:
+
+```bash
+networksetup -setairportpower en0 on
+```
+
+Wait until the poller shows `funnel: ... -> 200` (and `vercel`), then Ctrl-C in tab A.
+
+Pass: `edge` and `ollama` never down; the phone showed the replay with "recorded"; `funnel` back to 200
+within **60 s** after Wi-Fi is on. Fail: edge or backend restarted by itself (a bug: look at
+`docker ps`), or no Funnel after 120 s (then run `tailscale funnel status` and paste it).
+Paste back: the poller summary and, if the Funnel was slow, `tailscale funnel status`.
+
+#### Drill 3: sleep and wake (lid closed, on AC)
+
+Expected: while asleep nothing is served (that is normal and is why the event Mac must not sleep); on
+wake the containers, the edge, the native Ollama and the Funnel come back without a command.
+
+Before closing the lid (also writes down what keeps the Mac awake; if "PreventSystemSleep" is listed the
+lid may not put it to sleep, which the poller then shows as no gap):
+
+```bash
+pmset -g assertions | head -20
+```
+
+Tab A:
+
+```bash
+scripts/drill-poll.sh d3-sleep 900
+```
+
+1. Close the lid with the charger plugged in and no external display. Wait **5 minutes** (use a timer).
+2. Open the lid, unlock the Mac. Do nothing else. Watch tab A until `edge`, `funnel`, `ollama` and
+   `vercel` are all 200 again, then Ctrl-C.
+3. Check the clock inside the containers did not drift and everything is healthy:
+
+```bash
+date -u; docker exec shromikai-live-backend-1 date -u
+scripts/stack.sh status
+scripts/ollama-agent.sh status
+scripts/watch-agent.sh status
+```
+
+Pass: the poller printed a `GAP` line of about 5 minutes (so the Mac really slept); `edge` and `ollama`
+back to 200 within **60 s** of unlocking, `funnel` within **120 s**; the two `date` lines differ by less
+than 5 s; `status` shows `readiness: 200`, agents `loaded`. Fail: no `GAP` line (the Mac did not sleep;
+the drill proves nothing, say so), a service that needs a command, or a clock difference of 5 s or more.
+Paste back: the `GAP` line and summary of the poller, and the five output blocks of step 3.
+Decision for you afterwards (not done here): for the event the Mac should not sleep; the two ways are
+`caffeinate -dimsu` in a terminal or `sudo pmset -c sleep 0 disablesleep 1`; neither is run by this runbook.
+
+#### Drill 4: iPhone hotspot as the only network
+
+Expected: Tailscale reconnects over the phone's network, the Funnel is reachable, the smoke script passes.
+The smoke script starts no analysis and moves only a few hundred KB; it is safe on mobile data.
+
+1. Turn on Personal Hotspot on the iPhone. On the Mac turn Wi-Fi off, then join the hotspot (Wi-Fi menu), or
+   keep Wi-Fi on and join only the hotspot. Unplug Ethernet. Confirm the only network is the hotspot:
+
+```bash
+networksetup -getairportnetwork en0
+```
+
+Tab A:
+
+```bash
+scripts/drill-poll.sh d4-hotspot 300
+```
+
+Tab B, after the poller shows `funnel: ... -> 200` (if it never does, stop after 120 s and see Fail):
+
+```bash
+scripts/stack.sh status
+```
+```bash
+scripts/smoke-vercel.sh "$PROBE_BASE_URL"; echo "smoke exit=$?"
+```
+
+Then switch back to the normal Wi-Fi and Ctrl-C in tab A.
+
+Pass: `funnel` 200 within **90 s** of joining the hotspot; `status` shows `readiness: 200` and the Funnel on;
+every smoke check passes (`smoke exit=0`). Fail: a failed smoke line (paste it with its `x-vercel-id` and
+`server=` values), or no Funnel after 120 s (then paste `tailscale funnel status` and `tailscale status | head -5`).
+Paste back: the poller summary, `status` and the smoke output.
+
+#### Results (fill in after each drill; times in seconds from the poller)
+
+| # | Drill | Date and time | Limit | Measured | Result | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Backend stop, preview open | | edge back within 120 s without a command | | | |
+| 2 | Internet off 2 min | | Funnel back within 60 s of reconnect; edge never down | | | |
+| 3 | Sleep and wake, lid closed on AC | | edge/Ollama 60 s, Funnel 120 s; clock within 5 s | | | |
+| 4 | iPhone hotspot only | | Funnel within 90 s; smoke exit 0 | | | |
+| 5 | Switch button in a live session | | needs mode live: owner's yes at that moment | not run | not run | covered by unit tests only |
