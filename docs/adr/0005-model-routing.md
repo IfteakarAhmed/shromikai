@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted |
 | Date | 2026-11-10 |
-| Deciders | Backend/Data Engineer (TODO: name), Business Analyst/Data Scientist (TODO: name), Team Leader (TODO: name) |
+| Deciders | Khandokar Ifteakar Ahmed (team lead) |
 | Related | ADR-0002, ADR-0003; architecture §6; PRD NFR-01, NFR-03, FR-62; playbook P1, P6, P7 |
 
 ## Context

@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted (amended 2026-11-16 for the cinematic landing, Increment D) |
 | Date | 2026-11-15 |
-| Deciders | Presentation Lead (TODO: name), Team Leader (TODO: name) |
+| Deciders | Khandokar Ifteakar Ahmed (team lead) |
 | Related | AGENTS.md §6 and §9 item 1; PRD FR-68 to FR-78, NFR-10; architecture §17 |
 
 ## Context

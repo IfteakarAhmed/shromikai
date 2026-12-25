@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Accepted |
 | Date | 2026-11-12 |
-| Deciders | Backend/Data Engineer (TODO: name), Team Leader (TODO: name) |
+| Deciders | Khandokar Ifteakar Ahmed (team lead) |
 | Related | ADR-0002, ADR-0020; rules R-01, R-12; PRD FR-59; api.md §5.4 and `CompareResult`; found in the P7 review |
 
 ## Context
