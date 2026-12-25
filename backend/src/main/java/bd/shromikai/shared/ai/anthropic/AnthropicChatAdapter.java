@@ -80,7 +80,7 @@ public final class AnthropicChatAdapter implements ChatPort {
               .create(params, RequestOptions.builder().timeout(request.timeout()).build());
     } catch (AnthropicServiceException e) {
       int status = e.statusCode();
-      if (ModelRequestRejectedException.applies(status)) {
+      if (ModelRequestRejectedException.applies(status) && !accountFailure(status, e)) {
         throw new ModelRequestRejectedException("anthropic-http-" + status + reason(e), status);
       }
       String retryAfter = e.headers().values("retry-after").stream().findFirst().orElse(null);
@@ -166,6 +166,18 @@ public final class AnthropicChatAdapter implements ChatPort {
    */
   static String thinkingOff(ModelRole role) {
     return role == ModelRole.REASONING ? "between_tools" : "disabled";
+  }
+
+  /**
+   * A refused key (401), an unpaid account (402), a forbidden one (403) or an empty credit balance
+   * (a 400 that says so): the service is unavailable to the reader, whatever they sent. None of
+   * these is retried.
+   */
+  private static boolean accountFailure(int status, AnthropicServiceException e) {
+    return status == 401
+        || status == 402
+        || status == 403
+        || status == 400 && String.valueOf(e.getMessage()).contains("credit balance");
   }
 
   /**

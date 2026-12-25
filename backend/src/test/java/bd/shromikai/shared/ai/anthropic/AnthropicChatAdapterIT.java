@@ -34,6 +34,8 @@ import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /** WireMock contract of the Claude adapter (test-strategy.md §6.2, ADR-0005). */
 @Tag("it")
@@ -181,6 +183,43 @@ class AnthropicChatAdapterIT {
               assertThat(e.reasonCode())
                   .startsWith("anthropic-http-400")
                   .contains("output_config.format");
+            });
+    anthropic.verify(1, postRequestedFor(urlEqualTo("/v1/messages")));
+  }
+
+  /**
+   * A refused key, an unpaid account or an empty balance is the service being unavailable for the
+   * reader, not an unexpected error in the app; trying again at once cannot help.
+   */
+  @ParameterizedTest
+  @CsvSource({
+    "401,authentication_error,invalid x-api-key",
+    "402,billing_error,payment required",
+    "403,permission_error,not allowed",
+    "400,invalid_request_error,Your credit balance is too low to access the Anthropic API"
+  })
+  void shouldMapAccountFailure_toUpstreamUnavailableWithoutRetry(
+      int status, String type, String message) {
+    anthropic.stubFor(
+        post("/v1/messages")
+            .willReturn(
+                aResponse()
+                    .withStatus(status)
+                    .withBody(
+                        "{\"type\":\"error\",\"error\":{\"type\":\""
+                            + type
+                            + "\",\"message\":\""
+                            + message
+                            + "\"}}")));
+
+    assertThatThrownBy(() -> adapter(recordingGuard).call(request(ModelRole.FAST, null)))
+        .isInstanceOfSatisfying(
+            UpstreamUnavailableException.class,
+            e -> {
+              assertThat(e.type()).isEqualTo(ProblemType.UPSTREAM_UNAVAILABLE);
+              assertThat(e.httpStatus()).isEqualTo(status);
+              assertThat(e.detail()).isNull();
+              assertThat(e.reasonCode()).startsWith("anthropic-http-" + status);
             });
     anthropic.verify(1, postRequestedFor(urlEqualTo("/v1/messages")));
   }
