@@ -23,6 +23,8 @@ case "${1:-}" in
 esac
 case "$BASE" in https://*) ;; *) echo "usage: scripts/probe-vercel.sh [--list] https://<vercel-url> [step ...]   (or set PROBE_BASE_URL)" >&2; exit 1 ;; esac
 BASE="${BASE%/}"
+# A browser sends the page's Origin on every POST; the API refuses one that is not in CORS_ORIGINS.
+ORIGIN="${SITE_ORIGIN:-$BASE}"
 STEPS="${*:-headers spoof delay sse body blob limit cache cookies}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -95,7 +97,7 @@ step_body() {
   local mb code
   for mb in ${PROBE_BODY_MB:-1 4 5 6 7 8 9 10}; do
     head -c $((mb * 1024 * 1024)) /dev/zero > "$TMP/body.bin"
-    code="$(curl -sS -m 120 -X POST -H 'Content-Type: application/octet-stream' --data-binary "@$TMP/body.bin" \
+    code="$(curl -sS -m 120 -X POST -H "Origin: $ORIGIN" -H 'Content-Type: application/octet-stream' --data-binary "@$TMP/body.bin" \
       -D "$TMP/body.h" -o "$TMP/size.json" -w '%{http_code}' "$BASE/api/__probe/size" 2>&1)"
     if [ "$code" = 200 ] && [ "$(json "$TMP/size.json" "d['received']")" = "$((mb * 1024 * 1024))" ]; then pass "body $mb MB: arrived whole"
     else
@@ -114,7 +116,7 @@ step_blob() {
 step_limit() {
   local i code first=0
   for i in $(seq 1 25); do
-    code="$(curl -sS -m 30 -X POST -o /dev/null -w '%{http_code}' "$BASE/api/v1/auth/demo/worker" 2>&1)"
+    code="$(curl -sS -m 30 -X POST -H "Origin: $ORIGIN" -o /dev/null -w '%{http_code}' "$BASE/api/v1/auth/demo/worker" 2>&1)"
     if [ "$code" = 429 ] && [ "$first" = 0 ]; then first="$i"; fi
   done
   if [ "$first" != 0 ]; then info "per-ip limit: first 429 at request $first (behind Vercel this is per the address the backend sees; see headers and spoof)"
@@ -132,7 +134,7 @@ step_cache() {
 }
 
 step_cookies() {
-  curl -sS -m 30 -X POST -D "$TMP/l.h" -o /dev/null "$BASE/api/v1/auth/demo/worker"
+  curl -sS -m 30 -X POST -H "Origin: $ORIGIN" -D "$TMP/l.h" -o /dev/null "$BASE/api/v1/auth/demo/worker"
   cookie="$(grep -i '^set-cookie:' "$TMP/l.h" | head -1)"
   if printf %s "$cookie" | grep -qi 'httponly' && printf %s "$cookie" | grep -qi 'secure' \
      && printf %s "$cookie" | grep -qi 'samesite=strict' && ! printf %s "$cookie" | grep -qi 'domain='; then

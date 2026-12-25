@@ -99,7 +99,9 @@ class VercelScriptsTest {
     Path curl = bin.resolve("curl");
     Files.writeString(
         curl,
-        "#!/bin/sh\nfor a in \"$@\"; do\n  echo \"ARG $a\" >> "
+        "#!/bin/sh\necho CALL >> "
+            + log
+            + "\nfor a in \"$@\"; do\n  echo \"ARG $a\" >> "
             + log
             + "\n"
             + "  case \"$a\" in @*) cat \"${a#@}\" | sed 's/^/HEADERFILE /' >> "
@@ -164,6 +166,70 @@ class VercelScriptsTest {
       assertThat(f.log().lines().filter(l -> l.startsWith("ARG ")).toList())
           .noneMatch(l -> l.contains(SECRET));
     }
+  }
+
+  /** The arguments of every POST the script made to the API, one list per curl call. */
+  private static List<List<String>> apiPosts(String log) {
+    return java.util.Arrays.stream(log.split("CALL\n"))
+        .map(c -> c.lines().toList())
+        .filter(c -> c.contains("ARG POST") && c.stream().anyMatch(l -> l.contains("/api/")))
+        .toList();
+  }
+
+  @Test
+  void everyApiPostCarriesTheOriginABrowserWouldSend(@org.junit.jupiter.api.io.TempDir Path tmp)
+      throws Exception {
+    String base = "https://example.vercel.app";
+    Fake smoke = runWithFakeCurl(tmp.resolve("s"), SMOKE, java.util.Map.of(), base);
+    Fake probe =
+        runWithFakeCurl(
+            tmp.resolve("p"),
+            PROBE,
+            java.util.Map.of("PROBE_BODY_MB", "1"),
+            base,
+            "body",
+            "limit",
+            "cookies");
+
+    for (Fake f : List.of(smoke, probe)) {
+      assertThat(apiPosts(f.log()))
+          .isNotEmpty()
+          .allSatisfy(call -> assertThat(call).contains("ARG Origin: " + base));
+    }
+  }
+
+  @Test
+  void aPreviewCanBeCheckedAsThePublicSite(@org.junit.jupiter.api.io.TempDir Path tmp)
+      throws Exception {
+    Fake smoke =
+        runWithFakeCurl(
+            tmp,
+            SMOKE,
+            java.util.Map.of("SITE_ORIGIN", "https://site.example"),
+            "https://preview.vercel.app");
+
+    assertThat(apiPosts(smoke.log()))
+        .isNotEmpty()
+        .allSatisfy(call -> assertThat(call).contains("ARG Origin: https://site.example"));
+  }
+
+  @Test
+  void theSmokeTestNamesTheAllowedListWhenTheApiRefusesTheOrigin(
+      @org.junit.jupiter.api.io.TempDir Path tmp) throws Exception {
+    Path bin = tmp.resolve("bin");
+    Files.createDirectories(bin);
+    Path curl = bin.resolve("curl");
+    Files.writeString(curl, "#!/bin/sh\nprintf 403\n");
+    curl.toFile().setExecutable(true);
+    ProcessBuilder pb =
+        new ProcessBuilder("bash", SMOKE.toString(), "https://example.vercel.app")
+            .redirectErrorStream(true);
+    pb.environment().put("PATH", bin + ":" + System.getenv("PATH"));
+    Process p = pb.start();
+    String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+    assertThat(p.waitFor(30, TimeUnit.SECONDS)).isTrue();
+
+    assertThat(out).containsPattern("FAIL  5 sign-in .*HTTP 403.*CORS_ORIGINS");
   }
 
   @Test
