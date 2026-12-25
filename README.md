@@ -212,6 +212,7 @@ Gemini was not better and is not part of the headline results above or of the re
 
 **Limitations** ([full list](docs/known-gaps.md)):
 
+- **Known gap, CI is red:** 2 of 403 integration tests (`CitationReplayGuardIT`, `HeldoutSetsFreezeIT`) need the local development database and statute corpus. They pass on a development machine with that database and fail without it, which includes CI. The CI backend job on `main` has been failing since 3 December 2026 (that first failure predates these two tests). `HeldoutSetsFreezeIT` currently proves little: its input file is absent, so it only starts the application ([dev log](docs/dev-log.md)).
 - The recorded replay shows one sample contract: no upload, compare, admin or MCP there.
 - Two acts in the corpus: Bangladesh Labour Act 2006 (368 current sections) and Contract Act 1872 (195). Labour Rules 2015 were not on the official portal; EPZ and sector acts are not ingested ([corpus report](eval/reports/corpus-quality.md)).
 - Current text only: no amendment history, and amended sections carry no commencement date ([ADR-0011](docs/adr/0011-statute-corpus-acquisition.md)).

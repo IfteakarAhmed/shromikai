@@ -1158,3 +1158,11 @@ in "Honest limits" below and in [`docs/known-gaps.md`](known-gaps.md).
 - Open: owner choice for the input and REDACT limits (ADR-0034); a backend health check in the production compose file; first-request slowness after the warm-up.
 - 15 Dec 2026 first-pass re-measurement (`eval/reports/pii-warmup-first-pass.md`): realistic warm-up chunk, 2 in flight, 120 s timeout, 0 of 15 failed. First pass median 52.5 s against 15.4 s later (3.4 ×); no improvement over the tiny warm-up (2.7 ×). Not a clean comparison: Docker VM 7.7 GiB instead of 10.6 GiB, container swap and VM paging, warm-up 99 s. Local commits only; no push, no tag.
 - 15 Dec 2026 repeat with an 11.6 GiB Docker VM, AC power (`eval/reports/pii-warmup-first-pass-repeat.md`): 0 of 15 failed, no swap in the container or the VM, warm-up 55.6 s. First pass 51.9 s against 23.5 s later (2.2 ×); the realistic warm-up chunk did not speed up the first pass (tiny text: 49.0 s). Untested guess: second parallel slot not warmed. Local commits only; no push, no tag.
+
+## Known gap recorded before the final (25 Dec 2026)
+
+- **2 of 403 integration tests fail without the local dev database and corpus:** `CitationReplayGuardIT` (the 72 citation cases replay unchanged) and `HeldoutSetsFreezeIT`. Both start the application with profile `dev` against `localhost:5432`.
+- **Checked on 25 Dec:** with the dev database running, both pass. On a clean clone without `.env` and without the database, exactly these two fail; the other 401 integration tests pass, and the 1457 unit tests pass on macOS and in a Linux container.
+- **CI:** the backend job fails on `p11/mac-live` and `p12/final-merge`; the job logs were not read (no GitHub sign-in), so the cause in CI is inferred from the clean-clone run. The backend job on `main` has been red since 3 Dec (commit `ad7af6f`), before these two tests existed there.
+- **`HeldoutSetsFreezeIT` proves little today:** its input file is absent, so it returns as soon as the application has started.
+- **Not fixed now, on the owner's decision:** a fix with a committed corpus fixture would add more statute text to the public repository and is too large a change the day before the final. The tests are unchanged (R-08).
