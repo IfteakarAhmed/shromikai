@@ -22,11 +22,12 @@ Workers often sign without legal review, and general chatbots cite section numbe
 </div>
 
 > [!IMPORTANT]
-> **Demo (recorded replay): <https://shromikai.vercel.app>**
+> **Demo: <https://shromikai.vercel.app>**
 >
-> - **What it is:** a static recorded replay of one synthetic sample contract (worker's side, Bangla output). It is not a live server and makes no model call ([ADR-0027](docs/adr/0027-static-recorded-replay.md)). Every screen says so.
+> - **What you normally see:** a recorded replay of one synthetic sample contract (worker's side, Bangla output). It makes no model call, and every screen says "recorded" ([ADR-0027](docs/adr/0027-static-recorded-replay.md)).
+> - **Live, only while we run it:** when it opens, the site asks the team's own computer whether live analysis is on ([ADR-0037](docs/adr/0037-mac-live-deployment.md), proposed). Only if the answer is yes can you analyse a contract; otherwise you get the replay and a banner says why. That computer is not always on, so we do not promise live analysis.
 > - **Login:** one-click demo account, no password.
-> - **Data:** the demo uses synthetic contracts only. No real person's data is in it.
+> - **Data:** the replay uses a synthetic contract only. In a live session, use made-up contracts only; do not upload a real one.
 > - <span lang="bn">**এটা আইনি পরামর্শ নয়।**</span> **Not legal advice.**
 
 <p align="center">
@@ -37,6 +38,8 @@ Workers often sign without legal review, and general chatbots cite section numbe
 **Contents:** [3-minute path](#judges-3-minute-path) · [How it works](#how-it-works) · [vs a plain LLM](#shromikai-vs-a-plain-llm) · [Proof](#proof-not-adjectives) · [Experiments](#experiments-we-ran-and-what-they-showed) · [Innovation](#innovation--ai-native-design) · [Architecture](#technical-excellence--architecture) · [Business](#business-value--commercial-viability) · [Scale](#global-scalability--real-world-impact) · [Responsible AI](#responsible-ai-data-sovereignty--presentation) · [For AI reviewers](#for-ai-reviewers) · [License](#license) · [More](#more)
 
 ## Judge's 3-minute path
+
+The path is for the recorded replay, which needs no server.
 
 | Step | What to do | Time |
 | --- | --- | --- |
@@ -178,7 +181,7 @@ Gemini was not better and is not part of the headline results above or of the re
 
 - **Boundaries are tests:** 14 backend modules whose dependency matrix ArchUnit checks on every build ([AGENTS.md §4](AGENTS.md#4-module-map-and-allowed-dependencies)).
 - **Prompts are versioned files** with output schemas and a SHA-256 lock that fails the build on change ([`prompts/LOCK`](backend/src/main/resources/prompts/LOCK), [library](docs/prompts/README.md)).
-- **Decisions are recorded:** 34 [ADRs](docs/adr/): 29 accepted, 4 proposed, 1 rejected after measurement ([ADR-0032](docs/adr/0032-clause-anchoring-rejected.md)).
+- **Decisions are recorded:** 35 [ADRs](docs/adr/): 29 accepted, 5 proposed, 1 rejected after measurement ([ADR-0032](docs/adr/0032-clause-anchoring-rejected.md)).
 - **CI on every push:** Testcontainers tests, ArchUnit, prompt lint, fixture scanner, coverage gates and frontend budgets; no step calls a paid API ([`ci.yml`](.github/workflows/ci.yml)).
 
 ## Business value & commercial viability
@@ -209,7 +212,7 @@ Gemini was not better and is not part of the headline results above or of the re
 
 **Limitations** ([full list](docs/known-gaps.md)):
 
-- The demo link replays one sample contract: no upload, compare, admin or MCP there.
+- The recorded replay shows one sample contract: no upload, compare, admin or MCP there.
 - Two acts in the corpus: Bangladesh Labour Act 2006 (368 current sections) and Contract Act 1872 (195). Labour Rules 2015 were not on the official portal; EPZ and sector acts are not ingested ([corpus report](eval/reports/corpus-quality.md)).
 - Current text only: no amendment history, and amended sections carry no commencement date ([ADR-0011](docs/adr/0011-statute-corpus-acquisition.md)).
 - The 8 legal rules were drafted by Claude and reviewed by a team member, not yet by a lawyer.
@@ -224,7 +227,7 @@ Gemini was not better and is not part of the headline results above or of the re
 - **Models (measured run):** Claude Sonnet 5.5 for risk, counter-offer, memo; Claude Haiku 5.5 for facts, obligations and the support check (`SAME_FAMILY`); no Gemini.
 - **Mechanisms:** local PII redaction and an egress guard; hybrid retrieval over an ingested statute corpus; citations restricted to retrieved sections; three-check verifier (existence and currency, quote match, support); `UNCERTAIN` abstention routed to human review; schema-validated model output; locked prompts; MCP server.
 - **Evidence:** [`eval/reports/report.md`](eval/reports/report.md) (unverified citations shown: 0 of 66 vs plain LLM 21 of 21; fabricated citations caught: 52 of 52; PII in cloud requests: 0 of 277; median cost US$0.348, n = 4), tests in [Proof](#proof-not-adjectives), [ADRs](docs/adr/).
-- **Limitations:** public link is a recorded replay; 5 synthetic contracts, unreviewed labels; correct abstention 1 of 6; p95 latency 98.4 s vs 85 s reference; two acts; rules not lawyer-reviewed ([known gaps](docs/known-gaps.md)).
+- **Limitations:** the public link shows a recorded replay unless the team's computer is running live; 5 synthetic contracts, unreviewed labels; correct abstention 1 of 6; p95 latency 98.4 s vs 85 s reference; two acts; rules not lawyer-reviewed ([known gaps](docs/known-gaps.md)).
 
 ## License
 
@@ -322,7 +325,7 @@ docs/        Prompt library, MCP guide, known gaps, dev log, team, tooling discl
 
 - Rules for people and AI agents: [AGENTS.md](AGENTS.md)
 - Specification: [PRD](docs/spec/PRD.md), [architecture](docs/spec/architecture.md), [API](docs/spec/api.md), [test strategy](docs/spec/test-strategy.md), [evaluation](docs/spec/evaluation.md), [traceability](docs/spec/traceability.md)
-- Decisions: [docs/adr/](docs/adr/) (ADR-0001 to ADR-0034: 29 accepted, 4 proposed, 1 rejected)
+- Decisions: [docs/adr/](docs/adr/) (ADR-0001 to ADR-0034 and ADR-0037: 29 accepted, 5 proposed, 1 rejected)
 - Prompts: [docs/prompts/](docs/prompts/README.md); MCP: [docs/mcp.md](docs/mcp.md)
 - Evaluation: [report](eval/reports/report.md), [retrieval](eval/reports/retrieval.md), [corpus quality](eval/reports/corpus-quality.md), [PII model benchmark](eval/reports/pii-model-benchmark.md), [Gemini comparison](eval/reports/runs/2026-12-10-p10b-gemini/citation-comparison.md)
 - Operations: [health checks](docs/health-checks.md), [runbook](docs/runbook.md)

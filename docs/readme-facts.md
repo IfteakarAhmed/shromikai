@@ -63,7 +63,7 @@ must come from a file generated under `eval/reports/`; nothing here is typed in 
 | Initial JavaScript within 200 KB gzip | 200 KB | `.github/workflows/ci.yml` | 64 |
 | Lite landing within 1.5 MB | 1.5 MB | `.github/workflows/ci.yml` | 68 |
 | 14 backend modules | 14 | `AGENTS.md` | 89 to 102 |
-| 34 ADRs (0001 to 0034): 29 accepted, 4 proposed (0029, 0030, 0031, 0033), 1 rejected (0032) | 34 / 29 / 4 / 1 | `docs/adr/*.md`, row `Status` of each file (line 3 or 5); recount with `ls docs/adr \| wc -l`. Accepted includes 0016, 0018, 0023 (with notes) and 0026 (not deployed) | 3 to 5 |
+| 35 ADRs (0001 to 0034 and 0037): 29 accepted, 5 proposed (0029, 0030, 0031, 0033, 0037), 1 rejected (0032) | 35 / 29 / 5 / 1 | `docs/adr/*.md`, row `Status` of each file (line 3 or 5); recount with `ls docs/adr \| wc -l`. Accepted includes 0016, 0018, 0023 (with notes) and 0026 (not deployed) | 3 to 5 |
 | 8 legal rules, all `active`, reviewed by a team member, not a lawyer | 8 | `data/rules/bd-labour.yaml` (8 `- id:` entries, 8 `status: active`); `docs/known-gaps.md` | 153 (known gaps) |
 | MCP server has 5 tools; search, lookup and list make no cloud call | 5 | `docs/mcp.md` | 19, 28 to 32 |
 | Placeholder map lives in memory at most 30 minutes | 30 minutes | `AGENTS.md` | 43 |
@@ -75,7 +75,7 @@ must come from a file generated under `eval/reports/`; nothing here is typed in 
 | `JurisdictionPackIT` specified, not written | as stated | `docs/spec/PRD.md` line 337; no file named `JurisdictionPackIT*` exists under `backend/` | 337 |
 | No customer interviews or letters of interest yet | as stated | `docs/validation/` does not exist (PRD lines 417 and 427 name it as the place) | |
 | UNCERTAIN card appears only with `DEMO_RULES=off` | as stated | `docs/known-gaps.md` | 152 |
-| Demo link `https://shromikai.vercel.app` is a static recorded replay (the URL was given by the project owner; not fetched or checked here) | as stated | `docs/adr/0027-static-recorded-replay.md` | Decision 1 to 7 |
+| Demo link `https://shromikai.vercel.app` shows a recorded replay unless the team's computer answers as live (the URL was given by the project owner; not fetched or checked here) | as stated | `vercel.json`; `frontend/src/components/shell/BootGate.tsx`; `docs/adr/0027-static-recorded-replay.md`; `docs/adr/0037-mac-live-deployment.md` | section (d) |
 | Four team members, names, roles and activities | as given by the project owner in chat (names as registered on the hackathon platform); no other source | `docs/team.md` | 6 to 13 |
 | Lawyer review of the 8 rules is pending; legal member is a law student | as stated | `docs/known-gaps.md` | 153 |
 | MIT license, "Copyright (c) 2026 ShromikAI team" (wording given by the project owner) | MIT | `LICENSE` | 1 to 3 |
@@ -142,4 +142,4 @@ and C4 (`docs/dev-log.md`, C3 report). Each is under 400 KB.
   never as part of the headline report.
 - Latency of the whole analysis on the 5,000-character limit: ADR-0034 gives estimates (49 s median,
   177 s maximum chunk time for 4 chunks); the README does not repeat them.
-- The word "live" for the demo: the README calls it a "recorded replay" until the owner says the full stack is live.
+- The word "live" for the demo: the README promises no live analysis. It says the site can offer it only while the team's computer runs in live mode; no live-mode run of that deployment is recorded in this repository.
