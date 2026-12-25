@@ -11,6 +11,7 @@ import { LinkButton } from '../../components/ui/Button'
 import { isStaticReplay } from '../../api/replay'
 import { Disclaimer } from '../../components/ui/Disclaimer'
 import { RiskCard } from '../../components/result/RiskCard'
+import { clauseNumbers } from '../../lib/clauses'
 import { SealMoment } from '../../components/result/SealMoment'
 import { DisplayText } from '../../components/ui/DisplayText'
 import {
@@ -253,6 +254,7 @@ export function ResultsView({ result }: ResultsViewProps) {
                           <RiskCard
                             finding={finding}
                             language={result.outputLanguage}
+                            clauseNumbers={clauseNumbers(result.clauses)}
                             onOpenCitation={(c) => {
                               setCitation(c)
                             }}

@@ -163,7 +163,7 @@ public class AnalysisResults {
     if (job.status() != AnalysisJob.Status.ANALYSED || baseline == null) {
       return java.util.Optional.empty();
     }
-    UnaryOperator<String> restore = text -> job.placeholders().restore(text);
+    UnaryOperator<String> prose = prose(job);
     ObjectNode out = mapper.createObjectNode();
     out.put("compareId", id.toString());
     ObjectNode base = out.putObject("baseline");
@@ -177,16 +177,16 @@ public class AnalysisResults {
     int verified = 0;
     for (Baseline.Finding f : baseline.findings()) {
       ObjectNode node = findings.addObject();
-      node.put("title", restore.apply(f.title().reveal()));
+      node.put("title", prose.apply(f.title().reveal()));
       node.put("severity", f.severity());
-      node.put("explanation", restore.apply(f.explanation().reveal()));
+      node.put("explanation", prose.apply(f.explanation().reveal()));
       ArrayNode citations = node.putArray("citations");
       for (Baseline.Checked c : f.citations()) {
         ObjectNode cite = citations.addObject();
         ObjectNode claimed = cite.putObject("claimed");
         claimed.put("sectionKey", c.claimed().sectionKey());
         claimed.put("quote", c.claimed().quote());
-        claimed.put("claim", restore.apply(c.claimed().claim().reveal()));
+        claimed.put("claim", prose.apply(c.claimed().claim().reveal()));
         ObjectNode verification = cite.putObject("verification");
         verification.put("status", c.status().name());
         verification.set("reasonCodes", mapper.valueToTree(c.reasonCodes()));
@@ -239,11 +239,11 @@ public class AnalysisResults {
     if (job.status() != AnalysisJob.Status.ANALYSED || outcome == null || request == null) {
       throw new IllegalStateException("The analysis has not finished");
     }
-    UnaryOperator<String> restore = text -> job.placeholders().restore(text);
+    UnaryOperator<String> prose = prose(job);
     ObjectNode export = mapper.createObjectNode();
     export.put("analysisId", id.toString());
     ObjectNode parties = export.putObject("parties");
-    ArrayNode all = obligations(outcome, restore);
+    ArrayNode all = obligations(outcome, prose);
     for (String party : List.of("EMPLOYER", "WORKER", "BOTH")) {
       ArrayNode list = parties.putArray(party);
       all.forEach(
@@ -327,6 +327,7 @@ public class AnalysisResults {
       throw new IllegalStateException("The analysis has not finished");
     }
     UnaryOperator<String> restore = text -> job.placeholders().restore(text);
+    UnaryOperator<String> prose = prose(job);
     ObjectNode result = mapper.createObjectNode();
     result.put("analysisId", job.id().toString());
     result.put("status", "SUCCEEDED");
@@ -351,9 +352,9 @@ public class AnalysisResults {
     input.put("sample", job.sample());
     result.put("documentType", "EMPLOYMENT_CONTRACT");
     result.set("clauses", clauses(job, restore));
-    result.set("findings", findings(outcome, restore));
-    result.set("redlines", redlines(outcome, restore, request.outputLanguage()));
-    result.set("obligations", obligations(outcome, restore));
+    result.set("findings", findings(outcome, prose));
+    result.set("redlines", redlines(outcome, restore, prose, request.outputLanguage()));
+    result.set("obligations", obligations(outcome, prose));
     MemoNarrator.Narrative narrative = outcome.narrative();
     ObjectNode summary = summary(outcome);
     result.set("summary", summary);
@@ -386,9 +387,9 @@ public class AnalysisResults {
             request.outputLanguage(),
             MemoNarrator.readingLevel(request),
             completedAt,
-            restore.apply(narrative.summary().reveal()),
-            narrative.nextSteps().stream().map(s -> restore.apply(s.reveal())).toList(),
-            memoFindings(outcome, restore),
+            prose.apply(narrative.summary().reveal()),
+            narrative.nextSteps().stream().map(s -> prose.apply(s.reveal())).toList(),
+            memoFindings(outcome, prose),
             outcome.redlines().stream().map(Redline::id).toList(),
             outcome.obligations().stream().map(ObligationItem::id).toList(),
             new MemoInput.Verification(
@@ -410,6 +411,17 @@ public class AnalysisResults {
     envelopeNode.put("expiresAt", envelope.expiresAt().toString());
     envelopeNode.put("signature", envelope.signature());
     return result;
+  }
+
+  /**
+   * For model-written text: the contract's own clause numbers instead of the pipeline's ids, then
+   * the names put back. The contract's own text takes only the second step.
+   */
+  private static UnaryOperator<String> prose(AnalysisJob job) {
+    AnalysisRequest request = job.request();
+    UnaryOperator<String> numbers =
+        ClauseReferences.in(job.clauses(), request == null ? "bn" : request.outputLanguage());
+    return text -> job.placeholders().restore(numbers.apply(text));
   }
 
   private ArrayNode clauses(AnalysisJob job, UnaryOperator<String> restore) {
@@ -440,20 +452,20 @@ public class AnalysisResults {
     return out;
   }
 
-  private ArrayNode findings(AnalysisJob.Outcome outcome, UnaryOperator<String> restore) {
+  private ArrayNode findings(AnalysisJob.Outcome outcome, UnaryOperator<String> prose) {
     ArrayNode out = mapper.createArrayNode();
     for (Finding f : outcome.findings()) {
       ObjectNode node = out.addObject();
       node.put("id", f.id());
-      node.put("title", restore.apply(f.title().reveal()));
+      node.put("title", prose.apply(f.title().reveal()));
       node.put("kind", f.kind().name());
       node.put("severity", f.severity().name());
       node.put("nonObvious", f.nonObvious());
       node.put("source", f.source().name());
       node.put("clauseType", f.clauseType());
       node.set("clauseIds", mapper.valueToTree(f.clauseIds()));
-      node.put("explanation", restore.apply(f.explanation().reveal()));
-      node.put("whyItMatters", restore.apply(f.whyItMatters().reveal()));
+      node.put("explanation", prose.apply(f.explanation().reveal()));
+      node.put("whyItMatters", prose.apply(f.whyItMatters().reveal()));
       node.putNull("sideNote");
       node.put("verificationStatus", f.verification().name());
       node.set("citations", mapper.valueToTree(f.citations()));
@@ -480,11 +492,14 @@ public class AnalysisResults {
   }
 
   private ArrayNode redlines(
-      AnalysisJob.Outcome outcome, UnaryOperator<String> restore, String language) {
+      AnalysisJob.Outcome outcome,
+      UnaryOperator<String> restore,
+      UnaryOperator<String> prose,
+      String language) {
     ArrayNode out = mapper.createArrayNode();
     for (Redline r : outcome.redlines()) {
       String original = r.originalText() == null ? null : restore.apply(r.originalText().reveal());
-      String proposed = restore.apply(r.proposedText().reveal());
+      String proposed = prose.apply(r.proposedText().reveal());
       ObjectNode node = out.addObject();
       node.put("id", r.id());
       node.set("findingIds", mapper.valueToTree(List.of(r.findingId())));
@@ -505,7 +520,7 @@ public class AnalysisResults {
           RedlineDiff.words(original == null ? "" : original, proposed)) {
         diff.addObject().put("op", segment.op().name()).put("text", segment.text());
       }
-      node.put("rationale", restore.apply(r.rationale().reveal()));
+      node.put("rationale", prose.apply(r.rationale().reveal()));
       node.set("citations", mapper.valueToTree(r.citations()));
       ObjectNode check = node.putObject("ruleCheck");
       check.put("passed", true);
@@ -516,17 +531,17 @@ public class AnalysisResults {
     return out;
   }
 
-  private ArrayNode obligations(AnalysisJob.Outcome outcome, UnaryOperator<String> restore) {
+  private ArrayNode obligations(AnalysisJob.Outcome outcome, UnaryOperator<String> prose) {
     ArrayNode out = mapper.createArrayNode();
     for (ObligationItem o : outcome.obligations()) {
       ObjectNode node = out.addObject();
       node.put("id", o.id());
       node.put("party", o.party());
-      node.put("obligation", restore.apply(o.obligation().reveal()));
+      node.put("obligation", prose.apply(o.obligation().reveal()));
       if (o.trigger() == null) {
         node.putNull("trigger");
       } else {
-        node.put("trigger", restore.apply(o.trigger().reveal()));
+        node.put("trigger", prose.apply(o.trigger().reveal()));
       }
       if (o.deadline() == null) {
         node.putNull("deadline");
@@ -593,19 +608,19 @@ public class AnalysisResults {
   }
 
   private List<MemoInput.FindingView> memoFindings(
-      AnalysisJob.Outcome outcome, UnaryOperator<String> restore) {
+      AnalysisJob.Outcome outcome, UnaryOperator<String> prose) {
     List<MemoInput.FindingView> out = new ArrayList<>();
     for (Finding f : outcome.findings()) {
       boolean verified = f.verification() == FindingVerification.VERIFIED;
       out.add(
           new MemoInput.FindingView(
               f.id(),
-              restore.apply(f.title().reveal()),
+              prose.apply(f.title().reveal()),
               f.severity().name(),
               f.source().name(),
               f.verification().name(),
-              restore.apply(f.explanation().reveal()),
-              restore.apply(f.whyItMatters().reveal()),
+              prose.apply(f.explanation().reveal()),
+              prose.apply(f.whyItMatters().reveal()),
               verified
                   ? f.citations().stream().map(VerifiedCitation::citationId).toList()
                   : List.of(),

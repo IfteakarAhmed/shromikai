@@ -113,3 +113,20 @@ describe('ResultsView cards', () => {
     expect(folded(within(card).getByText('মানুষের পর্যালোচনার জন্য পাঠানো হয়েছে'))).toBe(false)
   })
 })
+
+describe('ResultsView clause references', () => {
+  const clause = (id: string, label: string | null) =>
+    ({ id, label, text: 'Some term.' }) as AnalysisResult['clauses'][number]
+
+  it('FR-70 names the contract’s own clause numbers, not the internal ids', () => {
+    // c1 is the unnumbered opening, so c3 is the contract's clause 2
+    view(
+      makeResult({
+        clauses: [clause('c1', null), clause('c2', '1.'), clause('c3', '2.')],
+        findings: [makeFinding({ clauseIds: ['c1', 'c3'] })],
+      }),
+    )
+
+    expect(screen.getByText('চুক্তির শর্ত নম্বর: ভূমিকা, ২')).toBeInTheDocument()
+  })
+})

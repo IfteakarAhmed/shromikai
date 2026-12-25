@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import bd.shromikai.privacy.PiiType;
 import bd.shromikai.shared.Hashing;
+import bd.shromikai.shared.SensitiveText;
 import bd.shromikai.shared.config.GeminiProperties;
 import bd.shromikai.shared.config.ShromikaiProperties;
 import bd.shromikai.shared.json.JsonSchemas;
@@ -24,6 +25,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -85,7 +87,7 @@ class AnalysisResultsTest {
                         {"status":"OK","reason":"NONE","findings":[{"title":"Dismissal on short notice",
                          "kind":"CONFLICT","severity":"HIGH","non_obvious":false,
                          "clause_type":"NOTICE_AND_RESIGNATION","clause_ids":["c1"],
-                         "explanation":"[PERSON_1] gets only seven days notice of dismissal.",
+                         "explanation":"[PERSON_1] gets only seven days notice of dismissal (c1).",
                          "citations":[{"section_key":"XV-LAB:9@original",
                            "quote":"shall give a worker written notice of dismissal at least fourteen days",
                            "claim":"An employer must give a worker written notice before dismissal."}],
@@ -128,6 +130,33 @@ class AnalysisResultsTest {
     // what the server keeps: placeholders only
     assertThat(job.outcome().findings().get(0).explanation().reveal()).contains("[PERSON_1]");
     assertThat(job.trace().toString()).doesNotContain("Karim Uddin");
+  }
+
+  @Test
+  void internalClauseIdsInExplanationsBecomeClauseNumbers() {
+    // the pipeline's c1 is the contract's clause 4
+    AnalysisJob numbered = harness.jobs.create();
+    numbered.intake("TEXT", 1, "en");
+    numbered.classified(
+        List.of(
+            numberedClause("c1", "4.", ClauseType.NOTICE_AND_RESIGNATION, PipelineHarness.CLAUSE_1),
+            numberedClause("c2", "5.", ClauseType.WAGES, PipelineHarness.CLAUSE_2)));
+    numbered.placeholders().placeholderFor(PiiType.PERSON, "Karim Uddin");
+    harness.pipeline.run(numbered, AnalysisRequest.of(Side.WORKER), OWNER);
+
+    ObjectNode result = results.resultFor(numbered.id(), OWNER);
+
+    assertThat(result.path("findings").get(0).path("explanation").asText())
+        .contains("(শর্ত ৪)")
+        .doesNotContain("c1");
+    assertThat(result.path("memo").toString()).contains("(শর্ত ৪)").doesNotContain("(c1)");
+    // the id stays where it is an id, and the job's own text is not rewritten
+    assertThat(result.path("findings").get(0).path("clauseIds").get(0).asText()).isEqualTo("c1");
+    assertThat(numbered.outcome().findings().get(0).explanation().reveal()).contains("(c1)");
+  }
+
+  private static Clause numberedClause(String id, String label, ClauseType type, String text) {
+    return new Clause(id, label, List.of("p1"), SensitiveText.of(text), Set.of(), type, 0.9);
   }
 
   @Test

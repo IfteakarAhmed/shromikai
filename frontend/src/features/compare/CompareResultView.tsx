@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import type { CompareResult, RiskFinding } from '../../api/analyses'
 import { RiskCard } from '../../components/result/RiskCard'
+import { clauseNumbers } from '../../lib/clauses'
 import { Badge } from '../../components/ui/Badge'
 import { Disclaimer } from '../../components/ui/Disclaimer'
 import { GlassCard } from '../../components/ui/GlassCard'
@@ -47,6 +48,7 @@ export function CompareResultView({ compare }: { compare: CompareResult }) {
             <RiskCard
               finding={finding}
               language={shromikai.outputLanguage}
+              clauseNumbers={clauseNumbers(shromikai.clauses)}
               onOpenCitation={(group) => {
                 setCitation(group)
               }}

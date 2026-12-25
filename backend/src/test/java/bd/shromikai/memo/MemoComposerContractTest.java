@@ -36,6 +36,28 @@ class MemoComposerContractTest {
         null);
   }
 
+  @Test
+  void aVeryLongParagraphIsCutAtAWordWithAnEllipsis() {
+    FindingView longOne =
+        new FindingView(
+            "f1",
+            "Title f1",
+            "HIGH",
+            "LLM_ANALYSIS",
+            "UNCERTAIN",
+            "lantern ".repeat(400),
+            "",
+            List.of(),
+            null);
+
+    ObjectNode memo = composer.compose(input("en", List.of(longOne)));
+
+    assertThat(memo.toString())
+        .contains("lantern…")
+        .doesNotContain("lante\"")
+        .doesNotContain("lant…");
+  }
+
   private MemoInput input(String language, List<FindingView> findings) {
     return new MemoInput(
         UUID.randomUUID(),

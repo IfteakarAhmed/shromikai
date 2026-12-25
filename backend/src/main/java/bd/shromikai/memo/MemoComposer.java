@@ -1,6 +1,7 @@
 package bd.shromikai.memo;
 
 import bd.shromikai.memo.MemoInput.FindingView;
+import bd.shromikai.shared.text.TextClip;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -151,7 +152,7 @@ public final class MemoComposer {
   private ObjectNode paragraph(String text) {
     ObjectNode block = mapper.createObjectNode();
     block.put("type", "paragraph");
-    block.put("text", text.length() > 2000 ? text.substring(0, 2000) : text);
+    block.put("text", TextClip.clip(text, 2000));
     return block;
   }
 }

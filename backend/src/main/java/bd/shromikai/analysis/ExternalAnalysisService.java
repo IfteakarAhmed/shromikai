@@ -85,6 +85,8 @@ public class ExternalAnalysisService {
           }
           return value;
         };
+    java.util.function.UnaryOperator<String> numbers =
+        ClauseReferences.in(job.clauses(), job.request().outputLanguage());
     ObjectNode out = mapper.createObjectNode();
     out.put("analysis_id", job.id().toString());
     ArrayNode findings = out.putArray("findings");
@@ -92,11 +94,11 @@ public class ExternalAnalysisService {
       boolean verified = f.verification() == FindingVerification.VERIFIED;
       ObjectNode node = findings.addObject();
       node.put("id", f.id());
-      node.put("title", safe.apply(f.title().reveal()));
+      node.put("title", safe.apply(numbers.apply(f.title().reveal())));
       node.put("kind", f.kind().name());
       node.put("severity", f.severity().name());
       node.put("non_obvious", f.nonObvious());
-      node.put("explanation", safe.apply(f.explanation().reveal()));
+      node.put("explanation", safe.apply(numbers.apply(f.explanation().reveal())));
       node.put("verification_status", f.verification().name());
       node.set(
           "citations",
@@ -111,7 +113,8 @@ public class ExternalAnalysisService {
       if (redline == null) {
         node.putNull("suggested_clause");
       } else {
-        node.put("suggested_clause", redline.proposedText().reveal()); // exempt, keeps placeholders
+        // exempt from the overlap check, keeps placeholders
+        node.put("suggested_clause", numbers.apply(redline.proposedText().reveal()));
       }
     }
     out.set("summary", SnakeCase.keys(results.summary(outcome)));

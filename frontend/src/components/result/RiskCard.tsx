@@ -21,6 +21,8 @@ interface RiskCardProps {
   onOpenWhy: (finding: RiskFinding) => void
   onOpenProposal?: (finding: RiskFinding) => void
   ticketHref?: string
+  /** From the result's clauses; without it the card shows the order of the clause. */
+  clauseNumbers?: Map<string, string | null>
 }
 
 /**
@@ -37,12 +39,19 @@ export function RiskCard({
   onOpenWhy,
   onOpenProposal,
   ticketHref,
+  clauseNumbers: numbers,
 }: RiskCardProps) {
   const { t, i18n } = useTranslation()
   const uiLanguage: Language = i18n.language === 'en' ? 'en' : 'bn'
   const verified = finding.verificationStatus === 'VERIFIED'
   const uncertain = finding.verificationStatus === 'UNCERTAIN'
-  const clauses = finding.clauseIds.map((id) => localizeDigits(id.replace('c', ''), uiLanguage))
+  const clauses = finding.clauseIds.map((id) => {
+    const number = numbers?.get(id)
+    if (number === null) {
+      return t('finding.preamble')
+    }
+    return localizeDigits(number ?? id.replace('c', ''), uiLanguage)
+  })
 
   const { first, rest } = firstSentence(finding.explanation)
 

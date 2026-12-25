@@ -528,6 +528,10 @@ The only citation shape in ShromikAI's user-facing outputs. Constructed only by 
 }
 ```
 
+A title longer than the limit ends at a whole word with "…". Model-written text never shows the
+pipeline's clause ids (`c3`): they are replaced by the contract's own clause numbers; `clauseIds`
+keeps the ids, which match `clauses[].id` and `clauses[].label`.
+
 ### 5.9 `Redline`
 
 Built from the counter-offer agent's proposal and a java-diff-utils word-level diff.

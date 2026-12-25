@@ -3,6 +3,7 @@ package bd.shromikai.analysis;
 import bd.shromikai.rules.Rule;
 import bd.shromikai.rules.RuleViolation;
 import bd.shromikai.shared.SensitiveText;
+import bd.shromikai.shared.text.TextClip;
 import bd.shromikai.verify.CitationOrigin;
 import bd.shromikai.verify.ClaimedCitation;
 import bd.shromikai.verify.Provenance;
@@ -66,7 +67,10 @@ final class RuleFindings {
     return out;
   }
 
-  /** The first sentence of the explanation, at most 120 characters (api.md §5.8 title). */
+  /**
+   * The first sentence of the explanation, at most 120 characters (api.md §5.8 title); a longer one
+   * ends at a whole word with an ellipsis.
+   */
   static String title(String explanation) {
     String first = explanation.strip();
     int end = first.length();
@@ -76,7 +80,7 @@ final class RuleFindings {
         end = i;
       }
     }
-    String title = first.substring(0, Math.min(end, 120)).strip();
-    return title.length() < 5 ? first.substring(0, Math.min(first.length(), 120)) : title;
+    String title = TextClip.clip(first.substring(0, end).strip(), 120);
+    return title.length() < 5 ? TextClip.clip(first, 120) : title;
   }
 }
